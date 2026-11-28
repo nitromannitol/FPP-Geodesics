@@ -15,7 +15,7 @@ public import AhlbergHoffman.Statements.IsGeodesic
 
 A2 statement-surface definition. Source: AH-tex 395–398 ("there exists $L<\infty$ such that
 $\P(|\geo(x,y)|\le Ln$ for all $x,y\in[-n,n]^2)=1-o(1)$"); A2-tex 97–101 (`|π|` is the number of
-edges). See `docs/A2-SHAPE-SURFACE.md`.
+edges). See `docs/LEAN-STATEMENTS.md`.
 
 Readings: "$1 - o(1)$" is convergence of the probabilities to `1` as `n → ∞`. `Geo(x, y)` is read
 as "every geodesic simple path from `x` to `y`". Under A2 almost surely all weights are positive and

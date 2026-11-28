@@ -15,7 +15,7 @@ A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) lines
 is "the set of asymptotic slopes of environmental coalescing families"), 162 ("For each fixed
 `r ∈ D`, its canonical family `G_r` satisfies `B_r(0,z) = r(z) + o(|z|)` uniformly in `z`"), 120
 (`B_g` *linear to `r`*: `B_g(0,z) = r(z) + o(|z|)` uniformly as `|z| → ∞`) and 365 (the
-asymptotic slope of an environmental cocycle is deterministic). See `docs/A2-SURFACE.md`.
+asymptotic slope of an environmental cocycle is deterministic). See `docs/LEAN-STATEMENTS.md`.
 
 `IsCanonicalFamily P G r` says that `G` is a version of the canonical family `G_r`; Theorem A (i)
 (`coalescingFamily_slope_bijection`) proves that any two versions agree almost surely at all roots.

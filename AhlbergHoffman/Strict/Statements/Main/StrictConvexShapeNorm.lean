@@ -11,13 +11,12 @@ public import AhlbergHoffman.Statements.IsShapeNorm
 public import Mathlib.Analysis.Convex.Strict
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import AhlbergHoffman.Strict.Statements.WeightEssInf
-public import AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm
+public import AhlbergHoffman.Strict.Improvement.Main.StrictConvexShapeNorm
 
 /-!
 # `strictConvex_shapeNorm`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:18-25,420-426 (Theorem 1).
+Source: `sources/strict/proof.md` lines 18–25, 420–426 (Theorem 1).
 -/
 
 @[expose] public section
@@ -37,7 +36,7 @@ theorem strictConvex_shapeNorm
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
     StrictConvex ℝ {x : Plane | μ.1 x ≤ 1} :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm.strictConvex_shapeNorm P F hPF p hp hMoment hAtom μ hμ
+  by exact AhlbergHoffman.Strict.Improvement.Main.strictConvex_shapeNorm P F hPF p hp hMoment hAtom μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

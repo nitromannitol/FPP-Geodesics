@@ -67,7 +67,7 @@ theorem inner_rot_rot (x : ℝ²) : inner ℝ (rot x) (rot x) = ‖x‖ ^ 2 := b
 
 theorem inner_self_eq (x : ℝ²) : inner ℝ x x = ‖x‖ ^ 2 := real_inner_self_eq_norm_sq x
 
-/-- Expansion in the orthogonal frame `x, J x`. -/
+/-- Decomposition of `q` in the orthogonal frame `x, J x`. -/
 theorem expand {x : ℝ²} (hx : x ≠ 0) (q : ℝ²) :
     q = (inner ℝ x q / ‖x‖ ^ 2) • x + (inner ℝ (rot x) q / ‖x‖ ^ 2) • rot x := by
   have hn : x 0 ^ 2 + x 1 ^ 2 ≠ 0 := by

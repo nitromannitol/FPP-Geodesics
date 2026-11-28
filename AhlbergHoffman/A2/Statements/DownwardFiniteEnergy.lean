@@ -18,7 +18,7 @@ A2 statement-surface definition. Source: AH-tex 399–411 ("there exists $t,\del
 that (a) for any edge $e$ we have almost surely $\P(\omega_e<t-\delta \mid
 \{\omega_f:f\in\lobby,f\neq e\})>\delta$; (b) with probability $1-o(1)$ we have for all
 $x\in\partial[-n,n]^2$ and $y\in\partial[-2n,2n]^2$, $|\{e\in\geo(x,y):\omega_e>t\}|>\gamma
-|\geo(x,y)|$"); A2-tex 102–112 ("common constants"). See `docs/A2-SHAPE-SURFACE.md`.
+|\geo(x,y)|$"); A2-tex 102–112 ("common constants"). See `docs/LEAN-STATEMENTS.md`.
 
 Readings: the constants `t, δ, γ` are common to (a) and (b). The conditional probability in (a) is
 the conditional expectation of an indicator given `otherEdges e` (as in (v)). In (b), "$1 - o(1)$"

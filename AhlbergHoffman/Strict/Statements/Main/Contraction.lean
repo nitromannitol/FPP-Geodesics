@@ -12,13 +12,12 @@ public import AhlbergHoffman.Statements.IsIIDWeights
 public import AhlbergHoffman.Statements.IsShapeNorm
 public import Mathlib.Analysis.Convex.Strict
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import AhlbergHoffman.Strict.Providers.Main.Contraction
+public import AhlbergHoffman.Strict.Improvement.Main.Contraction
 
 /-!
 # `contraction_property`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:379-383 (Theorem 7.4); R415 improvement.tex:715-796.
+Source: `sources/strict/proof.md` lines 379–383 (Theorem 7.4); `sources/strict/R415/improvement.tex` lines 715–796.
 -/
 
 @[expose] public section
@@ -28,7 +27,7 @@ open scoped NNReal ENNReal Topology Classical
 
 namespace AhlbergHoffman.Strict
 
-/-- Stage D goal: prove the contraction, with no interface theorem assumed. -/
+/-- The road-class contraction, from the displayed hypotheses alone. -/
 theorem contraction_property
     (P : Measure Config) [IsProbabilityMeasure P]
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -38,7 +37,7 @@ theorem contraction_property
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
     ContractionProperty P μ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Strict.Providers.Main.Contraction.contraction_property P F hPF p hp hMoment hAtom μ hμ
+  by exact AhlbergHoffman.Strict.Improvement.Main.contraction_property P F hPF p hp hMoment hAtom μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

@@ -11,14 +11,14 @@ public import Mathlib.Data.Set.Card
 public import AhlbergHoffman.Statements.IsGeodesic
 public import AhlbergHoffman.Statements.ToPlane
 public import AhlbergHoffman.A2.Statements.AssumptionA2
-public import AhlbergHoffman.A2.Providers.LineIntersectionOfLowerBound
+public import AhlbergHoffman.A2.Prescribed.Main.LineIntersectionOfLowerBound
 
 /-!
 # Corollary 1.2 (b), second part: the whole line under a positive lower bound
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 142 (the line
+Source: A2-final (`sources/a2/combined.tex`) line 142 (the line
 `L_{0,v} := {tv : t ∈ ℝ}`) and lines 146 and 149 (Corollary 1.2 (b): "if `P(ω_e ≥ a_0) = 1` for
-some constant `a_0 > 0`, then `E|Geo(0,v) ∩ L_{0,v}| = o(|v|)`"). See `docs/A2-SURFACE.md`.
+some constant `a_0 > 0`, then `E|Geo(0,v) ∩ L_{0,v}| = o(|v|)`").
 -/
 
 @[expose] public section
@@ -36,7 +36,7 @@ theorem geodesic_line_intersection_of_lowerBound (P : Measure Config) [IsProbabi
         z ∈ p.support) ∧ ∃ t : ℝ, toPlane z = t • toPlane v}.encard : ℕ∞) : ℝ≥0∞) ∂P) /
         ENNReal.ofReal ‖toPlane v‖) cofinite (𝓝 0) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.LineIntersectionOfLowerBound.geodesic_line_intersection_of_lowerBound P hP a₀ ha₀ hlow
+  by exact AhlbergHoffman.A2.Prescribed.Main.geodesic_line_intersection_of_lowerBound P hP a₀ ha₀ hlow
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

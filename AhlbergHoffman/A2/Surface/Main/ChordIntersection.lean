@@ -12,18 +12,18 @@ public import Mathlib.Data.Set.Card
 public import AhlbergHoffman.Statements.IsGeodesic
 public import AhlbergHoffman.Statements.ToPlane
 public import AhlbergHoffman.A2.Statements.AssumptionA2
-public import AhlbergHoffman.A2.Providers.ChordIntersection
+public import AhlbergHoffman.A2.Prescribed.Main.ChordIntersection
 
 /-!
 # Corollary 1.2 (a): the geodesic meets the chord in `o(|v|)` points on average
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 142 (the chord
+Source: A2-final (`sources/a2/combined.tex`) line 142 (the chord
 `[0, v] := {tv : 0 ≤ t ≤ 1}`) and lines 144–148 (Corollary 1.2 (a): "As `|v| → ∞` in `ℤ² \ {0}`:
-`E|Geo(0,v) ∩ [0,v]| = o(|v|)`"). See `docs/A2-SURFACE.md`.
+`E|Geo(0,v) ∩ [0,v]| = o(|v|)`").
 
 `|Geo(0, v) ∩ [0, v]|` is the number of vertices of the geodesic on the chord (the proof counts
 lattice points, line 1157). The vertices of `Geo(0, v)` are the vertices of the geodesic walks from
-`0` to `v`; almost surely there is exactly one (T3).
+`0` to `v`; almost surely there is exactly one (`ae_pos_and_existsUnique_geodesic_of_assumptionA2`).
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ theorem geodesic_chord_intersection (P : Measure Config) [IsProbabilityMeasure P
         z ∈ p.support) ∧ toPlane z ∈ segment ℝ 0 (toPlane v)}.encard : ℕ∞) : ℝ≥0∞) ∂P) /
         ENNReal.ofReal ‖toPlane v‖) cofinite (𝓝 0) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.ChordIntersection.geodesic_chord_intersection P hP
+  by exact AhlbergHoffman.A2.Prescribed.Main.geodesic_chord_intersection P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

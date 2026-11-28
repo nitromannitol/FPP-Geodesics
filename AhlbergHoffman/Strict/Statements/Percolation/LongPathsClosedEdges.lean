@@ -13,8 +13,7 @@ public import AhlbergHoffman.Strict.Providers.Percolation.LongPathsClosedEdges
 /-!
 # `measure_longPaths_fewClosed_le`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:61-76 (Lemma 2.1).
+Source: `sources/strict/proof.md` lines 61–76 (Lemma 2.1).
 -/
 
 @[expose] public section

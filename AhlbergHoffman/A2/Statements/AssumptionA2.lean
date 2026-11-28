@@ -18,7 +18,7 @@ public import AhlbergHoffman.A2.Statements.DownwardFiniteEnergy
 # Assumption A2
 
 A2 statement-surface definition (D5). Source: AH-tex 375 and 382–412; A2-tex 85–117. See
-`docs/A2-SHAPE-SURFACE.md` for the reading of every clause.
+`docs/LEAN-STATEMENTS.md` for the reading of every clause.
 
 One field per clause of AH's A2: full-group ergodicity (with translation invariance, AH-tex 375 and
 382), (i) lattice symmetry, (ii) a moment of order `2 + ε`, (iii) bounded limit shape, (iv) no ties

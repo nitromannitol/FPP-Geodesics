@@ -13,7 +13,7 @@ public import AhlbergHoffman.A2.Surface.IsCanonicalFamily
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 124 ("Let
 `D ⊂ 𝒮` be the deterministic compact set of slopes of environmental coalescing families
 constructed in Theorem A") and line 500 (proof of Theorem A: "Let `D ⊂ 𝒮` be the set of
-asymptotic slopes of environmental coalescing families"). See `docs/A2-SURFACE.md`.
+asymptotic slopes of environmental coalescing families"). See `docs/LEAN-STATEMENTS.md`.
 
 The literal set; that it lies in `𝒮`, is compact and `D₄`-symmetric is Theorem A
 (`slopeSet_subset_isCompact_symmetric`).

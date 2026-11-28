@@ -11,13 +11,12 @@ public import AhlbergHoffman.Strict.Statements.WeightEssInf
 public import AhlbergHoffman.Statements.IsIIDWeights
 public import AhlbergHoffman.Statements.IsShapeNorm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos
+public import AhlbergHoffman.Strict.Improvement.Main.RoadInfimumPos
 
 /-!
 # `le_roadInfimum`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:304-319 (Proposition 6.4, uniformity).
+Source: `sources/strict/proof.md` lines 304–319 (Proposition 6.4, uniformity).
 -/
 
 @[expose] public section
@@ -45,7 +44,7 @@ theorem le_roadInfimum
             (g.frame.symm (Pi.single 1 1) + (g.s : ℝ) • g.frame.symm (Pi.single 0 1))) →
           (c : EReal) ≤ roadInfimum P f g n :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos.le_roadInfimum P F hPF p hp hMoment hAtom μ hμ f
+  by exact AhlbergHoffman.Strict.Improvement.Main.le_roadInfimum P F hPF p hp hMoment hAtom μ hμ f
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

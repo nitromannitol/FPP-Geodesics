@@ -12,7 +12,7 @@ public import AhlbergHoffman.A2.Surface.SlopeCCW
 
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 124 ("Each
 connected component `J = (a,b)` of `𝒮 \ D` is an open subarc of `int I_{p_J}`") and line 163
-(Theorem A (ii)). See `docs/A2-SURFACE.md`.
+(Theorem A (ii)). See `docs/LEAN-STATEMENTS.md`.
 
 A component of the complement of the closed set `D` in the circle `𝒮` is an open arc whose two
 endpoints lie in `D`; it is presented by its endpoints `a, b`, listed counterclockwise.

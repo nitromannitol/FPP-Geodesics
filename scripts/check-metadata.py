@@ -70,13 +70,11 @@ sys.dont_write_bytecode = True  # this script loads check-lean-sources.py; leave
 
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 REPOSITORY = "https://github.com/nitromannitol/FPP-Geodesics"
-# The papers, one folder papers/<Name>/ each, with paper.pdf, paper.tex, src/ and SHA256SUMS.
-PAPERS: tuple[str, ...] = ("CoalescingGeodesics", "AbsenceOfBigeodesics", "LimitShapeDifferentiability",
-                           "LimitShapeStrictConvexity")
-# The simplified papers, one folder papers/simplified/<Name>/ each, with paper.pdf, paper.tex and
-# SHA256SUMS. They are not formalized.
-SIMPLIFIED_PAPERS: tuple[str, ...] = ("IndependentWeights", "StationaryWeights", "StrictConvexity",
-                                      "BigeodesicsStationaryWeights", "Combined")
+# Papers with a src/ folder, one folder papers/<Name>/ each, with paper.pdf, paper.tex, src/ and
+# SHA256SUMS. None in this release; the papers of release v1.0 are in its tag.
+PAPERS: tuple[str, ...] = ()
+# The paper of this release, in papers/simplified/<Name>/, with paper.pdf, paper.tex and SHA256SUMS.
+SIMPLIFIED_PAPERS: tuple[str, ...] = ("Combined",)
 # The exact Lean statements, moved out of the README; its `lean` blocks are checked like the README's.
 STATEMENTS_DOCUMENT = "docs/LEAN-STATEMENTS.md"
 # Documents that must exist; their links and math are checked like the README's.
@@ -454,7 +452,7 @@ class Metadata:
             self.check_paper(name)
         for name in SIMPLIFIED_PAPERS:
             self.check_paper(name, base="papers/simplified", source_folder=False)
-        if PAPERS:
+        if PAPERS or SIMPLIFIED_PAPERS:
             cc = self.text("papers/LICENSE")
             if cc is not None and not all(marker in cc for marker in CC_BY_MARKERS):
                 self.error("papers/LICENSE: not the Creative Commons Attribution 4.0 International license")

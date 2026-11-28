@@ -13,7 +13,7 @@ public import AhlbergHoffman.A2.Statements.LatticeSymmetry
 
 A2 statement-surface definition. Source: AH-tex 384 ("$\P$ has all the symmetries of $\Z^2$");
 A2-tex 89 ("invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn
-rotations)"). See `docs/A2-SHAPE-SURFACE.md`.
+rotations)"). See `docs/LEAN-STATEMENTS.md`.
 
 `P` is invariant under the configuration maps of the quarter turn and of the reflection. These two
 generate the eight symmetries of `ℤ²` fixing `0`; with translation invariance (part of

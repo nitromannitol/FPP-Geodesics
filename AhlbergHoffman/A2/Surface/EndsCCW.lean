@@ -17,7 +17,7 @@ end* is a class of rays under coalescence) and Lemma 2.5, lines 374 and 381: "gl
 canonical counterclockwise planar circular order compatible with rooted geodesic trees", defined
 there by "representatives of finitely many distinct ends intersect only inside a finite connected
 core `K`; their remaining disjoint proper tails exit `∂K` in a cyclic counterclockwise order
-preserved under enlarging `K`". See `docs/A2-SURFACE.md`.
+preserved under enlarging `K`". See `docs/LEAN-STATEMENTS.md`.
 
 The core is the box `K_n` for large `n`; the exit point of a path is its last visit to `K_n`, a
 point of `∂K_n`, and points of `∂K_n` are ordered counterclockwise along `∂K_n` exactly when their

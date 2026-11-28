@@ -68,10 +68,9 @@ class Guard:
                  registered_obligation_files: set[Path] | None = None) -> None:
         self.root = root.resolve()
         self.allow_non_module = allow_non_module
-        # A2 ruling A2-R1 (2026-11-16): `sorry` bodies of registered campaign obligations (files listed in an
-        # obligation registry, e.g. runs/a2-campaign/OBLIGATIONS.json) are intentional placeholders, counted and
-        # checked by scripts/a2_status.py (kernel declaration scan) and scripts/a2_hole_ban.py. Only the bare
-        # `sorry` token in those files is exempt here; every other placeholder kind is still rejected.
+        # Optional development mode: files listed in a work registry (JSON with obligations[].file) may hold
+        # `sorry` placeholders while a proof is in progress. Only the bare `sorry` token in those files is
+        # exempt; every other placeholder kind is still rejected. A released tree passes without this option.
         self.registered_obligation_files = registered_obligation_files or set()
         self.errors: list[str] = []
         self.allowed_sorry: dict[Path, set[tuple[int, int]]] = {}
@@ -479,7 +478,7 @@ class Guard:
             implementation = anchor.get("implementation")
             export = implementation.get("export") if isinstance(implementation, dict) else None
             escaped = re.escape(export) if isinstance(export, str) else r"(?!)"
-            # Campaign amendment (ruling T1, lean/ledgers/RULINGS.md): the frozen theorems bind their
+            # The frozen theorems bind their
             # hypotheses before the colon, so the assembly may apply the export to plain identifiers or `_`
             # (the anchor's own binders). Anything else, including `sorry`, is still rejected or caught below.
             if not re.fullmatch(r"\s*by\s+(?:exact\s+|simpa\s+using\s+)" + escaped
@@ -522,7 +521,7 @@ class Guard:
         if not isinstance(export, str) or not FQ.fullmatch(export):
             self.fail(f"{label}.export: expected fully-qualified export")
         relative = module.replace(".", "/") + ".lean"
-        # Statement freezing precedes proof work. A registered future provider may be
+        # Statements are fixed before their proofs. A declared implementation module may be
         # absent only while the exact anchor is DRAFT_SORRY; its name is still quarantined.
         if anchor.get("state") == "DRAFT_SORRY" and not (self.root / relative).exists():
             return None
@@ -648,7 +647,7 @@ class Guard:
                         self.fail(f"{anchor['id']}: DRAFT provider export used outside its provider and frozen anchor: {path.relative_to(self.root)}")
 
     def comparator_challenges(self) -> set[Path]:
-        """Challenge modules named by a `comparator.json` (campaign ruling T2): their theorem bodies
+        """Challenge modules named by a `comparator.json`: their theorem bodies
         are intentional `sorry`s, by the comparator model. Only the placeholder scan skips them."""
         challenges: set[Path] = set()
         for config in self.root.rglob("comparator.json"):
@@ -688,15 +687,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--registered-obligations", type=Path, action="append", default=[],
-                        help="obligation registry (JSON with obligations[].file); its files' `sorry` tokens are "
-                             "registered campaign placeholders (ruling A2-R1)")
+                        help="development only: a work registry (JSON with obligations[].file) whose files' "
+                             "`sorry` tokens are accepted as placeholders")
     parser.add_argument("--allow-non-module", action="store_true",
                         help="accept non-module frozen files; only for a legacy repository awaiting its module port")
     args = parser.parse_args(argv)
     try:
         data = json.loads(args.manifest.read_text(encoding="utf-8"))
         # The placeholder/quarantine scan is project-wide. Validate companion
-        # manifests too, rather than skipping other campaigns' proof holes.
+        # manifests too, rather than skipping the proof holes of the other manifests.
         for companion in sorted(args.root.glob("frozen-anchors*.json")):
             if companion.resolve() == args.manifest.resolve():
                 continue

@@ -14,7 +14,7 @@ public import AhlbergHoffman.A2.Statements.LatticeShift
 A2 statement-surface definitions (D3). Source: AH-tex 375 ("a shift invariant probability
 measure") and 382 ("$\P$ is ergodic with respect to translations of $\Z^2$"); A2-tex 87 and 115
 (ergodicity for the full group $\Z^2$ only; individual shifts are not assumed ergodic). See
-`docs/A2-SHAPE-SURFACE.md`.
+`docs/LEAN-STATEMENTS.md`.
 
 `IsTranslationErgodic P` asks that every shift `θ_z` preserve `P` and that every measurable set
 invariant under every `θ_z` have probability `0` or `1`. No single shift is assumed ergodic.

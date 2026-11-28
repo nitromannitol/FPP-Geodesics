@@ -13,7 +13,7 @@ public import AhlbergHoffman.Statements.Config
 # A2 (ii): a moment of order `2 + ε`
 
 A2 statement-surface definition. Source: AH-tex 385 (`E[ω_e^{2+ε}] < ∞` for some `ε > 0`);
-A2-tex 90. See `docs/A2-SHAPE-SURFACE.md`.
+A2-tex 90. See `docs/LEAN-STATEMENTS.md`.
 
 One `ε` serves every edge. Under translation and lattice symmetry all edges have the same law, so
 this equals the reading "for every `e` some `ε`".

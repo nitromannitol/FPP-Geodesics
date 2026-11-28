@@ -11,16 +11,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:379-383,422-424; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex:715-796",
+        "range": "sources/strict/proof.md:379-383,422-424; sources/strict/R415/improvement.tex:715-796",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/improvement.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex",
+            "origin": "sources/strict/R415/improvement.tex",
             "sha256": "a26cb6533cede35004089e0ed5017b31ae42e13ca6b0e36a95295b78268dc04f"
           }
         ]
@@ -34,7 +34,7 @@
       "split_policy": {
         "source_group": "strict.surface.ContractionProperty",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "1a84b3c7594c43be9bb1481ae34769a9cd727e14cdb0d6d727d6359f426d9bfb",
       "definition_closure": [
@@ -152,7 +152,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -161,11 +161,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:93-98",
+        "range": "sources/strict/proof.md:93-98",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -179,7 +179,7 @@
       "split_policy": {
         "source_group": "strict.surface.assumptionA1_of_noAtoms_moment",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "76e3374dd1e103f557e9aa3e63e7f16f52ec1303bd0c04d4435f69d28e3692f0",
       "definition_closure": [
@@ -241,7 +241,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Interfaces.AssumptionA1OfNoAtomsMoment",
         "export": "AhlbergHoffman.Strict.Providers.Interfaces.AssumptionA1OfNoAtomsMoment.assumptionA1_of_noAtoms_moment"
       },
-      "prefix_sha256": "568e5ded11ee5dba70e4dbe11c5a6404646d471affcc98e6aa48969c86cb6972",
+      "prefix_sha256": "26c81e52a876d874a2d2c559cbe5b54d679858a07f4753a3107772f97083be6c",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -250,7 +250,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -259,11 +259,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:304-319",
+        "range": "sources/strict/proof.md:304-319",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -277,7 +277,7 @@
       "split_policy": {
         "source_group": "strict.surface.le_roadInfimum",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "632f5968dd5901a20b26e82c1abdf098bb9c20aa5bef14765a651e1f5e8110d4",
       "definition_closure": [
@@ -400,10 +400,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos",
-        "export": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos.le_roadInfimum"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.RoadInfimumPos",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.le_roadInfimum"
       },
-      "prefix_sha256": "774de749c6e5c0f348ab24ba263f3b0502773b7ddfd72ce91e3480089cbc7278",
+      "prefix_sha256": "b9173e3a091f1b72614d045db98908e46cf8b77665facb38940e0441955afebf",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -412,7 +412,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -421,11 +421,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:272-276,294-302",
+        "range": "sources/strict/proof.md:272-276,294-302",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -439,7 +439,7 @@
       "split_policy": {
         "source_group": "strict.surface.roadInfimum_nonneg_le",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "42595560b340aa99eb5af71ffc59f335517f69fdeb3385a247b1958e274d2362",
       "definition_closure": [
@@ -565,7 +565,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumUpper",
         "export": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumUpper.roadInfimum_nonneg_le"
       },
-      "prefix_sha256": "1b9c2bf75547582dcd9a49341b698f30b99f12e128efac10a4381a913974d433",
+      "prefix_sha256": "c503c6762aa0a60b701e17206b894d3e1cce5256c692720d6242b3111fccadbb",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -574,7 +574,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -583,16 +583,16 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:379-383; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex:715-796",
+        "range": "sources/strict/proof.md:379-383; sources/strict/R415/improvement.tex:715-796",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/improvement.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex",
+            "origin": "sources/strict/R415/improvement.tex",
             "sha256": "a26cb6533cede35004089e0ed5017b31ae42e13ca6b0e36a95295b78268dc04f"
           }
         ]
@@ -606,7 +606,7 @@
       "split_policy": {
         "source_group": "strict.surface.contraction_property",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "18dedb3c788b675dafaa7c2b6ef996b37d843db451a00593f1ac52c90fd706ff",
       "definition_closure": [
@@ -733,10 +733,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Main.Contraction",
-        "export": "AhlbergHoffman.Strict.Providers.Main.Contraction.contraction_property"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.Contraction",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.contraction_property"
       },
-      "prefix_sha256": "26670b30fb21d7a86981034f67a5b683e288cdf7191d1571ca8fae5c6836f330",
+      "prefix_sha256": "e96c5cf2e23b30d98cb6f8c5ba087e59000c4201df9ca68c8098ae2211a413b4",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -745,7 +745,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -754,11 +754,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:23,37,93-98",
+        "range": "sources/strict/proof.md:23,37,93-98",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -772,7 +772,7 @@
       "split_policy": {
         "source_group": "strict.surface.exists_isShapeNorm",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "bc70daa79049131e53494ce69b361b2c95888cabedb270d6cbe972c83269794d",
       "definition_closure": [
@@ -826,7 +826,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Main.ExistsIsShapeNorm",
         "export": "AhlbergHoffman.Strict.Providers.Main.ExistsIsShapeNorm.exists_isShapeNorm"
       },
-      "prefix_sha256": "0e38a3beab0b73076b0b5725514b4351a5087bbb3c8293e9315fb54a7060ae91",
+      "prefix_sha256": "95e084ba4e83e6df330d476301af5bce4d9a1503dc7bf5ce1fb1174d3ee98d23",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -835,7 +835,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -844,16 +844,16 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:420-426; checks/scott-next-2026-11-12/strict-convexity/report.md:98-103",
+        "range": "sources/strict/proof.md:420-426; sources/strict/report.md:98-103",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/report.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/report.md",
+            "origin": "sources/strict/report.md",
             "sha256": "efd66509c1f3be5b8858bcfd09f99ac3e361c8dbf40eb1629e8f9330d37cb31a"
           }
         ]
@@ -867,7 +867,7 @@
       "split_policy": {
         "source_group": "strict.surface.strictConvex_of_contraction",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "048ec74ed194b087e1b8315e7dda899991761725b67fb2ce3d6bf436a2973a7e",
       "definition_closure": [
@@ -994,10 +994,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction",
-        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction.strictConvex_of_contraction"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.StrictConvexOfContraction",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.strictConvex_of_contraction"
       },
-      "prefix_sha256": "52e42a5b385c6b803260c04018746e76b0516a47ca3077b505c098a9b125dd9e",
+      "prefix_sha256": "2aa8ae1eca8e90e0ae5d083d71f84f8727f5dc6331cad9d8925d5a8261d5a220",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1006,7 +1006,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1015,11 +1015,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:18-25,420-426",
+        "range": "sources/strict/proof.md:18-25,420-426",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1033,7 +1033,7 @@
       "split_policy": {
         "source_group": "strict.surface.strictConvex_shapeNorm",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "b00310fe6205dc6f40126192e831c4c5eeb5a9e7431313d62c239df50ba948a6",
       "definition_closure": [
@@ -1084,10 +1084,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm",
-        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm.strictConvex_shapeNorm"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.StrictConvexShapeNorm",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.strictConvex_shapeNorm"
       },
-      "prefix_sha256": "e91816cae23a1d30284a516aaaaa8d06a317c3b863f64442ed9277b3b92ae459",
+      "prefix_sha256": "f832126268b4ae3c463dd47e877618b7dde9662d7e66327d03f526fbb3bb8911",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1096,7 +1096,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1105,11 +1105,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:18-25,428-430",
+        "range": "sources/strict/proof.md:18-25,428-430",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1123,7 +1123,7 @@
       "split_policy": {
         "source_group": "strict.surface.strictConvex_shapeNorm_of_noAtoms",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "ffe453462bf209959e2c967c31ab582a30784582d20455912eac6530311cefea",
       "definition_closure": [
@@ -1170,10 +1170,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNormOfNoAtoms",
-        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNormOfNoAtoms.strictConvex_shapeNorm_of_noAtoms"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.StrictConvexShapeNormOfNoAtoms",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.strictConvex_shapeNorm_of_noAtoms"
       },
-      "prefix_sha256": "ed52668ed50745cac4cc553ee2d94c03e7c8cf547d0c9e3bc028ad5fcc82e6f4",
+      "prefix_sha256": "d44b02cecbbb9d81b6280ed84bf613952ed608352d92480a870f161a9fefed91",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1182,7 +1182,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1191,11 +1191,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:39",
+        "range": "sources/strict/proof.md:39",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1209,7 +1209,7 @@
       "split_policy": {
         "source_group": "strict.surface.half_le_bondCriticalProb",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "2ae882ece0371e08c63bcc1ae9d9775f0b1a400661ec18d26a86b57fb305c632",
       "definition_closure": [
@@ -1243,7 +1243,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Percolation.HalfLeBondCriticalProb",
         "export": "AhlbergHoffman.Strict.Providers.Percolation.HalfLeBondCriticalProb.half_le_bondCriticalProb"
       },
-      "prefix_sha256": "4a3d885b1d72fd9bab0111da3d26b99b240b913430d8a8fe1f659826d203a476",
+      "prefix_sha256": "92e3ff3621a8dbd0f80d3c89add27153b8c1fd63f9032daa49fb0371756567cb",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1252,7 +1252,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1261,11 +1261,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:82-85",
+        "range": "sources/strict/proof.md:82-85",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1279,7 +1279,7 @@
       "split_policy": {
         "source_group": "strict.surface.measure_longPaths_cheap_le",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "deb18b77101abc745bf733ce4a03c069bd6b84a4d41180a1229d07375e0801c0",
       "definition_closure": [
@@ -1330,10 +1330,10 @@
       ],
       "state": "SEALED",
       "implementation": {
-        "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap",
-        "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap.measure_longPaths_cheap_le"
+        "module": "AhlbergHoffman.Strict.Improvement.Main.LongPathsCheap",
+        "export": "AhlbergHoffman.Strict.Improvement.Main.measure_longPaths_cheap_le"
       },
-      "prefix_sha256": "0c446d8f71036a8f9982190f5f0f0026502cb3f44272c2c44739827c8529bbd5",
+      "prefix_sha256": "abb45899d324c837067844f671a882a6270ed70f14d7b138a720d12e3da4c8f0",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1342,7 +1342,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1351,11 +1351,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:61-76",
+        "range": "sources/strict/proof.md:61-76",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1369,7 +1369,7 @@
       "split_policy": {
         "source_group": "strict.surface.measure_longPaths_fewClosed_le",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "dbfedf71273ce458858ac98c9eb0a91b36c870de376b45b0faf887fb15ca2336",
       "definition_closure": [
@@ -1403,7 +1403,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsClosedEdges",
         "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsClosedEdges.measure_longPaths_fewClosed_le"
       },
-      "prefix_sha256": "886c3a0858325e1e24c040f76f3bdb53d504e719d88db2616626ade35903486f",
+      "prefix_sha256": "81fcc7e2f3ab8652ce2ce84495d46a69e41c4039da33ba76ba0d072482c9ca85",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1412,7 +1412,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1421,11 +1421,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:78-80",
+        "range": "sources/strict/proof.md:78-80",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1439,7 +1439,7 @@
       "split_policy": {
         "source_group": "strict.surface.measure_longPaths_fewHigh_le",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "25f8b7711fa241947a94380c518681b930fcdaf853796dccf9565e15d91c7073",
       "definition_closure": [
@@ -1493,7 +1493,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsHighEdges",
         "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsHighEdges.measure_longPaths_fewHigh_le"
       },
-      "prefix_sha256": "0c1391839c607459a14916f9cc50bdcf8c6d1bc7e329ba5b64fd125d3492f2e8",
+      "prefix_sha256": "50947452e58084a98d34a017f2f1992ccb6141a448076392a7f21462fb078d38",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1502,7 +1502,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1511,11 +1511,11 @@
       "kind": "theorem",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:39,63-76",
+        "range": "sources/strict/proof.md:39,63-76",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -1529,7 +1529,7 @@
       "split_policy": {
         "source_group": "strict.surface.measure_clusterRadius_ge_le",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "417f36b55d89b7cdfe2ebdc5692fd2b9f1009fc9b77ab9df08d975c3cb399c5d",
       "definition_closure": [
@@ -1563,7 +1563,7 @@
         "module": "AhlbergHoffman.Strict.Providers.Percolation.SubcriticalRadius",
         "export": "AhlbergHoffman.Strict.Providers.Percolation.SubcriticalRadius.measure_clusterRadius_ge_le"
       },
-      "prefix_sha256": "62e757ea9eeae91edca1b67bf347d2145462321983efe8d44c7e1994f0832a66",
+      "prefix_sha256": "fa71dcdd86b7441d0ef7dbc573aef4af067bdeb58e0521627fef8f6f3f8a9793",
       "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1572,7 +1572,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1581,16 +1581,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:270-276; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1604,7 +1604,7 @@
       "split_policy": {
         "source_group": "strict.surface.AdmissibleRoad",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "3a046bce4b54c1eec511001b1026b50203bbc2701d58365b92398d6a88e21edd",
       "definition_closure": [
@@ -1702,7 +1702,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1711,16 +1711,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270-274; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:270-274; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1734,7 +1734,7 @@
       "split_policy": {
         "source_group": "strict.surface.cutParameter",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "c4d04d2d520b712b6af0000cfdf5aabf78458b04fc604f169985e6372fb0718f",
       "definition_closure": [
@@ -1752,7 +1752,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1761,16 +1761,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:44,422-426; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:44,422-426; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1784,7 +1784,7 @@
       "split_policy": {
         "source_group": "strict.surface.FlatFace",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "7ae924ad567f515f569007cffce36e76176b5a88c6e1245c93ed8ba85a4bfbd0",
       "definition_closure": [
@@ -1802,7 +1802,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1811,16 +1811,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:270; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1834,7 +1834,7 @@
       "split_policy": {
         "source_group": "strict.surface.ParametrizedWalk",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "7e127cf9519a7b61611f1b06278cfa631a97e770c57f7bbf4944cc89f2e8dfa5",
       "definition_closure": [
@@ -1848,7 +1848,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1857,16 +1857,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:270; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1880,7 +1880,7 @@
       "split_policy": {
         "source_group": "strict.surface.PrivateField",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "d260d5ab8e9c46cde5eaf0e75df58b37053308bed4799b21c4b22bbb83ebf67d",
       "definition_closure": [
@@ -1898,7 +1898,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1907,16 +1907,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:266-270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:266-270; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1930,7 +1930,7 @@
       "split_policy": {
         "source_group": "strict.surface.RoadGeometry",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "cb2a27569949c245dc60a8d88ee1de5748f983693dcb685e9b43bc86e2f32299",
       "definition_closure": [
@@ -1952,7 +1952,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -1961,16 +1961,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:272-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "range": "sources/strict/proof.md:272-276; sources/strict/R415/roads-and-gauges.tex:70-92,179-223",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -1984,7 +1984,7 @@
       "split_policy": {
         "source_group": "strict.surface.roadInfimum",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "001867634e50a6e916df42d7f20babf3c8a71022f51175abbea299979517ea32",
       "definition_closure": [
@@ -2098,7 +2098,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -2107,16 +2107,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:13,270-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "range": "sources/strict/proof.md:13,270-276; sources/strict/R415/roads-and-gauges.tex:70-92,179-223",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -2130,7 +2130,7 @@
       "split_policy": {
         "source_group": "strict.surface.roadPeriodCost",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "68e87a546345054b96d4829e236d8fa284e940a7bd2601fcbf8a7251e9a1a26a",
       "definition_closure": [
@@ -2160,7 +2160,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -2169,16 +2169,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "range": "sources/strict/proof.md:270; sources/strict/R415/roads-and-gauges.tex:97-177",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -2192,7 +2192,7 @@
       "split_policy": {
         "source_group": "strict.surface.roadRecord",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "75d33f4c4946bf48fbbce51592d4949303c8221746af9f3f3a489942d29d2f28",
       "definition_closure": [
@@ -2226,7 +2226,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -2235,16 +2235,16 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:256-258,270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "range": "sources/strict/proof.md:256-258,270; sources/strict/R415/roads-and-gauges.tex:70-92,179-223",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           },
           {
             "path": "sources/strict/R415/roads-and-gauges.tex",
-            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "origin": "sources/strict/R415/roads-and-gauges.tex",
             "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
           }
         ]
@@ -2258,7 +2258,7 @@
       "split_policy": {
         "source_group": "strict.surface.walkPoint",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "afa4c9bfcafbf100a6254d58ac20a5267b4bb89d43a815d392d20a690bb5bbcf",
       "definition_closure": [
@@ -2284,7 +2284,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     },
@@ -2293,11 +2293,11 @@
       "kind": "definition",
       "source": {
         "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
-        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:13-19",
+        "range": "sources/strict/proof.md:13-19",
         "files": [
           {
             "path": "sources/strict/proof.md",
-            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "origin": "sources/strict/proof.md",
             "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
           }
         ]
@@ -2311,7 +2311,7 @@
       "split_policy": {
         "source_group": "strict.surface.weightEssInf",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+        "ruling_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "17970830ca8216165173108d4d060dd15e0fbae68afc82f5fa1c933b386ea94a",
       "definition_closure": [
@@ -2337,7 +2337,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-13",
-        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_ref": "Scott Armstrong's ruling S2 of 2026-11-13 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       }
     }

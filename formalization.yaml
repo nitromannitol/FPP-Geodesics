@@ -20,7 +20,12 @@ project:
     functionals are almost surely all supporting functionals, with at most one
     ray from the origin for each. It also proves the shape theorem under A1,
     that the limit shape norm is differentiable at every nonzero vector, and
-    that almost surely there is no bigeodesic. Under assumption A2 of Ahlberg
+    that almost surely there is no bigeodesic. For independent weights whose
+    law has an atom of mass less than 1/2 at its essential infimum (other atoms
+    allowed) and a finite second moment of the minimum of the four weights at
+    the origin, it proves that every limit shape norm is differentiable at
+    every nonzero vector and that its unit sphere is a regular C^1 curve; the
+    norm is a hypothesis there. Under assumption A2 of Ahlberg
     and Hoffman (invariance and ergodicity under the translations of Z^2, the
     symmetries of Z^2, a moment of order 2 + epsilon, a bounded limit shape, no
     ties between simple paths, upward and downward finite energy, and geodesics
@@ -30,8 +35,11 @@ project:
     covariant coalescing families of rays, and that almost surely there is no
     bigeodesic. For independent weights whose law has a finite p-th moment for
     some p > 1 and an atom of mass less than 1/2 at its essential infimum, it
-    proves that the limit shape is strictly convex. The proofs follow
-    AI-written manuscripts, pinned under sources/, and no lemma of Ahlberg and
+    proves that the limit shape is strictly convex. The proofs of the main
+    theorems follow the paper papers/simplified/Combined/paper.pdf; the shape
+    theorem and the
+    percolation inputs are proved as in release v1.0, whose proofs follow
+    AI-written manuscripts pinned under sources/. No lemma of Ahlberg and
     Hoffman is used.
   authors:
     - "Scott Armstrong"
@@ -72,7 +80,9 @@ sources:
     location: "sources/R418-proof.tex and sources/R413-proof.md"
     relationship: "formalizes"
     note: >-
-      The two AI-written proofs that the A1 development follows: R418 proves
+      The two AI-written proofs that the A1 development of release v1.0
+      follows; their formal versions remain in the library and supply lemmas
+      to the present proofs. R418 proves
       the five Section 2 conclusions under A1 from the differentiability of the
       limit shape, and R413 proves that differentiability. The findings of the
       formalization against them, none of which changes a statement, are listed
@@ -83,7 +93,8 @@ sources:
     location: "sources/strict/proof.md, with sources/strict/R415/ and sources/strict/report.md"
     relationship: "formalizes"
     note: >-
-      The AI-written proof that the strict-convexity development follows; its
+      The AI-written proof that the strict-convexity development of release
+      v1.0 follows; its
       contraction step reuses the construction of an earlier AI-written proof
       (R415), whose pinned files are under sources/strict/R415/.
     license: "unknown"
@@ -93,7 +104,7 @@ sources:
     relationship: "formalizes"
     note: >-
       The AI-written proof of Theorem 1.1, no bigeodesic under A1, that the
-      bigeodesic development follows. It follows the architecture of the proof
+      bigeodesic development of release v1.0 follows. It follows the architecture of the proof
       in OpenAI's preprint "No bigeodesics in planar first-passage
       percolation" (24 September 2026, Sections 3-8), whose proof relies on
       structure theorems of Ahlberg and Hoffman; here those inputs are the A1
@@ -104,7 +115,8 @@ sources:
     location: "sources/a2/combined.tex, sources/a2e/proof.tex, sources/a2t/proof.tex, sources/a2b/proof.tex"
     relationship: "formalizes"
     note: >-
-      The four AI-written manuscripts that the A2 development follows, in this
+      The four AI-written manuscripts that the A2 development of release v1.0
+      follows, in this
       order: midpoint decay, Theorems 2.2 and 2.6 in part, and the structure of
       the slope set D (sources/a2/combined.tex); the realized slopes equal to D
       and the constant number of rays (sources/a2e/proof.tex); the emptiness of
@@ -114,43 +126,65 @@ sources:
 
   - title: "Coalescing geodesics in planar first-passage percolation under independent and stationary weights"
     type: "article"
-    location: "papers/CoalescingGeodesics/paper.pdf (draft of 19 November 2026, 88 pages): Theorems 1.1, 1.2 and 1.3 and Corollary 1.4"
+    location: "Release v1.0, https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf (draft of 19 November 2026, 88 pages): Theorems 1.1, 1.2 and 1.3 and Corollary 1.4"
     relationship: "formalizes"
     note: >-
       The paper's proofs of the five Section 2 theorems of Ahlberg and Hoffman
       under A1 and under A2, written by AI agents and refereed by AI agents
-      (papers/CoalescingGeodesics/referees/). Its Appendix B maps its results to
-      the Lean theorems: the A1 theorems at the root 0, with the forms at every
-      root from R418.Allrays.allrays, and the A2 theorems as stated.
+      (papers/CoalescingGeodesics/referees/ in release v1.0). Its Appendix B maps its results to
+      the Lean theorems of release v1.0: the A1 theorems at the root 0, with the
+      forms at every root from R418.Allrays.allrays, and the A2 theorems as
+      stated. The Lean proofs of release v1.0 follow this paper and the three
+      below.
     license: "CC-BY-4.0"
   - title: "Absence of bigeodesics in planar first-passage percolation under independent and stationary weights"
     type: "article"
-    location: "papers/AbsenceOfBigeodesics/paper.pdf (draft of 20 November 2026, 86 pages): Theorems 1.1 and 1.2"
+    location: "Release v1.0, https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/AbsenceOfBigeodesics/paper.pdf (draft of 20 November 2026, 86 pages): Theorems 1.1 and 1.2"
     relationship: "formalizes"
     note: >-
       No bigeodesics under A1 (Bigeo.no_bigeodesic) and under A2
       (A2.no_bigeodesic_a2), written by AI agents and refereed by two AI
-      referees, with a recheck of the repairs (papers/AbsenceOfBigeodesics/referees/).
+      referees, with a recheck of the repairs (papers/AbsenceOfBigeodesics/referees/ in
+      release v1.0).
     license: "CC-BY-4.0"
   - title: "Differentiability of the limit shape in planar first-passage percolation"
     type: "article"
-    location: "papers/LimitShapeDifferentiability/paper.pdf (draft of 20 November 2026, 30 pages): Theorem A"
+    location: "Release v1.0, https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/LimitShapeDifferentiability/paper.pdf (draft of 20 November 2026, 30 pages): Theorem A"
     relationship: "formalizes"
     note: >-
       Theorem A is proved in the paper for laws with E min(t_1, ..., t_4)^2 <
       infinity and mass less than 1/2 at the essential infimum; the Lean
-      theorem differentiableAt_shapeNorm covers the laws without atoms (A1).
+      theorem differentiableAt_shapeNorm covers the laws without atoms (A1),
+      and differentiableAt_shapeNorm_of_atom_lt_half and
+      shapeNorm_sphere_regularC1Curve_of_atom_lt_half cover laws with atoms
+      for a given limit shape norm.
       Written by AI agents and refereed by an AI agent, with a recheck of the
-      later changes (papers/LimitShapeDifferentiability/referees/).
+      later changes (papers/LimitShapeDifferentiability/referees/ in release v1.0).
     license: "CC-BY-4.0"
   - title: "Strict convexity of the limit shape in planar first-passage percolation"
     type: "article"
-    location: "papers/LimitShapeStrictConvexity/paper.pdf (draft of 21 November 2026, 99 pages): Theorem A"
+    location: "Release v1.0, https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/LimitShapeStrictConvexity/paper.pdf (draft of 21 November 2026, 99 pages): Theorem A"
     relationship: "formalizes"
     note: >-
       Theorem A, with the same hypotheses as Strict.strictConvex_shapeNorm.
       Written by AI agents and refereed by two AI referees, with a recheck of
-      the repairs (papers/LimitShapeStrictConvexity/referees/).
+      the repairs (papers/LimitShapeStrictConvexity/referees/ in release v1.0).
+    license: "CC-BY-4.0"
+  - title: "Geodesics and the limit shape in planar first-passage percolation"
+    type: "article"
+    location: "papers/simplified/Combined/paper.pdf (117 pages), one paper in five parts: Theorems A to F of its introduction"
+    relationship: "formalizes"
+    note: >-
+      The Lean proofs of the main theorems follow this paper: Part I
+      (independent weights; AhlbergHoffman/Ordinary), Parts II and III (A2;
+      AhlbergHoffman/A2/Prescribed), Parts II and IV (no bigeodesic under A2;
+      AhlbergHoffman/A2/EndBoundary) and Part V (strict convexity;
+      AhlbergHoffman/Strict/Improvement); the Lean comments cite it by part and
+      number. Not formalized: Part V, Theorem 11.1 (strict convexity under a
+      first moment), the divergence of the excess through a vertex beyond
+      excess 0, and some lemmas of Parts II and III in their general forms
+      (papers/simplified/README.md). Written by AI agents and reviewed by AI
+      agents; no person has checked the proofs.
     license: "CC-BY-4.0"
 
 related_formalizations:
@@ -160,11 +194,11 @@ related_formalizations:
 
 status:
   scope: >-
-    All planned theorems are proved: 49 theorems whose statements were fixed
-    before their proofs, recorded in the four hash files frozen-anchors.json (13 A1 theorems, with 27 definitions),
+    All planned theorems are proved: 50 theorems whose statements were fixed
+    before their proofs, recorded in the four hash files frozen-anchors.json (15 A1 theorems, with 27 definitions),
     frozen-anchors-strict.json (13 theorems on strict convexity and its
     percolation inputs, with 12 definitions), frozen-anchors-bigeo.json (no
-    bigeodesic under A1) and frozen-anchors-a2.json (22 A2 theorems, with 22
+    bigeodesic under A1) and frozen-anchors-a2.json (21 A2 theorems, with 19
     definitions). Each statement file is byte-identical to the approved file
     outside its one-line proof, which only applies a theorem proved in the
     library. Every textbook input that the proofs use (the ergodic and
@@ -173,8 +207,10 @@ status:
     Harris's bound p_c >= 1/2 for bond percolation on Z^2) is proved in the
     library or in its dependency FPP-variance from Mathlib. Fourteen comparator
     challenges under AhlbergHoffmanAudit/ restate the main theorems with
-    Mathlib alone. Differentiability of the limit shape is proved under A1, so
-    for laws without atoms only.
+    Mathlib alone. Differentiability of the limit shape is proved under A1,
+    and for laws with an atom of mass less than 1/2 at the essential infimum
+    given a limit shape norm, whose existence the library proves, for laws
+    with atoms, only under a finite p-th moment for some p > 1.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -243,6 +279,16 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "AhlbergHoffmanAudit/Differentiability/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.differentiableAt_shapeNorm_of_atom_lt_half"
+      file: "AhlbergHoffman/Statements/Main/DifferentiableAtShapeNormOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.shapeNorm_sphere_regularC1Curve_of_atom_lt_half"
+      file: "AhlbergHoffman/Statements/Main/ShapeNormSphereC1OfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
     - declaration: "AhlbergHoffman.ae_pos_and_existsUnique_geodesic"
       file: "AhlbergHoffman/Statements/Main/AePosAndExistsUniqueGeodesic.lean"
@@ -385,11 +431,11 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "AhlbergHoffman.A2.retained_busemann_linear"
-      file: "AhlbergHoffman/A2/Surface/Main/RetainedLinear.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      literature_dependencies: []
+    # AhlbergHoffman.A2.retained_busemann_linear (labels and uniform linearity of the retained rays, the
+    # retained-ray part of Theorem 11.1 of the coalescing-geodesics paper) was retired on 2026-11-28; it is
+    # proved in release v1.0. gap_direction_profile below formalizes only the gap-direction part.
+    # The frozen definitions only it used (A2.IsRetained, A2.IsLabel, A2.IsLabelSkeleton) were retired with it;
+    # they are available in release v1.0.
     - declaration: "AhlbergHoffman.A2.gap_direction_profile"
       file: "AhlbergHoffman/A2/Surface/Main/GapStructure.lean"
       sorry_count: 0
@@ -480,14 +526,14 @@ automation:
         comparator challenges with Lean's comparator and the independent kernel
         checkers bundled with the toolchain.
       cost:
-        wall_time: "about nine days of Lean development (2026-11-12 to 2026-11-20)"
+        wall_time: "about nine days of Lean development for release v1.0 (2026-11-12 to 2026-11-20), and two days (2026-11-27 to 2026-11-28) for the proofs that follow the paper of this release"
         spend_usd: "not separately tracked (subscription-based usage)"
         hardware: "one shared 8-core (16-thread) / 124 GiB RAM Linux machine"
       prompting_notes: >-
         The authors provided the targets, the rules on admissible inputs and
         the pinned manuscripts, and approved the frozen statements. The
-        mathematical manuscripts that the Lean follows were themselves written
-        and refereed by AI agents.
+        mathematical manuscripts and papers that the Lean follows were
+        themselves written and refereed by AI agents.
   spend_usd: "not separately tracked (subscription-based usage)"
   notes: >-
     All Lean code was written by the listed models under the direction of the
@@ -517,9 +563,11 @@ fidelity:
     the root 0, and the realized set consists by definition of supporting
     functionals; the forms of the first two at every root, on one event,
     follow from R418.Allrays.allrays with the differentiability of the shape
-    norm, and the form of the third at every root is not stated as a
-    declaration. Differentiability of the limit shape is formalized
-    for atomless laws only (A1). The strict-convexity theorem assumes a finite
+    norm, and the form of the third at every root, for each supporting
+    functional, is Ordinary.ae_prescribed_coalescing_family. Differentiability
+    of the limit shape is formalized under A1, and for laws with an atom of
+    mass less than 1/2 at the essential infimum with the shape norm as a
+    hypothesis (differentiableAt_shapeNorm_of_atom_lt_half). The strict-convexity theorem assumes a finite
     p-th moment for some p > 1 and F({ess inf F}) < 1/2, and allows other atoms
     and zero weights. Every reading of a printed A1 statement, and every
     finding of the formalization against the A1 proof sources, is listed in
@@ -585,6 +633,16 @@ alignment:
       module: "AhlbergHoffman.Statements.Main.DifferentiableAtShapeNorm"
       status: "proved"
       note: "A1 (so laws without atoms); the shape norm is differentiable at every nonzero vector."
+    - source: "Differentiability of the limit shape for laws with atoms (Theorem C of the paper of this release)"
+      lean: "AhlbergHoffman.differentiableAt_shapeNorm_of_atom_lt_half"
+      module: "AhlbergHoffman.Statements.Main.DifferentiableAtShapeNormOfAtomLtHalf"
+      status: "proved"
+      note: "I.i.d. weights with law F, F({ess inf F}) < 1/2 and a finite second moment of the minimum of the four weights at the origin; every norm mu with IsShapeNorm P mu (a hypothesis) is differentiable at every nonzero vector."
+    - source: "Regular C^1 boundary of the limit shape for laws with atoms (Theorem C of the paper of this release)"
+      lean: "AhlbergHoffman.shapeNorm_sphere_regularC1Curve_of_atom_lt_half"
+      module: "AhlbergHoffman.Statements.Main.ShapeNormSphereC1OfAtomLtHalf"
+      status: "proved"
+      note: "Same hypotheses; the unit sphere of mu is the range of a C^1, 2 pi-periodic map with nowhere vanishing derivative, injective on one period."
     - source: "No bigeodesics under A1"
       lean: "AhlbergHoffman.Bigeo.no_bigeodesic"
       module: "AhlbergHoffman.Bigeo.Surface.Main.NoBigeodesic"

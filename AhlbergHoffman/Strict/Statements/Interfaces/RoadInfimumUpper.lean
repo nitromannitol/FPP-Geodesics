@@ -16,8 +16,7 @@ public import AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumUpper
 /-!
 # `roadInfimum_nonneg_le`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:272-276,294-302 (Lemma 6.2, Proposition 6.3).
+Source: `sources/strict/proof.md` lines 272–276, 294–302 (Lemma 6.2, Proposition 6.3).
 -/
 
 @[expose] public section

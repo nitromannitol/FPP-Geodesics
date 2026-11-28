@@ -14,22 +14,22 @@ public import AhlbergHoffman.A2.Surface.IsCanonicalFamily
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
 public import AhlbergHoffman.A2.Surface.EndsCCW
-public import AhlbergHoffman.A2.Extension.Providers.CardRaysConstant
+public import AhlbergHoffman.A2.Prescribed.Main.CardRaysConstant
 
 /-!
 # Theorem 1.2 of A2E-final: one deterministic ray cardinality at every root
 
-A2 extension (A2-E) frozen root E2 (DRAFT). Source: A2E-final (`sources/a2e/proof.tex`) lines
+Source: A2E-final (`sources/a2e/proof.tex`) lines
 160–166, Theorem 1.2: "There exists a deterministic cardinal
 `κ ∈ {4m : m ∈ ℕ, m ≥ 1} ∪ {ℵ₀, 2^{ℵ₀}}` such that `P`-almost surely, simultaneously at every vertex
 `x ∈ ℤ²`, the set `ℛ_x(ω)` of geodesic rays starting at `x` has cardinality `κ`. Specifically:
 `κ = 2^{ℵ₀}` whenever `D` is uncountable; `κ = |D| ∈ {4m : m ≥ 1} ∪ {ℵ₀}` whenever `D` is countable
 and every `𝒪_J` is empty; and `κ ∈ {ℵ₀, 2^{ℵ₀}}` (deterministically constant across `Ω` and across
 all `x ∈ ℤ²`) whenever `D` is countable and some `𝒪_J` is nonempty." Definitions: lines 117 and
-127. See `docs/A2E-SURFACE.md`.
+127.
 
-This is AH Theorem 2.4 under A2 in its simultaneous form (the frozen A1 `ah_2_4` asserts constancy
-at the root `0` only). "Every `𝒪_J` is empty" is the hypothesis of the A2 root
+This is AH Theorem 2.4 under A2 in its simultaneous form (the A1 theorem `ah_2_4` asserts constancy
+at the root `0` only). "Every `𝒪_J` is empty" is the hypothesis of the A2 theorem
 `card_rays_of_countable`: for the given versions `G a`, `G b` of the canonical families at the
 endpoints of the components, almost surely no ray at any root has its end strictly between theirs.
 "Some `𝒪_J` is nonempty" is its negation.
@@ -64,7 +64,7 @@ theorem exists_card_rays_eq (P : Measure Config) [IsProbabilityMeasure P]
                 ∀ x : ℤ × ℤ, ∀ g ∈ rays ω x, ¬ EndsCCW (G a ω x) g (G b ω x)) →
               κ = Cardinal.aleph0 ∨ κ = Cardinal.continuum)) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Extension.Providers.CardRaysConstant.exists_card_rays_eq P hP
+  by exact AhlbergHoffman.A2.Prescribed.Main.exists_card_rays_eq P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

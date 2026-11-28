@@ -13,7 +13,7 @@ public import AhlbergHoffman.A2.Statements.OtherEdges
 
 A2 statement-surface definition. Source: AH-tex 391–394 ("for any $e\in\lobby$ and $t>0$ such
 that $\P(\omega_e>t)>0$ we have almost surely $\P(\omega_e>t \mid \{\omega_f:f\in\lobby,f\neq
-e\})>0$"); A2-tex 93–96 and 115. See `docs/A2-SHAPE-SURFACE.md`.
+e\})>0$"); A2-tex 93–96 and 115. See `docs/LEAN-STATEMENTS.md`.
 
 The conditional probability is the conditional expectation of the indicator of `{ω_e > t}` given
 the σ-algebra `otherEdges e` of the other weights. It is determined up to a `P`-null set, so the

@@ -25,13 +25,13 @@ public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.Statements.BusemannLinearTo
 public import AhlbergHoffman.Statements.Dir
 public import AhlbergHoffman.Statements.ContactArc
-public import AhlbergHoffman.Providers.AllRaysLinear
+public import AhlbergHoffman.Ordinary.Main.AllRaysLinear
 
 /-!
 # `all_rays_linear`
 
-Frozen statement-surface theorem. Source: R418 main (4); AH-tex 336-338 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.AllRaysLinear.all_rays_linear`.
+Source: R418 main (4); AH-tex 336-338.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.all_rays_linear`.
 -/
 
 @[expose] public section
@@ -47,7 +47,7 @@ theorem all_rays_linear (P : Measure Config) [IsProbabilityMeasure P] (hP : Assu
     ∀ᵐ ω ∂P, ∀ g ∈ rays ω 0, ∃ ρ, IsSupporting μ ρ ∧ BusemannLinearTo ω g ρ ∧
       dir g ⊆ contactArc μ ρ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.AllRaysLinear.all_rays_linear P hP μ hμ
+  by exact AhlbergHoffman.Ordinary.Main.all_rays_linear P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

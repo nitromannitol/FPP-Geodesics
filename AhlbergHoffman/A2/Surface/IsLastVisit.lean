@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Order.Group.Int
 
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 80
 (`K_R := [-R, R]² ∩ ℤ²`) and line 381 (representatives of finitely many ends "exit `∂K`" after
-their last intersections). See `docs/A2-SURFACE.md`.
+their last intersections). See `docs/LEAN-STATEMENTS.md`.
 -/
 
 @[expose] public section

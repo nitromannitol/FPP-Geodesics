@@ -23,13 +23,13 @@ public import AhlbergHoffman.Statements.IsShapeNorm
 public import AhlbergHoffman.Statements.IsSupporting
 public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.Statements.BusemannLinearTo
-public import AhlbergHoffman.Providers.UniqueAtSupport
+public import AhlbergHoffman.Ordinary.Main.UniqueAtSupport
 
 /-!
 # `unique_at_support`
 
-Frozen statement-surface theorem. Source: R418 main (5), second part; AH-tex 346-352 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.UniqueAtSupport.unique_at_support`.
+Source: R418 main (5), second part; AH-tex 346-352.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.unique_at_support`.
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ theorem unique_at_support (P : Measure Config) [IsProbabilityMeasure P] (hP : As
     ∀ᵐ ω ∂P, ∀ g ∈ rays ω 0, ∀ h ∈ rays ω 0,
       BusemannLinearTo ω g ρ → BusemannLinearTo ω h ρ → g = h :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.UniqueAtSupport.unique_at_support P hP μ hμ ρ hρ
+  by exact AhlbergHoffman.Ordinary.Main.unique_at_support P hP μ hμ ρ hρ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

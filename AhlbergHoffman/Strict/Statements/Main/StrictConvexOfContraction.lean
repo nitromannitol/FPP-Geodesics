@@ -12,13 +12,12 @@ public import AhlbergHoffman.Statements.IsIIDWeights
 public import AhlbergHoffman.Statements.IsShapeNorm
 public import Mathlib.Analysis.Convex.Strict
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction
+public import AhlbergHoffman.Strict.Improvement.Main.StrictConvexOfContraction
 
 /-!
 # `strictConvex_of_contraction`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:420-426; report.md:98-103 (Stage A sealed reduction).
+Source: `sources/strict/proof.md` lines 420–426 (strict convexity from the contraction).
 -/
 
 @[expose] public section
@@ -28,7 +27,7 @@ open scoped NNReal ENNReal Topology Classical
 
 namespace AhlbergHoffman.Strict
 
-/-- Stage A goal; conditional on precisely the displayed road-class contraction. -/
+/-- Strict convexity, conditional on precisely the displayed road-class contraction. -/
 theorem strictConvex_of_contraction
     (P : Measure Config) [IsProbabilityMeasure P]
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -38,7 +37,7 @@ theorem strictConvex_of_contraction
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (hContraction : ContractionProperty P μ) :
     StrictConvex ℝ {x : Plane | μ.1 x ≤ 1} :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction.strictConvex_of_contraction P F hPF p hp hMoment hAtom μ hμ hContraction
+  by exact AhlbergHoffman.Strict.Improvement.Main.strictConvex_of_contraction P F hPF p hp hMoment hAtom μ hμ hContraction
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

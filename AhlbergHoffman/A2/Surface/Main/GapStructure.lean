@@ -16,19 +16,19 @@ public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
 public import AhlbergHoffman.A2.Surface.EndsCCW
-public import AhlbergHoffman.A2.Providers.GapStructure
+public import AhlbergHoffman.A2.Prescribed.Main.GapStructure
 
 /-!
 # Theorem B (ii): complementary end intervals
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 172 and
+Source: A2-final (`sources/a2/combined.tex`) lines 172 and
 179–183: "On one translation-invariant event of `P`-probability one, simultaneously at every root
 in `ℤ²`: ... (ii) Each complementary end interval `𝒪_J` (`J = (a,b) ⊂ int I_{p_J}`) is either
 empty at all roots or infinite at every root. When nonempty, every ray in `𝒪_J` has genuine corner
 direction `p_J/|p_J|`; setting `Δ_J := b - a`, the affine interpolants of `B_g(0,z)/n` at `z/n`
 (`z ∈ ℤ²`) are locally uniformly precompact, and every subsequential local uniform limit has the
 form `q(z) = a(z) + f(Δ_J(z))`, `f(0) = 0`, `f` nondecreasing and `1`-Lipschitz on `ℝ`." Genuine
-direction: line 120; `𝒪_J`: line 124. See `docs/A2-SURFACE.md`.
+direction: line 120; `𝒪_J`: line 124.
 
 `p_J` is any `p ∈ ∂B` with `J ⊆ I_p` (it is unique; Theorem A (ii) gives one). Local uniform
 convergence of the affine interpolants of `z ↦ B_g(0, z)/n` to a continuous `q` is written on the
@@ -70,7 +70,7 @@ theorem gap_direction_profile (P : Measure Config) [IsProbabilityMeasure P]
               ∃ f : ℝ → ℝ, f 0 = 0 ∧ Monotone f ∧ LipschitzWith 1 f ∧
                 ∀ w : Plane, q w = a w + f (b w - a w) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.GapStructure.gap_direction_profile P hP μ hμ G hG
+  by exact AhlbergHoffman.A2.Prescribed.Main.gap_direction_profile P hP μ hμ G hG
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

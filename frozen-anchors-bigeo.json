@@ -10,18 +10,18 @@
       "id": "bigeo_no_bigeodesic_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "Scott Armstrong (author), after the temporary orchestrator approval of 2026-11-16T13:57Z and the independent audit lean/runs/bigeo/SURFACE-AUDIT-3.md (APPROVE)",
+        "approved_by": "Scott Armstrong (author), after a temporary approval of 2026-11-16T13:57Z and an independent statement audit (APPROVE)",
         "approved_at": "2026-11-16T19:25Z",
-        "approval_ref": "checks/scott-next-2026-11-12/bigeodesic-lean-plan/DEFERRED-APPROVALS.md (Scott Armstrong's approval)",
+        "approval_ref": "Scott Armstrong's approval of the statement of no bigeodesics under A1 (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "f32030f71a3bb844deb1e69274ecb545f42adfdfa2241c0361a0f48648c77308",
-        "range": "checks/scott-next-2026-11-12/bigeodesic-referee/final/proof.tex:99-109,113-118,168,1609",
+        "range": "sources/bigeo/proof.tex:99-109,113-118,168,1609",
         "files": [
           {
             "path": "sources/bigeo/proof.tex",
-            "origin": "checks/scott-next-2026-11-12/bigeodesic-referee/final/proof.tex",
+            "origin": "sources/bigeo/proof.tex",
             "sha256": "f32030f71a3bb844deb1e69274ecb545f42adfdfa2241c0361a0f48648c77308"
           }
         ]
@@ -33,13 +33,13 @@
       "path": "AhlbergHoffman/Bigeo/Surface/Main/NoBigeodesic.lean",
       "export": "AhlbergHoffman.Bigeo.no_bigeodesic",
       "implementation": {
-        "module": "AhlbergHoffman.Bigeo.Providers.NoBigeodesic",
-        "export": "AhlbergHoffman.Bigeo.Providers.NoBigeodesic.no_bigeodesic"
+        "module": "AhlbergHoffman.Ordinary.Main.NoBigeodesic",
+        "export": "AhlbergHoffman.Ordinary.Main.no_bigeodesic"
       },
       "split_policy": {
         "source_group": "bigeo.thm1.1",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "checks/scott-next-2026-11-12/bigeodesic-lean-plan/PLAN.md line 3 (Scott's decisions of 2026-11-16 12:00 UTC: D2 freeze only Theorem 1.1, one joint root)"
+        "ruling_ref": "Scott Armstrong's decisions of 2026-11-16 12:00 UTC: freeze only Theorem 1.1, as one joint statement (recorded in the development repository)"
       },
       "abi_sha256": "aaa141d6fac07445ec1927e5dc815b3da3c185cf4c3d57c716d7fecb09bc7c28",
       "definition_closure": [
@@ -97,7 +97,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "6dcd067918bf3751c7e9407a92fd17f57b136fcb4ab90c593b5f51868ff475e4",
+      "prefix_sha256": "794fdd2f96998bc21a1273f2eed1f82537291f5196e041f6016532e33fe43681",
       "suffix_sha256": "4d7583089a629e4d966a114ad0b9ab98a6a2c764656342ad58af3a2215a620df",
       "draft_allowlist": {
         "frozen_paths": [],

@@ -11,15 +11,15 @@ public import Mathlib.Data.Set.Card
 public import AhlbergHoffman.Statements.IsGeodesic
 public import AhlbergHoffman.Statements.ToPlane
 public import AhlbergHoffman.A2.Statements.AssumptionA2
-public import AhlbergHoffman.A2.Providers.LineWindowIntersection
+public import AhlbergHoffman.A2.Prescribed.Main.LineWindowIntersection
 
 /-!
 # Corollary 1.2 (b), first part: fixed windows of the straight line
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 80
+Source: A2-final (`sources/a2/combined.tex`) line 80
 (`K_R := [-R, R]² ∩ ℤ²`), line 142 (the line `L_{0,v} := {tv : t ∈ ℝ}`) and lines 146 and 149
-(Corollary 1.2 (b): "for every fixed `M < ∞`, `E|Geo(0,v) ∩ L_{0,v} ∩ K_{M|v|}| = o(|v|)`"). See
-`docs/A2-SURFACE.md`. The second claim of (b) has its own hypothesis and is the separate anchor
+(Corollary 1.2 (b): "for every fixed `M < ∞`, `E|Geo(0,v) ∩ L_{0,v} ∩ K_{M|v|}| = o(|v|)`").
+The second claim of (b) has its own hypothesis and is the separate theorem
 `geodesic_line_intersection_of_lowerBound`.
 -/
 
@@ -39,7 +39,7 @@ theorem geodesic_line_window_intersection (P : Measure Config) [IsProbabilityMea
         |(z.1 : ℝ)| ≤ M * ‖toPlane v‖ ∧ |(z.2 : ℝ)| ≤ M * ‖toPlane v‖}.encard : ℕ∞) : ℝ≥0∞) ∂P) /
         ENNReal.ofReal ‖toPlane v‖) cofinite (𝓝 0) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.LineWindowIntersection.geodesic_line_window_intersection P hP M
+  by exact AhlbergHoffman.A2.Prescribed.Main.geodesic_line_window_intersection P hP M
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

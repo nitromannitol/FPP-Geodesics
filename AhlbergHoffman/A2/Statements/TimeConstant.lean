@@ -13,7 +13,7 @@ public import AhlbergHoffman.Statements.PassageTime
 
 A2 statement-surface definition (D4). Source: AH-tex 445–448, equation (time constant)
 `μ(z) := lim T(0, nz)/n = inf_{n ≥ 1} E[T(0, nz)]/n`; A2-tex 265 (`μ(q) := inf_{n≥1} E[T(0,nq)]/n`).
-See `docs/A2-SHAPE-SURFACE.md`.
+See `docs/LEAN-STATEMENTS.md`.
 
 `timeConstant P z` is the infimum over `n ≥ 1` of `E[T(0, n z)] / n` (Fekete's form; under
 translation invariance and integrability it is also the limit, and by Kingman the almost sure limit

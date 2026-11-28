@@ -15,8 +15,8 @@ public import AhlbergHoffman.R413.Fast.Trial
 * `OK.tube_mem_reg`: the tubes of the connector lemma between the end window of `v` and the start
   window of a forward neighbour stay in the site region of `v`;
 * `OK.diam_win`: the two windows have diameter `O(d + S + s)`;
-* `OK.slope_win`: by the one-sided expansion, `μ(q - p) ≤ f(q) - f(p) + 3 ε'' S` for such pairs;
-* `OK.conn_of_lemma4`: small holes, the connector lemma and the expansion give the connector test.
+* `OK.slope_win`: by the one-sided estimate, `μ(q - p) ≤ f(q) - f(p) + 3 ε'' S` for such pairs;
+* `OK.conn_of_lemma4`: small holes, the connector lemma and the estimate give the connector test.
 -/
 
 @[expose] public section
@@ -171,7 +171,7 @@ theorem OK.diam_win (h : Θ.OK) {v v' p q : ℤ × ℤ} (hv' : v' = v + (1, 0) �
   have t4 := abs_add_le (rc Θ.b q - rc Θ.b p) (Θ.b * ((q.1 : ℝ) - p.1))
   linarith
 
-/-- **The expansion (4.2) on the connector windows.** -/
+/-- **The estimate (4.2) on the connector windows.** -/
 theorem OK.slope_win (h : Θ.OK) {μ : PlaneNorm} {t₀ ε'' : ℝ} (hε'' : 0 ≤ ε'')
     (hsl : ∀ Q : Plane, 0 < Q 0 → 0 < Θ.σ * (Q 1 - Θ.b * Q 0) →
       Θ.σ * (Q 1 - Θ.b * Q 0) ≤ t₀ * Q 0 →
@@ -230,7 +230,7 @@ theorem OK.slope_win (h : Θ.OK) {μ : PlaneNorm} {t₀ ε'' : ℝ} (hε'' : 0 �
   linarith
 
 /-- **The connector test**: on small holes and the event of the connector lemma for the two windows, with the
-one-sided expansion, the connector test holds. -/
+one-sided estimate, the connector test holds. -/
 theorem OK.conn_of_lemma4 (h : Θ.OK) {h₀ : ℕ} (hRU : 2 * h₀ < RU) {v v' : ℤ × ℤ}
     (hv' : v' = v + (1, 0) ∨ v' = v + (0, 1)) {ω : Config} {μ : PlaneNorm}
     (hsm : ∀ y ∈ Θ.reg v, SmallAt (badSet M ω) h₀ y)

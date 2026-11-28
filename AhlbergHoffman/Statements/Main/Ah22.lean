@@ -24,13 +24,13 @@ public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.Statements.IsBigeodesic
 public import AhlbergHoffman.Statements.Dir
 public import AhlbergHoffman.Statements.BiDir
-public import AhlbergHoffman.Providers.Ah22
+public import AhlbergHoffman.Ordinary.Main.Ah22
 
 /-!
 # `ah_2_2`
 
-Frozen statement-surface theorem. Source: AH-tex 270-276 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.Ah22.ah_2_2`.
+Source: AH-tex 270-276.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.ah_2_2`.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem ah_2_2 (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 
           Disjoint (range g) (range h) ∧ u ∈ dir g ∧ u ∈ dir h} = 0 ∧
     P {ω | ∃ g : ℤ → ℤ × ℤ, IsBigeodesic ω g ∧ u ∈ biDir g} = 0 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.Ah22.ah_2_2 P hP μ hμ u hu hdiff
+  by exact AhlbergHoffman.Ordinary.Main.ah_2_2 P hP μ hμ u hu hdiff
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

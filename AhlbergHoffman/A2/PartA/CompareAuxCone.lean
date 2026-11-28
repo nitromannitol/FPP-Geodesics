@@ -6,7 +6,7 @@ Authors: Scott Armstrong, Ahmed Bou-Rabee
 module
 
 public import AhlbergHoffman.A2.PartA.CompareAux
-public import AhlbergHoffman.R418.Deductions.Basic
+public import AhlbergHoffman.R418.Deductions.Geometry
 
 /-!
 # Escape in a strict forward cone

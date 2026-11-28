@@ -15,12 +15,12 @@ public import AhlbergHoffman.Statements.IsShapeNorm
 public import AhlbergHoffman.Statements.IsSupporting
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
-public import AhlbergHoffman.A2.Extension.Providers.AllRaysBusemannLinear
+public import AhlbergHoffman.A2.Prescribed.Main.AllRaysBusemannLinear
 
 /-!
 # Theorem 1.2 (ii) of A2T-final: AH Theorem 2.5 under A2
 
-A2 extension (A2-T) frozen root T1 (DRAFT). Source: A2T-final (`sources/a2t/proof.tex`) lines
+Source: A2T-final (`sources/a2t/proof.tex`) lines
 141–145, Theorem 1.2 (ii) (`thm:ah25`): "(Simultaneous all-ray Busemann linearity and direction
 confinement; [AH, Theorem 2.5]) There exists a translation-invariant Borel event `Ω_all ⊆ Ω` with
 `P(Ω_all) = 1` on which, simultaneously for every root `y ∈ ℤ²` and every geodesic ray
@@ -31,15 +31,15 @@ and `Dir(g) ⊆ S_{ρ(g)} = {u ∈ S¹ : ρ(g)(u) = μ(u)}`. In particular, `P`-
 `g ∈ 𝒯_0`, `B_g` is asymptotically linear to some supporting functional `ρ(g) ∈ 𝒮`, and `ρ(g)` is
 supporting for `B` at `u/μ(u)` for every asymptotic direction `u ∈ Dir(g)`." Definitions: lines
 77–87 (rays, `B_g`, asymptotic linearity, `Dir`), 123–131 (`μ`, `𝒮`, supporting functionals,
-`S_ρ`), 133 (`D`). See `docs/A2T-SURFACE.md`.
+`S_ρ`), 133 (`D`).
 
-The event is `∀ᵐ` (A2 convention C3: a full-measure property holds on a translation-invariant
+The event is `∀ᵐ` (a full-measure property holds on a translation-invariant
 Borel event of probability one). The first conjunct gives every ray its unique slope `ρ(g) ∈ D`:
 supporting, `B_g` asymptotically linear to it, and `Dir(g) ⊆ S_{ρ(g)}` (`contactArc μ ρ`). The
 second conjunct is (1.4): for each test root `x`, `|B_g(x, x + z) − ρ(g)(z)| ≤ ε|z|` for
 `|z| ≥ N(ε)`, uniformly over every root `y` and every ray `g` from `y`; it is stated for every slope
 to which `B_g` is asymptotically linear, and that slope is `ρ(g)` (it is unique). The rays from `0`
-give the frozen A1 form `all_rays_linear` (AH Theorem 2.5).
+give the A1 form `all_rays_linear` (AH Theorem 2.5).
 -/
 
 @[expose] public section
@@ -63,7 +63,7 @@ theorem all_rays_busemann_linear (P : Measure Config) [IsProbabilityMeasure P]
           BusemannLinearTo ω g ρ → ∀ z : ℤ × ℤ, N ≤ ‖toPlane z‖ →
             |B x (x + z) - ρ (toPlane z)| ≤ ε * ‖toPlane z‖ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Extension.Providers.AllRaysBusemannLinear.all_rays_busemann_linear P hP μ hμ
+  by exact AhlbergHoffman.A2.Prescribed.Main.all_rays_busemann_linear P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\hypersetup{
+  pdftitle={Ordinary geodesics and the planar first-passage shape}
+}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=2em,itemsep=.3em}
+\numberwithin{equation}{section}
+
+\title{Ordinary geodesics and the planar first-passage shape}
+\author{}
+\date{Draft of 26 November 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+This note was written by AI agents and reviewed by AI agents; no person has checked its proofs. Its proofs are not formalized in Lean. Its relation to the Lean formalization at \url{https://github.com/nitromannitol/FPP-Geodesics} is described in that repository.
+\end{abstract}
+\maketitle
+
+\section{Statements and inputs}
+
+Give the undirected nearest-neighbour edges of $\mathbb Z^2$ i.i.d. finite nonnegative weights of law $\nu$. Write $t(P)$ for the total weight of a finite path $P$, counting traversals, and $\Delta P$ for its end minus its start. The passage time $T(x,y)$ is the infimum of $t(P)$ over paths from $x$ to $y$. Set $a_0=\operatorname{ess\,inf}t_e$ and $p_c=p_c^{\rm bond}(\mathbb Z^2)=1/2$. In both parts assume
+\[\mathbb E Y^2<\infty,\qquad Y=\min(t_1,t_2,t_3,t_4)\]
+for four independent copies of the edge weight. Write $\mu$ for the time constant and $B=\{\mu\leq1\}$. We use Euclidean length $|\cdot|$ unless a subscript specifies a different norm, and write $\widehat z=z/|z|$ for $z\ne0$.
+
+\textbf{Differentiability.} If $\nu(\{a_0\})<1/2$, then $\mu$ is differentiable off the origin and $\partial B$ is a regular $C^1$ curve. Atoms elsewhere are allowed.
+
+For the five theorems assume A1, so that $\nu$ is atomless with the moment above. For each of the two laws we use the completion of the product Borel probability on $[0,\infty)^{\mathcal E}$, where $\mathcal E$ is the set of undirected bonds. The shift $\theta_v$ gives bond $e$ the original weight of $e+v$. Covariance of an object means that translating the configuration translates its sites and paths by the same change of origin. We use the product topology on weights and the finite-prefix topology on paths for the measurability tests below. A \textbf{geodesic ray} is a self-avoiding nearest-neighbor path indexed by $\mathbb N_0$ which minimizes passage time on each finite segment. A \textbf{bigeodesic} has the same property with index set $\mathbb Z$. Rays coalesce when they have a common ordered tail. With unique finite geodesics this is equivalent to finiteness of their symmetric edge difference, since past the finitely many unshared edges both simple rays traverse the same path toward infinity. An \textbf{end} is an equivalence class for this relation. In Definition 2.3 of Ahlberg and Hoffman (2019) a random coalescing geodesic is a measurable ray $G(\omega)$ from zero whose translates $v+G(\theta_v\omega)$ coalesce with it almost surely for every $v$ on one event. A path can equivalently be encoded by its edge indicators at its specified start. Convergence of paths whose lengths tend to infinity at a common root means eventual agreement of each finite prefix. Write $\operatorname{Geo}(x,y)$ for the finite geodesic and $\mathcal T_x$ for the rays from $x$. For a ray $g=(g_n)$, $\operatorname{Dir}(g)$ consists of its subsequential limiting unit directions at infinity. For a bigeodesic take the union for its two ends. Put
+\[\mathcal S=\{\rho\text{ linear}:\rho\leq\mu,\ \max_B\rho=1\},\qquad
+S_\rho=\{u\in S^1:\rho(u)=\mu(u)\}.\]
+A supporting form is tangent if it is the unique support at a boundary point. Write $E(P)$ for the set of undirected edges of a path $P$. A slope is realized at $x$ if the \textbf{Busemann function} $B_g(v,w)=\lim_n[T(v,g_n)-T(w,g_n)]$ of some $g\in\mathcal T_x$ satisfies $B_g(0,y)=\rho(y)+o(|y|)$ as $|y|\to\infty$. The error here is uniform over spatial test points for each ray. Write $\mathcal C_x(\omega)$ for this set of realized forms, so the original $\mathcal C(\omega)$ is $\mathcal C_0(\omega)$.
+
+\begin{itemize}
+\item
+  \textbf{2.1.} For every two deterministic lattice sequences $u_k,v_k$ with $|u_k|,|v_k|\to\infty$, $\mathbb P(0\in\operatorname{Geo}(u_k,v_k))\to0$.
+\item
+  \textbf{2.2.} For each fixed direction $u$ of differentiability (under A1, each $u\in S^1$), almost surely there are no two vertex-disjoint rays with $u$ as a direction and no bigeodesic with $u$ as a direction.
+\item
+  \textbf{2.4.} Almost surely the cardinality of $\mathcal T_0$ is constant. In fact $|\mathcal T_x|=2^{\aleph_0}$ simultaneously at all roots.
+\item
+  \textbf{2.5.} On one probability-one event, every ray at every root has a Busemann function asymptotically linear to some $\rho\in\mathcal S$ and $\operatorname{Dir}(g)\subset S_\rho$.
+\item
+  \textbf{2.6.} On this event $\mathcal C_x(\omega)$ at every root equals the deterministic closed set $\mathcal C^\star=\mathcal S$, which contains all tangent functionals. For each fixed deterministic $\rho\in\mathcal C^\star$, almost surely exactly one ray at each root realizes $\rho$. The event in the last sentence may depend on $\rho$, just as the event in 2.2 may depend on $u$.
+\end{itemize}
+
+\textbf{Additional assertions.} Under A1, with probability one there is no bigeodesic anywhere, including at a slope depending on the weights. At the broader law in the differentiability statement, the conclusions of \textbf{2.4}, \textbf{2.5} and simultaneous realization in \textbf{2.6} hold for simple minimizing rays. For each prescribed support, ordinary differences to its entire contact converge at every pair. In particular all realizing rays have the same Busemann function on this prescribed-slope event. Also, on one event for every $f$, ordinary passage-time differences converge at every pair for at least one of the two contacts $S_f,S_{-f}$. This assertion about functions includes laws with ties. The limiting excess through a vertex diverges as both endpoints recede under A1. The proof first treats a prescribed contact, then allows arbitrary escaping endpoints.
+
+\textbf{Inputs and attribution.} We quote the planar i.i.d. shape theorem of Auffinger--Damron--Hanson, \emph{50 years of first passage percolation}, arXiv:1511.03262v2, Theorem 2.16 under (2.6)--(2.7), and the square-lattice bond threshold of Kesten (1980), \emph{Comm. Math. Phys.} \textbf{74} (1980), 41--59. We use Birkhoff's pointwise ergodic theorem for individual shifts, elementary probability, finite-dimensional convexity and Jordan separation. Section 6 proves the disjoint-path probability bound for the final regularity argument. The definitions, hypotheses and five theorem numbers follow Ahlberg and Hoffman (2019, Section 2).
+
+\subsection*{Proof overview}
+
+The simultaneous bigeodesic exclusion gives the following additional conclusion. Under A1, almost surely for every vertex $x$,
+\[\inf_{\min(|b-x|,|z-x|)\geq R}\{T(b,x)+T(x,z)-T(b,z)\}
+                         \longrightarrow+\infty .\]
+Exact avoidance of each fixed square when the forward terminal approaches a prescribed contact proves 2.1. We then strengthen exact avoidance to divergence of the displayed excess at that contact. If a walk through $x$ has excess at most $M$, decreasing sufficiently many high weights near $x$ makes that walk cheaper than the old minimum. Every new minimizer between its endpoints must visit the changed box. For escaping endpoints, such visits give a bigeodesic. At a prescribed support the two opposite coalescing families already exclude this possibility. The prescribed-contact strengthening uses the same finite product change as the regularity crossing estimate. After all bigeodesics have been excluded, the change gives the display for arbitrary endpoints.
+
+Two rational staircases give an upper estimate for passage-time differences to one distant terminal. Translating the estimate gives both signs for moving starts. Let $P,Q$ be two limits of ordinary differences. Along a ray on which $P$ gives the passage cost, $P-Q$ is nondecreasing. Along a ray on which $Q$ gives the cost, it is nonincreasing. For two strictly ordered contacts, intersection of such rays orders the differences at separated starts. At the same contact, every strict difference at two starts persists at their visits to every higher row. These two uses of monotonicity give the limit for all starting pairs.
+
+For the comparison of bigeodesics, complete the upper and lower weights separately to two independent full-plane environments. The same strict difference can be detected far enough up the two rays that the passage times there agree with the upper environment. Its countable list of possible exceptional forms can therefore be tested in the lower environment.
+
+\section{Ordinary distances}
+
+The hypotheses give $\nu(\{0\})<1/2$, including when the essential infimum is positive. The shape theorem gives a deterministic lattice-symmetric norm, constants $0<\alpha\leq\beta$, and, simultaneously at every fixed root,
+\[\alpha|v|\leq\mu(v)\leq\beta|v|,\qquad T(x,x+z)=\mu(z)+o(|z|).\tag{1.2}\]
+Passage-time balls are finite. A path with cost no greater than a fixed competitor remains in such a ball, and loop erasure gives existence of a finite simple minimizer even in the presence of zero weights.
+
+For the horizontal bond from $(0,0)$ to $(1,0)$ use that bond, the three-step detours immediately above and below it, and the path through $(-1,0),(-1,2),(2,2),(2,0)$ along coordinate segments. The four paths are edge-disjoint and have lengths at most $K_0=9$. Write $U$ for the least of their costs. A union bound on each path and independence of the four edge sets give
+\[\mathbb P(U>a)\leq K_0^4\mathbb P(t_e>a/K_0)^4
+       =K_0^4\mathbb P(Y>a/K_0),\qquad
+ \mathbb E U^2\leq K_0^6\mathbb E Y^2. \tag{F}\]
+Translate and rotate these routes for each bond. The $L^2$ norm of the sum of their least costs on $m$ bonds is at most $m\|U\|_2$, including when the routes overlap. In particular all fixed passage distances are integrable.
+
+For every deterministic sites $b_s$, every fixed $D<\infty$, and $s\to\infty$,
+\[s^{-1}\sup_{|w-b_s|\leq Ds}|T(b_s,w)-\mu(w-b_s)|\longrightarrow0
+                              \quad\text{in probability}.                  \tag{R}\]
+On each sample satisfying (1.2) and for each $\epsilon>0$, choose a finite radius beyond which the relative error at the origin is at most $\epsilon$. The bounded-radius error divided by $s$ tends to zero, and the remainder in the supremum divided by $s$ is at most $D\epsilon$. Sending $\epsilon$ to zero proves almost-sure convergence at the origin. Translation gives the displayed convergence in probability at each deterministic $b_s$. The union bound gives the same estimate for every bounded number of such roots per scale.
+
+\section{A crossing between two prescribed columns}
+
+Test an arbitrary direction $u=(1,\tau)$ with $|\tau|\leq1$. Put $x(z)=z_1$, $r(z)=z_2-\tau z_1$, $m_0=\mu(u)$, and write $a_-,a_+$ for the left and right derivatives of $\phi(v)=\mu(1,v)$ at $\tau$. The endpoint supports at $u$ are
+\[f_\sigma(z)=m_0 x(z)+a_\sigma r(z),\qquad \sigma\in\{-,+\}.\]
+A subgradient inequality on $x=1$ extends by homogeneity to $x>0$, and every violation elsewhere would give one on a segment to $u$ in $x>0$. Conversely every support restricts to a subgradient on $x=1$.
+
+For $F=f_\sigma$ write $H_F(P)=t(P)-F(\Delta P)$, $H_\sigma=H_{f_\sigma}$ and $\gamma=\max_i|F(e_i)|>0$. For fixed $R,\varepsilon>0$ we claim, uniformly over deterministic integers $i,j$,
+\[\mathbb P\{\exists P\subset\{|r|\leq Rs\}:\ x(P_0)=i,\ x(P_{\rm end})=j,\
+                                  H_F(P)<-\varepsilon s\}=o(1).                \tag{C}\]
+The path may go outside the longitudinal interval between its end columns.
+
+Identify the signs $+,-$ with $1,-1$ in coordinate formulas. Suppose the probability stays above $\pi>0$ along $s\to\infty$. Try translates of the strip by $l h e_2$, $l=0,1,\ldots$, $h=\lceil(2R+4)s\rceil$. Their internal edge sets are disjoint. The first success $J$ satisfies $\mathbb P(J\geq l)\leq(1-\pi)^l$. Choose its first witnessing path in a fixed enumeration, with ends $p,q$. These lie on the two prescribed vertical lines.
+
+For fixed $M,D>1$, use lattice sites $A,B'$ with $(x,r)$ coordinates $(i-Ds,-\sigma Ms)$ and $(j+Ds,\sigma Ms)$ up to bounded rounding error. For $V=p-A$ or $B'-q$, $x(V)=Ds+O(1)$ and $r(V)=\sigma Ms+O((J+1)s)$ with constants independent of $D,M$. We bound the mean of the norm excess $\mu(V)-F(V)$. For $d>0$ it satisfies
+\[0\leq\mu(du+ve_2)-F(du+ve_2)\leq(\mu(e_2)+|a_\sigma|)|v|.\]
+For fixed $M$ this excess tends uniformly to zero as $d\to\infty$ on $0\leq\sigma v\leq2M$. It equals $d[\mu(u+(v/d)e_2)-F(u+(v/d)e_2)]$, and the bracket is $o(|v|/d)$ on that side by the definition of $a_\sigma$. Apply these statements to $V/s$. Choose $M$ large enough that the expected linear bound when $|r(V)/s-\sigma M|>M$ is below $\varepsilon/16$ for both ends by summing the geometric tail of $J$. Choose $D$ large enough for the uniform one-sided bound to be below $\varepsilon/16$ in the limit in $s$. Thus each expected norm excess is at most $\varepsilon s/4$ for all sufficiently large $s$.
+
+With $D,M$ fixed we have $\mathbb E|T(A,p)-\mu(p-A)|=o(s)$, and likewise at $B',q$. For instance let $v=(i,\lfloor\tau i\rfloor)$. On $J=l$, bound $T(A,p)$ by $T(A,v)$ plus the sum of neighbor distances on the vertical line through $v$ out to distance $C_R(l+1)s$ in both directions. The $L^2$ norm of the sum of these bounds is at most $C_{M,D,R}(1+l)s$ by (F). It dominates the passage time on that event, and the norm term has the same deterministic order. For bounded $l$, (R) at deterministic root $A$ gives the normalized error going to zero in probability, uniformly over all possible endpoints, hence in mean on that event by the $L^2$ bound. The normalized expected contribution for $l>L_0$ is at most $C\sum_{l>L_0}(1+l)(1-\pi)^{l/2}$ by Cauchy--Schwarz. Increase $L_0$.
+
+For a deterministic displacement $v'$, stationarity and the triangle inequality give $\mathbb ET(0,kv')\leq k\mathbb ET(0,v')$. Fatou and rooted shape show $\mathbb ET(0,v')\geq\mu(v')$. But connecting $A$ to $p$, following the successful path and then connecting $q$ to $B'$ gives
+\[0\leq\mathbb ET(A,B')-F(B'-A)
+ \leq \mathbb E[T(A,p)-F(p-A)+T(q,B')-F(B'-q)]-\varepsilon s<0\]
+for all sufficiently large $s$. This proves (C).
+
+Suppose there is a corner. Put $c=(a_+-a_-)/2>0$, $a=(a_-+a_+)/2$, $f=m_0x+ar$ and $H=H_f$. Then
+\[\mu\geq f+c|r|,\qquad \min_\sigma H_\sigma(P)=H(P)-c|r(\Delta P)| . \tag{G}\]
+
+\section{A rare length at one width}
+
+Keep the two endpoint supports of the proposed corner. Put $K=100(1+|a_-|+|a_+|)$. For integer $s,n\geq1$, let $E(s,n)$ be the event of a crossing from column $0$ to column $n$ in
+\[0\leq x\leq n,\qquad |r|\leq8s,\]
+with cost less than $m_0n+Ks$. Fix $0<q_0<1$, to be chosen in \S{}6. We shall use the first length $L=L(s)$ with $\mathbb P(E(s,L))\leq q_0$.
+
+\textbf{A finite decrease in the product law.} Choose $a_0<l<h$ with $\nu([0,h])<1/2$, possible by continuity from above at $a_0$. Put $L_0=[0,l]$, $H_0=(h,\infty)$, $p_L=\nu(L_0)>0$, $p_H=\nu(H_0)>0$ and $\delta=h-l$. On a deterministic finite edge set $E$, independently for each old weight in $H_0$, with probability $\theta\in[0,1]$ replace it by a fresh draw of law $\nu(\cdot\mid L_0)$. All other weights are retained. The one-coordinate output has density $1+\theta Z$ with respect to $\nu$, where $Z=(p_H/p_L){\bf1}_{L_0}-{\bf1}_{H_0}$: this subtracts the removed high mass and adds it in the low interval. Here $\mathbb EZ=0$ and $\mathbb EZ^2=\kappa=p_H+p_H^2/p_L$. Independence gives the product of these densities for the output law $Q$ relative to the original $\mathbb P$, including at $\theta=1$. Thus for every measurable event $A$, Cauchy--Schwarz gives
+\[Q(A)\leq \mathbb P(A)^{1/2}(1+\kappa\theta^2)^{|E|/2}.                          \tag{4.1}\]
+Conditional on the original input, a simple input path using $k$ high edges in $E$ has $\operatorname{Bin}(k,\theta)$ of them reduced by more than $\delta$. These are the computations of Section~5, equations (5.1)--(5.3), of the written proof of differentiability \texttt{sources/R413-proof.md} in the repository \url{https://github.com/nitromannitol/FPP-Geodesics}.
+
+Take $n=s^3$ and let $E$ consist of the edges internal to the crossing strip, so $|E|=O(ns)$. Rooted shape for the bounded iid weights $\xi_e={\bf1}_{H_0}(t_e)$, whose zero mass is below $1/2$, puts all allowed exits at indicator distance at least $2c_0n$ from zero with probability tending to one, for some $c_0>0$. Every entrance is reachable from zero for indicator cost at most $8s$ on its column. Hence on this event every simple crossing has at least $c_0n$ distinct high edges. On $E(s,n)$ take the first simple witnessing path in a fixed enumeration. Loop erasure gives one even with ties.
+
+Set $\theta=Cs/n$ for large $s$, choosing $C$ so that $\delta c_0 C/2>K+16|a_+|+1$. Conditional on every witnessing input with that high count, with probability $1-o(1)$ at least $c_0Cs/2$ of its edges are reduced. The binomial mean is at least $c_0Cs$ and its variance is at most its mean. The same word in the output then has $H_{f_+}<-s$, because $|r(\Delta P)|\leq16s$. The physical probability of such a crossing tends to zero by (C) at the two prescribed end columns. Its output probability also tends to zero by (4.1), since $\theta^2|E|=O(s^3/n)=O(1)$. It follows that $\mathbb P(E(s,s^3))\to0$.
+
+For every fixed $C$, $\inf_{1\leq n\leq Cs}\mathbb P(E(s,n))\to1$ as $s\to\infty$. Take every such deterministic sequence of $n$ and put $z=(n,\lfloor\tau n\rfloor)$. Rooted shape gives $T(0,z)=m_0 n+o_{\mathbb P}(s)$, including bounded $n$. All its minimizing paths have vertices in a box of radius $C's$ with probability tending to one, since rooted shape lower bounds $T(0,w)$ at large radii and $T(0,w)\leq T(0,z)$. Apply (R) at the two deterministic sites $0,z$. With the preceding containment, it approximates both $T(0,w)$ and $T(w,z)$ at once for every vertex $w$ of every such path. The equality $T(0,w)+T(w,z)=T(0,z)$ gives $\mu(w)+\mu(z-w)=\mu(z)+o_{\mathbb P}(s)$ uniformly there. Subtract $f(z)$ and use (G) and $\mu(z)-f(z)=O(1)$ to get $c|r(w)|=o_{\mathbb P}(s)$. Trim the path at its first visit to $n$ and its last preceding visit to zero. Nonnegativity keeps the cost bound. This proves the infimum assertion by the deterministic sequence criterion. Consequently, for all sufficiently large integer widths the first rare length exists, and
+\[\begin{aligned}
+ L(s)&\leq s^3, & L(s)/s&\longrightarrow\infty,\\
+ \mathbb P(E(s,L(s)))&\leq q_0, &
+ \mathbb P(E(s,n))&>q_0\quad (1\leq n<L(s))\,.
+\end{aligned}                                                 \tag{L1}\]
+
+\section{Joining a whole narrower crossing}
+
+Fix $A,R,\varepsilon>0$. Along a sequence of widths tending to infinity we prove, simultaneously for the two endpoint supports $F=f_\sigma$, that for $V(A,R)=\{|x|\leq A L(s),\,|r|\leq Rs\}$,
+\[\mathbb P\{\exists P\subset V(A,R): H_F(P)<-\varepsilon s\}=o(1). \tag{N}\]
+The following choice of scale is all we use from the polynomial estimate. For every fixed integer $b\geq2$, infinitely many pairs $w=b^{j-1},\,s=b^j$ satisfy $L(s)\leq b^4 L(w)$. Otherwise multiplication would violate $L(s)\leq s^3$. Also $L(w)\leq L(s)$, since $E(w,n)\subset E(s,n)$ at every $n$. Put $h_*=\lfloor L(w)/4\rfloor$. Then $h_*/s\to\infty$, $h_*\leq L(s)$, and each interval of length $O(L(s))$ has only $O_b(1)$ mesh columns in $h_*\mathbb Z$.
+
+Here is a continuation from $v$ to the column $J=h_*(\lceil x(v)/h_*\rceil+1)$ using only bonds having an endpoint strictly above $F(v)$. Choose a signed unit coordinate vector $e$ with $F(e)=\gamma=\max_i|F(e_i)|$, and put $o=v+20we$. The translated trial $o+E(w,J-x(o))$ has probability $>q_0$, since its length is between $h_*-20w$ and $2h_*+20w<L(w)$ at large $j$. At every vertex $y$ of its strip,
+\[F(y)-F(v)=20w\gamma+m_0x(y-o)+a_\sigma r(y-o)\geq12w\gamma.\]
+Use the first ten raw steps toward $o$ and the four routes of (F) for each remaining step. Use the same routes on the vertical segment $o+[-8w,8w]e_2$. Its union joins $o$ to every possible entrance. Each detour stays within nine lattice steps of its base, hence uses fresh bonds. The ten raw costs sum to at most $w$ with probability $1-o(1)$. The sum of all the chosen detour costs has expectation at most $36w\,\mathbb E U$. Markov's inequality and a union bound with the crossing test give probability at least $p=q_0/2$ that we can reach its actual entrance for cost at most $Cw$ and then use the crossing. This also holds conditionally on all weights on bonds with both ends at or below $F(v)$. The entrance has $F>F(v)$, and the crossing has defect below $(K+16|a_\sigma|)w$. Thus the total added defect is at most $C_*w$, everywhere within transverse displacement $C_*w$ and longitudinal displacement $2h_*+C_*w$ of $v$. Choose $C_*$ for both supports, independently of $b$. Now fix $b$ with $2C_*/b\leq\varepsilon/2$.
+
+To handle a free end, allow every deterministic set of starts $S_0$. A path of defect $<-d$ can be stopped at a vertex of maximum $F$ because its discarded suffix has nonnegative defect. Search the finite ordered list $F(V(A,R))$ upwards for the first level $l$ admitting a path of defect $<-d$ from $S_0$ to that level, entirely in $V(A,R)\cap\{F\leq l\}$. Choose its first witness in an enumeration. The decision up through this first success and its endpoint uses only bonds with both ends at or below $l$. Sum the conditional continuation estimate over the disjoint decisions. It gives
+\[\begin{aligned}
+ &p\,\mathbb P\{\exists P\subset V(A,R):P_0\in S_0,\ H_F(P)<-d\}\\
+ &\qquad\leq \sum_J \mathbb P\left\{\exists P\subset V^+:\
+ \substack{P_0\in S_0,\ x(P_{\rm end})=J,\\ H_F(P)<-d+C_*w}\right\}\,.
+\end{aligned}                                                 \tag{5.1}\]
+Here $V^+=V(A+C',R+C')$ with fixed $C'$, and the mesh columns lie within $2h_*$ of the original horizontal range. Start with all sites and $d=\varepsilon s$. In each summand reflect the lattice through zero and reverse the path. Its cost and oriented displacement are preserved in law, and its new start lies on the specified column $-J$. Apply (5.1) to this deterministic start set in $V^+$. The resulting bounded list of column pairs has defect threshold at most $-\varepsilon s/2$ and strip width $O(s)$. Estimate (C) for each pair proves (N). The same width sequence works for both supports, since the ratio $b$ was fixed for both.
+
+\section{Disjoint witnesses exclude a corner}
+
+Suppose $A_i$ asks for a path $P_i$ in a prescribed path family on a finite edge set with $t(P_i)<b_i(P_i)$, for $1\leq i\leq q$. The thresholds are deterministic. To bound the probability of pairwise edge-disjoint witnesses, give each family its own independent copy of each edge weight, one edge at a time. Keep requiring disjointness on the original set of edges throughout.
+
+Freeze all values except at the edge $e$ now being copied. If a feasible tuple avoids $e$ entirely, it succeeds with either choice of weights at $e$. Otherwise every feasible tuple uses $e$ for exactly one family. For family $i$ let $I_i$ be the values of $t_e$ permitting such a tuple with $e$ used by $P_i$. Each $I_i$ is a lower interval, possibly empty, since reducing this one cost preserves every witness. For the one shared draw the conditional success probability is $\max_i\nu(I_i)$ by nesting. For independent draws it is $1-\prod_i(1-\nu(I_i))$, at least that maximum. This comparison applies after every earlier edges have been copied because the remaining draws are independent of the frozen values. The path families are countable, so all tests are measurable. After the last replacement, existence of disjoint witnesses requires every $A_i$ in its own independent environment. We have proved
+\[\mathbb P(\text{pairwise edge-disjoint witnesses for all }A_i)
+                      \leq\prod_{i=1}^q\mathbb P(A_i).               \tag{6.1}\]
+The argument includes repeated families, overlapping test regions and edge laws with atoms. The same proof permits weak cost inequalities.
+
+Under the assumed corner $c>0$, put $\eta=\min(1,c/4)$ and use in \S{}4 a threshold $q_0$ so small that $98(2q_0)^{1/8}<1/2$. Put
+\[v_{i,z}=(iL,\lfloor \tau iL\rfloor+zs),\qquad
+ B_{i,z}=v_{i,z}+\{|x|\leq4L,\ |r|\leq4s\}.\]
+At index $(i,z)$ use the union of two strict path events. One asks for a path in $B_{i,z}$ with $\min_\sigma H_\sigma<-\eta s$. The other asks for $E(s,L)$ at $v_{i+1,z}$. Choose a width from the sequence in \S{}5 large enough that the two probabilities in (N) sum to at most $q_0$. By (L1) the union at every index then has probability at most $2q_0$. Fix this scale, with $s\geq2$,
+\[\begin{aligned}
+ C_f=\max(|m_0-a\tau|,|a|)&\leq\eta s\,,\\
+ 2m_0L-|a|(s+1)&>\eta s\,,\\
+ 3\eta s+2|a|(s+1)&<Ks\,.
+\end{aligned}\]
+These conditions follow from $L/s\to\infty$ and the choice of $K$.
+
+Divide a finite simple path from zero into pieces. From the current start, stop a full piece at the first of
+\[|\Delta x|\geq2L,\qquad |\Delta r|\geq s,\qquad H<-\eta s.\]
+Keep a final remainder. A piece starting at $(x_0,r_0)$ in these coordinates has index $(\lfloor x_0/L\rfloor,\lfloor r_0/s\rfloor)=(i,z)$. Every vertex of the piece is in $B_{i,z}$, since one step changes $x,r$ by at most one and the phase from $\lfloor \tau iL\rfloor$ is at most one. The last edge lowers the defect by at most $C_f$, so every full piece has $H\geq-2\eta s$, and the remainder has $H\geq-\eta s$.
+
+Mark each full piece $Q$ with $H(Q)<\eta s$. It contains a witness for its index event. A stop at $H<-\eta s$ gives the first event since $\min H_\sigma\leq H$. A transverse exit gives it by (G), since $c\geq4\eta$. A backwards exit of $2L$ would give $H\geq2m_0L-|a|(s+1)>\eta s$. In the remaining case of a forward exit, take the segment $P'$ from the last visit to $(i+1)L$ before the first hit of $(i+2)L$, up to that hit. It stays between those columns and in the strip of $E(s,L)$ at $v_{i+1,z}$, since $|r(w)-r(Q_0)|\leq s+1$ at every vertex $w$ of the piece. If the prefix or suffix left over in $Q$ has $H<-\eta s$, it gives the first event. Otherwise $H(P')<3\eta s$ and $|r(\Delta P')|\leq2(s+1)$, giving
+\[t(P')<m_0L+3\eta s+2|a|(s+1)<m_0L+Ks .\]
+This is a witness for the second event.
+
+For $N$ full pieces of which $B$ are marked, $H(P)\geq(N-3B-1)\eta s$. Thus $H(P)<N\eta s/2$ requires at least $N/8$ marked pieces when $N\geq8$. Both coordinates of successive indices differ by at most three. From zero there are at most $49^N$ index itineraries and $2^N$ choices of marked positions. For fixed choices, the simple path supplies disjoint edge witnesses at those positions. The union of the strict path tests at an index is a strict path event with the indicated bound for each admissible witness. The disjoint-witness estimate (6.1) applies also to repeated indices. The total probability of such a cheap path is at most $[98(2q_0)^{1/8}]^N$. Borel--Cantelli gives $H(P)\geq N\eta s/2$ for every simple path from zero with sufficiently many pieces at this one fixed scale. A minimizer to $(t,\lfloor\tau t\rfloor)$ has $H(P)=o(t)$ by (1.2), while $N+1\geq t/(2L)$ because each piece advances at most $2L$ columns. This contradicts the existence of the two distinct supports.
+
+The norm is deterministic. Taking arbitrary $|\tau|\leq1$, homogeneity and signed-coordinate permutations give a unique support $F_u$ at every $u\ne0$. Supports exist by finite-dimensional convexity. They belong to a compact dual ball, and every subsequential limit of $F_v$ for $v\to u$ supports at $u$, so $F_v\to F_u$. The bounds
+\[0\leq \mu(v)-\mu(u)-F_u(v-u)\leq (F_v-F_u)(v-u)\]
+give $D\mu(u)=F_u$ and continuity of the derivative. For $e(\theta)=(\cos\theta,\sin\theta)$ the radial parametrization $e(\theta)/\mu(e(\theta))$ has determinant with its derivative equal to $1/\mu(e(\theta))^2$. This is a regular $C^1$ parametrization. This proves the separate smoothness theorem.
+
+\section{Differences of passage times to distant vertices}
+
+Continue with the law of the differentiability theorem, allowing ties. In this section all estimates hold on a single event, before the directions, sites and paths are chosen. Set $\Delta_z(x,y)=T(x,z)-T(y,z)$, $F_u=D\mu(u)$ for $u\ne0$, and $Q_n(c)=c+([-n,n]^2\cap\mathbb Z^2)$. Its boundary consists of the sites $y$ with $\|y-c\|_\infty=n$.
+
+\textbf{Distances in bounded rescaled boxes.} For rational $\epsilon>0$ let
+\[C_\epsilon(c)=\sup_b\bigl(|T(c,b)-\mu(b-c)|-\epsilon|b-c|\bigr)_+ .\]
+By (1.2) it is finite at every lattice site. Choose $k_\epsilon<\infty$ so that $G_\epsilon=\{c:C_\epsilon(c)\leq k_\epsilon\}$ has positive one-site probability. On each integer ray $jv$, $v\ne0$, this set of sites has positive limiting density in the index $j$ by Birkhoff. The shift by $v$ is ergodic because sufficiently separated cylinder events are independent and cylinders approximate measurable events in probability. For every rational $\eta>0$ all sufficiently late index intervals $[j,(1+\eta)j]$ then contain a hit, by subtracting the two density asymptotics. Count $v,\eta,\epsilon$. In every bounded rescaled box the distance of every site to $G_\epsilon$ is $o(R)$ uniformly. Pass to a subsequence on which the sites divided by $R$ tend to $v'$. For $v'\ne0$ approximate its direction by an integer ray, use the hits near radius $|v'|R$ and let the angular and relative errors decrease. For $v'=0$ every fixed hit suffices. Choosing $c\in G_\epsilon$ near $a$ gives
+\[|T(a,b)-\mu(b-a)|\leq 2\mu(c-a)+2k_\epsilon+\epsilon(|b-c|+|a-c|).\]
+Let $R\to\infty$, then $\epsilon\downarrow0$. For each fixed $0<A<\infty$,
+\[\sup_{a,b\in Q_{\lfloor AR\rfloor}(0)}|T(a,b)-\mu(b-a)|=o(R).                 \tag{M}\]
+
+\textbf{Order on a boundary.} Two paths in a closed disk joining alternating distinct boundary points must meet. For lattice paths in our polygons take simple subarcs and extend the four endpoints by disjoint short outside arcs to a larger boundary in the same cyclic order. The two extended arcs have interiors inside this boundary, so the Jordan curve theorem forces an intersection on the original paths.
+
+\textbf{Finite paths on one side of a rational staircase.} After a signed permutation write a prescribed rational direction as that of $q=(a,b)$, $a\geq1,\ 0\leq b\leq a$. Put $Q=4q$, $w_j=jQ$. Between $w_j$ and $w_{j+1}$ take $2a$ steps east, $4b$ north, and $2a$ east. Their periodic union $W$ is ordered from left to right, counting every vertical step in the path order. Its two closed sides include their boundary edges. Fix one side $H$ and write $D$ for its ordinary internal passage time. The side graph is connected, $D\geq T$, and comparison with a finite path and loop erasure give a simple minimizer. All its edges have their original weights.
+
+Use three paths from $0$ to $Q=(A,B)$ on each side. One is the staircase. For the upper side put $(h,k)=(B+2,B+3)$, and for the lower side put $(h,k)=(-2,-3)$. The other two follow coordinate segments through the respective lists
+\[0,\ (0,h),\ (A,h),\ (A,B),
+  \qquad
+  0,\ (-1,0),\ (-1,k),\ (A+1,k),\ (A+1,B),\ (A,B).\]
+The staircase is horizontal at its two ends and on the adjacent exterior columns. Its vertical part is between these columns. The three paths therefore lie in the stated closed side and use disjoint edge sets, also when $B=0$. Let $k_0$ bound their three lengths. Their translated costs are independent and each bounds $D_j=D(w_j,w_{j+1})$ from above. Thus
+\[\mathbb P(D_j>t)\leq k_0^3\mathbb P(t_e>t/k_0)^3
+       =k_0^3\mathbb P(Y>t/k_0)^{3/4}=O(t^{-3/2}),\]
+so $D_j$ is integrable.
+
+If $a\leq b\leq c\leq h$ are vertices on the staircase, crossing and switching the two minimizing paths on the left give
+\[D(a,c)+D(b,h)\ \geq\ D(a,h)+D(b,c).                         \tag{7.1}\]
+The staircase is the graph of a piecewise linear function over its period axis. In orthogonal coordinates $(s,t)$ along and perpendicular to the period, the projected coordinate $s$ increases strictly at each step (a horizontal period uses only horizontal steps). If the graph is $t=h(s)$, the map $(s,t)\mapsto(s,t-h(s))$ straightens it. Enclose the transformed paths in a half-disk. The preceding alternating-pairs test includes paths touching the staircase elsewhere. Planar nearest-neighbor edges intersect at vertices or along a common edge. Coincident endpoints give equality or the triangle inequality.
+
+For $h\geq w_{i+1}$ put $b_i(h)=D(w_i,h)-D(w_{i+1},h)$. By (7.1) this is nonincreasing in $h$, bounded in absolute value by the integrable $D_i$. For $m\geq1$ put $V_{i,m}=b_i(w_{i+m})-\inf_{h\geq w_{i+m}}b_i(h)$. Then $V_{i,m}\downarrow0$ and $0\leq V_{i,m}\leq2D_i$. For $k\geq m$ and every $h\geq0=w_0$ there is an exact sum
+\[\begin{aligned}
+ D(w_{-k},0)+D(0,h)-D(w_{-k},h)
+ &=\sum_{i=-k}^{-1}\big[b_i(0)-b_i(h)\big]\\
+ &\leq\sum_{i=-k}^{-m}V_{i,m}+2\sum_{i=-m+1}^{-1}D_i .
+ \end{aligned}                                                               \tag{7.2}\]
+All summands in the first line are nonnegative. The second sum in the bound is finite at fixed $m$. Backward Birkhoff for the period shift bounds the limsup of the excess divided by $k$, uniformly over $h$, by $\mathbb EV_{0,m}$. The shift is ergodic by the cylinder argument above. Dominated convergence as $m\to\infty$ gives zero. Both steps use countably many tests. For $w_{-k}\leq a<w_{-k+1}\leq 0\leq h$, apply (7.1) to $w_{-k},a,0,h$. The excess through zero starting at $a$ is at most the excess in (7.2). Since $T(a,0)/k\to\mu(Q)>0$ uniformly over the finitely many positions in the period, each $0<\lambda<1$ admits a finite $C_\lambda$ with
+\[D(a,h)\geq T(0,h)+\lambda T(a,0)-C_\lambda\qquad(a<0\leq h).\]
+$D(a,0)\geq T(a,0)$ and $D(0,h)\geq T(0,h)$. The finitely many central starts contribute a finite constant by the triangle inequality, since their excesses are bounded by $2D(a,0)$ for every $h$. Take the larger constant from the two sides.
+
+Take an ordinary simple minimizer from a negative wall vertex $p$ to a nonnegative wall vertex $h$. Let $v$ be its first nonnegative wall visit and $a$ the immediately preceding visit. The segment $a\to v$ stays on a single closed side. Cancel the suffix from $v$ using $T(0,h)\leq T(0,v)+T(v,h)$. The prefix contributes $T(p,a)+\lambda T(a,0)\geq\lambda T(p,0)$. Thus simultaneously on the countably many chosen staircases based at zero,
+\[T(p,0)\geq T(p,h)-T(0,h)\geq\lambda T(p,0)-C_\lambda
+                  \qquad (p<0\leq h).                                        \tag{W}\]
+It suffices to count $\lambda=1-1/i,\ i\geq2$. Field evaluations, suprema over boundary vertices and shape errors here are measurable by countable finite-path tests.
+
+\textbf{The comparison at the origin.} Take $R\to\infty,\ |z|/R\to\infty,\ \widehat z\to u$. Put $p=-\lfloor Ru\rceil$, where rounding to a nearest lattice site has bounded error. Then
+\[\Delta_z(p,0)/R\longrightarrow\mu(u).              \tag{7.3}\]
+To prove the lower bound, bracket $u$ strictly between two rational directions in a short arc, and start their positive half-staircases at zero. After their last common vertex their tails form a proper simple line. Each step increases the $\ell^1$ radius by one and the tails have different asymptotic directions. For all large $R$, the path $p\to z$ must hit one tail. The outward radial extensions of $p,z$ miss the tails, by their bounded distances to the two rational half-lines and the strict angular margins. On a diamond enclosing the tested path, each tail meets the perimeter once. The extensions exit in opposite arcs of the perimeter between the tails. Boundary order forces a meeting. For the period $Q$ of the tail hit at $h$, take $w=-\lfloor R/|Q|\rfloor Q$. Cancellation at $h$ and (W) give
+\[\Delta_z(p,0)\geq T(w,h)-T(0,h)-T(p,w)
+                  \geq \lambda T(w,0)-C_\lambda-T(p,w).\]
+Apply (M), let $\lambda\uparrow1$, then narrow the rational bracket. The error from $T(p,w)/R$ is at most $\max_Q\mu(u-\widehat Q)+o(1)$ for the two fixed choices. The upper bound in (7.3) follows from rooted shape and $\Delta_z(p,0)\leq T(p,0)$.
+
+Take $y/R\to v$, and put $f=F_u$. At fixed $A>0$, use (7.3) with $p=-\lfloor ARu\rceil$. Since $\Delta_z(0,y)\leq T(p,y)-\Delta_z(p,0)$, (M) gives
+\[\limsup\Delta_z(0,y)/R\leq\mu(Au+v)-A\mu(u).\]
+Let $A\to\infty$. Differentiability at $u$ gives the upper bound $f(v)$.
+
+Let
+\[E_z(a,b)=\Delta_z(a,b)-\mu(z-a)+\mu(z-b).\]
+For every sequence $|b|\to\infty$ and arbitrary terminals $z$,
+$\limsup E_z(0,b)/|b|\leq0$. At bounded $|z|/|b|$ this follows from (M). Otherwise pass to a subsequence with this ratio tending to infinity and with both directions convergent. The first secant above applies with $R=|b|$. The gradient along the segment from $z-b$ to $z$ converges uniformly to $F_u$, where $u$ is the limiting direction of the terminal. Integration gives the same normalized first-order term for the norm difference. These two cases exhaust every violating sequence.
+
+For each rational $\epsilon>0$ the countable supremum
+\[C^+_\epsilon(a)=\sup_{b,z}(E_z(a,b)-\epsilon|b-a|)_+\]
+is finite almost surely at every fixed root by translation. Bounded displacements cause no problem since $|E_z(a,b)|\leq T(a,b)+\mu(b-a)$. This random variable is covariant. Choose a deterministic cutoff with positive probability of passing it at zero. The density argument for (M) applies to its set of passing sites. Uniformly for $a,b\in Q_{\lfloor AR\rfloor}(0)$, take a passing $c$ within $o(R)$ of $a$. Additivity at the very same $z$ gives
+\[E_z(a,b)\leq T(a,c)+\mu(c-a)+ C^+_\epsilon(c)+\epsilon|b-c|.\]
+The first two terms are $o(R)$ by (M). Divide by $R$, let $\epsilon\downarrow0$, and interchange the two starts using $E_z(b,a)=-E_z(a,b)$. Thus on one event, for every finite $A>0$,
+\[e_A(R)=\sup_{\substack{a,b\in Q_{\lfloor AR\rfloor}(0)\\z\in\mathbb Z^2}}
+                  |E_z(a,b)|=o(R).                                          \tag{7.4}\]
+It suffices to count integer $A$. Both signs hold for every actual terminal in the displayed supremum.
+
+For compact nonempty $K\subset S^1$ write $z\to K$ when $|z|\to\infty$ and $\operatorname{dist}(\widehat z,K)\to0$. The tails $|z|\geq j,\ \operatorname{dist}(\widehat z,K)<1/j$ are countable sets of sites. At every two sites the difference is bounded by their distance. Consequently every sequence of such terminals has a subsequence on which the differences at every pair converge. These limits are additive.
+
+\textbf{Directions of nearly minimizing paths.} Suppose $d=|w-x|\to\infty,\ |x|=O(d),\ |x|=o(|z|)$, and $z\to K$, where every direction of $K$ has the same supporting form $f$. If
+\[T(x,w)+T(w,z)-T(x,z)=o(d),                         \tag{7.5}\]
+then every limiting direction of $w-x$ lies in $S_f$. $\mu(z-x)-\mu(z-w)\leq F_{z-x}(w-x)$ by support at $z-x$. Use (7.4) at scale $d$, and (M) for $T(x,w)$, to get
+\[0\leq\mu(w-x)-F_{z-x}(w-x)\leq T(x,w)-\Delta_z(x,w)+o(d)=o(d).\]
+Since $F_{z-x}\to f$, division by $d$ proves the claim. In particular it applies to a prefix limit of simple minimizers from a fixed start to $K$. For each escaping vertex of the limit choose successively later terminals retaining its prefix.
+
+For every ordinary ray $g$ from $x$, $\Delta_{g_j}(x,y)$ is nondecreasing in $j$ by appending the minimizing suffix, and is bounded by $T(x,y)$. Subtraction gives its ordinary Busemann limit at every pair. Take every subsequence $\widehat{g_j}\to u$. For fixed $a,b$, differentiability and homogeneity give $\mu(g_j-a)-\mu(g_j-b)\to F_u(b-a)$ by the same integral along the segment of bounded length. Thus (7.4) gives on the common event, for every such $g,u$,
+\[|B_g(a,b)-F_u(b-a)|\leq e_A(R)
+                  \qquad(a,b\in Q_{\lfloor AR\rfloor}(0)).                  \tag{7.6}\]
+This proves spatial asymptotic linearity. Testing the two coordinate axes at increasing integer distances shows that all accumulation directions of the ray have the same supporting form. Each therefore lies in its contact. This proves \textbf{2.5} for all rays and roots simultaneously.
+
+Conversely for every $f\in\mathcal S$, choose targets tending to $u\in S_f$. Their simple geodesics from every root have lengths tending to infinity. Finite branching gives a subsequential limit in every finite prefix. The resulting ray has directions in $S_f$ by (7.5), and each of them has sole support $f$. Its Busemann slope is therefore $f$. This proves simultaneous realization in \textbf{2.6}. Unit normals $\xi$ parametrize the compact dual boundary bijectively by $\xi\cdot y/\max_{w\in B}\xi\cdot w$. Distinct slopes require distinct rays, and the set of step paths has cardinality at most continuum. This proves \textbf{2.4} at every root. The common event counts the rooted shape, the staircase tests, and the density tests for the rooted shape errors and the upper errors in (7.4). All choices of directions and paths in these deductions are pathwise on it. On the completed product space every exception contained in its null complement is measurable.
+
+\textbf{Two rays from one root.} For rays $g,h$ from a common $w$ write $L_w(b,z)=T(b,w)+T(w,z)-T(b,z)$. Then
+\[\lim_{\min(n,m)\to\infty}L_w(g_n,h_m)
+                   =\sup_y (B_g+B_h)(w,y).                                  \tag{7.7}\]
+The triangle inequality through every fixed $y$ bounds the liminf below by the sum there. For the upper bound, $T(g_n,h_m)\geq B_h(g_n,h_m)=T(w,h_m)-B_h(w,g_n)$. Also $T(g_n,w)=B_g(w,g_n)$. These bounds include an infinite supremum. In particular the sum of the two arm fields of every line based at $w$ is nonpositive at $(w,y)$ for every $y$. By \textbf{2.5} the sum of their slopes must vanish, by testing positive and negative multiples of both coordinate vectors. This holds for all lines on the common event.
+
+\section{Ordinary passage-time differences at a prescribed contact}
+
+Use a signed permutation of the axes in which the supporting form $f$ under consideration has $f(e_2)>0$. Every $u\in S_f$ has $u_2>0$. A negative second coordinate would give a larger value of $f$ after reflection, in violation of domination by the symmetric norm. At a horizontal contact the reflected functional would be a second support. The contact graph $\{(f,u):f(u)=\mu(u)\}$ is closed in the product of two compact spaces. We can thus use a finite cover of the dual boundary by the interiors of closed arcs $J$, each in a signed frame with all its contacts strictly in the upper semicircle. Take the arcs small enough that $f(e_2)>0$ on each. In this frame put $r(f)=f(e_1)$. At fixed $r$ a larger second coefficient would violate domination at a contact of the smaller one. Hence $r$ is a continuous bijection onto an interval, with continuous inverse $f_r$. On writing a contact direction as the normalization of $(t,1)$, we have
+\[r(D\mu(t,1))=\frac{d}{dt}\mu(t,1).\]
+This derivative is nondecreasing. For $r<s$ in $r(J)$ every contact parameter of $f_r$ is strictly less than every one of $f_s$. The set $S_{f_r}$ can contain an entire interval of directions.
+
+Write $K_s=S_{f_s}$, and let $U=\bigcup_{s\in r(J)}K_s$. This set is compact by the closed contact graph. Every contact of the supporting form of a direction in $U$ lies in $U$, and $\min_{u\in U}u_2>0$. On the common metric event, (7.5) also confines displacements along sequences of paths to $U$ to this union. Pass to a subsequence on which the terminal direction converges to one $u\in U$ and apply (7.5) with $K=\{u\}$.
+
+Let $H_a$ be the least nonnegative integer $h$ such that, for all sufficiently late $z\to U$, every simple minimizer from $a$ to $z$ satisfies
+\[w_2\leq a_2\ \Longrightarrow\ |w-a|\leq h
+                    \quad\text{at every vertex }w .\]
+Use infinity on failure. These are countable terminal and finite-word tests, covariant by translation cofinality, including under ties. In fact on the common event, for every finite $A$,
+\[\max_{|a|\leq AR}H_a=o(R).                             \tag{8.0}\]
+For fixed rational $\epsilon>0$, if the test at $\lfloor\epsilon R\rfloor$ failed at some $|a|\leq AR$ along $R\to\infty$, choose violating terminals successively far enough that $|a|/|z|\to0$ and their directions approach $U$. The violating vertices have $d=|w-a|>\epsilon R$, up to rounding, and $|a|=O(d)$. Along a subsequence (7.5) puts the limiting direction of $w-a$ in $U$. Its vertical component is nonpositive. This contradiction proves (8.0), also excluding infinity at every fixed site.
+
+For every coefficient $s\in r(J)$ in the given sample, take the pointwise subsequential limits $P_s(x,y)$ of $\Delta_z(x,y)$ at all pairs along $z\to K_s$. Such limits exist by diagonal compactness, are additive, and satisfy
+\[|P_s(x,y)-f_s(y-x)|\leq e_A(R) \qquad (x,y\in Q_{\lfloor AR\rfloor}(0)).     \tag{8.1}\]
+At fixed sites the difference of the two norms tends to $f_s(y-x)$ along the filter by gradient continuity on the whole contact. Denote the least and greatest of the values at $(a,b)$ by $l_{ab}(s),u_{ab}(s)$. They are the liminf and limsup over the countable terminal tails. A diagonal subsequence attains each extremum. Their difference is the width $W_s(a,b)$. Widths are symmetric and satisfy the triangle inequality by additivity of the limit functions.
+
+At every start $x$, take a prefix limit $p$ of geodesics to a sequence realizing $P_s$. For each fixed prefix ending at $p_i$, the equality on the finite paths passes to $P_s(x,p_i)=T(x,p_i)$. The ray's directions lie in $K_s$ by (7.5) applied to retained prefixes. We call this equality calibration. For ordinary limits $P,Q$, fix $o$ and put $h(v)=(P-Q)(o,v)$. On a ray from $x$ calibrated by $P$ and one from $y$ calibrated by $Q$, respectively,
+\[h(p_i)\geq h(x),\qquad h(q_j)\leq h(y).                         \tag{8.1a}\]
+The other increment in each comparison is bounded by the segment cost. The same inequality on each successive segment gives monotonicity. Only these fixed-prefix equalities are needed for the comparison, including when there are ties.
+
+If $a,b$ are on one horizontal row with $b_1-a_1>H_a+H_b$, then
+\[u_{ab}(s)\leq l_{ab}(t)\qquad(s<t).                       \tag{8.2}\]
+Take every $P=P_s,Q=P_t$ and use a $P$-calibrated ray from $b$ and a $Q$-calibrated ray from $a$ produced as above. Their last visits to the starting row are in the strict order of $a,b$ by the bounds on the retained prefixes. Both tails afterwards stay above the row. At their first subsequent exits from a sufficiently large square centered on the row, the tail from the left visit is in the right-hand contact $K_t$ up to arbitrarily small angular error, and the other is near $K_s$. The two compact contacts are strictly separated in the upper semicircle, so the paths join alternating boundary points in the upper half of the square. They meet by \S{}7. At the meeting (8.1a) gives $h(b)\leq h(a)$, that is $P(a,b)\leq Q(a,b)$. Taking extrema proves (8.2) simultaneously.
+
+\textbf{Summing between consecutive sites.} On $x_i=x_0+i d$, $i\in\mathbb Z$, let a stationary subset of indices be marked. Almost surely this set is empty or unbounded in both directions. The disjoint events specifying a last index have equal probability, as do the events specifying a first index. Let $j(i)$ be the next index after a marked $i$. Suppose $Z_i$ is stationary, nonnegative, zero off the marks, and $Z_i\leq A(x_i,x_{j(i)})$ at each mark. Suppose $A$ is additive, and, for some deterministic $\lambda\geq0$, uniformly for $0\leq i\leq j\leq N$,
+\[A(x_i,x_j)\leq (j-i)\lambda+o(N).\]
+Summing between the first and last marks in $[0,N]$ bounds the sum except for its last term by $N\lambda+o(N)$. Truncate each term at a fixed $L$. The last contributes at most $L$, including in a block with at most one mark. The bounded averages have limsup at most $\lambda$ and expectation $\mathbb E(Z_0\wedge L)$. Apply Fatou to $L$ minus the averages and then let $L\to\infty$. Thus
+\[\mathbb E Z_0\leq\lambda .                       \tag{8.3}\]
+Only the marks and the quantities $Z_i$ are integrated.
+
+For a prescribed interior $r$, take $d=k e_1$, mark the sites with $2H_{x_i}<k$, and put $Z_i=W_r(x_i,x_{j(i)})$ there. For $s<r<t$, (8.2) bounds the width by $(P_t-P_s)(x_i,x_{j(i)})$ for every two ordinary limits at the outside coefficients. Equation (8.1) bounds the error on each chord of the block by $2e_C(N)=o(N)$, for fixed $x_0,k$ and suitable $C$. Thus (8.3) gives $\mathbb E Z_0\leq k(t-s)$. Let $s,t\to r$. Counting grid origins and integer spacings gives zero width at every horizontal pair whose two offsets are each less than half its spacing, since its two sites are consecutive marks on that grid. For every two sites $a,b$ on the same row a site $c$ sufficiently far to their right on the row has both spacings large enough by (8.0). Thus $W_r(a,b)\leq W_r(a,c)+W_r(b,c)=0$.
+
+Suppose $P,Q$ at $r$ differ at some pair. Choose $x,y$ with $h(x)>h(y)$ and take the two rays in (8.1a). They both visit every sufficiently high row by their directions. At every such pair of visits their $h$-values are still strictly ordered. This gives a horizontal pair of positive width on that row, a contradiction. We have proved on a full event for each deterministic $f$, at every pair,
+\[B_K(x,y)=\lim_{z\to K}\Delta_z(x,y),\qquad K=S_f.          \tag{8.4}\]
+The finite cover places $f$ in an arc interior. Every ray of slope $f$ has its vertices tending to this contact, hence has the same Busemann function there, including under the broader law with ties.
+
+The implication from a strict difference to strict differences on every sufficiently high row is pathwise, also at a sample-selected coefficient. To list all coefficients at which an ordinary difference fails to converge, fix a countable dense set $D$ in the interior of $r(J)$. For every left-to-right horizontal lattice pair $(a,b)$ and rational $v$, record, if the set is nonempty and the supremum interior,
+\[\sup\{s\in D:u_{ab}(s)<v\}.                           \tag{8.5}\]
+These entries are measurable by countable terminal tests. Retain the signed frame and arc. At a coefficient $r$ of positive width somewhere, take two unequal $h$-values on one row as just proved. A common far site on that row and the width triangle inequality give a separated pair $(a,b)$ with positive width. For $l_{ab}(r)<v<u_{ab}(r)$, all $s<r$ in $D$ pass the test and all $s>r$ fail by (8.2). This records $r$ without intersecting the events from (8.4).
+
+\section{Convergence and coalescence from a single decrease}
+
+Sections 9, 10, 12 and 13 use A1. Section 11 specifies separately its assertion about functions at the broader law of \S{}1. Under A1 all weights are strictly positive almost surely. Different simple paths with the same endpoints have different edge sets. Conditioning on one edge of their symmetric difference and counting the finite paths proves simultaneous uniqueness. Use the unique minimizing word at each pair, with an empty word as default on failure of uniqueness or attainment. These are Borel tests by countable finite-path comparisons.
+
+For the decreases in \S{}\S{}9--13 choose $a_0<l<h$ with $p=\nu([0,h])<1/64$. Such values exist by atomlessness at $a_0$, and $p_L=\nu([0,l])>0$. Put $\delta=h-l$. From every fixed root the probability of a simple path of length $n$ having at least $n/2$ edges of weight at most $h$ is at most $(8\sqrt p)^n$. There are at most $4^n$ paths and $2^n$ subsets of positions, and the distinct specified weights are independent. By Borel--Cantelli, at every root every sufficiently long simple path has more than half its edges of weight greater than $h$. Call those edges heavy.
+
+We give the single-edge calculation used twice below. Fix a root $a$ and an event $A$. For each $n$ let $D_n$ be a measurable set of at most $kn$ bonds, empty on $A$, for a fixed $k$. Suppose that on almost every input in $A$ some simple ray from $a$ has the following property. Lowering every sufficiently late heavy edge among its first $n$ edges to a fresh value in $[0,l]$ puts that edge in $D_n$ in the output. The finite initial exception is independent of $n$. An assertion for almost every low value on almost every input section suffices, by Fubini at each of the countably many edges.
+
+Approximate $A$ by a cylinder $C$ and omit its finitely many bonds. At each remaining bond with endpoints in $Q_n(a)$, replace just that coordinate by one independent draw of its original law. Each individual output has the original law and preserves $C$. On $A\cap C$, summing the conditional probabilities that the tested bond belongs to its own output's $D_n$ gives at least $p_L(n/2-o(n))$. Every one witnessing ray gives this pathwise lower bound. On integrating over $C$, the same sum is at most $kn\,\mathbb P(C\setminus A)$, since in the common output law there are at most $kn$ such bonds. Fatou applied after division by $n$ gives
+\[(p_L/2)\,\mathbb P(A\cap C)\leq k\,\mathbb P(C\setminus A).
+                                                                                \tag{9.1}\]
+Cylinder approximation proves $\mathbb P(A)=0$. No measurable choice of the input ray is required.
+
+If the edge in position $i$ of a minimizing ray from $a$ is lowered by $d>0$, the prefix through that edge still minimizes because it saves $d$, as much as every simple path can save. For almost every low draw the weights are positive and minimizers unique, since the conditional replacement has absolutely continuous output law. In that output the distance from $a$ to the farther endpoint exceeds the distance to the nearer endpoint by the new positive weight. Every geodesic from $a$ using this bond must therefore traverse it in the same orientation after that minimizing prefix, at position $i$. This applies to either arm of a line based at $a$.
+
+We will use the elementary formula for a decrease $d\in[0,t]$ on $e=\{u,v\}$ of original weight $t$. Write $T'$ for the changed distance. For all sites $b,z$,
+\[T'(b,z)=\min\{T(b,z),\ T(b,u)+t-d+T(v,z),\
+                              T(b,v)+t-d+T(u,z)\}.                          \tag{9.1a}\]
+The three walks give upper bounds, even if one repeats an edge, since old segments only become cheaper. For the reverse inequality, take a simple new minimizer. It either avoids the bond or traverses it once in one of the two orders. The parts avoiding it have costs at least their old endpoint distances. Attainment also follows from ordinary properness, since every simple path saves at most $d$. In particular, a strict decrease of the distance forces the bond on every new minimizer.
+
+\textbf{Paths to a prescribed contact.} Fix a deterministic support $f$ and put $K=S_f$. At a fixed root $a$ take every prefix limit $g$ of ordinary paths to $K$. Its vertices tend to $K$ by (7.5) applied to successively retained prefixes. By (8.4) on the ray's own vertices its Busemann function equals $B_K$. In particular $B_K(a,g_j)=T(a,g_j)$. Only the finite-path output tests in (9.1) are integrated.
+
+Let $X$ be a fixed finite set of roots including $a$. For $v=g_{i-1}$, $w=g_i$ and $e=vw$, consider the walk from $b\in X$ formed by a minimizer to $v$, the edge $e$, and a minimizer from $w$ to $z$. Its excess satisfies
+\[\begin{aligned}
+ \lim_{z\to K}\,[T(b,v)+t_e+T(w,z)-T(b,z)]
+       &=T(b,v)-B_K(b,v)\\
+       &=T(b,v)-T(a,v)-B_K(b,a)
+         \xrightarrow[i\to\infty]{} 0\,.
+\end{aligned}                                                 \tag{9.2}\]
+The first equality uses $B_K(v,w)=t_e$ on $g$. The last limit is the definition of $B_g(b,a)$ along this very ray. Thus at every sufficiently late index $i$ the limiting excess is below $\delta/2$ for every $b\in X$. With such an $i$ fixed the walks have excess below $\delta$ for every sufficiently late $z$. The terminal tail may depend on the fixed index. This order suffices for the fixed-bond experiment.
+
+For a fixed box $Q$ and each integer $j\geq 1$, let $U_j=\{z\in\mathbb Z^2:|z|\geq j,\ \operatorname{dist}(\widehat z,K)<1/j\}$. Let $A$ be the event that the following countable test fails. There exist a bond $e$ with both endpoints outside $Q$ and an integer $j\geq 1$ such that $e\in E(\operatorname{Geo}(b,z))$ for every $z\in U_j$ and $b\in X$.
+On $A$ take a heavy $e$ of the preceding ray beyond the cutoff of (9.2) and outside $Q$. Lower its weight to $[0,l]$, a decrease $d>\delta$. By (9.1a) and the excess bound each new distance is strictly below the old $T(b,z)$. Thus \emph{all} new geodesics from the given roots use $e$ for every sufficiently late $z$. The output leaves $A$.
+
+Outside $A$ let $D_n$ consist of the bonds occurring among the first $n$ steps from $a$ to every sufficiently late terminal, and set it empty on $A$. These are finitely many countable tests in $Q_n(a)$. Take a terminal late enough for every bond in the set. Its one prefix contains them all, so $|D_n|\leq n$. The lowered bond belongs to this set when its input position is at most $n$, by preservation of that position. Apply (9.1) with $k=1$, then count all boxes and all finite sets of roots.
+
+There are now compulsory common edges arbitrarily far away. From a fixed root the distances to the endpoints and finite uniqueness specify the prefix through such an edge. Hence fixed prefixes stabilize on the whole contact. At a compulsory common edge the paths from different starts have the same orientation, since their distances to the same terminal decrease there. Uniqueness gives them the same suffix from the forward endpoint. Passing to the stabilized prefixes gives coalescence.
+
+The limits are measurable by taking every deterministic sequence tending to the contact. Finite uniqueness gives suffix consistency, and translation cofinality gives covariance. For this prescribed support intersect the Borel full events over the countably many translates. Use empty paths on their invariant complement in the stationary counts below. The suffix of the ray from every visited site agrees with its own family ray by finite uniqueness and coalescence. By (7.5) every limiting ray has its directions in $S_f$, hence slope $f$ by \S{}7. Conversely every slope-$f$ ray has its vertices tending to $S_f$. Tested at its own vertices, it must be the limit path at its root. This proves fixed-slope uniqueness in \textbf{2.6}, at all roots on the event for the prescribed $f$.
+
+\textbf{Two opposite prescribed supports.} Work on the common event of \S{}7 and on the two events just proved for $f,-f$, both deterministic. Write $G_+(x),G_-(x)$ for their respective rays from $x$. On every bigeodesic with positive slope $f$, (7.7) already gives negative slope $-f$. Two lines with positive slope $f$ would share their two ordered tails by coalescence at the two fixed forms. Finite uniqueness between common vertices on the two tails then makes the lines equal as oriented paths up to an index shift.
+
+In the signed coordinates of \S{}8 the height goes to $+\infty$ and $-\infty$ on the respective arms. Every row has finitely many visits on the possible sole line. At a site $x$, membership in that line is the countable test that $G_-(x)$ reversed and $G_+(x)$ following it form a simple minimizing path on every finite segment. These tests commute with translations on the invariant full event for the two forms, with the empty set on its complement. On every fixed row the probabilities of being the rightmost such site are equal and sum to at most one. They are therefore zero. Count the rows. This excludes a line with positive slope $f$. A ray having a prescribed accumulation direction $u$ has slope $D\mu(u)$ by \S{}7. Coalescence and the exclusion just proved give both assertions of \textbf{2.2} on the event for this prescribed direction.
+
+\textbf{Changing the weights in one finite square.} For $K=S_f$ define $U_j(K)=\{z: |z|\geq j,\ {\rm dist}(\widehat z,K)<1/j\}$, $j\geq1$. For each prescribed $f$, on a full event simultaneously at every $x$,
+\[\lim_{j\to\infty}\inf_{\substack{|b-x|\geq j\\ z\in U_j(K)}}
+                              L_x(b,z)=+\infty.                              \tag{9.3a}\]
+We give the proof also for the choice $U_j=\{z:|z|\geq j\}$ under the premise that the law almost surely excludes all bigeodesics. This second application will be made after \S{}13.
+
+First, in a sample from the original law, every fixed finite square is eventually missed by \emph{every} $\operatorname{Geo}(b,z)$ with $|b-x|\geq j,\ z\in U_j$. Otherwise there are such pairs at arbitrarily large $j$ whose geodesics visit the same vertex $w$ of the square. Index these paths at the visit to $w$. Both lengths from $w$ to the endpoints diverge. Diagonal stabilization of the finite step words gives a two-sided minimizing simple path through $w$. For the prescribed $K$, its forward arm is $G_+(w)$, since each suffix is the actual geodesic from $w$ to that terminal and its prefixes converge on the whole contact. This was excluded above. For unrestricted $U_j$, the stated premise excludes the limiting line directly. All finite-square avoidance tests have only countably many vertices, endpoint pairs and cutoffs. A sequence with $z\to K$ enters each fixed $U_j(K)$ eventually, at an arbitrary rate.
+
+This already proves \textbf{2.1}. From every subsequence of the prescribed terminal sequence take a further subsequence whose directions converge to a deterministic $u$. With $f=D\mu(u)$, eventual avoidance of $\{0\}$ holds almost surely along that subsequence. Bounded convergence and the subsequence criterion give the assertion. The next finite change proves the stronger estimate for walks of bounded excess.
+
+Fix $x$, an integer $M\geq0$, and $n\geq1$. Apply the finite product change of \S{}4 with $E$ the internal edges of $Q_n(x)$ and $\theta=1$. Every old high weight in the square is now at most $l$. Formula (4.1) gives absolute continuity at this fixed size, so the eventual avoidance proved above holds in the output $\omega^{(n)}$ for the chosen filter. Couple these experiments for all integer $n$ using a countable product of auxiliary draws.
+
+Every simple path from $x$ to its first visit to $\partial Q_n(x)$ has length at least $n$. Thus for all sufficiently large $n$ it has more than $M/\delta$ heavy edges by the length count above. All these traversals are in the edited square. Now fix one such $n$ in the input. If there were pairs at arbitrarily large $j$ with $L_x(b,z)\leq M$, concatenate the two original geodesics through $x$ for each pair. Its leg from $x$ to $z$ crosses the square boundary. Under the change the concatenation saves strictly more than $M$, and no other traversal increases in cost. Its total cost is strictly below the old $T(b,z)$. A new minimizer avoiding the square would still have its original cost, at least $T(b,z)$. Every new minimizer for these pairs therefore visits the fixed square. This contradicts eventual avoidance in $\omega^{(n)}$. The coupling used every deterministic $n$ on a single full event before the radius was chosen from the input. The conclusion is an event of the original weights alone, expressed by the countable infima in (9.3a). Count $x,M$. This proves the assertion for either of the two premises. In the prescribed case it gives one more quantifier in (7.7). For every ray of this fixed slope at every root and every second ray there, the displayed supremum in (7.7) is infinite. The first ray's vertices tend to the prescribed contact and the second ray escapes. The same prescribed-contact event works for all those choices.
+
+For every fixed $M<\infty$ it follows that
+\[\sup_{|z|\geq R}\mathbb P\{\exists\,|b|\geq R:\ L_0(b,z)\leq M\}
+                        \longrightarrow0.                                   \tag{9.3}\]
+Every violating deterministic sequence of terminals has a deterministic subsequence converging in direction to some $u$, to which (9.3a) applies with $f=D\mu(u)$. The indicators on that subsequence tend to zero by the divergence and bounded convergence gives the contradiction. This proves the estimate at every fixed tolerance and completes its prescribed-contact application.
+
+For completeness, the positive tolerance at a prescribed visit also identifies the starting sites of paths through that visit. The ancestors of $x$ are the $b$ such that $G_+(b)$ visits $x$. For all sufficiently late $z\to K$, starts outside one finite ball cannot have a walk through $x$ of excess at most one, by (9.3a). In particular all ancestors are inside the ball, by prefix convergence. For a fixed $b$ in this ball, every walk to a sufficiently late terminal with sufficiently small excess agrees through every given finite depth with $G_+(b)$. To prove this, a contrary sequence with excess tending to zero has a prefix limit, since the terminal escapes. Every step $v\to w$ of this limit satisfies $t_{\{v,w\}}=B_K(v,w)$, because the nonnegative step errors $t_{\{v,w\}}-\Delta_z(v,w)$ sum to the full excess. Additivity and positivity make this a simple minimizing ray. Its directions lie in $S_f$ since $B_K(b,y)=T(b,y)$ on the ray and $B_K$ is spatially linear to $f$. Uniqueness gives $G_+(b)$. For an ancestor, choose a depth reaching $x$. For every other $b$ in the ball, the excess through $x$ tends to $T(b,x)-B_K(b,x)>0$. Equality would allow the geodesic from $b$ to $x$ followed by $G_+(x)$ to be the same calibrated ray from $b$. Take the minimum of the finitely many positive tolerances and one. Thus every walk within this tolerance of its passage time visits $x$ exactly when its start is an ancestor, uniformly over starts and late terminals.
+
+\section{Finite trees and branching of bigeodesics}
+
+A site $x$ is a branching vertex if there are oriented bigeodesics $p,q$ with $p_0=q_0=x$, $p_i=q_i$ for $i\leq0$ and $p_1\ne q_1$. This is a Borel event. The equalities, the different steps, simplicity and minimality against each finite competitor are closed tests in weights and centered two-sided words. Projection over the compact space of pairs of words preserves closedness.
+
+Use only the exact avoidance which gave \textbf{2.1}. With $M=0$ in (9.3), let $\alpha_R$ be the supremum there. Its convergence to zero already followed from the finite-square avoidance before the weights were changed. Write $Q_n=Q_n(0)$. For $a,b\in\partial Q_{2n}$, retain $b$ for $a$ if some oriented bigeodesic passes through $a$ and subsequently through $b$. This event is a countable union of compact word projections, by specifying the index of $b$ in a word centered at $a$. If $|a-b|\geq R$, its probability is at most $\alpha_R$ because a vertex arbitrarily far back on the line has a geodesic to the deterministic $b$ through $a$. Translate $a$ to zero.
+
+For fixed $a$ take the union of its finite geodesics to all its retained vertices. This is a finite tree rooted at $a$ by finite uniqueness. It has at most as many vertices with two or more children as retained endpoints, since each leaf other than a lone root is one of those endpoints and summing the numbers of children gives the number of edges. A branch in $Q_n$ of two physical lines is a branch of one such tree. Trace the common past from the branch to its first visit $a$ to $\partial Q_{2n}$ and each distinct forward path to its first visit to the same boundary. Both forward endpoints are retained, and their paths from $a$ separate at the tested vertex.
+
+There are $16n$ sites on this boundary. For each $a$ at most $(2\lceil R\rceil+1)^2$ sites are within $R$. Taking expectations of the branch count gives
+\[(2n+1)^2\mathbb P(0\text{ is a branching vertex})
+       \leq 16n(2\lceil R\rceil+1)^2+(16n)^2\alpha_R .                         \tag{10.1}\]
+Divide by $(2n+1)^2$, send $n\to\infty$, then $R\to\infty$, and count the sites. Two lines sharing an ordered infinite tail now coincide because the first departure in reverse order would be such a branch. This is a boundary-tree comparison, using the same uniform exact avoidance as in \S{}9.
+
+\section{Busemann functions on two bigeodesics of the same slope}
+
+For a line $q$ through $o=q_0$, put $q^\sigma_j=q_{\sigma j}$, $j\geq0,\ \sigma=\pm1$. The limiting excess of passage through $y$ is
+\[d_q(y)=\lim_{N\to\infty}\big[T(y,q_{-N})+T(y,q_N)-T(q_{-N},q_N)\big]
+                =(B_{q^-}+B_{q^+})(y,o)\geq0 .                              \tag{11.1}\]
+The two leg costs less their respective costs from $o$ decrease to the two ordinary Busemann limits. Their slopes are opposite by (7.7). A ray of slope $f$ has vertices tending to $S_f$. Its Busemann differences are therefore pointwise subsequential limits of ordinary passage-time differences at that contact.
+
+\textbf{Two independent full-plane environments.} The comparison of ordinary differences in the next paragraphs applies under the broader law of \S{}1, with ties allowed. In the signed frame for $J$, keep the physical weights on all edges wholly in $H^+=\{x_2\geq0\}$ and fill every other edge with fresh independent weights. Call this full-plane environment $\omega^+$. Do the same in $H^-=\{x_2\leq-1\}$ with a separate independent filling to obtain $\omega^-$. The two completed environments are independent because they use disjoint sets of the original coordinates and independent fillings. Each of the three environments has the original iid law.
+
+On their common metric event fix every $\epsilon>0$. For all sufficiently large $x$ with $x_2\geq\epsilon |x|$, all sufficiently late paths minimizing from $x$ to $z\to U$ stay in $H^+$, both in the physical environment and in $\omega^+$. A point on or below height zero would be at distance at least $x_2>H_x$, violating (8.0). Consequently at each such $x$,
+\[T_\omega(x,z)=T_{\omega^+}(x,z)
+                      \qquad\text{for all sufficiently late }z\to U .        \tag{11.1a}\]
+A minimizing path on either side of the equality is available at the same cost in the other environment. Reflection gives the corresponding assertion in $H^-$ for $-U$, since strict depth eventually puts every path below the row of height zero. One can count rational $\epsilon>0$.
+
+Use the list (8.5) of $\omega^+$. For the negative of every listed form, (8.4) holds at every pair in $\omega^-$, almost surely. Under A1 the compulsory-common-edge test of \S{}9 holds there as well. Both fixed-form tests are jointly Borel in weights and form. For fixed $z\ne0$, the condition $\operatorname{dist}(\widehat z,S_f)\leq c$ is closed in $f$ by compact projection of the contact graph. Strict thresholds are countable unions of closed tests. The Cauchy criterion on terminal tails in (8.4), and the quantifiers over cutoffs, sites, edges and finite words in \S{}9, are countable. Thus independence permits conditioning on $\omega^+$ and applying the corresponding fixed-form result entry by entry.
+
+If ordinary differences in the physical sample have two limits $P,Q$ differing at an interior $r$, take the two rays of (8.1a) from sites of strictly ordered $h$-values. At every sufficiently late vertex of either ray, $x_2\geq\epsilon |x|$ for some fixed $\epsilon>0$, by the compact upper contact. Choose one visit on each ray that deep. Their $h$-values still differ. Keep these two vertices fixed and use the original two terminal sequences realizing $P,Q$. Equation (11.1a) preserves both distances from these starts on each terminal tail. Thus $\omega^+$ also has positive ordinary width at $r$, which its list (8.5) records.
+
+The reflected transfer also sends positive width at $-f$ in the physical sample to positive width at $-f$ in $\omega^-$. At every listed positive form this contradicts (8.4) in the lower completion. It follows on one event that for every $f$ at least one of the two physical contact limits exists at all pairs, at the full law of the differentiability theorem. This uses \S{}\S{}7--8 alone and the independent fillings.
+
+Return to A1. Suppose two physical lines of the same positive slope $f=f_r$ have different positive arm fields. Their own sequences of vertices give two different ordinary limits, so the preceding implication records $r$ in $\omega^+$. Both negative tails have directions approaching $S_{-f}$ by (7.7) and \textbf{2.5}. Start each sufficiently deep below the interface that its remaining edges are in $H^-$ and the reflected (11.1a) holds at its start. Its paths to its own late vertices then minimize in $\omega^-$. Each such tail agrees with the prescribed limiting ray there, by testing its own vertices on the common-edge event, and the two tails coalesce by \S{}9. They are the actual physical paths, so \S{}10 makes the two lines coincide, contrary to their different fields. Reverse signs and count the finitely many frames. Fubini gives a measurable full set of physical samples for which almost every pair of fillings passes these tests. One such pair suffices there for the corresponding pathwise conclusions. The same Fubini argument applies to the preceding assertion about ordinary differences under the broader law.
+
+Consequently, every two lines of the same oriented slope have the same two ordinary arm fields on one event. For vertices $x\in p$, $y\in q$ of two lines with the same oriented slope it gives
+\[d_p(y)+d_q(x)=0,\qquad d_p(y)=d_q(x)=0 .                            \tag{11.2}\]
+The two signs of each common additive field cancel on the pair $(x,y),(y,x)$, and both summands on the left are nonnegative.
+
+\section{Lower bounds for the excess through sites on a row}
+
+Fix an arc $J$ in the signed coordinates of \S{}8 and a closed subarc $J_0\subset J^\circ$. Put $\tau=e_1$ in this frame, and write $y_i=o+i\tau$. In a prescription through $o$ require, for some \textbf{specified} $n_0\geq1$,
+\[D\mu\big(\sigma(q_{\sigma j}-o)\big)\in J_0
+                         \quad(j\geq n_0,\ \sigma=\pm1).                      \tag{12.1}\]
+All such lines have their positive slope in $J_0$ by \textbf{2.5}, smoothness and continuity of the gradient. Conversely, if an oriented line has slope in the interior of $J_0$, both arms satisfy (12.1) for some $n_0$. This follows by applying \textbf{2.5} to each subsequence of directions and using (11.1) for the opposite slope. For each of the finitely many arcs $J$, take countably many closed subarcs $J_0$ whose interiors cover $J^\circ$, for example intervals with rational endpoints in the coefficient coordinate. Together with the positive integers $n_0$, these choices cover every oriented line.
+
+For one edge $e=\{u,v\}$ of $q$, orient $u\to v$ toward its positive end. Lower its weight $t$ by $0<d\leq t$. Every segment of $q$ padded past $e$ saves $d$, the most a simple competitor can save, so $q$ remains minimizing. Write $d'_q$ for the excess in the new metric and define two nonnegative errors using only the original metric,
+\[A_+(y)=T(y,u)-B_{q^+}(y,u),\qquad A_-(y)=T(y,v)-B_{q^-}(y,v).\]
+For a sufficiently late positive terminal $z=q_N$, one has $T(u,z)=t+T(v,z)$. In (9.1a) the order $v\to u$ is more expensive than or equal to $u\to v$, since $T(y,u)\leq T(y,v)+t$. The saving on this leg is therefore
+$[d-(T(y,u)+T(u,z)-T(y,z))]_+$, where $[b]_+=\max(0,b)$. Exchange $u,v$ for the negative terminal. The cost of the segment subtracted in (11.1) also falls by $d$. Taking the two leg limits at this fixed $y$ gives the change $d-[d-A_+(y)]_+-[d-A_-(y)]_+$. Because $B_{q^+}(u,v)=t$ and $B_{q^-}(v,u)=t$, domination gives
+\[A_+(y)\geq t+T(y,u)-T(y,v),\qquad A_-(y)\geq t+T(y,v)-T(y,u).\]
+At least one error is at least $t\geq d$. We obtain the single formula
+\[d'_q(y)=d_q(y)+\min\{d,A_+(y),A_-(y)\}.                        \tag{12.2a}\]
+Both errors are nonnegative. Along the two transverse directions each error tends to infinity by rooted shape at its fixed endpoint and the spatial asymptote in \textbf{2.5}. The normalized displacement from $y_i$ to either endpoint approaches a transverse unit direction, outside both compact contacts. Thus the same identity gives both conclusions
+\[d'_q(y)\geq d_q(y)\quad\hbox{for all }y,\qquad
+             d'_q(y_i)=d_q(y_i)+d\quad\hbox{eventually in }|i|.              \tag{12.2}\]
+Condition (12.1) concerns only the unchanged vertices. More generally, at every pair the new Busemann increment of this surviving ray differs from its old value by at most $d$, because each ordinary distance changes by an amount in $[-d,0]$. Its former spatial asymptote is preserved by this bound.
+
+Fix the site $o$ and parameters in (12.1). A line may additionally be required to satisfy
+\[d_q(o+i\tau)\geq\delta\qquad\text{for every integer }i\geq k,   \tag{12.3}\]
+where $k\geq1$ is fixed. Section 13 uses this same $k$ as the spacing of its row sites. In the next implication either impose this condition or omit it. For integer $m\geq0$, ask for a line satisfying the requirements and $d_q(o+i\tau)\geq m\delta$ for all sufficiently large $i$. Almost surely, whenever this assertion holds for $m$, it holds for $m+1$.
+
+To verify measurability, fix an integer cutoff for the eventual inequality. Use the compact product of the four-letter step spaces of the two arms. Simplicity, the directions tested in (12.1), and a specified prefix are closed word tests, declaring a zero displacement at a tested positive index a failure. Strictly cheaper competing finite walks detect failure of minimality. On a minimizing line the finite excesses in (11.1) decrease to $d_q(y)$. Failure of a required lower bound is detected by one symmetric segment and two finite walks via a tested $y$, of total cost strictly below the segment cost plus the bound. The fixed-cutoff set in weights and words is therefore closed, also with avoidance of a specified edge imposed. Its projection over the compact word space is closed. Allowing all integer cutoffs gives Borel existence tests.
+
+Let $A$ be existence at $m$ and failure at $m+1$. On $A$ take every witnessing input line and decrease a sufficiently late high edge on its positive arm to $[0,l]$. The same line still minimizes. Formula (12.2) preserves (12.3) if imposed and increases the excess by more than $\delta$ eventually along the row. This gives the assertion at $m+1$ in the output. Every line witnessing it there uses the changed bond. Restoring the weight on an avoiding line preserves its segment costs and increases or preserves both leg distances through each tested site, which would give an input witness already at $m+1$.
+
+On existence at $m+1$, let $D_n$ be the bonds occurring among the first $n$ steps of one of the two arms on every such witness, and give it the empty value otherwise. Existence of a witness avoiding a bond in these two finite prefixes uses the same compact word tests. Every one witness contains all the counted bonds in its two prefixes, so $|D_n|\leq2n$. Every output witness uses the lowered edge as proved above. Its position from $o$ is preserved by the minimizing-prefix argument of \S{}9, including if a witness uses it on the other arm. Thus (9.1) with $k=2$ gives $\mathbb P(A)=0$. Count sites, parameters, cutoffs and integers $m$.
+
+Start with (12.3) omitted and $m=0$. Wherever (12.1) is feasible, the implication with $m=1$ as conclusion gives (12.3) for some $k$, hence for every larger $k$. Now fix every such $k$ and keep (12.3) imposed. For every integer $M\geq1$, finite induction gives a line satisfying (12.1), (12.3), and
+\[d_q(o+i\tau)\geq M\delta\quad\text{eventually in }i.        \tag{12.4}\]
+The site event specified by (12.1) and (12.3) is the same for all $M$. For a fixed $M$, choose the least eventual cutoff admitting a witness and then a line in that nonempty compact set, successively taking the first extendible step in a fixed interleaved order on the two arms. The compact prefix tests above are Borel. In relative coordinates this choice commutes with translations. One may take the countable intersection of the translates of the full event, with no marks on its complement.
+
+\section{Both arms in an interval of supporting forms}
+
+Fix $J,J_0,n_0$ from (12.1) and $k\geq1$ from (12.3). Take the row $x_i=ik\tau$ with this spacing. Mark a site $o=x_i$ if (12.1) and (12.3) are feasible there and $2H_o(J),2H_o(-J)<k$. These are the finite offsets in (8.0) for $J$ and for $-J$ in the frame with reversed vertical coordinate and the same horizontal axis. Every site admitting a line with (12.1) satisfies the marking requirements for some sufficiently large spacing when taken as the row origin.
+
+For a fixed $M$, use at each mark its line $q_i$ from (12.4). Its positive slope is measurable, for example as the limit of the gradients at its outgoing vertices by continuity and \S{}7. Distinct marks have distinct coefficients. If $i<j$ and their oriented slopes agree, (11.2) gives $d_{q_i}(x_j)=0$, while (12.3) gives at least $\delta$ because $(j-i)k\geq k$. These are assertions at the actual slopes on the common event of \S{}11.
+
+Divide $r(J)$ into $2^t$ equal intervals at depth $t$. There is almost surely no oriented line at every of the countably many deterministic division coefficients, by \S{}9 applied to each such form. Use the open intervals. For one interval $(a,b)$, keep the marks with coefficient there. At each such $i$ let $j(i)$ be the next of them and put $Z_i=d_{q_i}(x_{j(i)})$, zero elsewhere. This array is stationary. Let $P$ be every ordinary limiting increment function for $S_{f_a}$, and $Q$ one for $S_{-f_b}$. At the ordered pair $x=x_i<y=x_{j(i)}$, both signs satisfy the separation in (8.2). Since the positive coefficient of $q_i$ exceeds $a$ and its negative coefficient exceeds $-b$, (8.2) gives
+\[P(x,y)\leq B_{q_i^+}(x,y), \qquad Q(x,y)\leq B_{q_i^-}(x,y).\]
+The field of an arm is an ordinary limit at its contact by \S{}7. Hence (11.1) yields
+\[0\leq d_{q_i}(y)\leq -(P+Q)(x,y).\]
+On a horizontal displacement the linear part of $-(P+Q)$ is $(b-a)(y_1-x_1)$. Its endpoint error is at most $2e_C(N)$ in the block of (8.3), by (8.1). Applying (8.3) with $d=k\tau$ and $\lambda=k(b-a)$ gives $\mathbb E Z_0\leq k(b-a)$. Sum over the intervals at fixed depth. If $X_t$ is the sum of these quantities at zero, then
+\[\mathbb E X_t\leq k\,|r(J)|,                         \tag{13.1}\]
+where $|r(J)|$ denotes interval length. This bound is independent of depth and of $M$.
+
+If zero is marked, its successors in the nested intervals containing its chosen coefficient go to infinity with depth. For each fixed depth a successor exists by stationarity as in (8.3). Every finite list of later marks has coefficients different from its own and is eventually outside its interval. For the one line chosen at zero at this $M$, (12.4) therefore gives $\liminf_t X_t\geq M\delta$ on the marking event. By Fatou,
+\[M\delta\,\mathbb P(0\text{ is marked})\leq k\,|r(J)|.\]
+The event on the left and the spacing on the right were fixed before $M$. Let $M\to\infty$. Count the spacings, the parameters of (12.1), and the lattice roots by translation. Almost surely there is no bigeodesic anywhere. Its existence at a site is Borel by compact projection of the centered two-sided minimizing-word tests. This exclusion permits the unrestricted terminal filter in the finite-square argument of \S{}9. It gives the simultaneous divergence stated in the introduction for all sites and all pairs of escaping endpoints.
+
+\end{document}

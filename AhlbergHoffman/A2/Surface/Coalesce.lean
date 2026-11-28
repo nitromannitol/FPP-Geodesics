@@ -13,7 +13,7 @@ public import Mathlib.Data.Nat.Notation
 
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`, pinned in
 `sources/SOURCES.md`) line 114: "Two rays `g, h` *coalesce* when they have the same ordered tail
-(`g_{i+k} = h_{j+k}` for some `i, j ≥ 0` and all `k ≥ 0`, ...)". See `docs/A2-SURFACE.md`.
+(`g_{i+k} = h_{j+k}` for some `i, j ≥ 0` and all `k ≥ 0`, ...)". See `docs/LEAN-STATEMENTS.md`.
 -/
 
 @[expose] public section

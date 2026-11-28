@@ -14,19 +14,18 @@ public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
 public import AhlbergHoffman.A2.Surface.EndsCCW
-public import AhlbergHoffman.A2.Providers.RealizedSlopes
+public import AhlbergHoffman.A2.Prescribed.Main.RealizedSlopes
 
 /-!
 # Theorem C: realized linear slopes
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 186–189:
+Source: A2-final (`sources/a2/combined.tex`) lines 186–189:
 "Under A2 there exists a deterministic compact set `C ⊃ D` in `𝒮` such that, on one invariant
 full-probability event, the set of slopes of Busemann-linear rays from `x` equals `C` at every
 `x ∈ ℤ²`. Each nonempty `𝒪_J` either contains no Busemann-linear ray or consists entirely of rays
 linear to a single deterministic slope `r_J ∈ (a,b)`; thus `C \ D` has at most one point per
 component `J`, each isolated in `C`. Moreover, for each fixed deterministic `r ∈ D`, almost surely
-at every root `x ∈ ℤ²`, `G_r(x)` is the unique ray from `x` linear to `r` (Theorem 6.1)." See
-`docs/A2-SURFACE.md`.
+at every root `x ∈ ℤ²`, `G_r(x)` is the unique ray from `x` linear to `r` (Theorem 6.1)."
 
 `C` and every `r_J` are deterministic: they are chosen before the canonical families (any versions)
 and before the almost sure event. The alternative for each `J` is deterministic as well; for an
@@ -66,7 +65,7 @@ theorem realized_slopes (P : Measure Config) [IsProbabilityMeasure P] (hP : Assu
         ∀ᵐ ω ∂P, ∀ x : ℤ × ℤ, BusemannLinearTo ω (G ω x) r ∧
           ∀ g ∈ rays ω x, BusemannLinearTo ω g r → g = G ω x :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.RealizedSlopes.realized_slopes P hP μ hμ
+  by exact AhlbergHoffman.A2.Prescribed.Main.realized_slopes P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

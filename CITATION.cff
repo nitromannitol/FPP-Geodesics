@@ -14,7 +14,11 @@ abstract: >-
   from the origin, with, for each supporting functional, almost surely at most
   one such ray. It also proves that the limit shape norm is
   differentiable at every nonzero vector, and that almost surely there is no
-  bigeodesic. Under assumption A2 of Ahlberg and Hoffman (a stationary,
+  bigeodesic. For independent weights whose common law may have an atom of
+  mass less than 1/2 at the essential infimum (with the same moment
+  condition), it proves that every limit shape norm is differentiable at
+  every nonzero vector and that the boundary of the limit shape is a regular
+  C^1 curve. Under assumption A2 of Ahlberg and Hoffman (a stationary,
   ergodic, lattice-symmetric law with a moment of order 2 + epsilon, a bounded
   limit shape, no ties between simple paths, finite energy and geodesics of
   linear length), it proves the same five theorems in the forms that hold
@@ -28,7 +32,7 @@ abstract: >-
   agents compared the Lean statements with the printed statements, and Scott
   Armstrong approved the Lean statements. No person has checked the proofs.
 type: software
-date-released: 2026-11-20
+date-released: 2026-11-28
 authors:
   - family-names: Armstrong
     given-names: Scott

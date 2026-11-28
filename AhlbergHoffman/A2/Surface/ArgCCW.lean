@@ -13,7 +13,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 122 (`𝒮` "ordered
 counterclockwise by outward normals") and lines 374 and 381 (the counterclockwise planar circular
 order of global ends: their tails "exit `∂K` in a cyclic counterclockwise order"). See
-`docs/A2-SURFACE.md`.
+`docs/LEAN-STATEMENTS.md`.
 
 Three nonzero points of the plane, written as complex numbers, are in strict counterclockwise
 cyclic order around `0` when their arguments (read in `(-π, π]`) increase cyclically. Both orders

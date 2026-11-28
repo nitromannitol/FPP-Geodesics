@@ -11,16 +11,16 @@ public import AhlbergHoffman.Statements.IsSupporting
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Statements.LatticeSymmetry
 public import AhlbergHoffman.A2.Surface.SlopeSet
-public import AhlbergHoffman.A2.Providers.SlopeSetCompact
+public import AhlbergHoffman.A2.Prescribed.Main.SlopeSetCompact
 
 /-!
 # Theorem A, preamble: `D` is a compact `D₄`-symmetric subset of `𝒮`
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 160: "Under
+Source: A2-final (`sources/a2/combined.tex`) line 160: "Under
 A2 there exists a deterministic compact, `D_4`-symmetric set `D ⊂ 𝒮` with the following
 properties", with `D` the set of slopes of environmental coalescing families (lines 124, 500) and
-`𝒮` the supporting functionals (line 122). See `docs/A2-SURFACE.md`; parts (i)–(iv) are the
-anchors `coalescingFamily_slope_bijection`, `slopeSet_supports_and_gaps`,
+`𝒮` the supporting functionals (line 122). Parts (i)–(iv) are the theorems
+`coalescingFamily_slope_bijection`, `slopeSet_supports_and_gaps`,
 `canonicalFamily_cyclic_order` and `canonicalFamily_monotone_limit`.
 -/
 
@@ -38,7 +38,7 @@ theorem slopeSet_subset_isCompact_symmetric (P : Measure Config) [IsProbabilityM
       ∀ r ∈ slopeSet P, (∃ r' ∈ slopeSet P, ∀ x : Plane, r' x = r (planeRot x)) ∧
         ∃ r' ∈ slopeSet P, ∀ x : Plane, r' x = r (planeRefl x) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.SlopeSetCompact.slopeSet_subset_isCompact_symmetric P hP μ hμ
+  by exact AhlbergHoffman.A2.Prescribed.Main.slopeSet_subset_isCompact_symmetric P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

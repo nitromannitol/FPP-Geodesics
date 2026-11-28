@@ -20,13 +20,13 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.Rays
-public import AhlbergHoffman.Providers.Ah24
+public import AhlbergHoffman.Ordinary.Main.Ah24
 
 /-!
 # `ah_2_4`
 
-Frozen statement-surface theorem. Source: AH-tex 314-316 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.Ah24.ah_2_4`.
+Source: AH-tex 314-316.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.ah_2_4`.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ namespace AhlbergHoffman
 theorem ah_2_4 (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 P) :
     ∃ κ : Cardinal, ∀ᵐ ω ∂P, Cardinal.mk (rays ω 0) = κ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.Ah24.ah_2_4 P hP
+  by exact AhlbergHoffman.Ordinary.Main.ah_2_4 P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

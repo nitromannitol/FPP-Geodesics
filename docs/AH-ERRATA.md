@@ -19,14 +19,14 @@ This note is for mathematicians who work on planar first-passage percolation. It
 
   Number 2.3 is Definition 2.3.
 - **Page numbers** are those of the PDF.
-- **C01–C42** number the findings of the audit of the paper by AI agents; the detailed audit records are not included in this repository. The findings that matter for the main theorems are written out, with their counterexamples and repairs, in Appendix A of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf).
+- **C01–C42** number the findings of the audit of the paper by AI agents; the detailed audit records are not included in this repository. The findings that matter for the main theorems are written out, with their counterexamples and repairs, in Appendix A of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf).
 - **A1** is i.i.d. continuous weights with $E[\min(t_1,\dots,t_4)^2] < \infty$. **A2** is the stationary assumption displayed on p. 7 of the paper, clauses (i)–(vii), with ergodicity under the full $\mathbb Z^2$ action.
 
 **Our proofs referred to below.** All of them were checked by AI referees only; no person has checked them.
 
 - **Under A1.**
-  - R413 is the written proof of differentiability: it proves that the limit shape is $C^1$ for every A1 law ([sources/R413-proof.md](../sources/R413-proof.md)). It is written up as the paper [Limit shape differentiability](../papers/LimitShapeDifferentiability/paper.pdf).
-  - R418 is the written proof of the five A1 theorems ([sources/R418-proof.tex](../sources/R418-proof.tex)). It is self-contained except for R413. It is written up as the A1 part of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf).
+  - R413 is the written proof of differentiability: it proves that the limit shape is $C^1$ for every A1 law ([sources/R413-proof.md](../sources/R413-proof.md)). It is written up as the paper [Limit shape differentiability](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/LimitShapeDifferentiability/paper.pdf).
+  - R418 is the written proof of the five A1 theorems ([sources/R418-proof.tex](../sources/R418-proof.tex)). It is self-contained except for R413. It is written up as the A1 part of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf).
   - R413 and R418 are also the names of the corresponding Lean namespaces.
 - **Under A2**, three manuscripts:
   - The A2 midpoint manuscript proves Theorems 2.1 and 2.2: [sources/a2/combined.tex](../sources/a2/combined.tex).
@@ -67,7 +67,7 @@ For this law the minimum of four weights has a finite second moment, but the min
 - **False under A1**, by explicit counterexample.
 - The existence and coalescence parts of the lemma are correct.
 - Under A2 the increment is integrable. The identity then needs only the constancy argument of item 6.
-- The audit repairs every use of the lemma (Appendix A.1 of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf)):
+- The audit repairs every use of the lemma (Appendix A.1 of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf)):
   - compare at the degree-four vertices $p_j=(j,1-j)$ of the zigzag boundary, where three edge-disjoint finite connectors make the increments integrable;
   - identify the mean with conditional Birkhoff averages over good boundary sites.
 
@@ -83,13 +83,13 @@ Proposition 4.4 is used in the proof of Theorem 2.2 (§10.3), in §10.5 (Theorem
 - AH conclude from "$E[\Delta_H(k,\ell)]=0$", which is where Lemma 4.6 enters. R418 instead sums the increments with Birkhoff's theorem, conditioned on the order event. This gives linear growth, which contradicts the equal slopes.
 - Integrability comes from point-to-point passage times: four edge-disjoint connecting paths give a finite second moment under A1. No edge mean is used.
 
-The A1 part of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf) takes the same route. Under A2 the problem does not arise.
+The A1 part of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf) takes the same route. Under A2 the problem does not arise.
 
 **Provenance.**
 - This is AH's crossing mechanism, which AH say resembles arguments of Georgiou–Rassoul-Agha–Seppäläinen and Damron–Hanson, with the boundary-mean step replaced.
 - The replacement is the audit's repair of Lemma 9.6 (C26).
 - R418 states that it reorganized this argument from earlier proofs written in this project, which are not included in this repository. We have not traced it further back.
-- OpenAI's preprint "No bigeodesics in planar first-passage percolation" (dated September 2026) uses the paper's results as inputs. According to the introduction of the [absence-of-bigeodesics paper](../papers/AbsenceOfBigeodesics/paper.pdf), it replaced this step in its Appendix A. We have not compared the two replacements in detail.
+- OpenAI's preprint "No bigeodesics in planar first-passage percolation" (dated September 2026) uses the paper's results as inputs. According to the introduction of the [absence-of-bigeodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/AbsenceOfBigeodesics/paper.pdf), it replaced this step in its Appendix A. We have not compared the two replacements in detail.
 
 ## 2. Proposition 4.5: backward finiteness
 
@@ -164,7 +164,7 @@ Lemma 6.8 then deduces the identity $F(G)=E[M_0(\Gamma_\star,G]]$ between the la
 
 What would suffice is the uniform estimate
 $$\lim_n\limsup_i E[Y_i(n)-C_i]=0,\qquad C_i=M^i_0(\Gamma_\star,G],\quad Y_i(n)=\varphi_i(0,\hat e_n(G)).$$
-This estimate holds when $G$ is counterclockwise-isolated (Appendix A.4 of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf)). No proof is known when $G$ is counterclockwise-dense, i.e. approximated by rays on its counterclockwise side.
+This estimate holds when $G$ is counterclockwise-isolated (Appendix A.4 of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf)). No proof is known when $G$ is counterclockwise-dense, i.e. approximated by rays on its counterclockwise side.
 
 **A second step with the same obstruction.**
 - In the increasing-sequence case of Lemma 8.10 (pp. 34–35), the proof asserts the following: a jump between limiting labels gives positive single-source flow mass in the order interval between them, at a positive density of roots. This is not justified.
@@ -214,7 +214,7 @@ Claim 7.6 (p. 29) has a separate problem. For a diamond-shaped norm $c\lVert\cdo
 
 **Status and repair.**
 - **False as stated**, by explicit counterexample.
-- Repaired (Appendix A.5 of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf)): assume that the family is closed under tails and that the property is measurable and covariant. Then the conclusion holds for a selected witness ray, meaning that some ray of $F(u)$ with property $I$ is confined to the cone.
+- Repaired (Appendix A.5 of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf)): assume that the family is closed under tails and that the property is measurable and covariant. Then the conclusion holds for a selected witness ray, meaning that some ray of $F(u)$ with property $I$ is confined to the cone.
 - It is not known whether tail closure also gives the printed conclusion that the whole family $F(u)$ is confined.
 - Claim 7.6 is repaired by using the correct region, the outer square minus the inner square $[-10\varepsilon n,10\varepsilon n]^2$, and checking both norm gaps for the diamond and its rotation.
 
@@ -280,7 +280,7 @@ Under A1 the weights are i.i.d., hence mixing, and none of this arises.
 - (C38) The excursion argument before (i) is for a fixed barrier index. Local convergence does not control all later excursions uniformly in $n$ and $k$.
 - (C39) A positive expected density of good indices does not give a probability above $1/2$ uniformly in $k$ and $n$, and the pointwise ergodic theorem gives no rate.
 
-**Status and repair.** Gaps with known repairs; the conclusion holds with a smaller constant (Appendix A.7 of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf)).
+**Status and repair.** Gaps with known repairs; the conclusion holds with a smaller constant (Appendix A.7 of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf)).
 - For (i): fix the central barrier index before choosing its excursion cutoff and the sample size, and afterwards increase only the endpoint indices.
 - For (ii): if $0\le N\le M$ and $E N > M\delta/4$, then $P(N>36)\ge\delta/4-36/M > \delta/8$ once $M>288/\delta$. A fixed positive bound is all the argument needs.
 
@@ -362,7 +362,7 @@ Proposition 9.13 (p. 49), used for the final contradiction of §11, bounds the n
 **OpenAI.**
 - R413 generalizes the technique of OpenAI's Gamma-weight differentiability proof, as noted above.
 - OpenAI's no-bigeodesics preprint takes AH Theorems 2.5–2.6, 10.8–10.11 and Proposition 4.5 as inputs. According to our AI-written report on that preprint, which is not included in this repository, it replaced the Lemma 4.6 step and flagged no other problem in the cited proofs.
-- This project's proof of the absence of bigeodesics under A1 ([sources/bigeo/proof.tex](../sources/bigeo/proof.tex)) takes those inputs from R413 and R418. Its argument follows the architecture of OpenAI's proof (Sections 3–8 of the preprint), and the credit for that architecture, including the final contradiction, is OpenAI's (see the introduction of the [absence-of-bigeodesics paper](../papers/AbsenceOfBigeodesics/paper.pdf)).
+- This project's proof of the absence of bigeodesics under A1 ([sources/bigeo/proof.tex](../sources/bigeo/proof.tex)) takes those inputs from R413 and R418. Its argument follows the architecture of OpenAI's proof (Sections 3–8 of the preprint), and the credit for that architecture, including the final contradiction, is OpenAI's (see the introduction of the [absence-of-bigeodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/AbsenceOfBigeodesics/paper.pdf)).
 
 ## What remains open
 
@@ -376,8 +376,8 @@ Proposition 9.13 (p. 49), used for the final contradiction of §11, bounds the n
 
 ## Where to read more
 
-- The errors in the printed proofs, with the counterexamples and repairs written out: Appendix A of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf) (LaTeX source: [appA-errata.tex](../papers/CoalescingGeodesics/src/appA-errata.tex)). The audit records behind the C-numbers and the repair documents mentioned above are not included in this repository.
-- The written proofs that the Lean formalization follows: [sources](../sources/). The four papers and the reports of their AI referees: [papers](../papers/) (each paper has a `referees/` folder).
+- The errors in the printed proofs, with the counterexamples and repairs written out: Appendix A of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf) (LaTeX source: [appA-errata.tex](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/src/appA-errata.tex)). The audit records behind the C-numbers and the repair documents mentioned above are not included in this repository.
+- The written proofs that the Lean formalization follows: [sources](../sources/). The four papers of release v1.0 and the reports of their AI referees: [papers](https://github.com/nitromannitol/FPP-Geodesics/tree/v1.0/papers) (each paper has a `referees/` folder).
 - Where the Lean formalization departs from the printed sources (AH, R418, R413): [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md).
 
 ## All findings
@@ -387,7 +387,7 @@ The audit has 42 findings, C01–C42:
 - one rejected allegation (C06: the density step in Proposition 3.4 is correct by stationary domination);
 - one unresolved issue (C20, item 4).
 
-The table lists the 41 findings other than C06, in page order, with a plain fix for each. "Item $n$" refers to the numbered sections above. Besides those eight items, the entries are local and do not affect the Section 2 theorems or the conclusions their proofs need. Several of them are described, with repairs, in Appendix A.9 of the [coalescing-geodesics paper](../papers/CoalescingGeodesics/paper.pdf).
+The table lists the 41 findings other than C06, in page order, with a plain fix for each. "Item $n$" refers to the numbered sections above. Besides those eight items, the entries are local and do not affect the Section 2 theorems or the conclusions their proofs need. Several of them are described, with repairs, in Appendix A.9 of the [coalescing-geodesics paper](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf).
 
 | Finding | Where | What is wrong | Fix |
 |---|---|---|---|

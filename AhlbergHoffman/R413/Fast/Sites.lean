@@ -23,7 +23,7 @@ For the functional `f = linZ m₀ a b` and the local test `U_RU` of the bad set 
   `preimage_fastEvent_subset`: the translate of the fast-crossing event is contained in it;
 * `trial_of_strip`: a successful strip trial and small holes give the trial requirement, by
   trimming;
-* `conn_of_lemma4`: small holes, the connector lemma on the two windows and the one-sided expansion
+* `conn_of_lemma4`: small holes, the connector lemma on the two windows and the one-sided estimate
   give a connector test.
 -/
 

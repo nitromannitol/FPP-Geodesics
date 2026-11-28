@@ -12,8 +12,7 @@ public import AhlbergHoffman.Strict.Providers.Percolation.HalfLeBondCriticalProb
 /-!
 # `half_le_bondCriticalProb`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:39 (Harris lower half); author ruling S2 decision 5.
+Source: `sources/strict/proof.md` line 39 (Harris lower half).
 -/
 
 @[expose] public section
@@ -23,7 +22,7 @@ open scoped NNReal ENNReal Topology
 
 namespace AhlbergHoffman.Strict
 
-/-- Harris's lower bound for the planar bond threshold, as required by Theorem 1. -/
+/-- Harris's lower bound for the planar bond threshold. -/
 theorem half_le_bondCriticalProb :
     (1 / 2 : ℝ) ≤ CurvatureVariance.bondCriticalProb 1 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN

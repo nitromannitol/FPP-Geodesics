@@ -11,15 +11,15 @@ public import AhlbergHoffman.Statements.BusemannLinearTo
 public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.IsCanonicalFamily
-public import AhlbergHoffman.A2.Providers.FixedSlopeUniqueness
+public import AhlbergHoffman.A2.Prescribed.Main.FixedSlopeUniqueness
 
 /-!
 # Theorem 6.1: fixed-slope uniqueness
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 739–741:
+Source: A2-final (`sources/a2/combined.tex`) lines 739–741:
 "For each fixed deterministic `r ∈ D`, `P`-almost surely every ray `g` from every root `v ∈ ℤ²`
 satisfying `B_g(0,z) = r(z) + o(|z|)` uniformly as `|z| → ∞` equals `G_r(v)`. Any prescribed
-countable subset of `D` shares one invariant full event." See `docs/A2-SURFACE.md`.
+countable subset of `D` shares one invariant full event."
 
 A countable set `S` of slopes with canonical families `G r` covers both sentences (`S = {r}` is the
 first); `S ⊆ D` because each `r ∈ S` has the canonical family `G r`.
@@ -40,7 +40,7 @@ theorem fixed_slope_uniqueness (P : Measure Config) [IsProbabilityMeasure P]
     (hG : ∀ r ∈ S, IsCanonicalFamily P (G r) r) :
     ∀ᵐ ω ∂P, ∀ r ∈ S, ∀ v : ℤ × ℤ, ∀ g ∈ rays ω v, BusemannLinearTo ω g r → g = G r ω v :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.FixedSlopeUniqueness.fixed_slope_uniqueness P hP S hS G hG
+  by exact AhlbergHoffman.A2.Prescribed.Main.fixed_slope_uniqueness P hP S hS G hG
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

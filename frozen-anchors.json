@@ -12,7 +12,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -28,7 +28,7 @@
       "split_policy": {
         "source_group": "surface.grid",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "2ec4174c009c4f71cb989941297d996bdc5e3fbf4958bb1e089831c8d9e8f443",
       "definition_closure": [],
@@ -41,7 +41,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -57,7 +57,7 @@
       "split_policy": {
         "source_group": "surface.Edge",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "3478f6d31dda4ce5996a39b2b27c98e172ee5d0951695a946de25c62c91bdaa1",
       "definition_closure": [
@@ -75,7 +75,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -91,7 +91,7 @@
       "split_policy": {
         "source_group": "surface.Config",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "d8e88d4c911e67fee405fbb60fa7200102c3c4b9b15d2faea4d7e17a631def4d",
       "definition_closure": [
@@ -113,7 +113,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -129,7 +129,7 @@
       "split_policy": {
         "source_group": "surface.walkCost",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "79027257943a0d235fa67a78d6b032bf84cb6631f3c905471181c2d895c81874",
       "definition_closure": [
@@ -155,7 +155,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -171,7 +171,7 @@
       "split_policy": {
         "source_group": "surface.passageTime",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "93a14ce14d912c76dee6adfb1d4e6a4c66e165fde50f314f68ba857fbb185e28",
       "definition_closure": [
@@ -201,7 +201,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -217,7 +217,7 @@
       "split_policy": {
         "source_group": "surface.IsGeodesic",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "9a00e80dc8104af302c7528a90d4106afeb1ec49321e63847fc1f8609c6b6778",
       "definition_closure": [
@@ -251,7 +251,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -267,7 +267,7 @@
       "split_policy": {
         "source_group": "surface.IsIIDWeights",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "bbddfa0890d6b50d09214f38eeb696360590a5e67566f0d075e4a563538a770e",
       "definition_closure": [
@@ -293,7 +293,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -309,7 +309,7 @@
       "split_policy": {
         "source_group": "surface.hEdge",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "f03f95b668566237f48caa3a8e4c264815a436ca210ecb58b6f39d32e2da7b4c",
       "definition_closure": [
@@ -331,7 +331,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -347,7 +347,7 @@
       "split_policy": {
         "source_group": "surface.vEdge",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "0c7efdc343c5b38375c9a71800d017e7dfaa7852b6ff66d4483dd25546b4bf89",
       "definition_closure": [
@@ -369,7 +369,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -385,7 +385,7 @@
       "split_policy": {
         "source_group": "surface.AssumptionA1",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "4f526c8be7f17d77f5dc2f7b293c267cf274dad682db341798c36a8a6ca10cb2",
       "definition_closure": [
@@ -423,7 +423,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -439,7 +439,7 @@
       "split_policy": {
         "source_group": "surface.Plane",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "b6bf25066d4fe814d74fedcd768d5fc481d18368e29ae0b9c2463c4c11bb393a",
       "definition_closure": [],
@@ -452,7 +452,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -468,7 +468,7 @@
       "split_policy": {
         "source_group": "surface.toPlane",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "50c57ad6e565a6d207af209bbf06bcfbacd474fa7b9ab336086d6fb59c3ba0cd",
       "definition_closure": [
@@ -486,7 +486,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -502,7 +502,7 @@
       "split_policy": {
         "source_group": "surface.PlaneNorm",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "217610351fc850f7611aeb6dde412a36ae85f0b26f91fe3aa0d2dcef70485915",
       "definition_closure": [
@@ -520,7 +520,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -536,7 +536,7 @@
       "split_policy": {
         "source_group": "surface.IsShapeNorm",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "47533f266f7f5e978f676b5a015326e6184ac4f7cabbf37804ea48a1e4bcaea9",
       "definition_closure": [
@@ -582,7 +582,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -598,7 +598,7 @@
       "split_policy": {
         "source_group": "surface.IsSupporting",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "65bc89337673c74a9a683981121741a39e78e3f22640eb6741615664c286fa51",
       "definition_closure": [
@@ -620,7 +620,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -636,7 +636,7 @@
       "split_policy": {
         "source_group": "surface.IsTangent",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "dd24eca866c6278e031805602c74562d753e8f56c2dd9fae343e72fcfcd0bfcc",
       "definition_closure": [
@@ -658,7 +658,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -674,7 +674,7 @@
       "split_policy": {
         "source_group": "surface.contactArc",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "d2db05f5943fcfc0b0dd6bdb8c41abadb2511a6b4d027e43e53f0eef7178e829",
       "definition_closure": [
@@ -696,7 +696,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -712,7 +712,7 @@
       "split_policy": {
         "source_group": "surface.raySegment",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "6b67a15788a6f0eb90b288a0817c51b392337003aec66253849bcfe76f785233",
       "definition_closure": [
@@ -730,7 +730,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -746,7 +746,7 @@
       "split_policy": {
         "source_group": "surface.IsRay",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "9dd85b0a0e2950340b4fe271cb245e1c4bd5b8ff4bfe273880a12d2b5e5cfe1d",
       "definition_closure": [
@@ -788,7 +788,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -804,7 +804,7 @@
       "split_policy": {
         "source_group": "surface.rays",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "63d5323e6b5edc39dfe71394fc53123e5e1a4f141c234dcac2a67c984a5a1a3a",
       "definition_closure": [
@@ -850,7 +850,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -866,7 +866,7 @@
       "split_policy": {
         "source_group": "surface.IsBigeodesic",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "1ffe506d86f93bdc99a19f5f8fdcd4fd5e77ed13301a3aee91b667a051343f6e",
       "definition_closure": [
@@ -912,7 +912,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -928,7 +928,7 @@
       "split_policy": {
         "source_group": "surface.unitDir",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "4675f948a6dca03e21ffb38e8598c464226ed3d2479caa90b7c0cae6bd76a125",
       "definition_closure": [
@@ -950,7 +950,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -966,7 +966,7 @@
       "split_policy": {
         "source_group": "surface.dir",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "1990b794f4a358624aec9f8f84678620d2b2eacfce6c6e3217781c1f07837eba",
       "definition_closure": [
@@ -992,7 +992,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -1008,7 +1008,7 @@
       "split_policy": {
         "source_group": "surface.biDir",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "6582f3e6ad6881479e3b9ea9c3ebaa090c98941ba120a5b3a7f55fb645c56687",
       "definition_closure": [
@@ -1034,7 +1034,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -1050,7 +1050,7 @@
       "split_policy": {
         "source_group": "surface.IsBusemann",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "16daa69aa4a526a818de9b0b0bbc0db9dc53582b6566df288bf2fe75d177477a",
       "definition_closure": [
@@ -1084,7 +1084,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -1100,7 +1100,7 @@
       "split_policy": {
         "source_group": "surface.BusemannLinearTo",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "e03f0e2b6b94e7c6fa70b9fe5bf6e937a7d340d65c26291c0237189345654430",
       "definition_closure": [
@@ -1146,7 +1146,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -1162,7 +1162,7 @@
       "split_policy": {
         "source_group": "surface.realized",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "46e2623f73460b867c607768bf8b8ea02aa6ebf43ec0bb3533c0492096d56136",
       "definition_closure": [
@@ -1236,12 +1236,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:79-81; paper/source/coalesing_geodesics_2019-07-16.tex:257-262"
+        "range": "sources/R418-proof.tex:79-81; paper/source/coalesing_geodesics_2019-07-16.tex:257-262"
       },
       "contract": {
         "id": "R418.main.1",
@@ -1250,13 +1250,13 @@
       "path": "AhlbergHoffman/Statements/Main/MidpointProblem.lean",
       "export": "AhlbergHoffman.midpoint_problem",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.MidpointProblem",
-        "export": "AhlbergHoffman.Providers.MidpointProblem.midpoint_problem"
+        "module": "AhlbergHoffman.Ordinary.Main.MidpointProblem",
+        "export": "AhlbergHoffman.Ordinary.Main.midpoint_problem"
       },
       "split_policy": {
         "source_group": "R418.main.1",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "528f715a50ccd2b3de848712ee8fa2bcf68f67a59994c2ea4d042b86cef72420",
       "definition_closure": [
@@ -1302,7 +1302,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "b41ca13663a25fa44d5303cf441aa0b02e74d6627aba4c804592685bead7cd2d",
+      "prefix_sha256": "8c3881c4c27c2c14097dd817f7169b211950ff94cf33d402ad9f42e4496c4bd4",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1315,12 +1315,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:82-84; paper/source/coalesing_geodesics_2019-07-16.tex:270-276"
+        "range": "sources/R418-proof.tex:82-84; paper/source/coalesing_geodesics_2019-07-16.tex:270-276"
       },
       "contract": {
         "id": "R418.main.2",
@@ -1329,13 +1329,13 @@
       "path": "AhlbergHoffman/Statements/Main/NoDisjointRaysNoBigeodesic.lean",
       "export": "AhlbergHoffman.no_disjoint_rays_no_bigeodesic",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic",
-        "export": "AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic.no_disjoint_rays_no_bigeodesic"
+        "module": "AhlbergHoffman.Ordinary.Main.NoDisjointRaysNoBigeodesic",
+        "export": "AhlbergHoffman.Ordinary.Main.no_disjoint_rays_no_bigeodesic"
       },
       "split_policy": {
         "source_group": "R418.main.2",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "ad88af8985457f63e2a2349c1e4063bfff2abe4de8a937c6c6fc69efffc52c83",
       "definition_closure": [
@@ -1417,7 +1417,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "c05d46bd57e506cc106ced0f0f6945f593fc18ce68cdfa38c0b50ddbf4bc40a1",
+      "prefix_sha256": "44d515e59e38cb0c47914e797ba555de271f7359127ea4e77b135bdc5b0a9857",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1430,12 +1430,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:85-86; paper/source/coalesing_geodesics_2019-07-16.tex:314-316"
+        "range": "sources/R418-proof.tex:85-86; paper/source/coalesing_geodesics_2019-07-16.tex:314-316"
       },
       "contract": {
         "id": "R418.main.3",
@@ -1444,13 +1444,13 @@
       "path": "AhlbergHoffman/Statements/Main/CardRays.lean",
       "export": "AhlbergHoffman.card_rays",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.CardRays",
-        "export": "AhlbergHoffman.Providers.CardRays.card_rays"
+        "module": "AhlbergHoffman.Ordinary.Main.CardRays",
+        "export": "AhlbergHoffman.Ordinary.Main.card_rays"
       },
       "split_policy": {
         "source_group": "R418.main.3",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "536f4a9c347f80ea3ce4092aceac42bfdf5efd4c27ad272c9344131ef877a8aa",
       "definition_closure": [
@@ -1508,7 +1508,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "804654e2d2d1c7afba6384dd02c62d3be4da7a21528de64af473c4015fc8d29f",
+      "prefix_sha256": "d9cefb94b5412aca5c690f7f86a8216d00d58fb922a81a2cd62d07c63f8a1c81",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1521,12 +1521,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:87-90; paper/source/coalesing_geodesics_2019-07-16.tex:336-338"
+        "range": "sources/R418-proof.tex:87-90; paper/source/coalesing_geodesics_2019-07-16.tex:336-338"
       },
       "contract": {
         "id": "R418.main.4",
@@ -1535,13 +1535,13 @@
       "path": "AhlbergHoffman/Statements/Main/AllRaysLinear.lean",
       "export": "AhlbergHoffman.all_rays_linear",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.AllRaysLinear",
-        "export": "AhlbergHoffman.Providers.AllRaysLinear.all_rays_linear"
+        "module": "AhlbergHoffman.Ordinary.Main.AllRaysLinear",
+        "export": "AhlbergHoffman.Ordinary.Main.all_rays_linear"
       },
       "split_policy": {
         "source_group": "R418.main.4",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "868b90053b5f748db90b10ca5b15d977d3a38189501a5a1fb4dca5b8494a152e",
       "definition_closure": [
@@ -1639,7 +1639,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "e70fde0f0240d2244821ba3d0c7756a9f27c8c844a09b356796d44e6eb5e9363",
+      "prefix_sha256": "e3156dcb30665128c83c91bdf135a522735c44aa5053be9c97bc32e19df21ed4",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1652,12 +1652,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:340-352"
+        "range": "sources/R418-proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:340-352"
       },
       "contract": {
         "id": "R418.main.5a",
@@ -1666,13 +1666,13 @@
       "path": "AhlbergHoffman/Statements/Main/RealizedEq.lean",
       "export": "AhlbergHoffman.realized_eq",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.RealizedEq",
-        "export": "AhlbergHoffman.Providers.RealizedEq.realized_eq"
+        "module": "AhlbergHoffman.Ordinary.Main.RealizedEq",
+        "export": "AhlbergHoffman.Ordinary.Main.realized_eq"
       },
       "split_policy": {
         "source_group": "R418.main.5",
         "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "fbe77debd31689b48a0477cd5465bc70e68a36446f4ae91aded27d552803bfa4",
       "definition_closure": [
@@ -1762,7 +1762,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "9f4e6902938694a40314d5e7d1b5c258179827b450677c2c15a970d3c11dc1c8",
+      "prefix_sha256": "a8f8d4d0257c9081d96af83a590ed8f15e753b45b35061ef0764c8d0e8e2febf",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1775,12 +1775,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
-        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:346-352"
+        "range": "sources/R418-proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:346-352"
       },
       "contract": {
         "id": "R418.main.5b",
@@ -1789,13 +1789,13 @@
       "path": "AhlbergHoffman/Statements/Main/UniqueAtSupport.lean",
       "export": "AhlbergHoffman.unique_at_support",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.UniqueAtSupport",
-        "export": "AhlbergHoffman.Providers.UniqueAtSupport.unique_at_support"
+        "module": "AhlbergHoffman.Ordinary.Main.UniqueAtSupport",
+        "export": "AhlbergHoffman.Ordinary.Main.unique_at_support"
       },
       "split_policy": {
         "source_group": "R418.main.5",
         "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "0cd40e53526ea7302641b9ea550be392f95b6bcac3259f2bfeee88a99ddee275",
       "definition_closure": [
@@ -1881,7 +1881,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "5b00ff909a904ad6bc29a7b97b4766735d5f73c41834e1f5bf6618a6ec2421ee",
+      "prefix_sha256": "1f8d278954f171dad2f0357c865779b7da600d922bea8a2d880618ab12afbb29",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -1894,7 +1894,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -1908,13 +1908,13 @@
       "path": "AhlbergHoffman/Statements/Main/Ah22.lean",
       "export": "AhlbergHoffman.ah_2_2",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.Ah22",
-        "export": "AhlbergHoffman.Providers.Ah22.ah_2_2"
+        "module": "AhlbergHoffman.Ordinary.Main.Ah22",
+        "export": "AhlbergHoffman.Ordinary.Main.ah_2_2"
       },
       "split_policy": {
         "source_group": "AH.thm2.2",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "3a26af69d47da16d1b1ef7179f572185bde6cd3454617a8f506d149d7f70e002",
       "definition_closure": [
@@ -2004,7 +2004,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "d38219d33d8a00c2e91693bee665f465206a0e0eca515e6402fd76831d559bdb",
+      "prefix_sha256": "26e167e340a63722dd421d493761cb66c058d1152500421125adefc0a4ac099e",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2017,7 +2017,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -2031,13 +2031,13 @@
       "path": "AhlbergHoffman/Statements/Main/Ah24.lean",
       "export": "AhlbergHoffman.ah_2_4",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.Ah24",
-        "export": "AhlbergHoffman.Providers.Ah24.ah_2_4"
+        "module": "AhlbergHoffman.Ordinary.Main.Ah24",
+        "export": "AhlbergHoffman.Ordinary.Main.ah_2_4"
       },
       "split_policy": {
         "source_group": "AH.thm2.4pdf",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "36c74b18c9712269365aca2e1cf3863d0bc9fcedf5388200171cf651093e4569",
       "definition_closure": [
@@ -2095,7 +2095,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "8e5ec62e3e730f2a58d7b4913368c492dc1237a33431e1a9a486dbbb927f7591",
+      "prefix_sha256": "80a921761aa59e47e5951d18ebf55f86631ee7c7ef4547c2cf29cf12107014cd",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2108,7 +2108,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -2122,13 +2122,13 @@
       "path": "AhlbergHoffman/Statements/Main/Ah26.lean",
       "export": "AhlbergHoffman.ah_2_6",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.Ah26",
-        "export": "AhlbergHoffman.Providers.Ah26.ah_2_6"
+        "module": "AhlbergHoffman.Ordinary.Main.Ah26",
+        "export": "AhlbergHoffman.Ordinary.Main.ah_2_6"
       },
       "split_policy": {
         "source_group": "AH.thm2.6pdf",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "c18b7daec4cbb027d20ff33e80eb3e4900d78e6d4458ffa0a276a80987d1f0a8",
       "definition_closure": [
@@ -2222,7 +2222,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "c0365405d20b68add91896fb7671568ec00ab2855cb8aef3484fd32e6cb621f7",
+      "prefix_sha256": "244b806168af2b515f6cab2ab35d2aebfd35a99172e343da7e825ac45bef257a",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2235,7 +2235,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -2255,7 +2255,7 @@
       "split_policy": {
         "source_group": "AH.shape.exists",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "f2046080cb8a39fec5460d641e91e3b99256ce24503c3eca4d2899985f4ab94c",
       "definition_closure": [
@@ -2313,7 +2313,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "fbd5ab15daf763243b17a667358d5a72cf2e892f240cbf588968baa0b03c2d87",
+      "prefix_sha256": "d57849d2c8ad8f80c5b707e4a0479ede21620b3631574baa03153b2d9c76343e",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2326,12 +2326,12 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
         "revision": "f49f9764f8bca36cbac37c1289e2e77499d5e58a7f9536a96fb0c485a60e8f67",
-        "range": "checks/scott-regularity-generalization-2026-11-06/differentiability/corrected-round1/proof.md:14-40,624-642"
+        "range": "sources/R413-proof.md:14-40,624-642"
       },
       "contract": {
         "id": "R413.thm1.A1",
@@ -2340,13 +2340,13 @@
       "path": "AhlbergHoffman/Statements/Main/DifferentiableAtShapeNorm.lean",
       "export": "AhlbergHoffman.differentiableAt_shapeNorm",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.DifferentiableAtShapeNorm",
-        "export": "AhlbergHoffman.Providers.DifferentiableAtShapeNorm.differentiableAt_shapeNorm"
+        "module": "AhlbergHoffman.Ordinary.Main.DifferentiableAtShapeNorm",
+        "export": "AhlbergHoffman.Ordinary.Main.differentiableAt_shapeNorm"
       },
       "split_policy": {
         "source_group": "R413.thm1.A1",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "50d08c36c870a58f23b1955e9173cc9ff2cf582e5fb3be05a875424632bb6444",
       "definition_closure": [
@@ -2404,7 +2404,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "c7f77491831d6c73e25a23b49f5f304b95d77f93a643431f340375ab9fa763f4",
+      "prefix_sha256": "65adf47cc72294b11626b92dae061b295fb330566d9add4b7501c5bb1229a577",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2417,7 +2417,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -2431,13 +2431,13 @@
       "path": "AhlbergHoffman/Statements/Main/AePosAndExistsUniqueGeodesic.lean",
       "export": "AhlbergHoffman.ae_pos_and_existsUnique_geodesic",
       "implementation": {
-        "module": "AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic",
-        "export": "AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic.ae_pos_and_existsUnique_geodesic"
+        "module": "AhlbergHoffman.Ordinary.Main.UniqueGeodesics",
+        "export": "AhlbergHoffman.Ordinary.Main.ae_pos_and_existsUnique_geodesic"
       },
       "split_policy": {
         "source_group": "AH.geo.unique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "c780aed968ea3cf2b9b8ea0df32a3e3ddd894ff7acf60ce947768948a2900668",
       "definition_closure": [
@@ -2483,7 +2483,7 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "175f337a795840deaf21afb193b48c31eadacb265beaf500f780b32d743d829d",
+      "prefix_sha256": "460589af81c35e0c3fa524e22a81864bed7420be7ffa8a1893ca62366270482f",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -2496,7 +2496,7 @@
       "author_approval": {
         "approved_by": "Scott Armstrong",
         "approved_at": "2026-11-12",
-        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)",
         "approval_version": "1"
       },
       "source": {
@@ -2516,7 +2516,7 @@
       "split_policy": {
         "source_group": "AH.shape.unique",
         "mode": "NOT_SPLIT",
-        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+        "ruling_ref": "Scott Armstrong's ruling S1 of 2026-11-12 on the statements frozen that day (recorded in the development repository)"
       },
       "abi_sha256": "1acb806e0fe1debcf2544227555484fc9157a3f4f3290383a1c15ba059eec105",
       "definition_closure": [
@@ -2558,7 +2558,203 @@
         }
       ],
       "state": "SEALED",
-      "prefix_sha256": "840a89a90c5d47297ff7469b6b43703b1a35d277b51b9b9ec6f70b43e279a1d8",
+      "prefix_sha256": "6ab1c8c36f7f525425279e22f66f166c31c3026d407cd1260da83603278bf9bb",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "differentiableAt_shapeNorm_of_atom_lt_half_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong, 2026-11-27, in session (\"approved, freeze them both\"), after being shown the exact Lean; independent statement audit (ACCEPT)",
+        "approved_at": "2026-11-27",
+        "approval_ref": "Scott Armstrong, 2026-11-27: approval of the exact Lean of the differentiability statement for laws with an atom below one half at the essential infimum (recorded in the development repository)",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036",
+        "range": "sources/independent-weights/paper.tex:31-35,87-185",
+        "files": [
+          {
+            "path": "sources/independent-weights/paper.tex",
+            "origin": "sources/independent-weights/paper.tex",
+            "sha256": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036"
+          }
+        ]
+      },
+      "contract": {
+        "id": "ordinary.thm.differentiability",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/DifferentiableAtShapeNormOfAtomLtHalf.lean",
+      "export": "AhlbergHoffman.differentiableAt_shapeNorm_of_atom_lt_half",
+      "implementation": {
+        "module": "AhlbergHoffman.Ordinary.Main.DifferentiableAtShapeNormOfAtomLtHalf",
+        "export": "AhlbergHoffman.Ordinary.Main.differentiableAt_shapeNorm_of_atom_lt_half"
+      },
+      "split_policy": {
+        "source_group": "ordinary.thm.differentiability",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "Scott Armstrong, 2026-11-27: the regular C^1 boundary clause of the same theorem added as a second statement with the same hypotheses, each frozen whole (recorded in the development repository)"
+      },
+      "abi_sha256": "3a1e869f55e7cd194c592e830bd7030d7a81a3de7624b1cd1e4f62c4626f5fb3",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "ccdf06bc4fa8b1eebe01b4be700426394f452596398bf2e8559f344ef4d1099c",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "shapeNorm_sphere_regularC1Curve_of_atom_lt_half_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong, 2026-11-27, in session (\"approved, freeze them both\"), after being shown the exact Lean; independent statement audit (ACCEPT)",
+        "approved_at": "2026-11-27",
+        "approval_ref": "Scott Armstrong, 2026-11-27: the regular C^1 boundary clause of the same theorem added as a second statement with the same hypotheses, each frozen whole (recorded in the development repository)",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036",
+        "range": "sources/independent-weights/paper.tex:31-35,87-185",
+        "files": [
+          {
+            "path": "sources/independent-weights/paper.tex",
+            "origin": "sources/independent-weights/paper.tex",
+            "sha256": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036"
+          }
+        ]
+      },
+      "contract": {
+        "id": "ordinary.thm.differentiability.c1",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/ShapeNormSphereC1OfAtomLtHalf.lean",
+      "export": "AhlbergHoffman.shapeNorm_sphere_regularC1Curve_of_atom_lt_half",
+      "implementation": {
+        "module": "AhlbergHoffman.Ordinary.Main.ShapeNormSphereC1OfAtomLtHalf",
+        "export": "AhlbergHoffman.Ordinary.Main.shapeNorm_sphere_regularC1Curve_of_atom_lt_half"
+      },
+      "split_policy": {
+        "source_group": "ordinary.thm.differentiability",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "Scott Armstrong, 2026-11-27: the regular C^1 boundary clause of the same theorem added as a second statement with the same hypotheses, each frozen whole (recorded in the development repository)"
+      },
+      "abi_sha256": "8adab56277132fa99658ca15e13619079dbb6211b3174743de44ff3eea8e21c7",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "e30850a454020cda32fc6cb30fe0b9a67581cf0c7b6a02b950f4f0cb6b87259b",
       "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
       "draft_allowlist": {
         "frozen_paths": [],

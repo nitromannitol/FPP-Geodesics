@@ -13,19 +13,18 @@ public import AhlbergHoffman.A2.Surface.IsCanonicalFamily
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
 public import AhlbergHoffman.A2.Surface.EndsCCW
-public import AhlbergHoffman.A2.Extension.Providers.RealizedSlopesEqSlopeSet
+public import AhlbergHoffman.A2.Prescribed.Main.RealizedSlopesEqSlopeSet
 
 /-!
 # Theorem 1.1 (i) of A2E-final: the realized slopes are the slope set (`C = D`)
 
-A2 extension (A2-E) frozen root E1 (DRAFT). Source: A2E-final (`sources/a2e/proof.tex`) line 143,
+Source: A2E-final (`sources/a2e/proof.tex`) line 143,
 Theorem 1.1 (i): "On one translation-invariant full-probability event, simultaneously at every root
 `x ∈ ℤ²`, the set `C` of asymptotic slopes of Busemann-linear geodesic rays from `x` equals the
 deterministic compact `D₄`-symmetric set `D` of Theorem A. In particular, no nonempty corner end
-interval `𝒪_J` contains any Busemann-linear ray." Definitions: lines 117–127. See
-`docs/A2E-SURFACE.md`.
+interval `𝒪_J` contains any Busemann-linear ray." Definitions: lines 117–127.
 
-With the A2 roots (Theorem A (ii), Theorem C, fixed-slope uniqueness) this gives every assertion of
+Together with Theorem A (ii), Theorem C and fixed-slope uniqueness this gives every assertion of
 AH Theorem 2.6 under A2 (Theorem 1.1 (ii) of the source).
 -/
 
@@ -50,7 +49,7 @@ theorem realized_slopes_eq_slopeSet (P : Measure Config) [IsProbabilityMeasure P
           ∀ x : ℤ × ℤ, ∀ g ∈ rays ω x, EndsCCW (G a ω x) g (G b ω x) →
             ∀ r : Plane →L[ℝ] ℝ, ¬ BusemannLinearTo ω g r :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Extension.Providers.RealizedSlopesEqSlopeSet.realized_slopes_eq_slopeSet P hP
+  by exact AhlbergHoffman.A2.Prescribed.Main.realized_slopes_eq_slopeSet P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

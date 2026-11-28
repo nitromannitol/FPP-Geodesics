@@ -14,7 +14,7 @@ public import AhlbergHoffman.Statements.Plane
 
 A2 statement-surface definitions (D2). Source: AH-tex 384 (A2 (i), "all the symmetries of `ℤ²`");
 A2-tex 83 (`Rot(x₁, x₂) := (-x₂, x₁)`) and 89 ("reflections and quarter-turn rotations"). See
-`docs/A2-SHAPE-SURFACE.md`.
+`docs/LEAN-STATEMENTS.md`.
 
 The quarter turn `ρ(x₁, x₂) = (-x₂, x₁)` and the reflection `σ(x₁, x₂) = (x₁, -x₂)` generate the
 group of the eight symmetries of `ℤ²` fixing `0` (the dihedral group of order 8); together with the

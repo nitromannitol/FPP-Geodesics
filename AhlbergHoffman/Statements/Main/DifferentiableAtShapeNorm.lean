@@ -20,13 +20,13 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.IsShapeNorm
-public import AhlbergHoffman.Providers.DifferentiableAtShapeNorm
+public import AhlbergHoffman.Ordinary.Main.DifferentiableAtShapeNorm
 
 /-!
 # `differentiableAt_shapeNorm`
 
-Frozen statement-surface theorem. Source: R413 Theorem 1 and §9 (A1 case) (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.DifferentiableAtShapeNorm.differentiableAt_shapeNorm`.
+Source: R413 Theorem 1 and §9 (A1 case).
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.differentiableAt_shapeNorm`.
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ theorem differentiableAt_shapeNorm (P : Measure Config) [IsProbabilityMeasure P]
     (hP : AssumptionA1 P) (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (x : Plane) (hx : x ≠ 0) :
     DifferentiableAt ℝ μ.1 x :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.DifferentiableAtShapeNorm.differentiableAt_shapeNorm P hP μ hμ x hx
+  by exact AhlbergHoffman.Ordinary.Main.differentiableAt_shapeNorm P hP μ hμ x hx
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

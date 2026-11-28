@@ -13,7 +13,7 @@ public import AhlbergHoffman.Statements.ToPlane
 
 A2 statement-surface definition. Source: AH-tex 386 ("the asymptotic shape $\ball$ is bounded"),
 with $\ball = \{x : μ(x) ≤ 1\}$ for the homogeneous extension of the time constant (AH-tex
-453); A2-tex 91. See `docs/A2-SHAPE-SURFACE.md`.
+453); A2-tex 91. See `docs/LEAN-STATEMENTS.md`.
 
 Reading: the time constant is bounded below by a positive multiple of the Euclidean norm on `ℤ²`.
 Under translation invariance and integrability the time constant extends to a seminorm `μ` on

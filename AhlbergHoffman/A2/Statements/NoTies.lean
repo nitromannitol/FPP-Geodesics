@@ -14,7 +14,7 @@ public import AhlbergHoffman.Statements.WalkCost
 A2 statement-surface definition. Source: AH-tex 387–390 ("for any two finite paths $\pi$ and
 $\pi'$ that differ for at least one edge we have $\P(T(\pi)=T(\pi'))=0$"), with paths and
 `T(π)` as in the footnote of AH-tex 246; A2-tex 92 ("whose edge sets differ in at least one edge").
-See `docs/A2-SHAPE-SURFACE.md`.
+See `docs/LEAN-STATEMENTS.md`.
 
 Reading: "path" is read as a **simple** path (`IsPath`: no repeated vertex), the weaker of the two
 readings of AH's footnote (walks with repeated edges would add more pairs). The endpoints of the two

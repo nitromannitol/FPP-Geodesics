@@ -13,8 +13,7 @@ public import AhlbergHoffman.Strict.Providers.Percolation.SubcriticalRadius
 /-!
 # `measure_clusterRadius_ge_le`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:39,63-76 (T3, cluster-radius form).
+Source: `sources/strict/proof.md` lines 39, 63–76 (input [T3], cluster-radius form).
 -/
 
 @[expose] public section

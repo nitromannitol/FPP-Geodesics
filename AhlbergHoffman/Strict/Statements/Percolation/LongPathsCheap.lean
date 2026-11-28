@@ -13,13 +13,12 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import AhlbergHoffman.Strict.Statements.WeightEssInf
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Combinatorics.SimpleGraph.Paths
-public import AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap
+public import AhlbergHoffman.Strict.Improvement.Main.LongPathsCheap
 
 /-!
 # `measure_longPaths_cheap_le`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:82-85 (Corollary 2.3).
+Source: `sources/strict/proof.md` lines 82–85 (Corollary 2.3).
 -/
 
 @[expose] public section
@@ -44,7 +43,7 @@ theorem measure_longPaths_cheap_le
                   ≤ ε * γ.length} ≤
               ENNReal.ofReal (C * V.card * Real.exp (-c * m)) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap.measure_longPaths_cheap_le F hAtom
+  by exact AhlbergHoffman.Strict.Improvement.Main.measure_longPaths_cheap_le F hAtom
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

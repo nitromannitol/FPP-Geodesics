@@ -23,13 +23,13 @@ public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.Statements.IsBigeodesic
 public import AhlbergHoffman.Statements.Dir
 public import AhlbergHoffman.Statements.BiDir
-public import AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic
+public import AhlbergHoffman.Ordinary.Main.NoDisjointRaysNoBigeodesic
 
 /-!
 # `no_disjoint_rays_no_bigeodesic`
 
-Frozen statement-surface theorem. Source: R418 main (2); AH-tex 270-276 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic.no_disjoint_rays_no_bigeodesic`.
+Source: R418 main (2); AH-tex 270-276.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.no_disjoint_rays_no_bigeodesic`.
 -/
 
 @[expose] public section
@@ -47,7 +47,7 @@ theorem no_disjoint_rays_no_bigeodesic (P : Measure Config) [IsProbabilityMeasur
           Disjoint (range g) (range h) ∧ u ∈ dir g ∧ u ∈ dir h) ∧
       (¬ ∃ g : ℤ → ℤ × ℤ, IsBigeodesic ω g ∧ u ∈ biDir g) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic.no_disjoint_rays_no_bigeodesic P hP u hu
+  by exact AhlbergHoffman.Ordinary.Main.no_disjoint_rays_no_bigeodesic P hP u hu
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

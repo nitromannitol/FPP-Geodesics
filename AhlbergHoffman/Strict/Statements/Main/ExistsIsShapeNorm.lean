@@ -16,8 +16,7 @@ public import AhlbergHoffman.Strict.Providers.Main.ExistsIsShapeNorm
 /-!
 # `exists_isShapeNorm`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:23,37,93-98 (norm existence with atoms).
+Source: `sources/strict/proof.md` lines 23, 37, 93–98 (norm existence with atoms).
 -/
 
 @[expose] public section

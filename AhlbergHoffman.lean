@@ -27,8 +27,9 @@ percolation. This root module imports the statements of the five Section 2 theor
 and Hoffman, *Random coalescing geodesics in first-passage percolation* (arXiv:1609.02447v2),
 under their assumption A1 (independent edge weights on `ℤ²` with a common continuous law and
 `E[min(t₁, t₂, t₃, t₄)²] < ∞`), with the shape theorem, the uniqueness of geodesics and the
-differentiability of the limit shape. The A1 proofs follow the manuscripts R418 and R413 in
-`sources/`. The statements under A2 (`AhlbergHoffman.A2`), on strict convexity
+differentiability of the limit shape. The proofs of the main theorems follow the combined paper
+`papers/simplified/Combined/paper.pdf` (Parts I-V), which the comments cite by part and number. The
+statements under A2 (`AhlbergHoffman.A2`), on strict convexity
 (`AhlbergHoffman.Strict`) and on the absence of bigeodesics under A1 (`AhlbergHoffman.Bigeo`)
 are in their own modules, which the library builds as well; `docs/LEAN-STATEMENTS.md` lists all
 of them.

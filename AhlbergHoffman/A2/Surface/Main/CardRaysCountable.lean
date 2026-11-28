@@ -13,14 +13,14 @@ public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
 public import AhlbergHoffman.A2.Surface.EndsCCW
-public import AhlbergHoffman.A2.Providers.CardRaysCountable
+public import AhlbergHoffman.A2.Prescribed.Main.CardRaysCountable
 
 /-!
 # Corollary 10.1, second case: countable slope set and empty complementary intervals
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 1163–1165:
+Source: A2-final (`sources/a2/combined.tex`) lines 1163–1165:
 "If `D` is countable and all `𝒪_J` are empty, almost surely every root has exactly `|D|` rays."
-`𝒪_J`: line 124. See `docs/A2-SURFACE.md`.
+`𝒪_J`: line 124.
 
 The hypothesis "all `𝒪_J` are empty" is stated for the given versions `G a`, `G b` of the canonical
 families at the endpoints of the components: almost surely no ray at any root has its end strictly
@@ -46,7 +46,7 @@ theorem card_rays_of_countable (P : Measure Config) [IsProbabilityMeasure P]
       ∀ x : ℤ × ℤ, ∀ g ∈ rays ω x, ¬ EndsCCW (G a ω x) g (G b ω x)) :
     ∀ᵐ ω ∂P, ∀ x : ℤ × ℤ, Cardinal.mk (rays ω x) = Cardinal.mk (slopeSet P) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.CardRaysCountable.card_rays_of_countable P hP hD G hG hempty
+  by exact AhlbergHoffman.A2.Prescribed.Main.card_rays_of_countable P hP hD G hG hempty
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

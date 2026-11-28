@@ -13,7 +13,7 @@ public import AhlbergHoffman.A2.Surface.ArgCCW
 
 A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 122:
 "`𝒮 := ∂{r ∈ (ℝ²)* : r ≤ μ}` for the boundary of the dual unit ball, ordered counterclockwise by
-outward normals". See `docs/A2-SURFACE.md`.
+outward normals". See `docs/LEAN-STATEMENTS.md`.
 
 A functional `r` on the plane is `r(x) = ⟨n_r, x⟩` with normal `n_r = (r(e₁), r(e₂))`; for a
 supporting functional `n_r` is the outward normal of the supporting line `{r = 1}`. Three

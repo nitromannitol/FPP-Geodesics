@@ -13,20 +13,19 @@ public import AhlbergHoffman.Statements.IsTangent
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.IsGap
-public import AhlbergHoffman.A2.Providers.SlopeSetSupports
+public import AhlbergHoffman.A2.Prescribed.Main.SlopeSetSupports
 
 /-!
 # Theorem A (ii): supports in `D` and the complementary components
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 163: "The set
+Source: A2-final (`sources/a2/combined.tex`) line 163: "The set
 `D` contains every tangent functional of `∂B` and both endpoints of `I_p` at every `p ∈ ∂B`. Every
 connected component `J = (a,b)` of `𝒮 \ D` is an open subinterval of `int I_{p_J}` for a corner
 `p_J ∈ ∂B`." With line 122: `I_p := {r ∈ 𝒮 : r(p) = 1}`; `p` is a *corner* if `I_p` is a
-nondegenerate arc; tangent functionals are the elements of singleton `I_p`. See
-`docs/A2-SURFACE.md`.
+nondegenerate arc; tangent functionals are the elements of singleton `I_p`.
 
 `I_p` is the segment `{r ≤ μ, r(p) = 1}` of the dual space, so its endpoints are its extreme
-points. Tangent functionals are the frozen A1 `IsTangent`.
+points. Tangent functionals are the A1 `IsTangent`.
 -/
 
 @[expose] public section
@@ -49,7 +48,7 @@ theorem slopeSet_supports_and_gaps (P : Measure Config) [IsProbabilityMeasure P]
         r ∈ {s : Plane →L[ℝ] ℝ | IsSupporting μ s ∧ s p = 1} \
           {s : Plane →L[ℝ] ℝ | IsSupporting μ s ∧ s p = 1}.extremePoints ℝ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.SlopeSetSupports.slopeSet_supports_and_gaps P hP μ hμ
+  by exact AhlbergHoffman.A2.Prescribed.Main.slopeSet_supports_and_gaps P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

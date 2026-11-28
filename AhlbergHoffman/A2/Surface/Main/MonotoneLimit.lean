@@ -10,16 +10,16 @@ public import AhlbergHoffman.Statements.IsBusemann
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
 public import AhlbergHoffman.A2.Surface.SlopeCCW
-public import AhlbergHoffman.A2.Providers.MonotoneLimit
+public import AhlbergHoffman.A2.Prescribed.Main.MonotoneLimit
 
 /-!
 # Theorem A (iv): monotone limits of canonical families
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) line 165: "For each
+Source: A2-final (`sources/a2/combined.tex`) line 165: "For each
 prescribed deterministic monotone sequence `r_n ∈ D` converging to `r` in a circular chart,
 `r ∈ D`, and almost surely `G_{r_n}(x) → G_r(x)` in finite prefixes at every root `x ∈ ℤ²`, with
 `B_{r_n}(x,y) = B_r(x,y)` eventually for each fixed pair `x,y ∈ ℤ²`", and line 167 (the events are
-for the specified sequence). Prefix convergence: line 114. See `docs/A2-SURFACE.md`.
+for the specified sequence). Prefix convergence: line 114.
 
 Monotone in a circular chart: each `r_{n+1}` lies on the closed counterclockwise arc from `r_n` to
 `r` (or each on the closed clockwise arc). Prefix convergence is convergence in the product
@@ -51,7 +51,7 @@ theorem canonicalFamily_monotone_limit (P : Measure Config) [IsProbabilityMeasur
             (∀ n, IsBusemann ω (Gs n ω 0) (Bs n)) ∧ IsBusemann ω (G ω 0) B ∧
             ∀ x y : ℤ × ℤ, ∀ᶠ n in atTop, Bs n x y = B x y :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.MonotoneLimit.canonicalFamily_monotone_limit P hP s r hs hmono hlim
+  by exact AhlbergHoffman.A2.Prescribed.Main.canonicalFamily_monotone_limit P hP s r hs hmono hlim
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

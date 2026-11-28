@@ -25,9 +25,8 @@ lean_lib AhlbergHoffman where
     ⟨`relaxedAutoImplicit, false⟩
   ]
 
--- Build-time checks of the strict closure (the closure probe and the elaborated-type audits). They run
--- `run_meta` code when compiled, so they are not in the default target: build them with
--- `lake build AhlbergHoffmanTools`. `scripts/closure_status.py` builds its own copy of the probe.
+-- Build-time checks that the build does not need (currently the A2 wedge counterexample, a Lean check of a
+-- counterexample described in its docstring). Not in the default target; build: `lake build AhlbergHoffmanTools`.
 lean_lib AhlbergHoffmanTools where
   globs := #[.submodules `AhlbergHoffmanTools]
   leanOptions := #[

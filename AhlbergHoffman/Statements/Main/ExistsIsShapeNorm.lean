@@ -25,8 +25,8 @@ public import AhlbergHoffman.Providers.ExistsIsShapeNorm
 /-!
 # `exists_isShapeNorm`
 
-Frozen statement-surface theorem. Source: AH-tex 443-460; input I4 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.ExistsIsShapeNorm.exists_isShapeNorm`.
+Source: AH-tex 443-460.
+The statement is fixed; its proof applies `AhlbergHoffman.Providers.ExistsIsShapeNorm.exists_isShapeNorm`.
 -/
 
 @[expose] public section
@@ -36,7 +36,7 @@ open scoped NNReal ENNReal Topology
 
 namespace AhlbergHoffman
 
-/-- Shape theorem under A1 (input I4): the limit-shape norm exists. -/
+/-- Shape theorem under A1: the limit-shape norm exists. -/
 theorem exists_isShapeNorm (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 P) :
     ∃ μ : PlaneNorm, IsShapeNorm P μ :=
   -- FROZEN_ANCHOR_PROOF_BEGIN

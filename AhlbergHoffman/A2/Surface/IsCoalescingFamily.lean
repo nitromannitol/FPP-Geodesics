@@ -17,7 +17,7 @@ A2 frozen surface definition. Source: A2-final (`sources/a2/combined.tex`) line 
 assigning a ray `G_ω(x)` from `x` to every `x ∈ ℤ²`, translation-covariant in the sense
 `G_{θ_z ω}(x) = G_ω(x+z) - z`, such that `P`-almost surely all rays `{G_ω(x) : x ∈ ℤ²}`
 coalesce." Rays (line 114) are the frozen A1 `rays`; `θ_z` is the shape-layer `latticeShift`
-(line 74). See `docs/A2-SURFACE.md` for the reading of each clause.
+(line 74). See `docs/LEAN-STATEMENTS.md` for the reading of each clause.
 
 The ray property and the covariance are required almost surely: rays exist on the metric event
 (line 288), and covariance is read as for the stationary cocycles of line 296. Measurability is

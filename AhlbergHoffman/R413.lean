@@ -65,7 +65,7 @@ The proof that the shape norm of an A1 law is differentiable away from `0`. Ever
 `AhlbergHoffman.R413` is imported here.
 
 * `R413/Corner`, `R413/Reduction`: the transverse one-sided derivatives `a₋, a₊` at `(1, b)`, the
-  supporting functionals and their expansions, and the reduction to excluding a corner.
+  supporting functionals and their one-sided estimates, and the reduction to excluding a corner.
 * `R413/WeightedBK/*`, `R413/Chunk/*`, `R413/GoodScale`: the weighted BK inequality and the chunk
   argument excluding a corner from the good-scale statement.
 * `R413/Network/*`: bad vertices, filled sets, holes, the usable set `𝒞`, detours, and the local

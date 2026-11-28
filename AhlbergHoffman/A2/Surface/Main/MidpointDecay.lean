@@ -8,18 +8,18 @@ module
 
 public import AhlbergHoffman.Statements.IsGeodesic
 public import AhlbergHoffman.A2.Statements.AssumptionA2
-public import AhlbergHoffman.A2.Providers.MidpointDecay
+public import AhlbergHoffman.A2.Prescribed.Main.MidpointDecay
 
 /-!
 # Theorem 1.1: unconditional midpoint decay under A2
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 130–140,
+Source: A2-final (`sources/a2/combined.tex`) lines 130–140,
 the sequence form (1.2) and the uniform form (1.3), stated there as equivalent; `‖x‖_∞` and
-`Geo(x, y)` are fixed at line 80. See `docs/A2-SURFACE.md`.
+`Geo(x, y)` are fixed at line 80.
 
 The event "some geodesic walk from `u` to `v` visits `0`" contains `{0 ∈ Geo(u, v)}` and agrees with
 it on the almost sure event where all weights are positive and finite geodesics are unique (the
-shape-layer target T3), as in the frozen A1 `midpoint_problem`.
+`ae_pos_and_existsUnique_geodesic_of_assumptionA2`), as in the A1 theorem `midpoint_problem`.
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ theorem midpoint_decay (P : Measure Config) [IsProbabilityMeasure P] (hP : Assum
         (_ : (R : ℤ) ≤ min (max |u.1| |u.2|) (max |v.1| |v.2|)),
         P {ω | ∃ p : grid.Walk u v, IsGeodesic ω p ∧ (0 : ℤ × ℤ) ∈ p.support}) atTop (𝓝 0) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.MidpointDecay.midpoint_decay P hP
+  by exact AhlbergHoffman.A2.Prescribed.Main.midpoint_decay P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

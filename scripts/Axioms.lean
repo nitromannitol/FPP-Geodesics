@@ -16,6 +16,8 @@ import AhlbergHoffman.Statements.Main.Ah24
 import AhlbergHoffman.Statements.Main.Ah26
 import AhlbergHoffman.Statements.Main.ExistsIsShapeNorm
 import AhlbergHoffman.Statements.Main.DifferentiableAtShapeNorm
+import AhlbergHoffman.Statements.Main.DifferentiableAtShapeNormOfAtomLtHalf
+import AhlbergHoffman.Statements.Main.ShapeNormSphereC1OfAtomLtHalf
 import AhlbergHoffman.Statements.Main.AePosAndExistsUniqueGeodesic
 import AhlbergHoffman.Statements.Main.IsShapeNormUnique
 import AhlbergHoffman.Strict.Statements.Interfaces.AssumptionA1OfNoAtomsMoment
@@ -42,7 +44,6 @@ import AhlbergHoffman.A2.Surface.Main.SlopeBijection
 import AhlbergHoffman.A2.Surface.Main.SlopeSetSupports
 import AhlbergHoffman.A2.Surface.Main.CyclicOrder
 import AhlbergHoffman.A2.Surface.Main.MonotoneLimit
-import AhlbergHoffman.A2.Surface.Main.RetainedLinear
 import AhlbergHoffman.A2.Surface.Main.GapStructure
 import AhlbergHoffman.A2.Surface.Main.RealizedSlopes
 import AhlbergHoffman.A2.Surface.Main.FixedSlopeUniqueness
@@ -56,6 +57,9 @@ import AhlbergHoffman.A2.Extension.Surface.AllRaysBusemannLinear
 import AhlbergHoffman.A2.Extension.Surface.NoBigeodesicA2
 import AhlbergHoffman.R418.Allrays.Main
 import AhlbergHoffman.R418.Deductions.Basic
+import AhlbergHoffman.Ordinary.Obligations.Differences.RaysLinear
+import AhlbergHoffman.Ordinary.Obligations.Differences.Realization
+import AhlbergHoffman.Ordinary.Obligations.SingleDecrease.PrescribedFamily
 import AhlbergHoffman.A2.Statements.Main.ShapeTheorem
 
 /-!
@@ -82,6 +86,8 @@ assumption share a namespace and cannot be imported together. Lean's comparator 
 #print axioms AhlbergHoffman.ah_2_6
 #print axioms AhlbergHoffman.exists_isShapeNorm
 #print axioms AhlbergHoffman.differentiableAt_shapeNorm
+#print axioms AhlbergHoffman.differentiableAt_shapeNorm_of_atom_lt_half
+#print axioms AhlbergHoffman.shapeNorm_sphere_regularC1Curve_of_atom_lt_half
 #print axioms AhlbergHoffman.ae_pos_and_existsUnique_geodesic
 #print axioms AhlbergHoffman.isShapeNorm_unique
 
@@ -114,7 +120,6 @@ assumption share a namespace and cannot be imported together. Lean's comparator 
 #print axioms AhlbergHoffman.A2.slopeSet_supports_and_gaps
 #print axioms AhlbergHoffman.A2.canonicalFamily_cyclic_order
 #print axioms AhlbergHoffman.A2.canonicalFamily_monotone_limit
-#print axioms AhlbergHoffman.A2.retained_busemann_linear
 #print axioms AhlbergHoffman.A2.gap_direction_profile
 #print axioms AhlbergHoffman.A2.realized_slopes
 #print axioms AhlbergHoffman.A2.fixed_slope_uniqueness
@@ -132,3 +137,6 @@ assumption share a namespace and cannot be imported together. Lean's comparator 
 #print axioms AhlbergHoffman.R418.Deductions.smooth
 #print axioms AhlbergHoffman.R418.Deductions.eq_of_busemannLinearTo
 #print axioms AhlbergHoffman.A2.exists_isShapeNorm_of_assumptionA2
+#print axioms AhlbergHoffman.Ordinary.ae_busemannLinearTo_of_injective_ray
+#print axioms AhlbergHoffman.Ordinary.ae_exists_injective_ray_busemannLinearTo
+#print axioms AhlbergHoffman.Ordinary.ae_prescribed_coalescing_family

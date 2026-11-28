@@ -18,8 +18,8 @@ Fix a seminorm `μ` on the plane and `b ∈ ℝ`, and put `u = (1, b)`. In the c
 
 * `suppFun_le`: if `aLeft ≤ m ≤ aRight` then `suppFun μ b m ≤ μ` (these are supporting
   functionals);
-* `eventually_trSec_le_right`, `eventually_trSec_le_left`: the one-sided expansions;
-* `sub_suppFun_le_of_slope`: the expansion in homogeneous form, for vectors in a thin one-sided cone;
+* `eventually_trSec_le_right`, `eventually_trSec_le_left`: the one-sided estimates;
+* `sub_suppFun_le_of_slope`: the estimate in homogeneous form, for vectors in a thin one-sided cone;
 * `differentiableAt_dirVec`: if the two transverse derivatives agree, `μ` is differentiable at
   `u` (via the uniqueness of the supporting functional);
 * `differentiableAt_of_aLeft_eq_aRight`: if the transverse derivatives agree for every
@@ -189,7 +189,7 @@ theorem suppFun_aLeft_le (b : ℝ) (q : ℝ²) : suppFun μ b (aLeft μ b) q ≤
 theorem suppFun_aRight_le (b : ℝ) (q : ℝ²) : suppFun μ b (aRight μ b) q ≤ μ q :=
   suppFun_le (aLeft_le_aRight μ b) le_rfl q
 
-/-! ### The one-sided expansions (4.2) -/
+/-! ### The one-sided estimates (4.2) -/
 
 /-- (4.2) on the right: `μ (u + t e₂) ≤ μ(u) + (a₊ + ε) t` for small `t > 0`. -/
 theorem eventually_trSec_le_right (b : ℝ) {ε : ℝ} (hε : 0 < ε) :

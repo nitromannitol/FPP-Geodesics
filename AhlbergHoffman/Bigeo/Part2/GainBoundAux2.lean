@@ -9,7 +9,7 @@ public import AhlbergHoffman.Bigeo.Core
 public import AhlbergHoffman.Bigeo.Part2.GainBoundAux
 
 /-!
-# Helpers for P2-01: Busemann labels under a finite modification, and uniqueness of labels
+# Helpers for the gain bound: Busemann labels under a finite modification, and uniqueness of labels
 -/
 
 @[expose] public section
@@ -19,7 +19,7 @@ open scoped NNReal Topology
 
 namespace AhlbergHoffman.Bigeo.Part2
 
-/-- **Labels survive a finite modification** (`h05` is the corresponding statement of `Obligations/Prelim.lean`): if `ω, ω'` differ only on
+/-- **Labels survive a finite modification** (`h05` is the statement of `abs_passageTime_sub_le_of_finite`): if `ω, ω'` differ only on
 the finite edge set `F`, `g` is a ray of `ω'` and the Busemann function of `g` in `ω` is linear to `ρ`, then
 so is the one in `ω'`. -/
 theorem busemannLinearTo_of_finite_modification

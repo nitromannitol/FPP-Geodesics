@@ -18,8 +18,7 @@ public import AhlbergHoffman.Strict.Providers.Percolation.LongPathsHighEdges
 /-!
 # `measure_longPaths_fewHigh_le`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:78-80 (Corollary 2.2).
+Source: `sources/strict/proof.md` lines 78–80 (Corollary 2.2).
 -/
 
 @[expose] public section

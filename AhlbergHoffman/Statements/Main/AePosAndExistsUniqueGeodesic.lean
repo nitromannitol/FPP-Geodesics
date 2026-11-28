@@ -20,13 +20,13 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.IsGeodesic
-public import AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic
+public import AhlbergHoffman.Ordinary.Main.UniqueGeodesics
 
 /-!
 # `ae_pos_and_existsUnique_geodesic`
 
-Frozen statement-surface theorem. Source: AH-tex 251-252 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic.ae_pos_and_existsUnique_geodesic`.
+Source: AH-tex 251-252.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.ae_pos_and_existsUnique_geodesic`.
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ theorem ae_pos_and_existsUnique_geodesic (P : Measure Config) [IsProbabilityMeas
     (hP : AssumptionA1 P) :
     ∀ᵐ ω ∂P, (∀ e, 0 < ω e) ∧ ∀ u v : ℤ × ℤ, ∃! p : grid.Walk u v, IsGeodesic ω p :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic.ae_pos_and_existsUnique_geodesic P hP
+  by exact AhlbergHoffman.Ordinary.Main.ae_pos_and_existsUnique_geodesic P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

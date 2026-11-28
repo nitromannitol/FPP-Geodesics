@@ -267,6 +267,41 @@ theorem differentiableAt_shapeNorm (P : Measure Config) [IsProbabilityMeasure P]
     DifferentiableAt ℝ μ.1 x
 ```
 
+Laws with atoms: let the weights be independent with law $F$ on $[0,\infty)$, with
+$F(\lbrace a_0\rbrace)\lt1/2$ at the essential infimum $a_0$ of $F$ (atoms elsewhere are allowed) and a
+finite second moment of the minimum of the four weights at the origin. Then every norm `μ` with
+`IsShapeNorm P μ` is differentiable at every nonzero vector, and its unit sphere is a regular $C^1$
+curve: the range of a $C^1$, $2\pi$-periodic map with nowhere vanishing derivative, injective on one
+period. Here `μ` is a hypothesis: Lean proves that it exists for laws without atoms
+(`exists_isShapeNorm`) and for laws with a finite moment of some order $p\gt1$
+(`Strict.exists_isShapeNorm`, below), not under the second-moment condition alone.
+`differentiableAt_shapeNorm_of_atom_lt_half`, in
+[DifferentiableAtShapeNormOfAtomLtHalf.lean](../AhlbergHoffman/Statements/Main/DifferentiableAtShapeNormOfAtomLtHalf.lean),
+and `shapeNorm_sphere_regularC1Curve_of_atom_lt_half`, in
+[ShapeNormSphereC1OfAtomLtHalf.lean](../AhlbergHoffman/Statements/Main/ShapeNormSphereC1OfAtomLtHalf.lean):
+
+```lean
+theorem differentiableAt_shapeNorm_of_atom_lt_half (P : Measure Config) [IsProbabilityMeasure P]
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hPF : IsIIDWeights P F)
+    (hAtom : F {Strict.weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (hMoment : ∫⁻ ω, ((min (min (ω (hEdge 0)) (ω (vEdge 0)))
+      (min (ω (hEdge (-1, 0))) (ω (vEdge (0, -1)))) : ℝ≥0) : ℝ≥0∞) ^ 2 ∂P < ∞)
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (x : Plane) (hx : x ≠ 0) :
+    DifferentiableAt ℝ μ.1 x
+```
+
+```lean
+theorem shapeNorm_sphere_regularC1Curve_of_atom_lt_half (P : Measure Config) [IsProbabilityMeasure P]
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hPF : IsIIDWeights P F)
+    (hAtom : F {Strict.weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (hMoment : ∫⁻ ω, ((min (min (ω (hEdge 0)) (ω (vEdge 0)))
+      (min (ω (hEdge (-1, 0))) (ω (vEdge (0, -1)))) : ℝ≥0) : ℝ≥0∞) ^ 2 ∂P < ∞)
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
+    ∃ γ : ℝ → Plane, ContDiff ℝ 1 γ ∧ Function.Periodic γ (2 * Real.pi) ∧
+      (∀ t, deriv γ t ≠ 0) ∧ Set.InjOn γ (Set.Ico 0 (2 * Real.pi)) ∧
+      Set.range γ = {x : Plane | μ.1 x = 1}
+```
+
 ### No bigeodesics
 
 Almost surely there is no bigeodesic: the event that a self-avoiding bigeodesic exists is
@@ -322,7 +357,7 @@ theorem exists_isShapeNorm
     ∃ μ : PlaneNorm, IsShapeNorm P μ
 ```
 
-The proof passes through further theorems whose statements were fixed in advance
+Further theorems on strict convexity have statements fixed in advance
 ([`frozen-anchors-strict.json`](../frozen-anchors-strict.json)): the contraction property of the road
 infimum on a flat face (`Strict.contraction_property`), its lower and upper bounds
 (`Strict.le_roadInfimum`, `Strict.roadInfimum_nonneg_le`), the reduction of strict convexity to the
@@ -503,8 +538,7 @@ theorem realized_slopes (P : Measure Config) [IsProbabilityMeasure P] (hP : Assu
 The other A2 theorems whose statements were fixed in advance: the bijection between coalescing families and slopes
 (`A2.coalescingFamily_slope_bijection`), the cyclic order of canonical families
 (`A2.canonicalFamily_cyclic_order`), monotone limits of slopes and families
-(`A2.canonicalFamily_monotone_limit`), the labels and uniform linearity of retained rays
-(`A2.retained_busemann_linear`), the structure of the end intervals of a gap
+(`A2.canonicalFamily_monotone_limit`), the structure of the end intervals of a gap
 (`A2.gap_direction_profile`), uniqueness at countably many fixed slopes
 (`A2.fixed_slope_uniqueness`), and the two cases of the ray count
 (`A2.card_rays_of_not_countable`, `A2.card_rays_of_countable`). Midpoint decay has four
@@ -561,16 +595,21 @@ theorem no_bigeodesic_a2 (P : Measure Config) [IsProbabilityMeasure P] (hP : Ass
 
 ## How the statements were fixed
 
-The statements of 49 theorems were written before their proofs: 13 under A1, 13 on strict
-convexity and the percolation estimates it uses, the absence of bigeodesics under A1, and 22 under
+The statements of 50 theorems were written before their proofs: 15 under A1, 13 on strict
+convexity and the percolation estimates it uses, the absence of bigeodesics under A1, and 21 under
 A2. Each was audited against the paper of Ahlberg and Hoffman and against the manuscript it
-formalizes by AI agents that did not write it, and approved by Scott Armstrong. The 13 A1
+formalizes by AI agents that did not write it, and approved by Scott Armstrong. The first 13 A1
 statements and the 13 strict-convexity statements were approved by him before their proofs were
-written (12 and 13 November 2026). For the A1 bigeodesic statement and 21 of the A2 statements,
+written (12 and 13 November 2026), and so were the two further A1 statements on laws with an atom of
+mass less than $1/2$ at the essential infimum, `differentiableAt_shapeNorm_of_atom_lt_half` and
+`shapeNorm_sphere_regularC1Curve_of_atom_lt_half` (27 November 2026). For the A1 bigeodesic
+statement and 20 of the A2 statements,
 work began under a temporary approval by the AI agent coordinating the work, given after an
 independent AI audit, which Scott Armstrong later confirmed; he approved the statement of
 `A2.no_bigeodesic_a2` on 21 November 2026, after its proof was complete. The hash files record
-each approval.
+each approval. One further A2 statement, `A2.retained_busemann_linear` (the retained-ray part of
+Theorem 11.1 of the coalescing-geodesics paper), was retired on 28 November 2026; it is proved in release v1.0. The three frozen definitions only it used, `A2.IsRetained`, `A2.IsLabel` and `A2.IsLabelSkeleton`, were
+retired with it; they are available in release v1.0.
 
 The statements are *frozen*: the files
 [`frozen-anchors.json`](../frozen-anchors.json) (A1),
@@ -578,9 +617,10 @@ The statements are *frozen*: the files
 [`frozen-anchors-bigeo.json`](../frozen-anchors-bigeo.json) (no bigeodesics under A1) and
 [`frozen-anchors-a2.json`](../frozen-anchors-a2.json) (A2) record the SHA-256 of every byte of each
 statement file outside the proof, of every definition the statement uses and of the files these
-depend on, and, for the strict-convexity, bigeodesic and A2 statements, of the manuscript in
-[`sources/`](../sources) that the statement formalizes, with the lines it formalizes. Each of the
-49 theorems is *sealed*: the proof in its statement file is one line, which applies a theorem
+depend on, and, for the strict-convexity, bigeodesic and A2 statements and the two A1 statements for
+laws with an atom, of the manuscript or paper in [`sources/`](../sources) that the statement
+formalizes, with the lines it formalizes. Each of the
+50 theorems is *sealed*: the proof in its statement file is one line, which applies a theorem
 proved elsewhere in the library, and an AI agent checked each such proof before it was accepted.
 [`scripts/check_frozen_anchors.py`](../scripts/check_frozen_anchors.py) checks the hashes and the
 one-line proofs without a build:
@@ -589,10 +629,10 @@ one-line proofs without a build:
 python3 scripts/check_frozen_anchors.py --root . --manifest frozen-anchors.json   # checks all four files
 ```
 
-The docstrings of the statement files and the hash files refer in places to files and to an issue
-tracker of the private development repository (for example `sources/SOURCES.md`, `lean/runs/`,
-`checks/`), which are not included here; the statement files cannot be edited without changing
-their hashes.
+The pinned sources are in [`sources/`](../sources); [`sources/SOURCES.md`](../sources/SOURCES.md)
+lists them with their SHA-256 hashes and the labels (such as AH-tex for the TeX source of Ahlberg and
+Hoffman) by which the docstrings of the statement files cite them. The hash files record, for each
+statement, the hash and the lines of its source.
 
 ## Mathlib-only restatements
 
@@ -608,20 +648,20 @@ the independent kernel checkers NanoDa and con-ron bundled with the toolchain.
 
 | Challenge | Theorems | Restates |
 |---|---|---|
-| [Midpoint](../AhlbergHoffmanAudit/Midpoint) (164 lines) | `midpoint_problem`, and 5 supporting theorems | A1, Theorem 2.1 |
+| [Midpoint](../AhlbergHoffmanAudit/Midpoint) (165 lines) | `midpoint_problem`, and 5 supporting theorems | A1, Theorem 2.1 |
 | [Directions](../AhlbergHoffmanAudit/Directions) (221 lines) | `ah_2_2`, `no_disjoint_rays_no_bigeodesic`, and 5 supporting theorems | A1, Theorem 2.2 (both forms) |
 | [Cardinality](../AhlbergHoffmanAudit/Cardinality) (187 lines) | `ah_2_4`, `card_rays`, and 5 supporting theorems | A1, Theorem 2.4 (both forms) |
-| [AllGeodesics](../AhlbergHoffmanAudit/AllGeodesics) (217 lines) | `all_rays_linear`, and 5 supporting theorems | A1, Theorem 2.5 |
+| [AllGeodesics](../AhlbergHoffmanAudit/AllGeodesics) (218 lines) | `all_rays_linear`, and 5 supporting theorems | A1, Theorem 2.5 |
 | [Realized](../AhlbergHoffmanAudit/Realized) (242 lines) | `ah_2_6`, `realized_eq`, `unique_at_support`, and 5 supporting theorems | A1, Theorem 2.6 (both forms) |
-| [Differentiability](../AhlbergHoffmanAudit/Differentiability) (161 lines) | `differentiableAt_shapeNorm`, and 5 supporting theorems | A1, differentiability of the limit shape |
-| [Bigeodesics](../AhlbergHoffmanAudit/Bigeodesics) (156 lines) | `no_bigeodesic` | A1, no bigeodesics |
+| [Differentiability](../AhlbergHoffmanAudit/Differentiability) (160 lines) | `differentiableAt_shapeNorm`, and 5 supporting theorems | A1, differentiability of the limit shape |
+| [Bigeodesics](../AhlbergHoffmanAudit/Bigeodesics) (155 lines) | `no_bigeodesic` | A1, no bigeodesics |
 | [StrictConvexity](../AhlbergHoffmanAudit/StrictConvexity) (185 lines) | `strictConvex_shapeNorm`, `strictConvex_shapeNorm_of_noAtoms`, and 6 supporting theorems | Strict convexity of the limit shape |
-| [MidpointA2](../AhlbergHoffmanAudit/MidpointA2) (352 lines) | `midpoint_decay`, `geodesic_chord_intersection`, `geodesic_line_window_intersection`, `geodesic_line_intersection_of_lowerBound`, `geodesic_line_intersection_tendsto_probability`, and 4 supporting theorems | A2, Theorem 2.1 and its four corollaries |
-| [DirectionsA2](../AhlbergHoffmanAudit/DirectionsA2) (395 lines) | `fixed_direction_coalescence`, and 4 supporting theorems | A2, Theorem 2.2 |
-| [CardinalityA2](../AhlbergHoffmanAudit/CardinalityA2) (442 lines) | `exists_card_rays_eq`, `gap_end_intervals_empty`, and 4 supporting theorems | A2, Theorem 2.4 and the empty end intervals |
-| [AllGeodesicsA2](../AhlbergHoffmanAudit/AllGeodesicsA2) (384 lines) | `all_rays_busemann_linear`, and 4 supporting theorems | A2, Theorem 2.5 |
-| [RealizedA2](../AhlbergHoffmanAudit/RealizedA2) (553 lines) | `realized_slopes_eq_slopeSet`, `realized_slopes`, `fixed_slope_uniqueness`, `slopeSet_subset_isCompact_symmetric`, `slopeSet_supports_and_gaps`, `coalescingFamily_slope_bijection`, and 4 supporting theorems | A2, Theorem 2.6 and the structure of D |
-| [BigeodesicsA2](../AhlbergHoffmanAudit/BigeodesicsA2) (270 lines) | `no_bigeodesic_a2` | A2, no bigeodesics |
+| [MidpointA2](../AhlbergHoffmanAudit/MidpointA2) (351 lines) | `midpoint_decay`, `geodesic_chord_intersection`, `geodesic_line_window_intersection`, `geodesic_line_intersection_of_lowerBound`, `geodesic_line_intersection_tendsto_probability`, and 4 supporting theorems | A2, Theorem 2.1 and its four corollaries |
+| [DirectionsA2](../AhlbergHoffmanAudit/DirectionsA2) (393 lines) | `fixed_direction_coalescence`, and 4 supporting theorems | A2, Theorem 2.2 |
+| [CardinalityA2](../AhlbergHoffmanAudit/CardinalityA2) (439 lines) | `exists_card_rays_eq`, `gap_end_intervals_empty`, and 4 supporting theorems | A2, Theorem 2.4 and the empty end intervals |
+| [AllGeodesicsA2](../AhlbergHoffmanAudit/AllGeodesicsA2) (382 lines) | `all_rays_busemann_linear`, and 4 supporting theorems | A2, Theorem 2.5 |
+| [RealizedA2](../AhlbergHoffmanAudit/RealizedA2) (549 lines) | `realized_slopes_eq_slopeSet`, `realized_slopes`, `fixed_slope_uniqueness`, `slopeSet_subset_isCompact_symmetric`, `slopeSet_supports_and_gaps`, `coalescingFamily_slope_bijection`, and 4 supporting theorems | A2, Theorem 2.6 and the structure of D |
+| [BigeodesicsA2](../AhlbergHoffmanAudit/BigeodesicsA2) (268 lines) | `no_bigeodesic_a2` | A2, no bigeodesics |
 
 **The A1 challenges** (namespace `AhlbergHoffmanA1`) make the weights explicit: their law is
 `weightLaw F = Measure.infinitePi (fun _ => F)`, the product of a law `F` on `ℝ≥0` satisfying
@@ -656,9 +696,10 @@ The theorems of the challenges are not in [scripts/Axioms.lean](../scripts/Axiom
 challenges of one assumption share a namespace, so their solutions cannot be imported together.
 The comparator checks their axioms.
 
-**Coverage.** 29 of the 49 theorems whose statements were fixed in advance are restated in the
-challenges. The other 20 are intermediate steps of the proofs (the A2 ray counts, the retained rays and
-the gap profiles, and the steps of the strict-convexity proof), the shape theorem and the uniqueness of
+**Coverage.** 29 of the 50 theorems whose statements were fixed in advance are restated in the
+challenges. The other 21 are further theorems (the A2 ray counts, the gap profiles, and the
+strict-convexity statements other than the two main ones), the two A1 statements for laws with an
+atom, the shape theorem and the uniqueness of
 geodesics under A1 (the existence and uniqueness of the shape norm are restated in another form by
 the supporting theorems; the almost-sure uniqueness of geodesics, `ae_pos_and_existsUnique_geodesic`,
 is not restated), and the cyclic order and
@@ -666,8 +707,12 @@ monotone limits of the A2 canonical families (Theorem 1.3(iii)–(iv) of the coa
 
 ## The papers and the Lean theorems
 
-The table is taken from the Lean appendix of each paper and from its correspondence table, which
-AI agents compiled by reading the Lean statements; it is a recorded judgment, not a machine check.
+The table is taken from the Lean appendix of each of the four papers of release v1.0
+([`papers/`](https://github.com/nitromannitol/FPP-Geodesics/tree/v1.0/papers)) and from its correspondence table, which AI agents compiled by reading the
+Lean statements of release v1.0; the rows on Theorem 1.1(v) of the first paper and on the
+differentiability paper are updated for this release. It is a recorded judgment, not a machine
+check. The paper of this release, which the Lean proofs follow, is compared with the Lean
+theorems in [papers/simplified/CORRESPONDENCE.md](../papers/simplified/CORRESPONDENCE.md).
 **Direct**: the Lean theorem states the result, up to the encodings of
 [Reading the statements](#reading-the-statements). **Composition**: the result follows
 from the listed theorems by elementary steps. **Partial**: the Lean states a restricted or weaker
@@ -679,7 +724,7 @@ form, named in the row.
 | | Thm 1.1(ii), no disjoint rays and no bigeodesic in a fixed direction | `no_disjoint_rays_no_bigeodesic`; the form of Ahlberg and Hoffman, `ah_2_2` | Direct |
 | | Thm 1.1(iii), continuum many rays at every vertex | `card_rays`; the form of Ahlberg and Hoffman, `ah_2_4` | Direct |
 | | Thm 1.1(iv), every ray at every vertex linear to a supporting functional | `R418.Allrays.allrays` with `R418.Deductions.smooth`; at the root 0, `all_rays_linear` | Composition |
-| | Thm 1.1(v), the realized functionals at every vertex are the supporting functionals; at most one ray linear to each | `R418.Allrays.allrays` with `R418.Deductions.eq_of_busemannLinearTo`; at the root 0, `realized_eq` and `ah_2_6`; uniqueness, `unique_at_support` | Composition; the uniqueness is stated at the root 0 only (Partial) |
+| | Thm 1.1(v), the realized functionals at every vertex are the supporting functionals; at most one ray linear to each | `R418.Allrays.allrays` with `R418.Deductions.eq_of_busemannLinearTo`; at the root 0, `realized_eq` and `ah_2_6`; uniqueness, `unique_at_support`, and at every vertex `Ordinary.ae_prescribed_coalescing_family` | Composition |
 | | Differentiability and shape theorem under A1, quoted | `differentiableAt_shapeNorm`; `exists_isShapeNorm`, `isShapeNorm_unique` | Direct |
 | | Thm 1.2(i), midpoint decay under A2 | `A2.midpoint_decay` | Direct |
 | | Thm 1.2(ii), a fixed direction with a unique supporting functional | `A2.fixed_direction_coalescence` | Direct |
@@ -691,25 +736,41 @@ form, named in the row.
 | | Cor 1.4, geodesics and lines | `A2.geodesic_chord_intersection`, `A2.geodesic_line_window_intersection`, `A2.geodesic_line_intersection_of_lowerBound`, `A2.geodesic_line_intersection_tendsto_probability` | Direct; (b) is two theorems |
 | Absence of bigeodesics | Thm 1.1, no bigeodesic under A1 | `Bigeo.no_bigeodesic` | Direct |
 | | Thm 1.2, no bigeodesic under A2 | `A2.no_bigeodesic_a2` | Direct |
-| Differentiability | Theorem A, the limit shape is differentiable | `differentiableAt_shapeNorm`, with `exists_isShapeNorm` and `isShapeNorm_unique` | Partial: laws without atoms only; laws with atoms and the two geometric consequences are not formalized |
+| Differentiability | Theorem A, the limit shape is differentiable | `differentiableAt_shapeNorm`, with `exists_isShapeNorm` and `isShapeNorm_unique`; with atoms, `differentiableAt_shapeNorm_of_atom_lt_half`, and the regular $C^1$ boundary, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` | Partial: with atoms, the norm of the limit shape is a hypothesis (its existence is proved for laws with a finite moment of order $p\gt1$, `Strict.exists_isShapeNorm`); the unique supporting line at every boundary point is not stated separately |
 | Strict convexity | Theorem A, the limit shape is strictly convex | `Strict.exists_isShapeNorm`, `Strict.strictConvex_shapeNorm` | Composition |
 | | Cor 8.2, classes of laws covered | `Strict.strictConvex_shapeNorm`, `Strict.strictConvex_shapeNorm_of_noAtoms` | Partial: the hypotheses of each class are not checked in Lean |
 | | Thm 8.1, the contraction theorem | `Strict.contraction_property` | Partial: stated for a larger class of roads than Definition 7.1 (the road conditions are asked only almost surely), so the Lean form does not imply the paper's |
 
-In the first paper, the appendix also gives Lean theorems for Theorem 11.1 (`A2.retained_busemann_linear`,
-`A2.gap_direction_profile`), Theorem 13.1 (`A2.fixed_slope_uniqueness`) and Theorem 13.2
+In the first paper, the appendix also gives Lean theorems for Theorem 11.1 (its gap-direction part,
+`A2.gap_direction_profile`; its retained-ray part, `A2.retained_busemann_linear`, is retired from this
+development and proved in release v1.0), Theorem 13.1 (`A2.fixed_slope_uniqueness`) and Theorem 13.2
 (`A2.realized_slopes`), and for parts of Lemmas 3.1 and 9.1. The appendices of the other papers
 give the Lean declarations of their intermediate results, most of them Partial.
 
 ## Sources of the Lean proofs
 
-The Lean proofs follow AI-written working manuscripts, kept in [`sources/`](../sources) because the
-hash files cite them:
+The Lean proofs of the main theorems follow the paper
+[papers/simplified/Combined/paper.pdf](../papers/simplified/Combined/paper.pdf), and their comments
+cite it by part and number: Part I under
+A1, for differentiability (also for laws with atoms) and for no bigeodesics under A1
+([AhlbergHoffman/Ordinary](../AhlbergHoffman/Ordinary)); Parts II and III under A2
+([AhlbergHoffman/A2/Prescribed](../AhlbergHoffman/A2/Prescribed)); Parts II and IV for no
+bigeodesics under A2 ([AhlbergHoffman/A2/EndBoundary](../AhlbergHoffman/A2/EndBoundary)); and Part V
+for strict convexity ([AhlbergHoffman/Strict/Improvement](../AhlbergHoffman/Strict/Improvement)).
+Nine theorems whose statements were fixed in advance are proved as in release v1.0: the shape
+theorem and the uniqueness of the shape norm under A1 (`exists_isShapeNorm`, `isShapeNorm_unique`),
+and `Strict.exists_isShapeNorm`, `Strict.assumptionA1_of_noAtoms_moment`,
+`Strict.half_le_bondCriticalProb`, `Strict.measure_longPaths_fewClosed_le`,
+`Strict.measure_longPaths_fewHigh_le`, `Strict.measure_clusterRadius_ge_le` and
+`Strict.roadInfimum_nonneg_le`.
+
+The Lean proofs of release v1.0 follow AI-written working manuscripts, kept in
+[`sources/`](../sources) because the hash files cite them:
 
 - under A1, R418, the proof of the five theorems from the differentiability of the limit shape
   ([sources/R418-proof.tex](../sources/R418-proof.tex)), and R413, the proof of differentiability
   ([sources/R413-proof.md](../sources/R413-proof.md)); `R418` and `R413` are also the namespaces
-  of their formal versions;
+  of their formal versions, which remain in the library and supply lemmas to the proofs above;
 - [strict/proof.md](../sources/strict/proof.md): strict convexity;
 - [bigeo/proof.tex](../sources/bigeo/proof.tex): no bigeodesics under A1;
 - [a2/combined.tex](../sources/a2/combined.tex): midpoint decay and the structure of $D$ under A2;
@@ -720,5 +781,5 @@ hash files cite them:
 The hash files give, for each fixed statement, the lines of its source that it formalizes.
 [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md) lists what the formalization found against
 R418 and R413, and how it interprets the printed statements of Ahlberg and Hoffman; none of these
-findings changes a fixed statement. The four papers in [`papers/`](../papers) were written later,
+findings changes a fixed statement. The four papers of release v1.0 ([`papers/`](https://github.com/nitromannitol/FPP-Geodesics/tree/v1.0/papers)) were written later,
 from these manuscripts and the Lean.

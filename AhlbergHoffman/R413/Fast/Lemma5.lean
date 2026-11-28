@@ -13,7 +13,7 @@ public import AhlbergHoffman.R413.Fast.Bounds
 `lemma5Statement : Lemma5Statement`. Proof: if the probability of the fast-crossing event (`fastEvent`)
 stayed above `δ` along scales `s → ∞`, `n / s → ∞`, `n ≤ s^{C₀}`, choose in order the
 dependence modulus `K` (from `A`), the percolation threshold `ζ = 2^{-16K²}`, the number `N` of
-parallel trials with `(1 - δ)^N ≤ ζ/8`, the one-sided contact slope `t₀` from the one-sided expansion for the
+parallel trials with `(1 - δ)^N ≤ ζ/8`, the one-sided contact slope `t₀` from the one-sided estimate for the
 tolerance `ε / (288 N (R + 1))`, and the connector gap `d = D s` with `D ≥ 72 N (R + 1) / t₀`.
 At one sufficiently large member `(s, n)` of the sequence, with holes of size `⌊√s⌋`, every site
 event fails with probability at most `6 ζ/8` (`OK.measure_site_compl_le`), the sites are local
@@ -99,7 +99,7 @@ theorem lemma5Statement : Lemma5Statement := by
   set N : ℕ := N' + 1 with hNdef
   have hN1 : 1 ≤ N := by omega
   have hNpos : (0 : ℝ) < N := by positivity
-  -- the expansion (4.2)
+  -- the estimate (4.2)
   set ε'' : ℝ := ε / (288 * N * (R + 1)) with hε''
   have hε''pos : 0 < ε'' := by positivity
   obtain ⟨t₀, ht₀, Hsl⟩ := sub_suppFun_le_of_slope (μ := μ.1) b hε''pos

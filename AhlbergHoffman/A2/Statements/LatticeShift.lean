@@ -12,7 +12,7 @@ public import AhlbergHoffman.Statements.Config
 # The lattice shifts `θ_z`
 
 A2 statement-surface definition (D1). Source: A2-tex 75–83, equation (2.1)
-`(θ_z ω)_e := ω_{e+z}`; AH-tex 375 ("shift invariant"). See `docs/A2-SHAPE-SURFACE.md`.
+`(θ_z ω)_e := ω_{e+z}`; AH-tex 375 ("shift invariant"). See `docs/LEAN-STATEMENTS.md`.
 
 `gridTranslate z` is the translation `x ↦ x + z` of `ℤ²` as an automorphism of the grid,
 `edgeTranslate z e` is the translated edge `e + z = {x + z, y + z}`, and `latticeShift z` is the

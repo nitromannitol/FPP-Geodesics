@@ -20,13 +20,13 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.IsGeodesic
-public import AhlbergHoffman.Providers.MidpointProblem
+public import AhlbergHoffman.Ordinary.Main.MidpointProblem
 
 /-!
 # `midpoint_problem`
 
-Frozen statement-surface theorem. Source: R418 main (1); AH-tex 257-262 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.MidpointProblem.midpoint_problem`.
+Source: R418 main (1); AH-tex 257-262.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.midpoint_problem`.
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ theorem midpoint_problem (P : Measure Config) [IsProbabilityMeasure P] (hP : Ass
     Tendsto (fun k => P {ω | ∃ p : grid.Walk (u k) (v k), IsGeodesic ω p ∧ (0 : ℤ × ℤ) ∈ p.support})
       atTop (𝓝 0) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.MidpointProblem.midpoint_problem P hP u v hu hv
+  by exact AhlbergHoffman.Ordinary.Main.midpoint_problem P hP u v hu hv
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

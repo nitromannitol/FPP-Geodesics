@@ -14,7 +14,7 @@ public import AhlbergHoffman.R413.Fast.Sites
 * `OK.disjoint_stripReg`: the `N` strips of a site are disjoint;
 * `preimage_fastEvent_subset`: a translate of the fast-crossing event is a strip event;
 * `OK.trial_of_strip`: a strip success and small holes give the trial requirement (trimming);
-* `OK.conn_of_lemma4`: small holes, the connector lemma and the one-sided expansion give a
+* `OK.conn_of_lemma4`: small holes, the connector lemma and the one-sided estimate give a
   connector test.
 -/
 

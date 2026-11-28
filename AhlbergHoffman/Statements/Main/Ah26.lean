@@ -25,13 +25,13 @@ public import AhlbergHoffman.Statements.IsTangent
 public import AhlbergHoffman.Statements.Realized
 public import AhlbergHoffman.Statements.Rays
 public import AhlbergHoffman.Statements.BusemannLinearTo
-public import AhlbergHoffman.Providers.Ah26
+public import AhlbergHoffman.Ordinary.Main.Ah26
 
 /-!
 # `ah_2_6`
 
-Frozen statement-surface theorem. Source: AH-tex 340-352 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.Ah26.ah_2_6`.
+Source: AH-tex 340-352.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.ah_2_6`.
 -/
 
 @[expose] public section
@@ -49,7 +49,7 @@ theorem ah_2_6 (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 
       ∀ ρ ∈ C, P {ω | ∃ g ∈ rays ω 0, ∃ h ∈ rays ω 0, g ≠ h ∧
         BusemannLinearTo ω g ρ ∧ BusemannLinearTo ω h ρ} = 0 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.Ah26.ah_2_6 P hP μ hμ
+  by exact AhlbergHoffman.Ordinary.Main.ah_2_6 P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

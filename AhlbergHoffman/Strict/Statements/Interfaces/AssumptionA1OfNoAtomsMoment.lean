@@ -16,8 +16,7 @@ public import AhlbergHoffman.Strict.Providers.Interfaces.AssumptionA1OfNoAtomsMo
 /-!
 # `assumptionA1_of_noAtoms_moment`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:93-98 (Lemma 3.1(a)); A1 law comparison.
+Source: `sources/strict/proof.md` lines 93–98 (Lemma 3.1(a)); A1 law comparison.
 -/
 
 @[expose] public section

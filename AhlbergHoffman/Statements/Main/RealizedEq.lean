@@ -21,13 +21,13 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.IsShapeNorm
 public import AhlbergHoffman.Statements.Realized
-public import AhlbergHoffman.Providers.RealizedEq
+public import AhlbergHoffman.Ordinary.Main.RealizedEq
 
 /-!
 # `realized_eq`
 
-Frozen statement-surface theorem. Source: R418 main (5), first part; AH-tex 340-352 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.RealizedEq.realized_eq`.
+Source: R418 main (5), first part; AH-tex 340-352.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.realized_eq`.
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ theorem realized_eq (P : Measure Config) [IsProbabilityMeasure P] (hP : Assumpti
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) :
     ∀ᵐ ω ∂P, realized μ ω = {ρ | IsSupporting μ ρ} :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.RealizedEq.realized_eq P hP μ hμ
+  by exact AhlbergHoffman.Ordinary.Main.realized_eq P hP μ hμ
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

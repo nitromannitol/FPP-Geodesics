@@ -20,13 +20,13 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import AhlbergHoffman.Statements.AssumptionA1
 public import AhlbergHoffman.Statements.Rays
-public import AhlbergHoffman.Providers.CardRays
+public import AhlbergHoffman.Ordinary.Main.CardRays
 
 /-!
 # `card_rays`
 
-Frozen statement-surface theorem. Source: R418 main (3); AH-tex 314-316 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.CardRays.card_rays`.
+Source: R418 main (3); AH-tex 314-316.
+The statement is fixed; its proof applies `AhlbergHoffman.Ordinary.Main.card_rays`.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ namespace AhlbergHoffman
 theorem card_rays (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 P) :
     ∀ᵐ ω ∂P, ∀ x : ℤ × ℤ, Cardinal.mk (rays ω x) = Cardinal.continuum :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.Providers.CardRays.card_rays P hP
+  by exact AhlbergHoffman.Ordinary.Main.card_rays P hP
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman

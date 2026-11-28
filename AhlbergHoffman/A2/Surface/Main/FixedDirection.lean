@@ -14,20 +14,20 @@ public import AhlbergHoffman.Statements.IsShapeNorm
 public import AhlbergHoffman.Statements.IsSupporting
 public import AhlbergHoffman.A2.Statements.AssumptionA2
 public import AhlbergHoffman.A2.Surface.SlopeSet
-public import AhlbergHoffman.A2.Providers.FixedDirection
+public import AhlbergHoffman.A2.Prescribed.Main.FixedDirection
 
 /-!
 # Corollary 1.3: fixed differentiability directions (AH Theorem 2.2 under A2)
 
-A2 frozen surface theorem (DRAFT). Source: A2-final (`sources/a2/combined.tex`) lines 191–194:
+Source: A2-final (`sources/a2/combined.tex`) lines 191–194:
 "Assume A2, and fix a deterministic unit vector `u ∈ S¹` such that `p = u/μ(u) ∈ ∂B` has a unique
 supporting functional `r_u ∈ 𝒮`. Then on a full-probability event (which may depend on `u`), every
 ray from any lattice root having `u` as an accumulation direction coalesces with `G_{r_u}`; in
 particular, no two disjoint infinite geodesics have `u` as an accumulation direction, and no
-bigeodesic has an arm accumulating at `u`." See `docs/A2-SURFACE.md`.
+bigeodesic has an arm accumulating at `u`."
 
-`G_{r_u}` presupposes `r_u ∈ D` (Theorem A (ii), used at line 834); the anchor states it. "An arm
-accumulating at `u`" is `u ∈ biDir g` (accumulation as `|k| → ∞`), as in the frozen A1 `ah_2_2`.
+`G_{r_u}` presupposes `r_u ∈ D` (Theorem A (ii), used at line 834); the theorem states it. "An arm
+accumulating at `u`" is `u ∈ biDir g` (accumulation as `|k| → ∞`), as in the A1 theorem `ah_2_2`.
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ theorem fixed_direction_coalescence (P : Measure Config) [IsProbabilityMeasure P
           Disjoint (range g) (range h) ∧ u ∈ dir g ∧ u ∈ dir h) ∧
         ¬ ∃ g : ℤ → ℤ × ℤ, IsBigeodesic ω g ∧ u ∈ biDir g :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by exact AhlbergHoffman.A2.Providers.FixedDirection.fixed_direction_coalescence P hP μ hμ u hu ru hru
+  by exact AhlbergHoffman.A2.Prescribed.Main.fixed_direction_coalescence P hP μ hμ u hu ru hru
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.A2

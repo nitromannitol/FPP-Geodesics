@@ -3,21 +3,24 @@
 [![Build and verify](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/build.yml)
 [![Comparators](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/comparators.yml)
 
-This repository proves the following results on first-passage percolation on the square lattice,
-and checks the proofs in Lean 4. The terms are explained [below](#the-problem).
+This repository contains the paper
+[Geodesics and the limit shape in planar first-passage percolation](papers/simplified/Combined/paper.pdf) and a Lean 4
+formalization of its main theorems. The paper and the Lean were written by AI agents. Together they
+prove the following results on first-passage percolation on the square lattice; the terms are
+explained [below](#the-problem).
 
 - **The theorems of Ahlberg and Hoffman.** In a paper first posted in 2016, Ahlberg and Hoffman
   stated five theorems that describe all infinite geodesics, for independent weights and for a
-  class of dependent weights. Their printed proofs contain errors. This repository proves all five
-  theorems, under both of their assumptions, using their ideas to repair the errors.
+  class of dependent weights. All five are proved here, under both of their assumptions.
 - **The limit shape has no corners and no flat edges.** In September 2026, OpenAI proved that the
   limit shape has no corners when the weights have a Gamma distribution, and no flat edges when they
-  are exponential. OpenAI formalized only the first of these in Lean. This repository proves both
-  for general distributions, and checks both in Lean (the first for continuous distributions).
-- **There are no bigeodesics.** OpenAI also proved that there are no bigeodesics for independent
-  weights, but its proof relies on the theorems of Ahlberg and Hoffman, and it is not formalized in
-  Lean. With those theorems proved here, the proof is complete and checked in Lean. This repository
-  also proves that there are no bigeodesics for dependent weights.
+  are exponential. Both are proved here for general distributions and checked in Lean (for
+  distributions with atoms, the Lean proof of the first assumes that the limit shape exists).
+- **There are no bigeodesics,** for independent weights and for the dependent weights of Ahlberg
+  and Hoffman. OpenAI stated the first of these, with a proof that takes the theorems of Ahlberg
+  and Hoffman as inputs and is not formalized in Lean.
+
+An [earlier release](#release-v10) formalizes stronger results with longer proofs.
 
 ## The problem
 
@@ -54,40 +57,34 @@ Two kinds of questions are studied here.
 In September 2026 OpenAI released two preprints on these questions.
 [[OpenAI-SD]](#references) proves that the limit shape is differentiable when the weights have a
 Gamma law, and strictly convex when they are exponential. [[OpenAI-B]](#references) states that
-there is no bigeodesic for independent weights with a continuous law and a mild moment condition.
-Its proof takes as inputs the structure theorems on geodesic rays of Ahlberg and Hoffman
-[[AH]](https://arxiv.org/abs/1609.02447v2), and the printed proofs of those theorems have errors:
-two auxiliary statements are false as printed, and one step does not follow as written
-([details](#the-work-of-ahlberg-and-hoffman)). The preprint repairs one of these errors and relies
-on the rest, so its proof is complete only once those structure theorems are proved.
-
-OpenAI's Lean formalization of these preprints
+there is no bigeodesic for independent weights with a continuous law and a mild moment condition;
+its proof takes as inputs the structure theorems on geodesic rays of Ahlberg and Hoffman
+[[AH]](https://arxiv.org/abs/1609.02447v2). OpenAI's Lean formalization of these preprints
 ([scope](https://github.com/openai/math/blob/main/lean/docs/212.md)) covers the differentiability
 of the limit shape for Gamma weights. It does not cover the strict convexity, or the absence of
-bigeodesics. A formalization of the absence of bigeodesics along the lines of the preprint would
-also have to formalize the theorems of Ahlberg and Hoffman, since the proof takes them as inputs.
+bigeodesics.
 
-This repository proves all of these results, most of them in much greater generality, and checks
-the proofs in Lean:
+The paper proves all of these results, most of them in much greater generality, and Lean checks
+the proofs:
 
 - **The five theorems of Ahlberg and Hoffman,** under both of their assumptions, several of them in
   stronger forms ([list](#main-results)). The proofs use none of their lemmas.
 - **Differentiability for general laws.** The limit shape is differentiable for every law of
   independent weights that gives probability less than $1/2$ to its smallest value and satisfies
   the moment condition $(\ast)$ below. This includes every continuous law with that moment
-  condition, and no finite mean is needed. OpenAI: Gamma laws. Lean checks the case of continuous
-  laws.
+  condition, and no finite mean is needed. OpenAI: Gamma laws. Lean checks it for all these laws;
+  for laws with atoms, the Lean theorem assumes that the time constant exists, which Lean proves
+  when the law also has a finite moment of some order $p\gt1$.
 - **Strict convexity for general laws.** The limit shape is strictly convex for every law of
   independent weights that gives probability less than $1/2$ to its smallest value and has a finite
   moment of some order $p\gt1$. OpenAI: exponential laws. Some condition on the smallest value is
   needed: for some laws whose smallest value has large probability, the limit shape has flat
   edges. Lean checks the theorem with exactly these hypotheses.
-- **No bigeodesics, with a complete proof.** Since the theorems of Ahlberg and Hoffman are proved
-  here, the absence of bigeodesics for independent weights now has a complete proof, checked in
-  Lean.
+- **No bigeodesics for independent weights.** With the theorems of Ahlberg and Hoffman proved here
+  as its inputs, the argument of OpenAI gives a complete proof, and Lean checks it.
 - **No bigeodesics for dependent weights.** There is also no bigeodesic under the second assumption
-  of Ahlberg and Hoffman, A2 below, which allows dependent weights. The argument of the preprint
-  uses independence and does not apply there.
+  of Ahlberg and Hoffman, A2 below, which allows dependent weights. The argument of OpenAI uses
+  independence and does not apply there.
 
 The library contains no `sorry` and uses only Lean's three standard axioms. The proofs, formal and
 written, were produced by AI agents ([how it was checked](#how-it-was-checked)).
@@ -122,88 +119,41 @@ stated in full [below](#assumptions).
   and declares no axiom, and the theorems use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - **The statements.** The Lean statements were written before the proofs, and AI agents compared
-  them with the statements in the papers; this comparison is a reading, not a machine check. Scott
+  them with the printed statements; this comparison is a reading, not a machine check. Scott
   Armstrong approved the Lean statements
   ([when](docs/LEAN-STATEMENTS.md#how-the-statements-were-fixed)). The main results are also
   restated using only the definitions of Mathlib, the standard library of mathematics for Lean, so
   that they can be read and checked without this library ([below](#the-comparators)).
-- **The formalized papers.** Four papers give the proofs in prose; their main theorems are the
-  theorems formalized here. Each was checked by independent AI referees, whose reports are included
-  ([below](#the-papers)).
-- **The shorter papers.** Four shorter papers, written afterwards and easier to read, prove the main
-  results with simpler arguments. They were reviewed by AI agents. We intend to formalize these
-  papers as well; this is planned but not yet complete ([below](#the-shorter-papers)).
+- **The paper.** The paper gives the proofs in prose, and the Lean proofs follow it. AI referees
+  checked it; no person has checked the proofs ([below](#the-paper)).
 
-## The papers
+## The paper
 
-All the papers were written by AI agents. Each folder holds the PDF, its LaTeX source and a file of
-checksums, `SHA256SUMS`.
+[Geodesics and the limit shape in planar first-passage percolation](papers/simplified/Combined/paper.pdf) (117 pages;
+[LaTeX source](papers/simplified/Combined/paper.tex)) proves all the results above. Its
+introduction states the main theorems, Theorems A to F, and explains how the proofs go. It has five
+parts:
 
-### The formalized papers
+| Part | Contents |
+|---|---|
+| I | Independent weights: the theorems of Ahlberg and Hoffman under A1 (Theorem A), differentiability of the limit shape (Theorem C) and no bigeodesics (Theorem E) |
+| II | Stationary weights: the setting of A2 and the estimates that Parts III and IV share |
+| III | The theorems of Ahlberg and Hoffman under A2 (Theorem B), in stronger forms |
+| IV | No bigeodesics under A2 (Theorem F) |
+| V | Strict convexity of the limit shape (Theorem D) |
 
-The four papers in [`papers/`](papers/) are the papers of this release. They are drafts dated 19 to
-21 November 2026, with blank author lines. The papers and the Lean proofs were written from the same
-AI-written manuscripts, which are in [`sources/`](sources/). Each paper has an appendix on its Lean
-formalization, which says how closely the Lean follows the paper, and
-[docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#the-papers-and-the-lean-theorems) lists the Lean
-theorem for each statement. The folder `referees/` of each paper holds the referee reports, and its
-`README.md` gives the history of the versions.
-
-| Paper | Pages | What it proves | What is formalized |
-|---|---|---|---|
-| [Coalescing geodesics in planar first-passage percolation under independent and stationary weights](papers/CoalescingGeodesics/paper.pdf) | 88 | The five theorems of Ahlberg and Hoffman under A1 and A2; an appendix on the errors in their proofs | All main theorems; under A1, one uniqueness statement at the origin only |
-| [Absence of bigeodesics in planar first-passage percolation under independent and stationary weights](papers/AbsenceOfBigeodesics/paper.pdf) | 86 | No bigeodesic under A1 and under A2 | Both main theorems |
-| [Differentiability of the limit shape in planar first-passage percolation](papers/LimitShapeDifferentiability/paper.pdf) | 30 | Differentiability for independent weights satisfying $(\ast)$ whose smallest value has probability less than $1/2$ | Laws without atoms only |
-| [Strict convexity of the limit shape in planar first-passage percolation](papers/LimitShapeStrictConvexity/paper.pdf) | 99 | Strict convexity for independent weights with a finite $p$-th moment, $p\gt1$, whose smallest value has probability less than $1/2$ | The main theorem, with the same hypotheses |
-
-### The shorter papers
-
-After the formalized papers were written, AI agents working at the request of the authors found
-shorter and simpler proofs of the main results. They are the four papers in
-[`papers/simplified/`](papers/simplified/), between 16 and 38 pages long and easier to read than
-the formalized papers. Each was reviewed by AI agents; the review records are not included.
-
-**We intend to complete the formalization of these papers. This is planned but not yet complete:**
-the Lean in this repository follows the formalized papers, not the shorter ones. When the shorter
-papers are formalized, the combined paper below will replace the formalized papers as the paper of
-this release.
-
-| Shorter paper | Pages | What it proves | Formalized paper it parallels |
-|---|---|---|---|
-| [Ordinary geodesics and the planar first-passage shape](papers/simplified/IndependentWeights/paper.pdf) | 21 | The five theorems under A1; differentiability, also for laws with atoms; no bigeodesic under A1 | Coalescing geodesics (Part I), Differentiability, Absence of bigeodesics (Part I) |
-| [Geodesics to a prescribed direction under Assumption A2](papers/simplified/StationaryWeights/paper.pdf) | 27 | The five theorems under A2, in the stronger forms proved here | Coalescing geodesics (Part II) |
-| [Strict convexity in planar first-passage percolation](papers/simplified/StrictConvexity/paper.pdf) | 38 | Strict convexity; a version for the limit of mean passage times under a first moment | Strict convexity |
-| [A boundary estimate for the ends of bigeodesics under Assumption A2](papers/simplified/BigeodesicsStationaryWeights/paper.pdf) | 16 | No bigeodesic under A2 | Absence of bigeodesics (Part II) |
-
-Two of the shorter papers also prove results that are not formalized:
-
-- differentiability of the limit shape for independent weights whose law may have atoms, under
-  $(\ast)$ and if the smallest value has probability less than $1/2$ (the formalized
-  differentiability paper also proves this, in prose);
-- strict convexity of the unit ball of
-  $\mu(x)=\lim_{n\to\infty}n^{-1}\mathbb E\,T(0,\lfloor nx\rfloor)$ for independent weights whose
-  smallest value has probability less than $1/2$, assuming only
-  $\mathbb E\min(t_1,t_2,t_3,t_4)\lt\infty$ in place of a finite $p$-th moment with $p\gt1$.
-
-### The combined paper
-
-The four shorter papers are combined into one paper in five parts,
-[Geodesics and the limit shape in planar first-passage percolation](papers/simplified/Combined/paper.pdf)
-(103 pages), with one introduction that states all the main results. Part I treats independent
-weights (the theorems of Ahlberg and Hoffman under A1, differentiability, and no bigeodesics). Part
-II sets up the stationary weights of A2 and proves, once, the estimates that the two
-stationary-weights papers each prove for themselves. Part III proves the theorems of Ahlberg and
-Hoffman under A2, Part IV the absence of bigeodesics under A2, and Part V strict convexity. This is
-the paper that the planned formalization will follow.
-[LABELS.tsv](papers/simplified/Combined/LABELS.tsv) gives, for each label of the shorter papers, the
-corresponding label and number in the combined paper.
-
+Parts I and V can be read on their own. The Lean proofs follow the paper, and their comments cite
+it by part and number (for example "Part III, Lemma 3.1").
 [papers/simplified/README.md](papers/simplified/README.md#statements-that-are-not-formalized) lists
-these and some further assertions, and
-[papers/simplified/CORRESPONDENCE.md](papers/simplified/CORRESPONDENCE.md) compares the main
-statements of the shorter papers with the Lean theorems.
+the statements of the paper that are formalized only in part or not at all, and
+[papers/simplified/CORRESPONDENCE.md](papers/simplified/CORRESPONDENCE.md) gives the Lean theorem
+for each main result.
 
-## The work of Ahlberg and Hoffman
+The paper was written by AI agents, with prompts by Ahmed Bou-Rabee and Scott Armstrong. AI
+referees checked it, and no person has checked the proofs; its introduction says which models did
+what.
+
+## The theorems of Ahlberg and Hoffman
 
 Ahlberg and Hoffman [[AH]](https://arxiv.org/abs/1609.02447v2) stated five theorems that describe
 all geodesic rays, under each of the assumptions A1 and A2 (their Theorems 2.1, 2.2, 2.4, 2.5 and
@@ -220,40 +170,29 @@ all geodesic rays, under each of the assumptions A1 and A2 (their Theorems 2.1, 
 - **2.6.** The slopes that occur form a deterministic set, and for each of them there is almost
   surely at most one geodesic ray with that slope from each vertex.
 
-The five theorems are true: they are proved here under A1 and under A2, and Lean checks the proofs
-(under A1, one uniqueness statement is formalized at the origin only). The errors are in the printed
-proofs. An audit by AI agents, not checked by a person, found that two auxiliary statements are
-false as printed: the boundary expectation in Lemma 4.6 under A1, and Proposition 7.2. One step,
-an exchange of two limits in Lemma 6.7 on which the printed classification of rays depends, does not
-follow as written. There are also several gaps and misprints.
-[docs/AH-ERRATA.md](docs/AH-ERRATA.md) describes the main errors and how the proofs here handle
-them, and ends with a list of all the errors found, down to the misprints.
+The paper proves all five under A1 and under A2, and Lean checks the proofs.
+[docs/AH-ERRATA.md](docs/AH-ERRATA.md) compares the proofs printed by Ahlberg and Hoffman with the
+proofs here.
 
-### How the errors are fixed
+### How the proofs go
 
-The proofs here keep the main ideas of Ahlberg and Hoffman and repair them where they fail. For each
-possible slope, they build a *coalescing family*: one geodesic ray from every vertex, all of which
-eventually merge into a single ray. As in the work of Damron and Hanson, such families come from
-averages of passage times to distant half-planes. A crossing argument of Ahlberg and Hoffman shows
-that two families with the same slope are the same family. None of their lemmas is used as an
-input: where one of their arguments is used, it is written out again, with the repair. Two new
-ingredients replace the parts of their proof that do not work.
+The proofs work with the same objects as those of Ahlberg and Hoffman: Busemann functions of rays,
+coalescing families of rays (one ray from every vertex, all of which eventually merge), and changes
+of single weights.
 
-- **Under A1, the limit shape is differentiable** ([the differentiability
-  paper](papers/LimitShapeDifferentiability/paper.pdf)). Then each slope corresponds to a single
-  direction of the boundary, and each slope has a single family. The part of Ahlberg and Hoffman's
-  proof that sorts out rays lying between two families, where the unproved exchange of limits sits,
-  is not needed. A countable dense set of slopes then traps every ray between two families with
-  nearby slopes, at every vertex at once.
-- **Under A2, the limit shape can have corners,** and rays between two families must be dealt with
-  there. The proof shows directly that no ray lies strictly between two neighbouring families at a
-  corner: if one did, an averaging argument (Atkinson's recurrence theorem) would produce a
-  bigeodesic that the two families make impossible. Every average uses only the ergodicity of the
-  full group of translations, which is all that A2 provides.
-
-The Lean proof of the realized slopes under A2 (Theorem 2.6) takes a different route, which uses
-the flows of Section 6 of Ahlberg and Hoffman, repaired and only for rays that are isolated from
-their neighbours. [docs/AH-ERRATA.md](docs/AH-ERRATA.md) gives the details.
+- **Under A1,** a periodic staircase and Birkhoff's theorem control differences of passage times.
+  With the differentiability of the limit shape, this makes every ray linear without coalescing
+  families, and lowering a single weight then gives coalescence (Part I).
+- **Under A2,** an identity for areas on the faces of the lattice excludes a third end at every
+  corner of the limit shape and puts the coalescing families in the counterclockwise order of their
+  slopes; this controls the rays between two families at a corner (Parts II and III).
+- **No bigeodesics** under A1 follows the architecture of the proof of OpenAI, with the theorems
+  above as its inputs (Part I); under A2, the face identity bounds the number of ends in each
+  direction, and a sum of excesses along a transverse row excludes bigeodesics (Part IV).
+- **Differentiability and strict convexity** follow the architecture of OpenAI's proofs for Gamma
+  and exponential weights. A change of law on finitely many edges replaces the scaling of Gamma
+  weights (Part I), and an integrable stationary potential replaces the stationary cocycle used by
+  OpenAI (Part V).
 
 ## Main results
 
@@ -321,7 +260,7 @@ Atoms elsewhere and zero weights are allowed.
 
 ### Under A1
 
-Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#under-a1).
+In the paper: Theorems A, C and E. Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#under-a1).
 
 - **Theorem 2.1 (midpoint problem).** If $\vert u_k\vert,\vert v_k\vert\to\infty$, the probability
   that a geodesic from $u_k$ to $v_k$ passes through the origin tends to $0$.
@@ -336,7 +275,10 @@ Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#under-a
   a ray from the origin. For each supporting functional $\rho$, almost surely at most one ray from
   the origin is linear to $\rho$.
 - **Differentiability.** The norm $\mu$ is differentiable at every nonzero vector. For a norm this
-  is equivalent to a unique supporting line at every boundary point of the limit shape.
+  is equivalent to a unique supporting line at every boundary point of the limit shape. The same
+  holds, and the unit sphere of $\mu$ is a regular $C^1$ curve, for independent weights whose law
+  may have atoms, satisfies $(\ast)$ and gives probability less than $1/2$ to its smallest value,
+  for every norm $\mu$ with $T(0,z)=\mu(z)+o(\vert z\vert)$ almost surely.
 - **No bigeodesics.** The event that a bigeodesic exists is measurable, for the product
   $\sigma$-algebra, and has probability $0$.
 
@@ -349,7 +291,7 @@ and Hoffman as inputs; here those inputs are the theorems above.
 
 ### Strict convexity
 
-Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#strict-convexity).
+In the paper: Theorem D. Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#strict-convexity).
 
 Under the hypotheses of strict convexity above, the limit shape norm $\mu$ exists and its unit
 ball is strictly convex. The case of laws without atoms is also stated separately. The proof
@@ -357,7 +299,7 @@ follows the architecture of OpenAI's proof for exponential weights [[OpenAI-SD]]
 
 ### Under A2
 
-Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#under-a2).
+In the paper: Theorems B and F. Exact Lean statements: [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md#under-a2).
 
 No regularity of the limit shape is assumed: it may have corners and flat edges. Let $D$ be the set
 of slopes of coalescing families. For each $r\in D$ there is, up to events of probability $0$, only
@@ -401,15 +343,22 @@ slopes.
 ### What is not formalized
 
 - Under A1, Theorems 2.5 and 2.6 are stated in Lean at the origin, as Ahlberg and Hoffman state
-  them. The coalescing-geodesics paper states them at every vertex. These forms follow from further
-  Lean theorems, except the uniqueness in 2.6, which is stated at the origin only.
-- Differentiability is formalized for laws without atoms only. Laws with atoms, and the two
-  geometric consequences stated in the differentiability paper, are covered by its prose proof only.
-- For strict convexity, the classes of laws in Corollary 8.2 of the paper are not checked in Lean.
-  The contraction theorem of the paper (Theorem 8.1) is formalized for a larger class of the paths
-  it calls roads than its Definition 7.1, so its Lean form does not imply the paper's.
+  them. The paper states them at every vertex (Theorem A). These forms follow from further Lean
+  theorems (`Ordinary.ae_busemannLinearTo_of_injective_ray`,
+  `Ordinary.ae_exists_injective_ray_busemannLinearTo`, `Ordinary.ae_prescribed_coalescing_family`),
+  whose statements were not fixed in advance.
+- For laws with atoms, differentiability is formalized for a given norm $\mu$ of the limit shape;
+  Lean proves that such a norm exists only for laws without atoms and for laws with a finite moment
+  of some order $p\gt1$. The unique supporting line at every boundary point, equivalent to
+  differentiability for a norm, is not stated separately in Lean.
+- Strict convexity under a first moment only, for the limit of mean passage times (Part V,
+  Theorem 11.1), is not formalized.
+- Under A1, the paper also proves that the excess of the route through a vertex tends to infinity as
+  both endpoints recede (Part I); Lean proves only the statements on excess $0$, that is, on
+  geodesics through the vertex.
+- Some lemmas of Parts II and III, and display (4.3) of Part III, are formalized only in part or
+  not at all ([list](papers/simplified/README.md#statements-that-are-not-formalized)).
 - No law satisfying A2 is constructed in Lean.
-- The shorter papers are not formalized yet.
 - The written proofs are not machine-checked.
 
 ## The results in Lean
@@ -425,6 +374,7 @@ The right column links to the restatement of each result using only Mathlib
 | A1, Theorem 2.5 | `all_rays_linear` | [AllGeodesics](AhlbergHoffmanAudit/AllGeodesics) |
 | A1, Theorem 2.6 | `realized_eq`, `unique_at_support`; as printed, `ah_2_6` | [Realized](AhlbergHoffmanAudit/Realized) |
 | A1, differentiability | `differentiableAt_shapeNorm` | [Differentiability](AhlbergHoffmanAudit/Differentiability) |
+| Differentiability, laws with atoms | `differentiableAt_shapeNorm_of_atom_lt_half`, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` | not restated |
 | A1, no bigeodesics | `Bigeo.no_bigeodesic` | [Bigeodesics](AhlbergHoffmanAudit/Bigeodesics) |
 | Strict convexity | `Strict.strictConvex_shapeNorm`, `Strict.strictConvex_shapeNorm_of_noAtoms` | [StrictConvexity](AhlbergHoffmanAudit/StrictConvexity) |
 | A2, Theorem 2.1 and the lines | `A2.midpoint_decay` and the four `A2.geodesic_*_intersection` | [MidpointA2](AhlbergHoffmanAudit/MidpointA2) |
@@ -434,8 +384,8 @@ The right column links to the restatement of each result using only Mathlib
 | A2, Theorem 2.6 and $D$ | `A2.realized_slopes_eq_slopeSet`, `A2.realized_slopes`, `A2.slopeSet_subset_isCompact_symmetric`, `A2.slopeSet_supports_and_gaps`, `A2.coalescingFamily_slope_bijection`, `A2.fixed_slope_uniqueness` | [RealizedA2](AhlbergHoffmanAudit/RealizedA2) |
 | A2, no bigeodesics | `A2.no_bigeodesic_a2` | [BigeodesicsA2](AhlbergHoffmanAudit/BigeodesicsA2) |
 
-The statements of 49 theorems were fixed before their proofs were written: 13 under A1, 13 on
-strict convexity and the percolation estimates it uses, the absence of bigeodesics under A1, and 22
+The statements of 50 theorems were fixed before their proofs were written: 15 under A1, 13 on
+strict convexity and the percolation estimates it uses, the absence of bigeodesics under A1, and 21
 under A2. The files `frozen-anchors*.json` record a hash of each of these statements, so that any
 later change to a statement would be detected
 ([how](docs/LEAN-STATEMENTS.md#how-the-statements-were-fixed)).
@@ -449,7 +399,7 @@ over a large library. The comparator challenges make this reading short. For eac
 above, the folder `AhlbergHoffmanAudit/<Name>/` holds three files:
 
 - `Challenge.lean` imports only Mathlib, defines every notion its theorems use, and states the
-  theorems, with `sorry` in place of the proofs. It is between 156 and 553 lines long, and it is
+  theorems, with `sorry` in place of the proofs. It is between 155 and 549 lines long, and it is
   the file to read and compare with the mathematics.
 - `Solution.lean` states the same theorems, over a copy of the same definitions
   (`SolutionDefs.lean`), and proves them from the library.
@@ -479,8 +429,9 @@ What the comparator does not check:
 - whether the hypotheses can be met. The bigeodesics challenge under A1 checks from Mathlib alone
   that A1 can be met. The A2 challenges do not show that A2 can be met, and no law satisfying A2 is
   constructed in Lean;
-- the theorems that are not restated. The fourteen challenges restate 29 of the 49 theorems whose
-  statements were fixed in advance; the others are intermediate steps, the existence and uniqueness
+- the theorems that are not restated. The fourteen challenges restate 29 of the 50 theorems whose
+  statements were fixed in advance; the others are intermediate steps, the two A1 statements for
+  laws with an atom at the smallest value, the existence and uniqueness
   of the time constant and the uniqueness of geodesics under A1 (the first two restated in another
   form by the supporting theorems), and two further facts about the A2 coalescing families
   ([details](docs/LEAN-STATEMENTS.md#mathlib-only-restatements)).
@@ -498,7 +449,7 @@ lake exe cache get && lake build AhlbergHoffman AhlbergHoffmanAudit
 ```
 
 - **What it builds.** `lake exe cache get` downloads the Mathlib build cache. `lake build
-  AhlbergHoffman` builds every module of the library (about 3,580 files and 550,000 lines), and
+  AhlbergHoffman` builds every module of the library (about 2,300 files and 300,000 lines), and
   `AhlbergHoffmanAudit` the Mathlib-only restatements and their proofs. The library
   `AhlbergHoffmanTools` (checks of the development run at build time, not a default target) is not
   needed.
@@ -514,8 +465,8 @@ lake exe cache get && lake build AhlbergHoffman AhlbergHoffmanAudit
   `lake-manifest.json`, and do not run `lake update`.
 - **Time and memory.** The Mathlib cache covers Mathlib only: the first build compiles the library,
   the restatements and the needed modules of FPP-variance from source. On an 8-core workstation the
-  strict-convexity part alone (1,105 files) took about 1 CPU-hour, so a cold build of everything
-  takes several CPU-hours; a single compile uses about 1.5 to 2 GB of memory.
+  strict-convexity part alone (1,105 files in release v1.0) took about 1 CPU-hour, so a cold build
+  of everything takes several CPU-hours; a single compile uses about 1.5 to 2 GB of memory.
 
 The checks:
 
@@ -532,33 +483,54 @@ The checks:
 
 | Path | Contents |
 |---|---|
-| [AhlbergHoffman/Statements](AhlbergHoffman/Statements) | The A1 definitions, one per file, and the 13 A1 theorems (`Main`) |
+| [AhlbergHoffman/Statements](AhlbergHoffman/Statements) | The A1 definitions, one per file, and the 15 A1 theorems (`Main`) |
 | [AhlbergHoffman/Strict](AhlbergHoffman/Strict) | Strict convexity: the statements (`Statements`) and their proofs |
-| [AhlbergHoffman/Bigeo](AhlbergHoffman/Bigeo) | No bigeodesics under A1: the statement (`Surface/Main`) and its proof |
+| [AhlbergHoffman/Bigeo](AhlbergHoffman/Bigeo) | No bigeodesics under A1: the statement (`Surface/Main`), and lemmas on bigeodesics used by its proof and under A2; the proof is in `AhlbergHoffman/Ordinary` |
 | [AhlbergHoffman/A2](AhlbergHoffman/A2) | A2: the assumption and the linear growth of the passage time (`Statements`), the definitions and theorems (`Surface`, `Extension/Surface`), and their proofs |
-| [AhlbergHoffman/Providers](AhlbergHoffman/Providers), [AhlbergHoffman/R418](AhlbergHoffman/R418), [AhlbergHoffman/R413](AhlbergHoffman/R413) | The proofs of the A1 theorems: one module per main theorem, and the formal versions of the two A1 manuscripts, R418 ([sources/R418-proof.tex](sources/R418-proof.tex)) and R413 ([sources/R413-proof.md](sources/R413-proof.md)) |
+| [AhlbergHoffman/Ordinary](AhlbergHoffman/Ordinary) | The proofs of the A1 theorems, of differentiability (also for laws with atoms) and of no bigeodesics under A1, following Part I of the paper |
+| [AhlbergHoffman/Providers](AhlbergHoffman/Providers), [AhlbergHoffman/R418](AhlbergHoffman/R418), [AhlbergHoffman/R413](AhlbergHoffman/R413) | The proofs of the shape theorem and of the uniqueness of the time constant under A1, and the formal versions of the two A1 manuscripts of release v1.0, R418 ([sources/R418-proof.tex](sources/R418-proof.tex)) and R413 ([sources/R413-proof.md](sources/R413-proof.md)), which supply lemmas to the other proofs |
 | [AhlbergHoffman/Infra](AhlbergHoffman/Infra), [AhlbergHoffman/Bridge](AhlbergHoffman/Bridge) | General results proved for this library (ergodic theorems, the linear growth of the passage time, the van den Berg–Kesten inequality, planar separation, mass transport, analytic sets, weak limits, convex geometry) and the links to FPP-variance |
 | [AhlbergHoffman/Release](AhlbergHoffman/Release) | The explicit product law and limit of mean passage times used by the Mathlib-only restatements |
 | [AhlbergHoffmanAudit](AhlbergHoffmanAudit) | The fourteen Mathlib-only restatements and their proofs |
 | [AhlbergHoffmanTools](AhlbergHoffmanTools) | Checks of the development run at build time (not a default target, not needed for the build) |
 | `frozen-anchors*.json` | The hashes of the statements fixed in advance |
-| [papers](papers) | The four formalized papers, each with its PDF, its LaTeX source, `SHA256SUMS` and its referee reports (`referees/`) |
-| [papers/simplified](papers/simplified) | The four shorter papers, not yet formalized |
-| [sources](sources) | The AI-written manuscripts that the Lean proofs follow, cited by the hash files |
+| [papers/simplified/Combined](papers/simplified/Combined) | The paper: its PDF, its LaTeX source and `SHA256SUMS`; the folder [papers/simplified](papers/simplified) also holds the list of statements not formalized and the correspondence with the Lean theorems |
+| [sources](sources) | The AI-written manuscripts that the Lean proofs of release v1.0 follow, cited by the hash files, and an earlier version of Part I of the paper that the two statements for laws with an atom cite (`sources/independent-weights`); [sources/SOURCES.md](sources/SOURCES.md) lists them with their hashes |
 | [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md) | The exact Lean statements and definitions |
-| [docs/AH-ERRATA.md](docs/AH-ERRATA.md) | The errors found in the proofs of Ahlberg and Hoffman, and how the proofs here handle each |
-| [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | What the formalization found in the A1 manuscripts, and how it reads the printed statements |
+| [docs/AH-ERRATA.md](docs/AH-ERRATA.md) | The printed proofs of Ahlberg and Hoffman compared with the proofs here |
+| [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | What the formalization found in the A1 manuscripts and in earlier versions of the paper, and how it reads the printed statements |
 | [scripts](scripts) | The checks above, and `build.sh`, which builds the named modules with `lake build` at low priority |
+
+## Release v1.0
+
+The first release of this repository, tagged
+[`v1.0`](https://github.com/nitromannitol/FPP-Geodesics/tree/v1.0), formalizes four earlier papers,
+also written by AI agents. Their proofs are longer than those of the paper above and follow other
+routes. They are kept in release v1.0, with the Lean that follows them; each has an appendix on its
+Lean formalization, and its referee reports.
+
+| Paper | Pages | What it proves |
+|---|---|---|
+| [Coalescing geodesics in planar first-passage percolation under independent and stationary weights](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/CoalescingGeodesics/paper.pdf) | 88 | The five theorems of Ahlberg and Hoffman under A1 and A2 |
+| [Absence of bigeodesics in planar first-passage percolation under independent and stationary weights](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/AbsenceOfBigeodesics/paper.pdf) | 86 | No bigeodesic under A1 and under A2 |
+| [Differentiability of the limit shape in planar first-passage percolation](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/LimitShapeDifferentiability/paper.pdf) | 30 | Differentiability for independent weights satisfying $(\ast)$ whose smallest value has probability less than $1/2$ |
+| [Strict convexity of the limit shape in planar first-passage percolation](https://github.com/nitromannitol/FPP-Geodesics/blob/v1.0/papers/LimitShapeStrictConvexity/paper.pdf) | 99 | Strict convexity for independent weights with a finite $p$-th moment, $p\gt1$, whose smallest value has probability less than $1/2$ |
+
+The 48 theorems that both releases formalize have the same Lean statements; this release proves
+them by the routes of the paper above. Release v1.0 also formalizes Theorem 11.1(i) of the
+coalescing-geodesics paper (`A2.retained_busemann_linear`, with the definitions `A2.IsRetained`,
+`A2.IsLabel` and `A2.IsLabelSkeleton`), which this release retires; `A2.gap_direction_profile`
+formalizes the gap-direction part of that theorem in both releases.
 
 ## How this was built
 
 The Lean was written by AI agents, Claude Opus 5.5 and Claude Sonnet 5.5 in Claude Code and GPT-6.1
-Sol in Codex, under the direction of the authors. The manuscripts that the Lean follows and the
-four formalized papers were written and checked by AI agents, among them Claude, GPT and Gemini
-models; the papers were written from the manuscripts and the Lean. Their referees were GPT-6.1 Sol
-and, for the second referees of the bigeodesics and strict-convexity papers, GPT-6.2 Sol, in Codex.
-The shorter papers were written by GPT-6.2 Astra and reviewed by GPT-6.2 Sol. The models, tools
-and review process of the Lean development are disclosed in [formalization.yaml](formalization.yaml), following the
+Sol in Codex, under the direction of the authors. The paper was written by AI agents: GPT-6.2 Astra
+wrote its parts, GPT-6.2 Sol and GPT-6.1 Sol refereed them, and Claude Opus 5.5 wrote the repairs,
+Part II and the introduction (details in the paper). The papers of release v1.0 and the manuscripts
+they were written from were written and checked by AI agents, among them Claude, GPT and Gemini
+models. The models, tools and review process of the Lean development are disclosed in
+[formalization.yaml](formalization.yaml), following the
 [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) standard.
 
 ## Authors and citation
@@ -586,10 +558,10 @@ To cite it, use [CITATION.cff](CITATION.cff):
 ## License
 
 The Lean code, the scripts and the documentation are licensed under Apache 2.0; see
-[LICENSE](LICENSE). The papers in [`papers/`](papers/) (the PDFs, their LaTeX sources and the
-referee reports), including the shorter papers, are licensed under the Creative Commons
-Attribution 4.0 International license; see [papers/LICENSE](papers/LICENSE). The manuscripts in `sources/` are
-byte copies of AI-written working documents, included because the hash files cite them.
+[LICENSE](LICENSE). The paper (its PDF and LaTeX source) is licensed under the Creative Commons
+Attribution 4.0 International license; see [papers/LICENSE](papers/LICENSE). The manuscripts in
+`sources/` are byte copies of AI-written working documents, included because the hash files cite
+them.
 
 ## References
 

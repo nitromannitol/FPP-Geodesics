@@ -24,8 +24,8 @@ public import AhlbergHoffman.Providers.IsShapeNormUnique
 /-!
 # `isShapeNorm_unique`
 
-Frozen statement-surface theorem. Source: AH-tex 443-460 (pins in `sources/SOURCES.md`).
-Its proof body may only become `by exact AhlbergHoffman.Providers.IsShapeNormUnique.isShapeNorm_unique`.
+Source: AH-tex 443-460.
+The statement is fixed; its proof applies `AhlbergHoffman.Providers.IsShapeNormUnique.isShapeNorm_unique`.
 -/
 
 @[expose] public section
