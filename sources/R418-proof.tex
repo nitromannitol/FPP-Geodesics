@@ -1,0 +1,1303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Geo}{\operatorname{Geo}}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\PROVED}{\textbf{PROVED.}\ }
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Five planar first-passage conclusions from a smooth limit shape\\
+\large A stationary existence construction, extreme rays, and finite barriers}
+\author{Author, final version}
+\date{6 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For independent continuous nonnegative edge weights on $\Z^2$ with
+$\Ee[\min(t_1,t_2,t_3,t_4)^2]<\infty$, we prove the five conclusions
+specified in the target. The sole additional project premise is R413:
+the deterministic limit shape has a unique supporting line at every
+boundary point. Flat faces are permitted. A stationary construction is
+used only to produce directed rays. Extreme rays in a contact sector
+are then constructed in the original environment. A finite barrier and
+mass transport prove their coalescence, including for bounded weight
+laws. An equal-slope comparison identifies the extremes and gives
+convergence for all escaping target sequences in that sector. A
+countable family of sectors supplies the simultaneous conclusions.
+No published research result about geodesics or Busemann functions is
+used as a premise.
+\end{abstract}
+
+\section{Statements and conventions}
+
+Let $\nu$ be an atomless probability law on $[0,\infty)$, with finite
+weights almost surely, and let $(t_e)$ be independent with law $\nu$.
+Throughout,
+\begin{equation}\label{a1}
+ Y=\min(t_1,t_2,t_3,t_4),\qquad \Ee Y^2<\infty.
+\end{equation}
+Here the four variables are independent. Write $T(x,y)$ for the
+minimum passage time, $\Geo(x,y)$ for its minimizing path, and $\mu$
+for the shape-theorem norm, with unit ball $B$. The permitted result
+R413, Theorem 1 and Section 9, gives
+\begin{equation}\label{smooth}
+ \text{every point of $\partial B$ has exactly one supporting line.}
+\end{equation}
+Its hypothesis at the essential infimum is satisfied because $\nu$
+has no atoms. This is the only project theorem assumed below.
+
+Let $\Ss$ be the circle of supporting functionals, normalized so that
+their maximum on $B$ is one. For $\rho\in\Ss$ put
+\[
+ F_\rho=\{p\in B:\rho(p)=1\},\qquad
+ S_\rho=\{u\in S^1:\mu(u)=\rho(u)\}.
+\]
+Thus $S_\rho$ is the radial image of the contact face $F_\rho$.
+A path or target sequence is \emph{directed in $S_\rho$} if it escapes
+all finite sets and the distance of its normalized vertices to
+$S_\rho$ tends to zero. For a ray $g$, $\Dir(g)$ denotes all its
+accumulation directions. Let $\Tt_x$ be the space of geodesic rays
+from $x$, with the topology of agreement on every fixed finite prefix.
+Two rays coalesce when they have the same ordered tail.
+
+\begin{theorem}[The five conclusions; PROVED below]\label{main}
+Under \eqref{a1}, with \eqref{smooth} supplied by R413:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item For every two deterministic sequences $u_k,v_k\in\Z^2$ with
+      $|u_k|,|v_k|\to\infty$,
+      $\Pp(0\in\Geo(u_k,v_k))\to0$.
+\item For each fixed deterministic $u\in S^1$, almost surely there
+      are neither two disjoint rays having $u$ as an accumulation
+      direction nor a bigeodesic having $u$ as an accumulation direction.
+\item Almost surely, simultaneously at all roots,
+      $|\Tt_x|=2^{\aleph_0}$. In particular the ray cardinality is constant.
+\item On one probability-one event, for every $g\in\Tt_0$ there is
+      $\rho_g\in\Ss$ such that its Busemann function satisfies
+      $B_g(0,z)=\rho_g(z)+o(|z|)$ uniformly as $|z|\to\infty$, and
+      $\Dir(g)\subset S_{\rho_g}$.
+\item On one probability-one event the set of realized functionals
+      is all of $\Ss$, hence is deterministic and closed and contains
+      every tangent functional. For each fixed deterministic
+      $\rho\in\Ss$, almost surely at most one ray from zero has
+      Busemann function asymptotic to $\rho$.
+\end{enumerate}
+The exceptional event in (2), and in the last sentence of (5), is
+allowed to depend on the deterministic direction or functional.
+\end{theorem}
+
+Items (1)--(5) give, respectively, the target's Theorems 2.1--2.5.
+The continuum conclusion in (3) is stronger than the requested
+constancy assertion and follows from the permitted smoothness premise.
+
+We use the ordinary shape theorem, ordinary lattice and one-parameter
+ergodic theorems, standard measure theory, and elementary planar
+separation. The latter is used only for embedded lattice paths:
+truncate disjoint arcs at a large square and close them along its
+boundary. A simple lattice polygon separates the two sides of each
+of its edges. This can be checked by the parity of intersections of
+a generic horizontal ray with the polygon; the parity changes across
+a polygon edge and is constant along a path avoiding the polygon.
+The same test shows that arcs joining alternating boundary points
+must meet. Exhausting the plane gives the proper-path versions below.
+None of these arguments asserts that a ray has a single asymptotic
+direction.
+
+\section{Metric and cocycle estimates}
+
+\begin{lemma}[Metric facts; PROVED]\label{metric}
+Almost surely all finite minimizers exist and are unique, all edges
+are positive, and every metric ball is finite. At every fixed root,
+\begin{equation}\label{shape}
+ T(x,x+z)=\mu(z)+o(|z|).
+\end{equation}
+Every fixed $T(x,y)$ is integrable, and it has an integrable upper
+bound which is a continuous function of finitely many edge weights.
+For every $\epsilon>0$, almost surely, for all sufficiently large
+$|x|$ and all $z\in\Z^2$,
+\begin{equation}\label{extended}
+ |T(x,x+z)-\mu(z)|\le\epsilon\max(|x|,|z|).
+\end{equation}
+Consequently, for every fixed $R<\infty$,
+\begin{equation}\label{boxshape}
+ \max_{x,y\in[-Rn,Rn]^2\cap\Z^2}|T(x,y)-\mu(y-x)|=o(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The shape theorem applies with exactly \eqref{a1}; atomlessness gives
+zero mass at zero. It gives a nondegenerate norm and \eqref{shape}.
+Take the countable intersection over roots. A path of cost at most a
+fixed competitor stays in a finite metric ball, by its prefix costs.
+Loop erasure leaves finitely many possible paths in this ball, so a
+minimum exists. Condition on an edge in the symmetric difference of
+two distinct simple rooted paths to exclude a tie. Countably many
+finite paths suffice. Positivity follows from atomlessness at zero.
+
+For neighboring vertices, choose four edge-disjoint finite connecting
+paths: the edge, the two unit-square detours, and a larger detour using
+the remaining incident edge at each endpoint. If all lengths are at
+most $L$, the minimum $M$ of their costs satisfies
+\[
+ \Pp(M>t)\le L^4\Pp(t_e>t/L)^4=L^4\Pp(Y>t/L).
+\]
+Thus $\Ee M^2<\infty$. Minima of finitely many path costs are continuous
+in their finite edge coordinates. Concatenation provides the asserted
+upper bound for every fixed pair.
+
+Here is a proof of the moving-root estimate. Write
+$c|z|\le\mu(z)\le C|z|$. For $\eta>0$ let
+\[
+ R_\eta(x)=\sup_z\bigl(|T(x,x+z)-\mu(z)|-\eta|z|\bigr)_+.
+\]
+This is finite almost surely by \eqref{shape}. Given $\delta>0$, choose
+$M$ so that $\Pp(R_\eta(0)>M)$ is smaller than a fixed sufficiently
+small multiple of $\delta^2$. The square ergodic theorem implies that
+every $x$ with $|x|=r$, for all sufficiently large $r$, has a site $p$
+within $\delta r$ with $R_\eta(p)\le M$: otherwise a lattice ball of
+that radius in $[-2r,2r]^2$ would contain too many bad sites. Enlarging
+the box by a fixed factor if necessary handles norm conventions.
+The triangle inequalities at $p$ give, simultaneously for all $z$,
+\[
+ |T(x,x+z)-\mu(z)|
+ \le\eta|z|+(2\eta+2C)|x-p|+2M.
+\]
+Choose $\eta$, then $\delta$, small enough, and finally $r$ large.
+This proves \eqref{extended}. For \eqref{boxshape}, roots outside a
+fixed finite set satisfy this estimate with right side $O(\epsilon n)$;
+the finitely many remaining roots satisfy \eqref{shape}. Let
+$\epsilon\downarrow0$ through a countable sequence.
+
+The lattice action on the iid environment is ergodic: approximate an
+invariant event by a finite-coordinate event, translate that event
+to disjoint coordinates, and let the approximation error tend to zero.
+This justifies the square ergodic theorem with the unconditional
+density used here.
+\end{proof}
+
+\begin{lemma}[Cocycle shape; PROVED]\label{cshape}
+On any stationary extension of this environment, let $b$ be an
+additive covariant cocycle satisfying $|b(x,y)|\le T(x,y)$. There is a
+translation-invariant random linear functional $R$ such that
+\[
+ b(0,z)=R(z)+o(|z|),\qquad |R(z)|\le\mu(z),\qquad
+ \Ee R(q)=\Ee b(0,q)\quad(q\in\Z^2).
+\]
+The error is uniform over escaping lattice points. If $b$ is a
+measurable function of the environment, $R$ is deterministic.
+\end{lemma}
+\begin{proof}
+Integrability follows from Lemma~\ref{metric}. For each nonzero
+$q\in\Z^2$, the one-parameter ergodic theorem gives
+$b(0,nq)/n\to L_q$, in $L^1$ and almost surely. Additivity and
+\eqref{boxshape} imply, for fixed $x,q$,
+\[
+ |b(x,x+nq)-b(0,nq)|\le T(0,x)+T(nq,nq+x)=o(n).
+\]
+Thus $L_q$ is invariant under every lattice shift. If $\mathcal I$
+is the full invariant sigma-field and $\mathcal I_q$ that for the
+$q$ shift, conditioning the ergodic identity gives
+\[
+ L_q=\Ee[b(0,q)\mid\mathcal I_q]
+     =\Ee[b(0,q)\mid\mathcal I].
+\]
+Condition additivity on $\mathcal I$. Translation invariance of this
+field makes $L_{p+q}=L_p+L_q$. These values extend to a linear $R$.
+Domination and \eqref{shape} give $|R(q)|\le\mu(q)$, and expectation
+gives the stated mean.
+
+Choose a finite net of rational directions, and approximate any large
+$z$ by $nq$ on this net with $|z-nq|\le2\delta|z|$. Then
+\[
+ |b(0,z)-R(z)|\le |b(0,nq)-R(nq)|+T(nq,z)+|R(z-nq)|.
+\]
+The first term is $o(|z|)$ uniformly on the finite net and the other
+terms are $O(\delta|z|)+o(|z|)$ by \eqref{extended}. Send
+$\delta\downarrow0$. Finally an invariant function of the iid
+environment is constant.
+\end{proof}
+
+\begin{lemma}[Ray Busemann functions; PROVED]\label{rayb}
+Simultaneously for every ray $g=(v_0,v_1,\ldots)$, the limits
+\[
+ B_g(x,y)=\lim_n[T(x,v_n)-T(y,v_n)]
+\]
+exist. They are additive, dominated by $T$, and satisfy
+$B_g(v_i,v_j)=T(v_i,v_j)$ for $i<j$.
+If $B_g(0,z)=\rho(z)+o(|z|)$, then $\rho\in\Ss$ and
+$\Dir(g)\subset S_\rho$. A measurable covariant coalescing family
+$G(x)$ has a common Busemann cocycle, asymptotic to a deterministic
+supporting functional.
+\end{lemma}
+\begin{proof}
+For each $x$, $T(x,v_n)-T(v_0,v_n)$ decreases and is bounded below
+by $-T(x,v_0)$. Subtract two such limits. Additivity, domination and
+calibration follow before taking the limit. These are pathwise
+arguments, so apply to all rays at once. Domination on $nq$ gives
+$\rho\le\mu$, while calibration and \eqref{shape} on any directional
+subsequence of the ray give equality in that direction. Thus $\rho$
+is supporting, with the claimed directional confinement.
+Coalescing rays give identical limits. Covariance of the family
+makes this common cocycle stationary; apply Lemma~\ref{cshape} and
+environmental ergodicity.
+\end{proof}
+
+\section{Stationary averaging used only for existence}
+
+\begin{proposition}[Directed existence; PROVED]\label{exist}
+For every fixed $\rho\in\Ss$ there is a stationary extension carrying
+a dominated additive cocycle $b$ and a directed graph with one outgoing
+edge at each vertex. Its paths are geodesic rays calibrated by $b$,
+and
+\begin{equation}\label{fixedslope}
+ b(0,z)=\rho(z)+o(|z|).
+\end{equation}
+In particular, almost surely the original environment has, from every
+vertex, a ray directed in $S_\rho$. No coalescence is asserted at this
+stage.
+\end{proposition}
+\begin{proof}
+Put $H_t=\{z\in\Z^2:\rho(z)\ge t\}$ and
+$h_t(x)=T(x,H_t)$. A minimizing path exists: compare with any fixed
+target, then use finiteness of metric balls. It is unique by the
+finite-path argument of Lemma~\ref{metric}, and stops at its first
+visit to $H_t$. For $x\notin H_t$, mark its first edge toward $H_t$;
+for $x\in H_t$, mark no edge. These paths are compatible, because
+suffixes minimize distance to the same set. Let
+$b_t(x,y)=h_t(x)-h_t(y)$. It is additive, dominated by $T$, and equals
+the edge weight on every marked arrow.
+
+Average the joint laws of weights, all cocycle coordinates and all
+arrows over $0\le t\le N$, and take a weak subsequential limit.
+Tightness follows coordinate by coordinate from the fixed environment
+marginal, the compact arrow space, and the finite-coordinate
+integrable bounds of Lemma~\ref{metric}. A lattice shift by $z$
+changes the parameter interval to one translated by $\rho(z)$.
+The total variation error is at most $2|\rho(z)|/N$, so the limiting
+law is stationary. In that law every vertex has one outgoing arrow:
+for any finite set of vertices this already holds when $t$ exceeds
+all their $\rho$ coordinates.
+
+Additivity and arrow calibration are closed finite-coordinate
+identities. Domination passes to the limit by imposing, for every
+fixed finite path $P$ from $x$ to $y$, the closed inequality
+$|b(x,y)|\le t(P)$. There are only countably many such constraints.
+A directed cycle would have positive total cost but zero cocycle
+sum, which is impossible. Every directed segment has cost equal to
+its cocycle increment and hence to the passage time. The outgoing
+paths are therefore infinite geodesics.
+
+We identify the mean without an edge-mean assumption. Write
+$f(t)=\Ee h_t(0)$, with $f(t)=0$ for $t\le0$. The shape theorem gives
+$h_t(0)/t\to1$ almost surely as $t\to\infty$: the lower bound uses
+$\mu(z)\ge\rho(z)\ge t$, and the upper bound uses integer multiples
+of lattice vectors whose ratio $\mu(q)/\rho(q)$ approaches one.
+Also
+\begin{equation}\label{meanht}
+ f(t)/t\longrightarrow1.
+\end{equation}
+Here are the integrability details for the upper bound. For a fixed
+lattice vector $v$, $T(0,nv)/n\to\mu(v)$ in $L^1$. Indeed it converges
+almost surely, and is bounded above by
+$n^{-1}\sum_{j<n}T(jv,(j+1)v)$. Averages of identically distributed
+nonnegative integrable variables are uniformly integrable: truncate
+each summand at $K$ and use the common expected tail. This upper
+bound proves the claim. Thus one can choose a lattice $q$ with
+$\rho(q)>0$ and $\Ee T(0,q)/\rho(q)<1+\epsilon$ by first choosing a
+rational direction near a contact point, then taking a large multiple.
+Subadditivity gives
+$f(t)\le\lceil t/\rho(q)\rceil\Ee T(0,q)$.
+Fatou gives the lower bound in \eqref{meanht}.
+
+Stationarity of the metric gives
+\[
+ \Ee b_t(0,z)=f(t)-f(t-\rho(z)).
+\]
+For fixed real $r$, \eqref{meanht} implies
+\[
+ \frac1N\int_0^N[f(t)-f(t-r)]\,dt\longrightarrow r;
+\]
+write the difference as integrals over the two end intervals, using
+oriented integrals when $r<0$. The integrable finite-coordinate
+domination of $b_t(0,z)$ gives uniform integrability and permits
+passage of its expectation through the weak limit. Consequently
+$\Ee b(0,z)=\rho(z)$.
+
+Lemma~\ref{cshape} supplies an invariant random $R\le\mu$ with
+$\Ee R=\rho$. Choose a deterministic $p\in F_\rho$.
+Since $R(p)\le1$ and $\Ee R(p)=\rho(p)=1$, $R(p)=1$ almost surely.
+The uniqueness of the supporting line at $p$ forces $R=\rho$.
+Calibration now gives \eqref{fixedslope} and directs every graph ray
+in $S_\rho$.
+
+Finally, existence of a directed ray with a specified root is the
+projection of a Borel set in environment times path space: finite
+geodesicity and eventual containment in every neighborhood of
+$S_\rho$ are countable tests. Its projection is universally
+measurable. The extension just constructed gives this event marginal
+probability one. Intersect over the lattice roots. The same argument
+allows any specified countable collection of functionals at once.
+\end{proof}
+
+\section{Planar barriers and extreme sector rays}
+
+\begin{lemma}[Contact geometry; PROVED]\label{geometry}
+Distinct contact sectors are disjoint and have the cyclic order of
+their supporting normals. Every $S_\rho$ lies strictly inside one of
+the four coordinate half-planes. From either side of $\rho$ one can
+choose a sequence of supports whose contact sectors are outside
+$S_\rho$ and converge to its corresponding endpoint. The slopes
+with nontrivial contact sectors form a countable set. If $S_\rho$
+is a singleton and $\rho_n\to\rho$, all points of $S_{\rho_n}$ tend
+uniformly to that singleton.
+\end{lemma}
+\begin{proof}
+A shared contact point would have two supporting lines, contrary to
+\eqref{smooth}. The normal order is the boundary order: the two
+supporting inequalities at two points prevent reversal of their
+outward normals. This can also be read from the monotonicity of the
+one-sided derivatives of a convex boundary graph.
+
+If $\rho(z)=a\cdot z$ and $p\in F_\rho$, quarter-turn symmetry of $B$
+gives $|a\cdot Jp|\le a\cdot p=1$, where $J$ is rotation by $\pi/2$.
+Thus each contact direction is within $\pi/4$ of $a$. A contact arc
+of width $\pi/2$ would contain $p$ and $Jp$ after normalization to
+$\partial B$. Then $\rho$ and $\rho\circ J$ would both support at
+$p$, contradicting uniqueness (their equality would force $\rho=0$).
+The width is therefore strictly less than $\pi/2$. Such an arc fits
+strictly in one of the four coordinate half-planes.
+
+Parameterize supporting normals by $a\in S^1$, with functional
+$z\mapsto a\cdot z/h_B(a)$. This parameterization is a continuous
+bijection onto $\Ss$. Compactness shows that any limit of contact
+points for $\rho_n\to\rho$ belongs to $F_\rho$. Approaching the normal
+from a specified side forces that limit to the corresponding endpoint
+of $F_\rho$, by the same supporting inequalities and boundary order.
+This proves the assertions about approaching sectors. Nontrivial
+radial contact arcs have disjoint interiors; each contains a different
+rational angle, proving countability. The singleton assertion follows
+directly from compactness and the supporting equality.
+\end{proof}
+
+Fix a deterministic $\rho$. By a lattice rotation we can use
+coordinates $(s,t)$ with $S_\rho\subset\{s>0\}$; both coordinates
+are ordinary lattice coordinates. Write $L_N=\{s=N\}$. ``Above''
+and ``below'' refer to the $t$ coordinate. Choose countably many
+supports approaching $\rho$ on both sides as in
+Lemma~\ref{geometry}. On a common full-measure event, Proposition
+\ref{exist} supplies their rays at every root. These rays will be
+used as barriers, with no choice required to be covariant.
+
+\begin{lemma}[Sector trapping and compactness; PROVED]\label{trap}
+On this event:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every local subsequential limit of $\Geo(x,z_n)$, for any
+      escaping target sequence directed in $S_\rho$, is directed
+      in $S_\rho$.
+\item The nonempty set $\Tt_x(S_\rho)$ of such rays is compact.
+      For each neighborhood $U$ of $S_\rho$, all vertices sufficiently
+      far from $x$ on \emph{any} ray in this set have direction in $U$.
+\item These rays have a linear end order, with a lower and an upper
+      extreme. At a common root this is the restriction of the
+      circular order of the rooted geodesic tree. The extremes are
+      measurable functions of the environment and covariant under
+      lattice translations.
+\item If $g$ is the upper extreme from $x$, and targets directed in
+      $S_\rho$ eventually lie above $g$ and below a fixed upper
+      exterior barrier from $x$, their finite geodesics converge to
+      $g$. The reflected statement holds for the lower extreme.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Distinct rooted geodesics cannot separate and reunite. Their union
+is a locally finite plane tree. Two rooted rays, after deletion of
+their common stem, form a proper simple line. Its two components
+give the two rooted sectors. A geodesic from the root cannot diverge
+into one component and later enter the other: at its first boundary
+hit, uniqueness would force the already specified boundary prefix.
+This is the sector-trapping rule, also for finite targets.
+
+Choose one barrier on each side, with their contact sectors within
+a prescribed neighborhood of $S_\rho$. Their forward sector contains
+all sufficiently remote targets directed in $S_\rho$. It also
+contains the tails, and hence the entire post-stem portions, of all
+rays directed in $S_\rho$. Outside a sufficiently large disk this
+sector is contained in the cone between the outer angular bounds
+of the two barriers. To verify this last assertion, the two barrier
+tails are in that cone and their remaining pieces are compact; the
+exterior of the cone and disk is connected and belongs to the other
+component of their proper line. Use successively closer barriers.
+The trapping rule proves (a), the uniform assertion in (b), and
+closedness of $\Tt_x(S_\rho)$ in the compact rooted ray space.
+Nonemptiness follows from Proposition~\ref{exist}, or by (a) and
+compactness of finite geodesics to a fixed direction in $S_\rho$.
+
+For clarity, end order does not mean monotonicity of paths. Two
+noncoalescing rays have only finitely many intersections, by finite
+geodesic uniqueness. Beyond their last intersection, and their last
+visits to a sufficiently low line $L_N$, their disjoint tails are in
+$\{s>N\}$. Separation in a finite rectangle shows that their first
+hits of each sufficiently distant $L_M$ have a fixed transverse
+order. It also shows transitivity and that this is precisely the
+circular tree order restricted between the two exterior barriers.
+Changing a finite prefix does not change it.
+
+Here is the precise relation between this order and the prefix
+topology. For a rooted ray $h$, let $C_m(h)$ be the cylinder of all
+rooted rays agreeing with its first $m$ edges. Each such cylinder is
+a circular interval: the child subtrees at a vertex form consecutive
+blocks in the plane-tree order, and iteration along the prefix
+preserves this property. After cutting the circular order at a ray
+$c$, a cylinder avoiding $c$ is a linear interval; the cylinder
+containing $c$ can have two linear components.
+
+Choose an exterior barrier ray as $c$, and put $K=\Tt_x(S_\rho)$.
+Then $c\notin K$. The cylinders $C_m(c)$ are closed, decrease to
+$\{c\}$, and $K$ is compact. Hence there is a finite $m_0$ such that
+\begin{equation}\label{cutclear}
+ C_{m_0}(c)\cap K=\varnothing.
+\end{equation}
+Indeed, otherwise the nested nonempty compact sets
+$C_m(c)\cap K$ would have a point in their intersection.
+For every $m\ge m_0$, each depth-$m$ cylinder meeting $K$ therefore
+avoids $c$. Its intersection with $K$ is a genuine interval of the
+linear order. These finitely many nonempty intervals partition $K$,
+and the partitions refine as $m$ increases. A monotone sequence in
+$K$ passes each interval at most once, so its first $m$ edges
+stabilize for every $m\ge m_0$, hence at every depth. Its compatible
+prefixes give a limit in $K$. The first, respectively last, nonempty
+blocks in the refining partitions are nested compact sets whose
+intersection consists of one ray. They give the lower and upper
+extremes. This argument is pathwise; no measurable choice of the
+auxiliary barrier $c$ or the depth $m_0$ is needed.
+
+We give the measurability detail without an implicit selection
+theorem. For each finite prefix, existence of a directed extension
+is an analytic projection, hence measurable in the completed
+environment field. Recursively choose the first extendable child
+in a fixed finite ordering. Closedness gives a ray. Doing this in
+each nonempty cylinder gives a countable dense collection of rays.
+The comparison of two rays is measurable by their eventual
+transverse order, with equality tested by their prefixes. The
+maxima and minima of the first $n$ members of the collection
+converge to the two extremes. They are measurable. Their intrinsic
+definition makes them covariant; take Borel versions and a countable
+intersection of their agreement events under lattice shifts.
+
+Finally, in (d) trapping between $g$ and the exterior barrier puts
+every local limit on or above $g$, while (a) makes it an
+$S_\rho$ ray. Extremality identifies it with $g$. Compactness then
+gives convergence of the entire sequence.
+\end{proof}
+
+Denote these two selections by $G^-(x)$ and $G^+(x)$.
+
+\begin{lemma}[Consistency and stability; PROVED]\label{stability}
+For either selection, if $y\in G^\pm(x)$, its suffix from $y$ is
+$G^\pm(y)$. Thus two selected rays either coalesce on meeting or are
+disjoint. If a single edge off $G^\pm(x)$ is increased, the selected
+ray from $x$ does not change, provided the original and new
+environments belong to the full-measure regular event used above.
+The same holds for finitely many successive such increases.
+\end{lemma}
+\begin{proof}
+We prove the upper case. Let $g=G^+(x)$ and $y\in g$. If the upper
+extreme $h$ at $y$ differs from the suffix of $g$, it is strictly
+above that suffix. It is eventually below an upper exterior barrier
+from $x$, because its directions lie in $S_\rho$. Lemma~\ref{trap}(d)
+gives $\Geo(x,h_n)\to g$. Eventually these finite paths contain the
+prefix of $g$ through $y$ and through its first disagreement with
+$h$. But their suffix from $y$ must be the unique prefix of $h$ to
+$h_n$, a contradiction. Consistency follows.
+
+Increase the weight of $e\notin g$ by $d\ge0$. The unchanged $g$
+remains a geodesic, so any different new upper extreme $h$ is above
+it. If $h$ uses $e$, every rooted prefix after $e$ was also minimizing
+before the increase: its cost and each competitor's cost change by
+either $0$ or $d$, and that prefix receives the full penalty $d$.
+Thus $h$ was an old $S_\rho$ ray, contradicting old extremality.
+
+If $h$ avoids $e$, apply Lemma~\ref{trap}(d) in the old environment
+to the targets along $h$. Their old geodesics converge to $g$.
+Choose a prefix of $g$ longer than both old geodesics from $x$ to
+the endpoints of $e$. Any old geodesic extending this prefix cannot
+subsequently use $e$, by uniqueness of the prefix to either endpoint.
+Thus the old geodesics to all sufficiently late $h_n$ avoid $e$.
+Their unchanged costs keep them uniquely minimizing after the
+increase. They are therefore the new prefixes of $h$, forcing
+$h=g$. Reflection gives the lower case, and induction gives the
+finite version.
+\end{proof}
+
+\section{Coalescence by a finite barrier}
+
+\begin{lemma}[Three rays and narrow crossings; PROVED]\label{three}
+Let $G$ be either of the two selections. If coalescence has probability
+less than one, there are deterministic integers $a<b<c$ such that
+with positive probability the rays from $(0,a),(0,b),(0,c)$ are
+pairwise disjoint and, except at their starting vertices, stay in
+$\{s>0\}$. On this event, if $z_N^a,z_N^c$ are the first hits of
+$L_N$ by the outer rays, then almost surely
+\begin{equation}\label{narrow}
+ \liminf_{N\to\infty}\frac{|z_N^a-z_N^c|_1}{N}=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Failure of coalescence gives two deterministic roots with disjoint
+selected rays on an event of positive probability. Choose $L_N$ with
+$N$ exceeding both roots' $s$ coordinates. Both rays have a last visit to it. Their
+suffixes are selected rays by consistency. Countably many choices
+of these last vertices, followed by a translation, give a
+positive-probability event of two disjoint rays from deterministic
+points of $L_0$, staying strictly to its right thereafter.
+
+Translate this pair event far enough along $L_0$ that its two starting
+intervals are disjoint. Some such translate occurs jointly with
+positive probability. Indeed the ergodic theorem for that transverse
+translation gives infinitely many occurrences on a set of positive
+probability, and hence positive probability for some pair at an
+arbitrarily large separation. Four rays from the ordered starting
+points have at least three coalescence classes. Classes are consecutive
+in starting order: if the first and third merge, a ray between them
+is trapped by their finite prefixes and the boundary interval and
+must merge too, since it escapes to the right. The first two and
+last two in our four are distinct classes, so there are at least
+three. A finite choice gives the required deterministic triple.
+
+For \eqref{narrow}, suppose instead that for some $\epsilon>0$ the
+outer first-hit gap is at least $\epsilon N$ for all sufficiently
+large $N$, on an event of positive probability. The one-parameter
+ergodic theorem supplies, with positive probability, arbitrarily
+many transverse translates of this event whose starting intervals
+are disjoint. Fix $K$ such occurrences in one configuration.
+For each $N$, first-hit positions of paths starting in increasing
+boundary order are nondecreasing: truncate at their first hits of
+$L_N$ and apply planar separation in the strip $0\le s\le N$;
+compatible paths that meet have identical remaining first-hit
+positions. Thus the $K$ intervals between the outer first hits
+have disjoint interiors. Their total length is at least
+$K\epsilon N$ for all sufficiently large $N$.
+
+On the other hand $S_\rho$ is in a strict forward cone. There is a
+deterministic $C<\infty$ such that, for each of these finitely many
+paths, all its first hits of sufficiently distant $L_N$ have
+$|t|\le CN$. Their total span is at most $2CN$. Taking
+$K>2C/\epsilon$ is a contradiction. The union over rational
+$\epsilon>0$ proves \eqref{narrow} on the triple event.
+\end{proof}
+
+\begin{lemma}[A protected ray; PROVED]\label{shield}
+Under the failure of coalescence in Lemma~\ref{three}, there exist
+deterministic integers $N,R$ and $x_*\in L_N\cap D$, where
+\[
+ D=\{(s,t)\in\Z^2:0\le s\le N,\ |t|\le R\},
+\]
+such that the following event has positive probability:
+\begin{equation}\label{protected}
+ G(z)\cap G(x_*)=\varnothing
+ \quad\text{for every }z\notin D\text{ with }s(z)\le N.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Translate the triple so its lower start is $o=(0,0)$, its upper
+start is $v=(0,d)$ with $d>0$, and the middle start is between them.
+Write $A=G(o)$ and $C=G(v)$. The region $W$ to the right of the
+simple boundary consisting of $A$, $C$, and the interval $[o,v]$
+contains the middle ray. This assertion follows first in finite
+rectangles and then by exhaustion; the paths are disjoint and all
+escape in a strict forward cone.
+
+We first treat a bounded law. Put $M=\operatorname{ess\,sup}t_e$.
+Atomlessness and nonconstancy give $m=\Ee t_e<M$. Choose
+\[
+ m<c_0<\lambda<M
+ \quad\text{and}\quad
+ 0<\epsilon<\frac{\lambda-c_0}{c_0+2M+2\lambda}.
+\]
+The shape theorem and $\mu(z)\le m|z|_1$ imply, almost surely,
+\begin{equation}\label{fastboundary}
+ T(o,z)\le c_0|z|_1\quad\text{for all sufficiently large }|z|.
+\end{equation}
+For the norm inequality, take coordinate paths to lattice multiples
+and expectations, then use the radial $L^1$ convergence proved in
+Proposition~\ref{exist} and continuity of the norm.
+
+By \eqref{narrow}, on the triple event there are arbitrarily large
+$N$ for which the first hits $a_N\in A$, $c_N\in C$ of $L_N$ satisfy
+\[
+ |a_N-c_N|_1\le\epsilon N,\qquad d\le\epsilon N,
+ \qquad T(o,a_N)\le c_0|a_N|_1.
+\]
+Choose a deterministic such $N$ giving an event of positive
+probability. The first-hit prefixes of $A,C$, the base interval
+$[o,v]$, and the interval $[a_N,c_N]\subset L_N$ bound a finite
+closed simple polygonal region $U\subset\{0\le s\le N\}$.
+First-hit order puts $a_N$ below $c_N$. Let $w=(a_N+c_N)/2$.
+
+Take the last visit $x_*$ of the middle ray to $L_N$. Its selected
+suffix stays in $\{s>N\}$ after that point. Increase $R$ so that
+all visits of the three rays to $\{s\le N\}$ are in $D$. Such visits
+are finite. In particular $U\subset D$ and
+\begin{equation}\label{corridorfinite}
+ W\cap\{s\le N\}\subset D
+\end{equation}
+as sets in the plane, after harmless enlargement of $R$.
+To see \eqref{corridorfinite}, outside the transverse range of all
+the boundary intersections with the slab, a horizontal ray to
+transverse infinity misses the boundary, and so is in the exterior
+component. Negative $s$ is also exterior. This proves the claimed
+containment.
+
+Let $E$ be the finite set of lattice edges with both endpoints in
+$U$ that are neither edges of the full rays $A,C$ nor edges of the
+base or top intervals. The use of the \emph{full} outer rays here is
+essential: an outer ray may return to $U$ after its first hit of
+$L_N$. These later edges are also excluded. The suffix $G(x_*)$
+uses no edge of $E$, since after $x_*$ it has $s>N$.
+By countably many refinements fix $R,x_*,U,E$ and the relevant finite
+outer prefixes on a positive-probability event. From now on record
+only $A,C,G(x_*)$ and their stated geometry, not the old middle
+prefix that led to $x_*$.
+
+Raise every edge of $E$ to at least $\lambda$. This has an output
+event of positive probability under the original iid law and keeps
+all three recorded selected rays unchanged. For precision, sample
+independently on $E$ from $\nu(\,\cdot\mid[\lambda,\infty))$ and
+replace each old weight by its maximum with that sample. The output
+law is absolutely continuous with respect to the original product
+law: partition into the finitely many possibilities for which
+coordinates use the old value or the new sample, and use Fubini.
+The same is true at each intermediate single-edge change. Thus the
+regular events of Lemma~\ref{stability} still hold almost surely,
+and that lemma preserves the recorded rays. Boundary passage costs
+and the recorded geometry are unchanged. A positive-probability
+input event therefore gives a positive-probability output event.
+
+In any output, a path within $U$ from a base point $p$ to a top point
+$q$, avoiding both outer rays and taking no base or top edge, has
+cost at least
+\begin{align}
+ \lambda|q-p|_1
+ &\ge\lambda(|w|_1-d-\epsilon N)\nonumber\\
+ &\ge\lambda(1-2\epsilon)|w|_1.\label{barrierlower}
+\end{align}
+There is a competing path going along the base to $o$, along the
+unchanged first-hit prefix of $A$, then along the top to $q$.
+Its cost is at most
+\begin{align}
+ Md+c_0|a_N|_1+M\epsilon N
+ &\le c_0|w|_1+(c_0+2M)\epsilon N\nonumber\\
+ &\le[c_0+(c_0+2M)\epsilon]|w|_1.\label{barrierupper}
+\end{align}
+Here $|w|_1\ge N$. Our choice of $\epsilon$ makes
+\eqref{barrierupper} strictly smaller than \eqref{barrierlower}.
+Thus such an interior crossing cannot be a geodesic.
+
+Suppose now that $G(z)$, for $z\notin D$ and $s(z)\le N$, meets
+$G(x_*)$. It cannot meet $A$ or $C$: consistency would merge it
+with that outer ray, which is disjoint from $G(x_*)$. By
+\eqref{corridorfinite}, $z$ starts outside $W$ and eventually enters
+it. Since it avoids its outer boundaries, it must enter through the
+base interval. Before reaching $G(x_*)$ it must reach $L_N$.
+Its portion from the last base visit before that first top visit
+to the first top visit stays in $U$, avoids the outer rays, and
+takes no base or top edge. It therefore uses only edges of $E$,
+contradicting \eqref{barrierlower}--\eqref{barrierupper}.
+This proves \eqref{protected} for the bounded law.
+
+For an unbounded law, start with any triple and any deterministic
+$N\ge1$, then make the same positive-probability refinements of
+$R,x_*,U,E$. No narrow-crossing or speed bound is needed. The total
+cost of the base interval, the first-hit prefix of $A$, and the
+top interval is finite. On a positive-probability subevent it is
+at most a deterministic $K$. Raise every edge of $E$ above $K+1$,
+using the same maximum coupling. The three selected rays and the
+boundary costs remain unchanged. Every avoiding base-to-top
+crossing uses at least one edge of $E$ and so costs more than $K$;
+the boundary competitor costs at most $K$. The identical geometric
+argument gives \eqref{protected}. This treats all weight laws in
+\eqref{a1}, without assuming a finite mean for an unbounded law.
+\end{proof}
+
+\begin{proposition}[Coalescence of the extremes; PROVED]\label{coal}
+For every fixed $\rho$, each of $G^-$ and $G^+$ is an
+environment-measurable covariant coalescing family.
+\end{proposition}
+\begin{proof}
+For any covariant nonnegative transport $m_\omega(x,y)$, stationarity
+and Tonelli give
+\begin{equation}\label{mt}
+ \Ee\sum_y m_\omega(0,y)=\Ee\sum_xm_\omega(x,0).
+\end{equation}
+This follows by translating each summand by $-x$ or $-y$; no theorem
+about random graphs is being imported.
+
+For a vertex $w$, order its ancestors
+$\{z:w\in G(z)\}$ lexicographically by $(s(z),t(z))$. If there is
+a least ancestor, send one unit of mass from $w$ to it; otherwise
+send none. This rule is measurable and covariant. Outgoing mass is
+at most one, so \eqref{mt} implies that each vertex receives finite
+mass almost surely, simultaneously at all vertices.
+
+On the event \eqref{protected}, for every $w$ on $G(x_*)$ all its
+ancestors with $s\le N$ belong to the fixed finite set $D$, and
+$x_*$ is one such ancestor. Thus it has a least ancestor in $D$.
+As $w$ advances along the ray these finite sets of ancestors in $D$
+increase, and eventually stabilize. Their least element then receives
+mass from infinitely many vertices of the ray. This contradicts
+\eqref{mt}. Lemmas~\ref{three} and \ref{shield} therefore exclude
+failure of coalescence. Consistency, measurability and covariance
+were already proved.
+\end{proof}
+
+\section{Equality at a common slope and the sector theorem}
+
+\begin{lemma}[Equal-slope comparison; PROVED]\label{equal}
+On a common stationary probability space with the present environment
+marginal, let $A,H$ be two coalescing geodesic families. Suppose their
+common Busemann cocycles are uniformly asymptotic to the same
+deterministic $\rho$, and their directions are in a fixed strict
+forward cone. Then $A(x)=H(x)$ for all $x$, almost surely.
+\end{lemma}
+\begin{proof}
+If any ray of one family coalesces with any ray of the other, all
+their same-root rays share arbitrarily distant vertices and hence
+are identical. Otherwise the two coalescence classes have a strict
+end order, independent of their representatives. Condition on a
+positive-probability event $D$ where, say, $A$ is above $H$. This
+event is invariant under translations, so the conditional law is
+stationary. Choose a closed cone $C$ strictly inside a half-plane,
+containing both directional sets in its interior. Use an integer
+normal vector and an integer transverse vector $a$ for this
+half-plane; rational approximation permits this choice.
+
+Call $x$ good at radius $R$ if both rays from $x$ are in
+$x+(C\cup\overline B(0,R))$, and their common prefix is in
+$\overline B(x,R)$. Every vertex is eventually good, so choose
+$R$ with positive good-site probability under $D$.
+For good $x,y$ on the same transverse line, with $y$ above $x$ and
+$|x-y|>2R$, the upper ray $A(x)$ meets the lower ray $H(y)$.
+Indeed append to $H(y)$ the straight backward ray from $y$ along
+the normal, deleting the prefix of $H(y)$ through its last meeting
+with that backward ray. There are only finitely many such meetings,
+all within the radius-$R$ ball about $y$. The resulting curve is
+a proper simple line. Its backward part misses $A(x)$ by cone
+containment and the radius bounds. Likewise the backward ray from
+$x$ misses all of $H(y)$, so $x$ is on the lower side of this
+proper line, while the tail of $A(x)$ is above its forward end.
+Separation forces a meeting on $H(y)$. This argument is unchanged
+by replacing the straight line by a lattice staircase.
+
+Let $z$ be such a meeting. Take $v$ on the common $A(x),A(y)$ tail,
+and $u$ on the common $H(x),H(y)$ tail, both beyond $z$. With
+$D_b=B_A-B_H$, additivity along the relevant paths gives
+\begin{align*}
+ D_b(x,y)
+ &=[T(y,z)+T(z,v)-T(y,v)]\\
+ &\quad+[T(x,z)+T(z,u)-T(x,u)]\ge0.
+\end{align*}
+Equality would put $z$ on both common prefixes, by uniqueness of
+the two finite minimizers. Those prefixes lie in the disjoint
+radius-$R$ balls about $x,y$. Hence $D_b(x,y)>0$.
+
+Choose an integer $L$ with $L|a|>2R$ and use the shift by $La$.
+Almost every good site has a next good site on this arithmetic
+line, by recurrence. (The event of a last visit has disjoint
+translates and probability zero.) Let $r$ be that next positive
+index. The preceding inequality shows that for some fixed
+$M<\infty$ and $\delta>0$ the event
+\[
+ E=\{0\text{ good},\ r\le M,\ D_b(0,rLa)\ge\delta\}
+\]
+has positive conditional probability. Birkhoff gives a positive
+limiting frequency of $E$ on a set of positive probability. Put
+$f(k)=D_b(0,kLa)$. Between consecutive good indices $f$ increases
+strictly, and each occurrence of $E$ contributes at least $\delta$
+to its next such increment. Sum between the first good index and
+the last before $n$, counting occurrences of $E$ only up to $n-M$.
+The increase is at least $c\delta n+o(n)$ on an event with $c>0$.
+But equal asymptotes give $f(k)=o(|k|)$, and hence
+$\max_{0\le k\le n}|f(k)|=o(n)$, a contradiction. Exchanging the
+families excludes the reverse order. This proof needs neither
+boundary moments nor ergodicity of the transverse shift.
+\end{proof}
+
+\begin{lemma}[Finite ancestry; PROVED]\label{back}
+A stationary directed nearest-neighbor graph with one outgoing edge
+per vertex, no directed cycles, coalescing forward paths, and
+$s(v_n)\to+\infty$ along each forward path has finite ancestor sets
+almost surely.
+\end{lemma}
+\begin{proof}
+Let $I$ be the vertices having infinitely many ancestors. If $v\in I$,
+its successor is in $I$, and at least one of its finitely many
+predecessors is in $I$. Transport one unit from each $v\in I$ to its
+successor. Identity \eqref{mt} shows that the expected number of
+predecessors in $I$ at zero equals $\Pp(0\in I)$. It is pointwise
+at least $\one_{\{0\in I\}}$, so equality holds almost surely.
+Consequently every vertex of $I$ has exactly one predecessor and
+one successor in $I$. There are no cycles, so $I$ is a union of
+directed double rays.
+
+Coalescence allows at most one double ray: equal forward tails and
+unique predecessors in $I$ identify the entire double ray. If it
+meets $L_N$, select its last visit in the forward order; this exists
+since $s\to+\infty$ forward. Transverse translations preserve the
+line and translate this selected vertex. The disjoint events that
+it equals the different vertices of $L_N$ all have equal
+probability, hence probability zero. Countably many vertices and
+lines exclude the double ray. Thus $I$ is empty.
+\end{proof}
+
+\begin{theorem}[All targets in a fixed sector; PROVED]\label{sector}
+For each fixed deterministic $\rho\in\Ss$ there is a measurable
+covariant family $G_\rho(x)$ with the following properties on a
+single probability-one event (depending on $\rho$):
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $G_\rho(x)$ is the only ray from $x$ directed in $S_\rho$,
+      simultaneously at every root, and all these rays coalesce;
+\item for every escaping target sequence $z_n$ with
+      $\operatorname{dist}(z_n/|z_n|,S_\rho)\to0$,
+      $\Geo(x,z_n)\to G_\rho(x)$ at every root;
+\item its common Busemann function satisfies
+      $B_{G_\rho}(0,z)=\rho(z)+o(|z|)$ uniformly;
+\item every ancestor set of the family is finite, and no bigeodesic
+      has an end directed in $S_\rho$.
+\end{enumerate}
+The target sequences in (b) may depend arbitrarily on the environment.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{coal} and Lemma~\ref{rayb} give deterministic
+supporting slopes $\sigma^-,\sigma^+$ to the two extreme families.
+Any accumulation point $u$ of an extreme ray satisfies both
+$\mu(u)=\rho(u)$ and $\mu(u)=\sigma^\pm(u)$. The unique support at
+$u/\mu(u)$ gives $\sigma^- =\sigma^+ =\rho$. Lemma~\ref{equal}
+identifies the two extremes. Every $S_\rho$ ray lies between them,
+so it is this one ray. Lemma~\ref{trap}(a) identifies every local
+limit for every directed target sequence, proving (b) pathwise,
+without taking an intersection over target sequences.
+
+Lemma~\ref{back} applies since $S_\rho$ lies in a strict coordinate
+half-plane. If a bigeodesic has a forward end directed in $S_\rho$,
+the forward ray from each of its vertices is $G_\rho$ by (a).
+Every vertex on its backward half is therefore an ancestor of its
+central vertex, a contradiction. This proves (d).
+\end{proof}
+
+\begin{corollary}[Identification of the stationary graph; PROVED]\label{identification}
+For each fixed $\rho$, the graph and cocycle in
+Proposition~\ref{exist} agree almost surely with the graph of
+$G_\rho$ and its Busemann cocycle, pulled back from the environment.
+In particular the graph in that stationary extension coalesces.
+\end{corollary}
+\begin{proof}
+Lift the environmental probability-one event of
+Theorem~\ref{sector} to the extension. Every graph ray is directed
+in $S_\rho$, so sector uniqueness identifies it with $G_\rho$ at
+every root. For roots $x,y$, choose a common downstream vertex $z$.
+Additivity and calibration give
+\[
+ b(x,y)=b(x,z)-b(y,z)
+       =T(x,z)-T(y,z)=B_{G_\rho}(x,y).
+\]
+The last equality follows by taking targets farther along the
+common tail. There are only countably many pairs of roots.
+\end{proof}
+
+\section{A countable family controls every ray}
+
+\begin{lemma}[Translated confinement; PROVED]\label{translated}
+Let $A$ be a coalescing family with common cocycle asymptotic to
+$\alpha\in\Ss$. For every $\delta>0$ and every neighborhood $U$ of
+$S_\alpha$, for all sufficiently large $|x|$, every $y\in A(x)$
+with $|y-x|\ge\delta|x|$ has $(y-x)/|y-x|\in U$.
+\end{lemma}
+\begin{proof}
+Additivity and uniform sublinearity at the origin give, for every
+$\eta>0$ and a finite $K_\eta$,
+\[
+ |B_A(x,x+d)-\alpha(d)|
+ \le\eta(|x|+|x+d|)+K_\eta.
+\]
+For $x+d\in A(x)$ the cocycle equals $T(x,x+d)$. Combine with
+\eqref{extended} and divide by $|d|\ge\delta|x|$. The upper bound
+for $\mu(d/|d|)-\alpha(d/|d|)$ can be made arbitrarily small, uniformly
+in these $x,d$. This continuous function is strictly positive on
+the compact complement of $U$.
+\end{proof}
+
+For two ordered coalescing families $A<B$, use $W_x(A,B)$ for the
+closed forward sector between their branches from $x$, together
+with their common stem. The sector is the one corresponding to
+the specified short interval of end order. In the next lemma this
+interval lies strictly inside a half-plane, so its meaning is
+unambiguous.
+
+\begin{lemma}[Two exterior points; PROVED]\label{crossing}
+Suppose $A<B$ are consistently ordered coalescing families.
+If $y\notin W_0(A,B)$ and $0\notin W_y(A,B)$, then, simultaneously
+for every rooted ray $A(0)\le g\le B(0)$,
+\begin{equation}\label{crossineq}
+ \min\{B_A(0,y),B_B(0,y)\}
+ \le B_g(0,y)\le
+ \max\{B_A(0,y),B_B(0,y)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $F(z)=T(0,z)-T(y,z)$. On a ray from zero, $F$ increases to
+its Busemann limit; on a ray from $y$, it decreases to its
+Busemann limit. In particular,
+\[
+ F(z)\le \max\{B_A(0,y),B_B(0,y)\}
+ \quad (z\in A(0)\cup B(0)),
+\]
+and
+\[
+ F(z)\ge \min\{B_A(0,y),B_B(0,y)\}
+ \quad (z\in A(y)\cup B(y)).
+\]
+The boundary cases $g=A(0),B(0)$ are immediate. Otherwise, late
+vertices $v_n$ of $g$ are in the open forward sector at zero.
+Since $y$ is outside its closed sector, $\Geo(y,v_n)$ meets
+$A(0)\cup B(0)$, say at $z_n$. Splitting the finite geodesic there
+and using the triangle inequality gives
+\[
+ F(v_n)\le F(z_n)\le
+ \max\{B_A(0,y),B_B(0,y)\}.
+\]
+Taking limits proves the upper bound.
+
+Matching boundary rays from zero and $y$ coalesce. Consequently
+their forward sectors agree outside a bounded set: their boundary
+tails are identical, and the differing finite boundary arcs can
+enclose only bounded regions. Thus the tail of $g$ is also inside
+the forward sector at $y$. Since zero is outside its closed
+sector, $g$ meets $A(y)\cup B(y)$ at some vertex $z$. Monotonicity
+along $g$ and then along that boundary ray gives
+\[
+ B_g(0,y)\ge F(z)\ge
+ \min\{B_A(0,y),B_B(0,y)\}.
+\]
+This proves the lower bound. No order of Busemann increments
+between two arbitrary intervening rays is required.
+\end{proof}
+
+\begin{lemma}[Small-sector estimate; PROVED]\label{squeeze}
+There is a constant $K$ depending only on $\mu$ with the following
+property. Suppose $A<B$ are consistently ordered coalescing
+families with cocycles asymptotic to $\alpha,\beta$, and
+$S_\alpha\cup S_\beta$ lies in an angular interval of length
+$\epsilon<1/10$. Then, simultaneously for every ray $g$ between
+$A(0)$ and $B(0)$,
+\begin{equation}\label{squeezebound}
+ \limsup_{|y|\to\infty}
+ \frac{|B_g(0,y)-\alpha(y)|}{|y|}
+ \le K\bigl(\epsilon+\norm{\alpha-\beta}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a finite net of rational directions of mesh $O(\epsilon)$,
+avoiding the short contact interval, its antipode, and an angular
+margin of $\epsilon$ about both. The omitted intervals have total
+length $O(\epsilon)$, so this can still be a net of the entire
+circle with that mesh. Every large $y$ has an approximating point
+$v=nq$ on one of these finitely many lattice rays with
+$|y-v|\le K_0\epsilon|y|$.
+
+The directional confinement of $A(0),B(0)$ makes $v$ exterior to
+$W_0(A,B)$ for all sufficiently large such $v$. Lemma
+\ref{translated}, with a sufficiently small fixed $\delta$, puts
+both translated rays in a small ball about $v$ and a forward
+cone with directions in the enlarged contact interval. Because
+$-v$ avoids that cone and $|v|>\delta|v|$, the origin is exterior
+to $W_v(A,B)$. The forward sector is contained in that ball and
+cone outside a possible bounded stem, which is itself contained
+there by the same ray bound. More explicitly, the complement of
+the ball and forward cone is connected and is the exterior side
+of the two rays, as in Lemma~\ref{trap}.
+
+Lemma~\ref{crossing} now puts $B_g(0,v)$ between the two boundary
+cocycles, in one order or the other. Consequently, for all these
+$g$ simultaneously,
+\[
+ |B_g(0,v)-\alpha(v)|
+ \le\norm{\alpha-\beta}|v|+o(|v|).
+\]
+Finally domination gives
+$|B_g(0,y)-B_g(0,v)|\le T(y,v)$, while \eqref{extended} gives
+$T(y,v)\le C|y-v|+o(|y|)$. Also
+$|\alpha(y-v)|\le C|y-v|$, since $|\alpha|\le\mu$.
+Combine the estimates. All cutoffs depend only on the two
+boundary families and the finite net, never on the intervening
+ray $g$.
+\end{proof}
+
+\begin{lemma}[Order and fixed-parameter continuity; PROVED]\label{continuity}
+For any deterministic countable set of supporting functionals, their
+families $G_\rho$ can simultaneously be ordered at every root in the
+cyclic order of their functionals. For each fixed deterministic
+$\rho$ and each deterministic monotone sequence $\rho_n\to\rho$,
+\begin{equation}\label{raycontinuity}
+ G_{\rho_n}(x)\longrightarrow G_\rho(x)
+ \quad\text{almost surely, simultaneously at all roots.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Distinct contact sectors are disjoint and ordered by
+Lemma~\ref{geometry}. At a common root the two rays separate and
+their disjoint tails have this angular order. Truncate after
+last exits from a fixed disk and at first hits of a larger circle;
+planar separation preserves the order. Sending the circles outward
+proves the assertion. Coalescence for each family makes the order
+consistent between roots. Only countably many events are required.
+
+For \eqref{raycontinuity}, on the common event for the listed
+parameters choose $w_n\in G_{\rho_n}(x)$ after at least $n$ edges,
+with $|w_n|\ge n$ and
+$\operatorname{dist}(w_n/|w_n|,S_{\rho_n})<1/n$.
+Take the first qualifying vertex, for example. Compactness and
+the supporting equality show that every directional limit of
+$w_n$ belongs to $S_\rho$. The all-target assertion of Theorem
+\ref{sector}, at this fixed $\rho$, gives
+$\Geo(x,w_n)\to G_\rho(x)$. These finite geodesics contain the
+first $n$ edges of $G_{\rho_n}(x)$, proving the assertion. This
+argument in fact works for any deterministic convergent sequence;
+the monotone case is the one used below.
+\end{proof}
+
+\begin{theorem}[All rays and all supports; PROVED]\label{allrays}
+On one probability-one event, simultaneously at all lattice roots,
+every ray has a uniformly asymptotically linear Busemann function,
+its slope is supporting, and its directions lie in that slope's
+contact sector. On this same event every supporting functional is
+realized at every root.
+\end{theorem}
+\begin{proof}
+Choose a deterministic countable dense subset $Q\subset\Ss$
+containing every slope with a nontrivial contact sector. Include
+four separated supporting normals to provide circular cuts.
+For every $q\in Q$ choose fixed sequences in $Q$ approaching it
+monotonically from both sides. Work on the common event for
+Theorem~\ref{sector} for $Q$, Lemma~\ref{continuity} for these
+sequences, the small-sector estimate for every qualifying pair
+in $Q$, the metric estimates, and all their lattice translates.
+This is a countable intersection.
+
+Fix a root, initially zero, and a ray $g$ not equal to any $G_q(0)$.
+Choose the interval between consecutive reference rays containing
+$g$, and cut the circular order at a reference ray $c$ outside its
+closure. The sets of $q\in Q$ whose rays are below and above $g$
+form an order cut. Their supremum and infimum are the same
+$\rho\in\Ss$, by density and the order of Lemma~\ref{continuity}.
+Endpoints are interpreted using the appropriate one-sided order
+at a reference ray.
+
+Suppose $\rho\in Q$. The chosen monotone sequence $\rho_n\in Q$
+on the side of $G_\rho(0)$ containing $g$ has
+$G_{\rho_n}(0)\to G_\rho(0)$ by \eqref{raycontinuity}; moreover,
+$g$ lies between these two rays for all sufficiently large $n$.
+Since the reference cut $c$ is outside the closed reference
+interval, $c\ne G_\rho(0)$. Fix any desired prefix length $k$.
+Choose $m\ge k$ past the splitting point of $c$ and $G_\rho(0)$,
+so that $c\notin C_m(G_\rho(0))$. This cylinder is therefore a
+linear interval, by the prefix-order argument in
+Lemma~\ref{trap}. Local convergence gives
+$G_{\rho_n}(0)\in C_m(G_\rho(0))$ for all $n\ge n(m)$. Hence
+\begin{equation}\label{prefixsandwich}
+ [G_\rho(0),G_{\rho_n}(0)]_{\mathrm{ord}}
+ \subseteq C_m(G_\rho(0)),\qquad n\ge n(m),
+\end{equation}
+where the endpoints are reversed if the sequence is on the lower
+side. In particular $g$ shares the first $k$ edges of $G_\rho(0)$.
+Since $k$ was arbitrary, $g=G_\rho(0)$, a contradiction.
+Thus $\rho\notin Q$ and $S_\rho$ is a singleton. All prefix depths
+and choices here are made on the already fixed probability-one
+event; no additional functional-indexed event is introduced.
+
+Choose $q_n^-<\rho<q_n^+$ from $Q$ tending to $\rho$.
+Their contact sectors shrink to that singleton by
+Lemma~\ref{geometry}. Apply \eqref{squeezebound} to the pairs
+$G_{q_n^-},G_{q_n^+}$, which trap $g$, and use
+$\norm{q_n^--\rho}\to0$. The resulting bounds imply
+$B_g(0,y)=\rho(y)+o(|y|)$. This is a pathwise argument on the
+countable event already fixed, even though the cut $\rho$ may
+depend on the environment and on $g$. Rays equal to $G_q$ have
+the assertion by Theorem~\ref{sector}. Lemma~\ref{rayb} proves
+the supporting and directional claims. In particular the
+asymptotic slope of each ray equals its order cut; it is unique
+by testing along $ne_1$ and $ne_2$.
+
+Every $\rho\in\Ss$ is realized on this same event. If $\rho\in Q$,
+use $G_\rho$. Otherwise choose $q_n\uparrow\rho$ in $Q$, using a
+reference cut outside a neighborhood of $\rho$. At each depth,
+the finitely many prefix cylinders are circular intervals, so
+after the cut each has at most two linear components. The finite
+partition into these components is enough: a monotone sequence
+passes each component at most once and eventually stays in one,
+so every prefix stabilizes. The compatible prefixes define a
+rooted geodesic ray $h$.
+
+For fixed $q^-<\rho<q^+$ in this linear order, the rays
+$G_{q_n}(0)$ eventually lie in the segment between $G_{q^-}(0)$
+and $G_{q^+}(0)$. This segment is closed in the prefix topology:
+a ray outside it has a cylinder, taken past its splits from both
+endpoints, disjoint from the segment. Thus $h$ is trapped between
+each such pair. The preceding squeeze gives slope $\rho$ to $h$.
+No event indexed by this possibly random $\rho$ has been added.
+The initial countable intersection over roots gives the full
+simultaneous statement.
+\end{proof}
+
+\section{The five deductions and their quantifiers}
+
+\begin{proof}[Proof of Theorem~\ref{main}; PROVED]
+Assertion (4) and the simultaneous realization in (5) are
+Theorem~\ref{allrays}. The supporting-functional space is a
+circle: $a\mapsto(a\cdot\,)/h_B(a)$ is a homeomorphism from
+$S^1$ onto it. Thus it is deterministic and closed. Under
+\eqref{smooth}, every supporting functional is tangent at each
+of its contact points, as required in (5).
+
+Fix now a deterministic $\rho$. Intersect the event of
+Theorem~\ref{allrays} with the event of Theorem~\ref{sector} for
+this one $\rho$. Any ray with Busemann slope $\rho$ is directed
+in $S_\rho$, by Lemma~\ref{rayb}, and hence is $G_\rho$.
+This proves the fixed-functional uniqueness clause of (5), with
+exactly its stated quantifiers.
+
+For (3), on the event of Theorem~\ref{allrays} distinct supporting
+functionals require distinct rays, because a ray has only one
+asymptotic linear functional. There are continuum many supports.
+There are at most continuum many rays, since each is a sequence
+of four possible nearest-neighbor steps. Thus every $\Tt_x$ has
+cardinality $2^{\aleph_0}$ on this one event. No measurability
+claim about a countable-versus-uncountable decomposition is needed.
+
+For (2), fix a deterministic $u\in S^1$ and let $\rho_u$ be the
+unique support at $u/\mu(u)$. Intersect Theorem~\ref{allrays}
+with Theorem~\ref{sector} for $\rho_u$. A ray having $u$ as an
+accumulation direction has some supporting slope $\sigma$ with
+$\sigma(u)=\mu(u)$. Unique support forces $\sigma=\rho_u$.
+It is therefore directed in $S_{\rho_u}$ and equals the selected
+ray at its root. Two such rays coalesce and cannot be disjoint.
+If a bigeodesic has $u$ as an accumulation direction, one of its
+two ends has this property. The same reasoning directs that end
+in $S_{\rho_u}$, which Theorem~\ref{sector}(d) excludes. The null
+set here may depend on $u$; no intersection over all $u$ is taken.
+
+For (1), first suppose the deterministic $v_k$ are directed in a
+fixed $S_\rho$. On the event of Theorem~\ref{sector}, the event
+$0\in\Geo(u_k,v_k)$ cannot occur infinitely often. If it did,
+take a local limit $h=(0,h_1,h_2,\ldots)$ of the portions from
+zero toward $u_k$ along a subsequence where it occurs. Such a
+subsequence exists by compactness, since $|u_k|\to\infty$.
+For each fixed $j$, the edge from $h_{j+1}$ to $h_j$ is then
+the first edge of $\Geo(h_{j+1},v_k)$ for all sufficiently late
+indices of this subsequence. All-target convergence, simultaneously
+at all lattice roots, makes it the selected arrow of $G_\rho$.
+Hence infinitely many vertices are ancestors of zero, contradicting
+finite ancestry. Dominated convergence proves midpoint probability
+decay in this sector case.
+
+For arbitrary deterministic escaping endpoints, failure of probability
+decay would give a subsequence with probabilities at least some
+$\epsilon>0$. Pass to a further deterministic subsequence with
+$v_k/|v_k|\to u$. Its directions approach the single contact
+sector $S_{\rho_u}$, so the sector case is a contradiction.
+The two distances may have any ratio. This proves (1) and
+completes all five conclusions.
+\end{proof}
+
+\appendix
+\section{Dependency audit}
+
+\PROVED\ The manuscript uses R413's smoothness conclusion as
+explicitly permitted. The proof above reconstructs the stationary
+existence argument and all geometric bridges; its other premises
+are the ordinary shape theorem and the standard probability and
+measure-theoretic tools stated in the rules. For comparison with
+the inventory, the table records how each nontextbook dependency
+is removed. Every row is specialized to A1 together with
+\eqref{smooth}, the hypotheses of this manuscript (deliverable 1).
+These are not citations to results of the references.
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}
+>{\raggedright\arraybackslash}p{.32\textwidth}
+>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+Inventory site & Previously used assertion & Replacement or elimination here\\
+\midrule\endhead
+R406:656--681;
+R407:87--95
+& Stationary cocycle and calibrated graph; support identification;
+coalescence; environmental selection
+& Proposition~\ref{exist} constructs the extension and identifies
+the deterministic support under \eqref{smooth}. Lemmas~\ref{trap},
+\ref{stability} and Proposition~\ref{coal} construct a coalescing
+environmental family. Theorem~\ref{sector} supplies its calibrated
+ray cocycle, with all roots simultaneous; Corollary~\ref{identification}
+identifies both with the original stationary construction.\\[3pt]
+R406:665--678;
+R407:87--91
+& Invariant slope and uniform stationary-cocycle asymptotics
+& Lemma~\ref{cshape}, valid also on nonergodic stationary extensions;
+no moment of one edge is assumed.\\[3pt]
+R409:79--87;
+R410:60--63, 259--271
+& Convergence for every directed target sequence in a fixed contact
+sector; coalescence; exclusion of a bigeodesic end
+& Theorem~\ref{sector}. Its event is fixed-sector and includes
+all roots and all environment-dependent target sequences.\\[3pt]
+R410:60--63, 259
+& Linearity of the sector-limit Busemann function
+& Lemmas~\ref{cshape}, \ref{rayb} and Theorem~\ref{sector}(c).\\[3pt]
+R406:719--734
+& Stationary-walk coalescence/double-ray dichotomy
+& Unnecessary. Coalescence is proved directly in
+Proposition~\ref{coal}; directed-ray uniqueness is
+Theorem~\ref{sector}(a).\\[3pt]
+R406:141--153
+& General amenable-group pointwise ergodic theorem
+& Only square averages in Lemma~\ref{metric} and one-parameter
+averages in Lemmas~\ref{cshape}, \ref{three}, \ref{equal} are used.\\[3pt]
+R409:89--92 (auxiliary)
+& Coalescing sector forests with finite backward clusters
+& Theorem~\ref{sector} and the direct mass-transport proof in
+Lemma~\ref{back}.\\[3pt]
+R413:647 (outside its theorem regime)
+& Zero time constant at a supercritical zero atom
+& Unused. The present law is atomless and its norm is nondegenerate.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+The ordinary-shape sites R406:81--89, R407:65--69, R409:59--65,
+R410:53--58, and R413:26--37 use a permitted textbook premise.
+The additional Bernoulli shape use at R413:315--331 and BK uses
+at R413:39, 536--538, 604 occur within the permitted R413 premise;
+both underlying tools are expressly allowed. Analytic-set
+measurability is used in Proposition~\ref{exist} and
+Lemma~\ref{trap}; regular conditional distributions and any
+research-level selection theorem are unnecessary in this proof.
+
+The same-slope and small-sector arguments were reorganized from
+the internally proved arguments of the permitted inputs R407 and
+R410 and are written out here. No result from the Ahlberg--Hoffman
+reference, including its label theory or its diagonal-boundary
+moment assertion, is a premise. Flat sectors are included in the
+countable set $Q$; all other cuts have singleton contact sectors.
+This is precisely where the proof separates simultaneous assertions
+from fixed-functional uniqueness.
+\end{document}

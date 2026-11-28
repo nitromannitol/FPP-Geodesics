@@ -1,0 +1,21 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.MidpointA2.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.MidpointA2.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA2.midpoint_decay",
+    "AhlbergHoffmanA2.geodesic_chord_intersection",
+    "AhlbergHoffmanA2.geodesic_line_window_intersection",
+    "AhlbergHoffmanA2.geodesic_line_intersection_of_lowerBound",
+    "AhlbergHoffmanA2.geodesic_line_intersection_tendsto_probability",
+    "AhlbergHoffmanA2.tendsto_timeConstant_floorPt_div",
+    "AhlbergHoffmanA2.shapeNorm_toPlane",
+    "AhlbergHoffmanA2.shapeNorm_isNorm",
+    "AhlbergHoffmanA2.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

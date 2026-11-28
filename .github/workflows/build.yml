@@ -1,0 +1,220 @@
+name: Build and verify
+
+# Builds the library AhlbergHoffman and the comparator challenges and solutions
+# (AhlbergHoffmanAudit), checks the Lean source requirements, checks every sealed
+# statement against the frozen-anchor manifests, audits the axioms of every
+# theorem that scripts/Axioms.lean prints, and checks the metadata and the
+# README. It runs on every push and pull request to main that changes more than
+# the papers, the documents and Markdown files, and by hand (workflow_dispatch).
+# A change to only those files leaves the Lean development, and so the result of
+# the last run, unchanged; run scripts/check-metadata.py locally for it. A run on
+# main saves its build cache; when it succeeds, the "Comparators" workflow
+# starts and restores that cache.
+"on":
+  push:
+    branches: [main]
+    paths-ignore:
+      - "papers/**"
+      - "docs/**"
+      - "**.md"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "papers/**"
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only superseded pull-request runs are cancelled. A push to main never cancels
+# a build in progress: its saved progress is what the next run resumes from.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build and axiom audit
+    runs-on: ubuntu-24.04
+    # GitHub's hard maximum for a hosted job. The library is large: about 3,700
+    # Lean files and 570,000 lines, roughly ten times FPP-variance. Mathlib comes
+    # from its cache; the library, the comparator files and the modules of
+    # FPP-variance that the library imports are compiled from source. On the
+    # authors' 8-core workstation the strict-convexity part alone (1,105 files,
+    # 184,000 lines) compiles in about 1 CPU-hour, so a cold build of everything
+    # is about 3 to 4 compile-hours there. On a hosted runner this is estimated
+    # (not measured) at 2 to 4 hours with 4 vCPUs (public repositories) and 4 to
+    # 8 hours with 2 vCPUs (private repositories). A first run on an empty cache
+    # may therefore run out of time; a re-run resumes from the progress that this
+    # attempt saves, and later runs rebuild only what changed.
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The build needs more disk than a hosted runner has free at start. Only
+      # remove preinstalled, unused SDKs on disposable hosted runners, and fail
+      # at once if less than 20 GiB is available. The runner of a private
+      # repository has a 72 GB disk (a public repository's has 145 GB), so the
+      # list is long.
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          # The system Python (/usr/bin/python3) and the hosted Python are kept.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            df -h .
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+              /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \
+              /usr/local/share/boost /usr/lib/jvm /usr/local/julia* /opt/microsoft /opt/google /opt/az \
+              /opt/pipx /usr/lib/google-cloud-sdk /usr/local/aws-cli /usr/local/aws-sam-cli \
+              /usr/share/miniconda /opt/hostedtoolcache/go /opt/hostedtoolcache/PyPy \
+              /opt/hostedtoolcache/Ruby /opt/hostedtoolcache/Java_*
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+
+      # Lake runs several compilations at once, each typically using 1.5 to 2 GB
+      # (measured on the strict-convexity part), on a runner with 16 GB of memory
+      # (4 vCPUs, public repositories) or 7.6 GiB (2 vCPUs, private ones). A
+      # swap file turns an out-of-memory kill into a slow step. It goes on /mnt.
+      # On hosted runners /mnt is usually on the same disk as the workspace, so
+      # the swap file is never allowed to take the 28 GiB that the toolchain and
+      # the Mathlib cache (about 14 GiB), the project's build, and the cache
+      # archives being restored and saved need: its size is the smaller of
+      # 16 GiB and what is free beyond those 28 GiB, and below 2 GiB it is
+      # skipped. With a separate /mnt disk, 16 GiB is used if that disk has
+      # 20 GiB free.
+      - name: Add swap
+        run: |
+          set -Eeuo pipefail
+          gib=1048576
+          mnt_free_kib="$( (df -Pk /mnt 2>/dev/null || true) | awk 'NR==2 {print $4}')"
+          mnt_free_kib="${mnt_free_kib:-0}"
+          if [[ -d /mnt && "$(stat -c %d /mnt)" == "$(stat -c %d .)" ]]; then
+            swap_gib=$(( (mnt_free_kib - 28 * gib) / gib ))
+            (( swap_gib > 16 )) && swap_gib=16
+            echo "/mnt is on the workspace's disk ($((mnt_free_kib / gib)) GiB free): swap of up to ${swap_gib} GiB."
+          elif (( mnt_free_kib >= 20 * gib )); then
+            swap_gib=16
+            echo "/mnt is a separate disk ($((mnt_free_kib / gib)) GiB free): swap of 16 GiB."
+          else
+            swap_gib=0
+          fi
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] && (( swap_gib >= 2 )); then
+            sudo fallocate -l "${swap_gib}G" /mnt/ci-swap
+            sudo chmod 600 /mnt/ci-swap
+            sudo mkswap /mnt/ci-swap
+            sudo swapon /mnt/ci-swap
+          else
+            echo "No swap file added (/mnt has $((mnt_free_kib / gib)) GiB free)."
+          fi
+          df -h .
+          free -h
+
+      - name: Check Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+
+      # Install the toolchain from `lean-toolchain`, fetch the dependencies
+      # (Mathlib and FPP-variance, at the revisions of `lake-manifest.json`) and
+      # the Mathlib cache (`lake exe cache get`). The action's own cache is off:
+      # it saves only after a successful build and uses one key for every
+      # workflow. The cache steps below save even when the build is interrupted.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # Every sealed statement file is byte-identical to its frozen anchor (all
+      # bytes outside the proof body, which may only apply the declared provider),
+      # every frozen definition and its definition closure match their hashes, the
+      # pinned source copies in sources/ match theirs, and the project declares no
+      # axiom and has no `sorry` outside the comparator challenges. Some
+      # definition closures are files of FPP-variance, so this runs after the
+      # dependencies are fetched. It reads sources only and needs no build.
+      - name: Check the frozen statements
+        run: python3 scripts/check_frozen_anchors.py --root . --manifest frozen-anchors.json
+
+      # The key is unique to this attempt of this run, so it never matches and
+      # the most recent entry for the same commit is restored through
+      # `restore-keys` (this run's earlier attempt, if any), then the most
+      # recent entry of any commit. A re-run therefore resumes where the
+      # previous attempt stopped, and its own progress is saved under a new key.
+      # The Comparators workflow restores this run's entry by its exact key.
+      # The build of FPP-variance's modules is cached with the project's own.
+      - name: Restore project build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/FPPVariance/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      # No `sorry` and no warning in the library (AhlbergHoffman/) or the
+      # comparator files (AhlbergHoffmanAudit/), except the intentional `sorry`
+      # of each theorem of a Challenge, which Lean reports as a warning: only
+      # those warnings, and only from AhlbergHoffmanAudit/*/Challenge.lean, are
+      # exempt. The build tools AhlbergHoffmanTools/ are not a default target
+      # and are not built here.
+      #
+      # The step limit leaves the rest of the 360 minutes for the checkout,
+      # the toolchain and Mathlib cache, the frozen-statement check, the axiom
+      # audit, and saving the cache, so that a first build that runs out of time
+      # still reaches the save step.
+      - name: Build
+        timeout-minutes: 300
+        run: |
+          set -o pipefail
+          lake build AhlbergHoffman AhlbergHoffmanAudit 2>&1 | tee build.log
+          if grep -E '^warning: (\./)*AhlbergHoffman' build.log \
+               | grep -vE '^warning: (\./)*AhlbergHoffmanAudit/[A-Za-z0-9_]+/Challenge\.lean:[0-9]+:[0-9]+: declaration uses .sorry.$'; then
+            echo "The build reported a warning other than a Challenge's intentional sorry."
+            exit 1
+          fi
+
+      # Elaborate scripts/Axioms.lean and check its `#print axioms` output:
+      # every listed theorem is reported and depends only on propext,
+      # Classical.choice and Quot.sound.
+      - name: Axiom audit
+        run: python3 scripts/check-axioms.py --log "$RUNNER_TEMP/axioms.log"
+
+      - name: Check metadata and documentation
+        run: python3 scripts/check-metadata.py
+
+      # Saved on success, failure and timeout alike, except for pull requests
+      # (their entries would crowd out main's in the 10 GB cache quota).
+      # Always saved, even when nothing was rebuilt: the Comparators workflow
+      # needs this run's exact entry.
+      - name: Save project build artifacts
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/FPPVariance/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # What the run used, for sizing the steps above: free disk and memory at
+      # the end, and the sizes of the Mathlib cache and the builds.
+      - name: Report disk and memory
+        if: always()
+        run: |
+          df -h .
+          free -h
+          du -sh "$HOME/.cache/mathlib" "$HOME/.elan" .lake/packages .lake/packages/mathlib/.lake/build \
+            .lake/build .lake/packages/FPPVariance/.lake/build 2>/dev/null || true

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.AllGeodesicsA2.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.AllGeodesicsA2.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA2.all_rays_busemann_linear",
+    "AhlbergHoffmanA2.tendsto_timeConstant_floorPt_div",
+    "AhlbergHoffmanA2.shapeNorm_toPlane",
+    "AhlbergHoffmanA2.shapeNorm_isNorm",
+    "AhlbergHoffmanA2.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

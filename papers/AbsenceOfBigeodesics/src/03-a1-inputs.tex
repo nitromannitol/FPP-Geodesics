@@ -1,0 +1,125 @@
+\section{Inputs for independent weights}\label{a1:sec:inputs}
+
+Throughout Part~\ref{part:A1} (Sections~\ref{a1:sec:inputs}--\ref{a1:sec:final}) we work under~\eqref{eq:A1}. The results of~\cite[Part~I]{CG} assume only~\eqref{eq:A1}; their proofs use~\cite[Theorem~A]{Diff}, which shows that every boundary point of the limit shape $\B$ (Subsection~\ref{subsec:model}) has a unique supporting line (flat faces on $\partial\B$ are permitted). From~\cite[Part~I]{CG} we take positivity of edge weights, finiteness of metric balls, uniqueness of finite geodesics, and the moving-origin shape estimate~\cite[Lemma~3.1]{CG}, existence and basic properties of Busemann functions~\cite[Lemma~3.3]{CG}, simultaneous Busemann linearity across all rays~\cite[Theorem~1.1(iv)]{CG}, the canonical coalescing ray families and fixed-functional bigeodesic exclusion~\cite[Theorem~6.3]{CG}, the geometry of contact arcs~\cite[Lemma~4.2]{CG}, and the planar order of rays~\cite[Lemma~4.3]{CG}. Besides Section~\ref{sec:common} and the statements recorded in this section, Sections~\ref{a1:sec:charts}--\ref{a1:sec:final} use nothing else. In Part~\ref{part:A1} we also write $\mathcal{E}=E$ for the edge set of $\Z^2$, $\mathcal{E}(\Lambda)$ for the edge set of a path or union of paths $\Lambda$, $t_e=\omega_e$ for edge weights in $\omega$ (with $t'_e=\omega'_e$ and $t(\pi)=T_\omega(\pi)$), $\theta_v^{-1}A=\{\omega:\theta_v\omega\in A\}=\theta_{-v}A$ for $A\subset\Omega$, and $p[i,j]$, $p[j,\infty)$, or $p[u,v]$ for the segment of a path $p$ between the indicated indices or visited vertices.
+
+Let $a_{\inf}=\operatorname{ess\,inf}\nu=\inf\{t\ge 0:\nu([0,t])>0\}\in[0,\infty)$. Because $\nu$ is atomless, $\nu(\{a_{\inf}\})=0$.
+
+\begin{theorem}[Rays, canonical coalescing families, and contact arcs]\label{a1:thm:inputs}
+Assume~\eqref{eq:A1}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On a probability-one event in $\mathcal F$, every pair of vertices $x,y\in\Z^2$ is joined by a unique finite geodesic $\Geo(x,y)$ and, simultaneously for every vertex $x\in\Z^2$ and every geodesic ray $g$ starting at $x$, the limit~\eqref{eq:busemann} exists for all $u,v\in\Z^2$ and there is a unique $\rho_g\in\supps$ (the \emph{label} of $g$) such that
+\[
+B_g(0,z)=\rho_g(z)+o(|z|)\qquad (|z|\to\infty,\ z\in\Z^2)\,,
+\]
+with $\Dir(g)\subset S_{\rho_g}$.
+\item For each fixed deterministic $\gamma\in\supps$, there is an $\mathcal F$-measurable covariant family $(G_\gamma(x))_{x\in\Z^2}$ of rays such that on a probability-one event in $\mathcal F$ depending on $\gamma$: at every $x\in\Z^2$, $G_\gamma(x)$ is a ray from $x$, the unique ray $g$ from $x$ with $\Dir(g)\cap S_\gamma\ne\varnothing$, and the unique ray from $x$ satisfying~\eqref{eq:linear} with functional $\gamma$; all rays $(G_\gamma(x))_{x\in\Z^2}$ coalesce; their common Busemann function $B_\gamma$ satisfies~\eqref{eq:linear} with functional $\gamma$; and for every $z\in\Z^2$ the backward ancestor set $\{x\in\Z^2:z\in G_\gamma(x)\}$ is finite.
+\item For any countable deterministic subset $D\subset\supps$, on every event on which the conclusions of~\textup{(ii)} hold for every $\gamma\in D$ (in particular almost surely), no bigeodesic has an end whose Busemann function is linear to a member of $D$.
+\item The map $\xi\mapsto\rho_\xi(\cdot):=(\xi\cdot\,\cdot)/\max_{p\in\B}(\xi\cdot p)$ is a homeomorphism from $S^1$ onto $\supps$, so $\supps$ is a circle; $\mu$ is invariant under reflections in the coordinate axes and quarter-turn rotations of $\Z^2$, and $-\supps=\supps$. Only countably many $\rho\in\supps$ have $|S_\rho|>1$. If $\rho\in\supps$ has $S_\rho=\{u\}$ and $\rho'\to\rho$ in $\supps$, then $\sup_{v\in S_{\rho'}}|v-u|\to 0$.
+\item Let $(s,t)=(s(y),t(y))$ be the integer coordinates in any $\Z^2$-preserving orthogonal coordinate frame, and put $L_M=\{y\in\Z^2:s(y)=M\}$. For any infinite path $w$ along which $s(w_k)\to+\infty$, let $f_M(w)$ be its first visit to $L_M$ (defined for all large $M\in\Z$); if $w,w'$ have vertex-disjoint tails, the sign of $t(f_M(w'))-t(f_M(w))\ne 0$ is constant for all large $M$, and we write $w\prec w'$ when $t(f_M(w))<t(f_M(w'))$ for all large $M$. Let $a,c$ be simple paths from a common root $z$, vertex-disjoint after a finite common stem $a[0,m_0]=c[0,m_0]$, with $s\to+\infty$ along both and $a\prec c$. Then $\Lambda:=a[m_0,\infty)\cup c[m_0,\infty)$ is a proper bi-infinite simple polygonal line splitting $\R^2\setminus\Lambda$ into two open connected components: $O$, containing $\{y\in\R^2:s(y)<\min_\Lambda s\}$, and $\Sigma$. If $s\to+\infty$ along an infinite path $w$ and $w$ is eventually disjoint from $\Lambda$, then the tail of $w$ lies in $\Sigma$ if and only if $a\prec w\prec c$, and lies in $O$ otherwise.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under~\eqref{eq:A1}, the hypotheses of~\cite[Part~I]{CG} hold directly, and those of~\cite[Theorem~A]{Diff} hold because $\E[\min(t_1,t_2,t_3,t_4)^2]<\infty$ and $\nu(\{a_{\inf}\})=0<\nf{1}{2}$.
+
+For~(i),~\cite[Lemma~3.1]{CG} gives a probability-one event on which all edge weights are positive, metric balls are finite, and every pair $x,y\in\Z^2$ has a unique finite geodesic $\Geo(x,y)$ (simple by positivity). By~\cite[Lemma~3.3]{CG}, on a probability-one event the Busemann limit~\eqref{eq:busemann} exists for every ray $g$, and every ray $g$ linear to some $\rho$ has $\Dir(g)\subset S_\rho$; intersecting these two events with the probability-one event of~\cite[Theorem~1.1(iv)]{CG} gives, simultaneously at every root $x\in\Z^2$ and for every ray $g$ from $x$, a supporting functional $\rho_g\in\supps$ satisfying~\eqref{eq:linear} with $\Dir(g)\subset S_{\rho_g}$. As in~\cite[Section~8]{CG}, $\rho_g$ is unique: if $\rho,\rho'\in\supps$ both satisfy~\eqref{eq:linear} for $B_g$, then $(\rho-\rho')(z)=o(|z|)$, and testing at $z=ne_1$ and $z=ne_2$, dividing by $n$, and sending $n\to\infty$ gives $\rho=\rho'$.
+
+For~(ii), fix $\gamma\in\supps$. By~\cite[Theorem~6.3(a),(c)]{CG} and the last sentence of~\cite[Theorem~6.3]{CG}, there exist an $\mathcal F$-measurable covariant coalescing family $(G_\gamma(x))_{x\in\Z^2}$ and a probability-one event in $\mathcal F$ (which we intersect with the event of~(i)) on which, at every $x\in\Z^2$, every ray from $x$ whose direction set meets $S_\gamma$ equals $G_\gamma(x)$, the common Busemann function $B_\gamma$ of $(G_\gamma(x))_{x\in\Z^2}$ satisfies~\eqref{eq:linear} with functional $\gamma$, and $\{x\in\Z^2:z\in G_\gamma(x)\}$ is finite for every $z\in\Z^2$. By~\cite[Lemma~3.3]{CG} (on the event of~(i)), every ray $g$ from $x$ satisfying~\eqref{eq:linear} with functional $\gamma$ has $\Dir(g)\subset S_\gamma$; since $\Dir(g)$ is nonempty, $\Dir(g)\cap S_\gamma\ne\varnothing$, so $G_\gamma(x)$ has $\Dir(G_\gamma(x))\cap S_\gamma\ne\varnothing$ and every ray from $x$ linear to $\gamma$ equals $G_\gamma(x)$.
+
+For~(iii), at any configuration where the conclusions of~(ii) hold for a given $\gamma\in\supps$, if the forward or backward ray of a bigeodesic $p$ is linear to $\gamma$, then every ray suffix along $p$ toward that end has the same Busemann limit~\eqref{eq:busemann} and so is also linear to $\gamma$, hence equals $G_\gamma$ at its root by~(ii) and furnishes infinitely many distinct ancestors of $p_0$ along the opposite half of $p$, contradicting~(ii) (on the event of~(ii),~\cite[Lemma~3.3]{CG} and~\cite[Theorem~6.3(c)]{CG} also exclude bigeodesics via $\Dir(g)\subset S_\gamma$). Applying this for every $\gamma\in D$ (and intersecting the probability-one events of~(ii) over countable $D$) proves~(iii).
+
+For~(iv), the proof of~\cite[Lemma~4.2]{CG} (quoted in~\cite[Section~8]{CG}) shows that $\xi\mapsto\rho_\xi$ is a homeomorphism from $S^1$ onto $\supps$ (so $\supps$ is a circle~\cite[Section~1.2]{CG}), and~\cite[Lemma~4.2]{CG} shows that only countably many $\rho\in\supps$ have $|S_\rho|>1$ (the sectors $S_\rho$ are disjoint) and that when $S_\rho=\{u\}$ and $\rho_n\to\rho$ in $\supps$, $\sup_{v\in S_{\rho_n}}|v-u|\to 0$ (hence $\sup_{v\in S_{\rho'}}|v-u|\to 0$ as $\rho'\to\rho$ in the metric space $\supps$). Since $\Pp=\nu^{\mathcal{E}}$ is invariant under reflections in the coordinate axes and quarter-turn rotations of $\Z^2$, $T(0,Rz)$ has the same law as $T(0,z)$ for each such symmetry $R$, so $\mu\circ R=\mu$; in particular $\mu(-y)=\mu(y)$ and $-\supps=\supps$.
+
+For~(v),~\cite[Lemma~4.3(a),(b)]{CG} is a deterministic planar statement for nearest-neighbor paths in integer coordinates $(s,t)$, hence valid in any $\Z^2$-preserving orthogonal coordinate frame: part~(a) shows that $\prec$ depends only on tails and strictly totally orders paths with pairwise vertex-disjoint tails, and part~(b), applied as in the paragraph following~\cite[Lemma~4.3]{CG} to the suffixes $a[m_0,\infty)$ and $c[m_0,\infty)$ from their split vertex $a_{m_0}=c_{m_0}$ (which are otherwise vertex-disjoint and satisfy $a[m_0,\infty)\prec c[m_0,\infty)$ by tail invariance), yields the decomposition $\R^2\setminus\Lambda=O\cup\Sigma$ and shows that the tail of $w$ lies in $\Sigma$ if and only if $a[m_0,\infty)\prec w\prec c[m_0,\infty)$, that is, $a\prec w\prec c$, and lies in $O$ otherwise.
+\end{proof}
+
+The probability-one events of Theorem~\ref{a1:thm:inputs}(i)--(ii) are made Borel and shift-invariant, and the maps $G_\gamma$ are made $\mathcal F_0$-measurable and covariant, in Lemma~\ref{a1:lem:borel-interface}.
+
+Since $t_e\ge 0$, erasing loops from any finite path produces a simple path with the same endpoints, a subset of its vertices, and no larger passage time; in particular $T(x,y)$ is the infimum of $t(\pi)$ over the countably many simple paths $\pi$ from $x$ to $y$, so $T(x,y)$ is $\mathcal F_0$-measurable. Let $\Omega_{\mathrm{uniq}}\in\mathcal F_0$ be the set of configurations $\omega\in\Omega$ on which every edge weight is strictly positive, $\{y\in\Z^2:T(x,y)\le K\}$ is finite for all $x\in\Z^2$ and $K<\infty$, and every pair $x,y\in\Z^2$ is joined by a unique finite geodesic $\Geo(x,y)$ (which is simple by positivity). Positivity is $\bigcap_{e\in\mathcal{E}}\{t_e>0\}\in\mathcal F_0$, finiteness of metric balls is $\bigcap_{x\in\Z^2}\bigcap_{K\in\N}\bigcup_{R\in\N}\bigcap_{|y|>R}\{T(x,y)>K\}\in\mathcal F_0$, and on their intersection every finite geodesic is simple and a minimizing simple path exists, so uniqueness of $\Geo(x,y)$ is $\bigcap_{x,y\in\Z^2}\bigcup_{\pi}\bigcap_{\pi'\ne\pi}\{t(\pi)<t(\pi')\}\in\mathcal F_0$ over simple paths $\pi,\pi'$ from $x$ to $y$. Thus $\Omega_{\mathrm{uniq}}\in\mathcal F_0$, $\theta_v^{-1}\Omega_{\mathrm{uniq}}=\Omega_{\mathrm{uniq}}$ for all $v\in\Z^2$ by~\eqref{eq:shift-metric}, and $\Pp(\Omega_{\mathrm{uniq}})=1$ by~\cite[Lemma~3.1]{CG}.
+
+\begin{lemma}[Elementary Busemann properties and finite modifications]\label{a1:lem:finite-mod}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item By Section~\ref{sec:common}, for every $\omega\in\Omega$ and every ray $g=(g_j)_{j\ge 0}$ in $\omega$, $B_g$ in~\eqref{eq:busemann} is a dominated additive cocycle ($B_g(x,z)=B_g(x,y)+B_g(y,z)$, $B_g(y,x)=-B_g(x,y)$, $|B_g(x,y)|\le T(x,y)$), tight along $g$ ($B_g(g_i,g_j)=T(g_i,g_j)$ for $0\le i\le j$); on $\Omega_{\mathrm{uniq}}$, moreover, deleting a finite prefix of $g$ leaves $B_g$ unchanged, coalescing rays share the same Busemann function, and for every $x\in\Z^2$,
+\begin{equation}\label{a1:eq:cal-defect}
+0\le T(x,g_j)-B_g(x,g_j)\longrightarrow 0\qquad (j\to\infty)\,.
+\end{equation}
+\item Suppose $\omega,\omega'\in\Omega$ differ only on a finite edge set $F\subset\mathcal{E}$, with $K=\sum_{e\in F}|t'_e-t_e|<\infty$. Then $|T'(x,y)-T(x,y)|\le K$ for all $x,y\in\Z^2$. If a path has a tail that is a ray in both $\omega$ and $\omega'$ and has Busemann functions linear to $\rho$ and $\rho'$ in $\omega$ and $\omega'$, respectively, then $\rho=\rho'$. Moreover, if $t'_e\ge t_e$ for all $e\in\mathcal{E}$ and a geodesic (finite, ray, or bigeodesic) in $\omega$ uses only edges with $t'_e=t_e$, then it remains geodesic in $\omega'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $j\ge 0$, $a_j(x):=T(x,g_j)-T(g_0,g_j)$ satisfies $a_{j+1}(x)\le T(x,g_j)+T(g_j,g_{j+1})-T(g_0,g_{j+1})=a_j(x)$ because $T(g_0,g_{j+1})=T(g_0,g_j)+T(g_j,g_{j+1})$, and $a_j(x)\ge -T(x,g_0)$ by the triangle inequality. Thus $a_\infty(x)=\lim_{j\to\infty}a_j(x)$ exists and is finite, and $B_g(x,y)=a_\infty(x)-a_\infty(y)$ satisfies additivity, antisymmetry, and $|B_g(x,y)|=\lim_j|T(x,g_j)-T(y,g_j)|\le T(x,y)$. For $0\le i\le j\le k$, $T(g_i,g_k)-T(g_j,g_k)=T(g_i,g_j)$, giving tightness along $g$. Tail invariance and equality for coalescing rays are immediate from~\eqref{eq:busemann}. Since $B_g(x,g_j)=B_g(x,g_0)+T(g_0,g_j)=a_\infty(x)+T(g_0,g_j)$, we have $T(x,g_j)-B_g(x,g_j)=a_j(x)-a_\infty(x)\downarrow 0$.
+
+(b) Every simple path uses each edge of $F$ at most once, so its cost changes by at most $K$; taking infima over simple paths gives $|T'(x,y)-T(x,y)|\le K$. Passing to the Busemann limit along a common ray tail yields $|B'_g(0,z)-B_g(0,z)|\le 2K$ for all $z\in\Z^2$; testing at $z=ne_1$ and $z=ne_2$, dividing by $n$, and letting $n\to\infty$ gives $\rho'=\rho$. Under $t'_e\ge t_e$, every competitor walk has $t'(\pi)\ge t(\pi)$, whereas every segment of an unchanged geodesic retains its cost and therefore still minimizes.
+\end{proof}
+
+\begin{lemma}[Moving-origin uniform shape approximation]\label{a1:lem:two-end-shape}
+Assume~\eqref{eq:A1}. There is a shift-invariant Borel event $\Omega_{\mathrm{shape}}\in\mathcal F_0$ with $\Pp(\Omega_{\mathrm{shape}})=1$ on which, for every $\eta>0$, there exists $N_\eta<\infty$ such that
+\begin{equation}\label{a1:eq:moving}
+|T(x,x+z)-\mu(z)|\le \eta\max(|x|,|z|)\qquad (|x|\ge N_\eta,\ z\in\Z^2)\,,
+\end{equation}
+and consequently
+\begin{equation}\label{a1:eq:two-end-shape}
+\lim_{|x|+|y|\to\infty}\frac{|T(x,y)-\mu(y-x)|}{|x|+|y|}=0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since each $T(x,x+z)$ is $\mathcal F_0$-measurable, the event
+\[
+A_{\mathrm{shape}}:=\bigcap_{\eta\in\Q\cap(0,\infty)}\bigcup_{N=1}^\infty\bigcap_{|x|\ge N}\bigcap_{z\in\Z^2}\bigl\{|T(x,x+z)-\mu(z)|\le\eta\max(|x|,|z|)\bigr\}
+\]
+belongs to $\mathcal F_0$. Under~\eqref{eq:A1},~\cite[Lemma~3.1, display~(3.1)]{CG} shows that for every $\eta>0$ the inner union has probability~$1$, so $\Pp(A_{\mathrm{shape}})=1$. Since each $\theta_v$ ($v\in\Z^2$) is $\mathcal F_0$-measurable and preserves $\Pp$, setting $\Omega_{\mathrm{shape}}:=\bigcap_{v\in\Z^2}\theta_v^{-1}A_{\mathrm{shape}}$ defines a shift-invariant Borel event $\Omega_{\mathrm{shape}}\in\mathcal F_0$ with $\Pp(\Omega_{\mathrm{shape}})=1$ and $\Omega_{\mathrm{shape}}\subset A_{\mathrm{shape}}$, on which~\eqref{a1:eq:moving} holds for every $\eta>0$. For~\eqref{a1:eq:two-end-shape}, given $x,y\in\Z^2$, apply~\eqref{a1:eq:moving} at whichever endpoint has norm at least $(|x|+|y|)/2$ (using $T(x,y)=T(y,x)$ and $\mu(x-y)=\mu(y-x)$), noting that $\max(|x|,|y-x|)\le |x|+|y|$ and $\max(|y|,|x-y|)\le |x|+|y|$.
+\end{proof}
+
+\begin{lemma}[Usable edges on long simple paths]\label{a1:lem:usable-edges}
+Assume~\eqref{eq:A1}. There exist deterministic real numbers $a_{\inf}<a_0<b_0$ such that
+\begin{equation}\label{a1:eq:usable-thresh}
+p_a:=\nu([0,a_0])>0\,,\qquad q:=\nu([0,b_0))<\frac{1}{64}\,,\qquad p_b:=\nu([b_0,\infty))=1-q>\frac{63}{64}\,.
+\end{equation}
+Call an edge $e\in\mathcal{E}$ \emph{weight-usable} if $t_e\ge b_0$, and set $\vartheta=8\sqrt{q}<1$. For every $x\in\Z^2$ and integer $n_0\ge 1$,
+\begin{equation}\label{a1:eq:usable-tail}
+\Pp\Bigl(\text{some simple path from }x\text{ of length }j\ge n_0\text{ has fewer than }j/2\text{ weight-usable edges}\Bigr)\le \frac{\vartheta^{n_0}}{1-\vartheta}\,.
+\end{equation}
+Consequently, if $U_n^{\mathrm{edge}}$ is the Borel event that every simple path starting in $[-3n,3n]^2\cap\Z^2$ of length $j\ge n/2$ has at least $j/2$ weight-usable edges, then
+\begin{equation}\label{a1:eq:Un-tail}
+\Pp\bigl((U_n^{\mathrm{edge}})^c\bigr)\le (6n+1)^2\frac{\vartheta^{\lceil n/2\rceil}}{1-\vartheta}\longrightarrow 0\qquad (n\to\infty)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Right-continuity of $b\mapsto\nu([0,b))$ at $a_{\inf}$ gives $\lim_{b\downarrow a_{\inf}}\nu([0,b))=\nu(\{a_{\inf}\})=0$, while $\nu([0,b))>0$ for every $b>a_{\inf}$ by definition of $a_{\inf}$. Fix $b_0>a_{\inf}$ with $q=\nu([0,b_0))<\nf{1}{64}$, and pick any $a_0\in(a_{\inf},b_0)$; then $p_a=\nu([0,a_0])\ge\nu([0,a_0))>0$, proving~\eqref{a1:eq:usable-thresh}.
+
+A simple path $\pi$ of length $j$ has $j$ distinct edges. If fewer than $j/2$ of them are weight-usable, then some subset of $\lceil j/2\rceil$ edges in $\mathcal{E}(\pi)$ satisfies $t_e<b_0$ on every edge of that subset. Since there are at most $2^j$ subsets of $\mathcal{E}(\pi)$ and at most $4^j$ paths of length $j$ from $x$, independence and a union bound give
+\[
+\Pp\Bigl(\exists\text{ simple }\pi\text{ from }x\text{ of length }j\text{ with }<\nf{j}{2}\text{ weight-usable edges}\Bigr)\le 4^j\cdot 2^j q^{\lceil j/2\rceil}\le (8\sqrt{q})^j=\vartheta^j\,.
+\]
+Summing over $j\ge n_0$ proves~\eqref{a1:eq:usable-tail}, and summing over the $(6n+1)^2$ starting vertices in $[-3n,3n]^2\cap\Z^2$ proves~\eqref{a1:eq:Un-tail}.
+\end{proof}
+
+\begin{lemma}[Shift-invariant Borel events and canonical families]\label{a1:lem:borel-interface}
+Assume~\eqref{eq:A1}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The events $\Omega_{\mathrm{uniq}},\Omega_{\mathrm{shape}}\in\mathcal F_0$ are shift-invariant with $\Pp(\Omega_{\mathrm{uniq}})=\Pp(\Omega_{\mathrm{shape}})=1$, and there exists a shift-invariant Borel event $\Omega_{\mathrm{ray}}\in\mathcal F_0$ with $\Pp(\Omega_{\mathrm{ray}})=1$ and $\Omega_{\mathrm{ray}}\subset\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}$ on which all conclusions of Theorem~\ref{a1:thm:inputs}(i) hold.
+\item For each deterministic $\gamma\in\supps$, there exist a shift-invariant Borel event $\Omega_\gamma\in\mathcal F_0$ with $\Pp(\Omega_\gamma)=1$ and $\Omega_\gamma\subset\Omega_{\mathrm{ray}}$, and $\mathcal F_0$-measurable maps $\omega\mapsto G_\gamma(x;\omega)$ ($x\in\Z^2$, written $G_\gamma(x)$ when $\omega$ is implicit) taking values in the space of simple infinite nearest-neighbor paths from $x$, such that
+\[
+G_\gamma(x;\theta_v\omega)=G_\gamma(x+v;\omega)-v\qquad(\omega\in\Omega,\ x,v\in\Z^2)\,,
+\]
+and on $\Omega_\gamma$ all conclusions of Theorem~\ref{a1:thm:inputs}(ii) hold; in particular, on $\Omega_\gamma$ no bigeodesic has an end whose Busemann function is linear to $\gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By definition of the $\Pp$-completion $\mathcal F$ of $(\Omega,\mathcal F_0,\Pp)$, any event $A\in\mathcal F$ with $\Pp(A)=1$ has $A^c\subset N$ for some $N\in\mathcal F_0$ with $\Pp(N)=0$, so $\Omega\setminus N\in\mathcal F_0$ is a Borel subset of $A$ with $\Pp(\Omega\setminus N)=1$ (compare Borel modifications in~(T4) of Section~\ref{subsec:textbook}). Likewise, for any $\mathcal F$-measurable map $f=(f_n)_{n\in\N_0}:\Omega\to(\Z^2)^{\N_0}$ and fixed $x\in\Z^2$, for each $n\in\N_0$ and $w\in\Z^2$ the set $f_n^{-1}(\{w\})\in\mathcal F$ contains a Borel subset $A_{n,w}\in\mathcal F_0$ with $\Pp(f_n^{-1}(\{w\})\setminus A_{n,w})=0$; the sets $(A_{n,w})_{w\in\Z^2}$ are pairwise disjoint, so setting $h_n(\omega)=w$ on $A_{n,w}$ and $x+ne_2$ off $M_n:=\bigcup_{w\in\Z^2}A_{n,w}\in\mathcal F_0$ defines an $\mathcal F_0$-measurable map $h=(h_n)_{n\in\N_0}:\Omega\to(\Z^2)^{\N_0}$ agreeing with $f$ on the Borel set $\bigcap_{n\in\N_0}M_n\in\mathcal F_0$ of $\Pp$-probability~$1$.
+
+For~(i), $\Omega_{\mathrm{uniq}}\in\mathcal F_0$ and $\Omega_{\mathrm{shape}}\in\mathcal F_0$ were constructed before Lemma~\ref{a1:lem:finite-mod} and in Lemma~\ref{a1:lem:two-end-shape} as shift-invariant Borel events of probability~$1$. Let $E_{\mathrm{ray}}\in\mathcal F$ be the probability-one event of Theorem~\ref{a1:thm:inputs}(i), choose a Borel subset $A_{\mathrm{ray}}\in\mathcal F_0$ of $\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}\cap E_{\mathrm{ray}}$ with $\Pp(A_{\mathrm{ray}})=1$, and set $\Omega_{\mathrm{ray}}:=\bigcap_{v\in\Z^2}\theta_v^{-1}A_{\mathrm{ray}}$. Since each $\theta_v$ is $\mathcal F_0$-measurable and preserves $\Pp$, $\Omega_{\mathrm{ray}}\in\mathcal F_0$ is shift-invariant ($\theta_w^{-1}\Omega_{\mathrm{ray}}=\Omega_{\mathrm{ray}}$ for all $w\in\Z^2$), satisfies $\Pp(\Omega_{\mathrm{ray}})=1$, and at $v=0$ gives $\Omega_{\mathrm{ray}}\subset A_{\mathrm{ray}}\subset\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}\cap E_{\mathrm{ray}}$, so Theorem~\ref{a1:thm:inputs}(i) holds on $\Omega_{\mathrm{ray}}$.
+
+For~(ii), fix $\gamma\in\supps$ and let $(\widetilde G_\gamma(x))_{x\in\Z^2}$ and $E_\gamma\in\mathcal F$ be the $\mathcal F$-measurable family and probability-one event of Theorem~\ref{a1:thm:inputs}(ii). By the first paragraph, for each $x\in\Z^2$ choose an $\mathcal F_0$-measurable map $G^0_\gamma(x;\cdot):\Omega\to(\Z^2)^{\N_0}$ agreeing with $\widetilde G_\gamma(x)$ on a Borel set $M_x\in\mathcal F_0$ with $\Pp(M_x)=1$. Choose a Borel subset $A_\gamma\in\mathcal F_0$ of $\Omega_{\mathrm{ray}}\cap E_\gamma\cap\bigcap_{x\in\Z^2}M_x$ with $\Pp(A_\gamma)=1$, and define the shift-invariant Borel event $\Omega_\gamma:=\bigcap_{v\in\Z^2}\theta_v^{-1}A_\gamma\in\mathcal F_0$, which satisfies $\Pp(\Omega_\gamma)=1$ and $\Omega_\gamma\subset A_\gamma\subset\Omega_{\mathrm{ray}}\cap E_\gamma$. Set
+\[
+G_\gamma(x;\omega):=\begin{cases}G^0_\gamma(x;\omega),&\omega\in\Omega_\gamma,\\ (x+ne_2)_{n\in\N_0},&\omega\in\Omega\setminus\Omega_\gamma.\end{cases}
+\]
+On $\Omega_\gamma$, $G_\gamma(x;\omega)=\widetilde G_\gamma(x;\omega)$ is a ray from $x$ for every $x\in\Z^2$, and off $\Omega_\gamma$ it is the simple path $(x+ne_2)_{n\in\N_0}$ from $x$; since $\Omega_\gamma\in\mathcal F_0$ and $G^0_\gamma(x;\cdot)$ is $\mathcal F_0$-measurable, $\omega\mapsto G_\gamma(x;\omega)$ is $\mathcal F_0$-measurable (both into $(\Z^2)^{\N_0}$ and via its step sequence into $\Sigma_4^{\N_0}$), and all conclusions of Theorem~\ref{a1:thm:inputs}(ii) (and hence the single-functional exclusion of Theorem~\ref{a1:thm:inputs}(iii)) hold on $\Omega_\gamma$. For covariance, let $x,v\in\Z^2$. If $\omega\in\Omega_\gamma$, then $\theta_v\omega\in\Omega_\gamma$ by shift invariance; since $g+v:=G_\gamma(x+v;\omega)$ is a ray from $x+v$ in $\omega$ satisfying~\eqref{eq:linear} with functional $\gamma$,~\eqref{eq:shift-metric} implies that $g:=G_\gamma(x+v;\omega)-v$ is a ray from $x$ in $\theta_v\omega$ with $B_g^{\theta_v\omega}(0,z)=B_{g+v}^\omega(0,z+v)-B_{g+v}^\omega(0,v)=\gamma(z)+o(|z|)$ as $|z|\to\infty$, so uniqueness of that ray on $\theta_v\omega\in\Omega_\gamma$ in Theorem~\ref{a1:thm:inputs}(ii) yields $G_\gamma(x;\theta_v\omega)=G_\gamma(x+v;\omega)-v$. If $\omega\notin\Omega_\gamma$, then $\theta_v\omega\notin\Omega_\gamma$ by shift invariance, and $G_\gamma(x;\theta_v\omega)_n=x+ne_2=(x+v+ne_2)-v=G_\gamma(x+v;\omega)_n-v$ for every $n\in\N_0$.
+\end{proof}
+
+From now on $G_\gamma$ and $B_\gamma$ denote the family of Lemma~\ref{a1:lem:borel-interface}(ii) and its common Busemann function.

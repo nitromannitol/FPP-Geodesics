@@ -1,0 +1,64 @@
+\section{Corners and the reduction}\label{s:corners}
+
+From now on the hypotheses of Theorem~\ref{t:main} are in force and $\mu$ is the norm of Theorem~\ref{t:shape}. This section introduces the supporting functionals and defects used in the rest of the paper and reduces Theorem~\ref{t:main} to the absence of a corner in each direction $(1,b)$ with $|b|\le1$ (Theorem~\ref{t:nocorner}).
+
+\subsection{One-sided derivatives and supporting functionals}\label{ss:supports}
+
+Fix $b\in[-1,1]$ and put $u=(1,b)$. Every $y\in\R^2$ is written as $y=x(y)\,u+r(y)\,e_2$, with the \emph{longitudinal} and \emph{transverse} coordinates
+\begin{equation*}
+x(y)=y_1\,,\qquad r(y)=y_2-by_1\,.
+\end{equation*}
+Both are linear; a nearest-neighbour step changes each of them by at most $1$, and $|r(y)|\le2\|y\|_\infty$. The set $\{y\in\Z^2:x(y)=\xi\}$ is the \emph{column} $\xi$.
+
+The function $\phi(t)=\mu(u+te_2)$ is convex on $\R$. Let $a_-\le a_+$ be its left and right derivatives at $t=0$, and put
+\begin{equation}\label{e:fpm}
+f_\pm(y)=\mu(u)\,x(y)+a_\pm\,r(y)\,,\qquad a=\frac{a_-+a_+}2\,,\qquad c=\frac{a_+-a_-}2\,,\qquad f=\frac{f_-+f_+}2\,.
+\end{equation}
+Thus $f=\mu(u)x+ar$ and $f_\pm=f\pm c\,r$. The direction $u$ is a \emph{corner} of $\mu$ if $c>0$. We write $\Def_\pm=\Def_{f_\pm}$ and $\Def=\Def_f$ for the defects~\eqref{e:defect}. Since $f_\pm=f\pm cr$, every path $\pi$ satisfies
+\begin{equation}\label{e:mindef}
+\min\bigl(\Def_+(\pi),\Def_-(\pi)\bigr)=\Def(\pi)-c\,|r(\Delta\pi)|\,.
+\end{equation}
+
+\begin{lemma}\label{l:supports}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $a'\in[a_-,a_+]$ the linear function $g=\mu(u)x+a'r$ satisfies $g\le\mu$ on $\R^2$. In particular $f_-,f,f_+\le\mu$.
+\item For every $\varepsilon>0$ there is $\tau>0$ such that, for $\sigma\in\{+,-\}$ and every $y$ with $x(y)>0$ and $0\le\sigma r(y)\le\tau x(y)$,
+\begin{equation*}
+\mu(y)\le f_\sigma(y)+\varepsilon|r(y)|\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $x(y)>0$, homogeneity and convexity give $\mu(y)=x(y)\phi(\nf{r(y)}{x(y)})\ge x(y)\bigl(\phi(0)+a'\nf{r(y)}{x(y)}\bigr)=g(y)$, because $a'$ lies between the one-sided derivatives. If $g(y)>\mu(y)$ for some $y$ with $x(y)\le0$, choose $\lambda>-x(y)$; then $x(y+\lambda u)>0$ and $g(y+\lambda u)=g(y)+\lambda\mu(u)>\mu(y)+\mu(\lambda u)\ge\mu(y+\lambda u)$, contradicting the first case.
+
+(ii) By the definition of $a_+$ there is $\tau>0$ with $\phi(t)\le\phi(0)+(a_++\varepsilon)t$ for $0\le t\le\tau$. For $x(y)>0$ and $0\le r(y)\le\tau x(y)$ this gives $\mu(y)=x(y)\phi(\nf{r(y)}{x(y)})\le f_+(y)+\varepsilon r(y)$. The case $\sigma=-$ is the same, using $a_-$ for $-\tau\le t\le0$; take the smaller of the two values of $\tau$.
+\end{proof}
+
+Part~(i) is the reason defects are useful: for a path $\pi$ from $y$ to $y'$ we have $t(\pi)\ge T(y,y')$, which by the shape theorem is close to $\mu(y'-y)\ge f_\pm(y'-y)$, so that \emph{long} paths cannot have very negative defects with respect to $f_\pm$. Part~(ii) says that $f_\sigma$ is an accurate approximation of $\mu$ on a thin cone on the side $\sigma$ of the ray through $u$; by~\eqref{e:mindef}, $f$ itself is not, if $c>0$.
+
+\begin{proposition}\label{p:diff}
+If $a_-=a_+$, then $\mu$ is differentiable at $u$, with derivative $f$.
+\end{proposition}
+
+\begin{proof}
+Now $f=f_\pm$ and $\phi'(0)=a$. Let $h\in\R^2$ with $|h|$ small, and write $x=x(u+h)=1+x(h)$ and $r=r(u+h)=r(h)$, so that $x>\nf12$ and $|r|\le2\|h\|_\infty$. By Lemma~\ref{l:supports}(i), $\mu(u+h)\ge f(u+h)=\mu(u)+f(h)$. Given $\varepsilon>0$ there is $\tau>0$ with $\phi(t)\le\phi(0)+at+\varepsilon|t|$ for $|t|\le\tau$; if $2|r|\le\tau$ this gives $\mu(u+h)=x\phi(\nf rx)\le\mu(u)x+ar+\varepsilon|r|=\mu(u)+f(h)+\varepsilon|r|$. Hence $|\mu(u+h)-\mu(u)-f(h)|\le2\varepsilon\|h\|_\infty$ for all small $h$.
+\end{proof}
+
+The main step of the paper is the following theorem; its proof occupies Sections~\ref{s:planar}--\ref{s:corner}.
+
+\begin{theorem}\label{t:nocorner}
+Under the hypotheses of Theorem~\ref{t:main}, for every $b\in[-1,1]$ the direction $u=(1,b)$ is not a corner of $\mu$: $a_-=a_+$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, assuming Theorem~\ref{t:nocorner}]
+Let $w\in\R^2\setminus\{0\}$. Composing with a symmetry of $\Z^2$ (a reflection of the first coordinate, or the exchange of the coordinates) we may assume $w_1\ge|w_2|$, so $w=w_1(1,b)$ with $|b|\le1$. Since $\mu$ is invariant under these symmetries and positively homogeneous, Theorem~\ref{t:nocorner} and Proposition~\ref{p:diff} show that $\mu$ is differentiable at $w$.
+
+A convex function $\mu$ differentiable on the open set $\R^2\setminus\{0\}$ is continuously differentiable there. Indeed, at a point of differentiability $w$ every subgradient $g$ (a vector with $\mu(w')\ge\mu(w)+g\cdot(w'-w)$ for all $w'$) equals $\nabla\mu(w)$: taking $w'=w+t h$ and letting $t\downarrow0$ gives $\nabla\mu(w)\cdot h\ge g\cdot h$ for all $h$. If $w_n\to w\ne0$, the gradients $\nabla\mu(w_n)$ are bounded by~$\beta$, and every limit point is a subgradient at $w$, hence equals $\nabla\mu(w)$.
+
+Let $\epsilon(\vartheta)=(\cos\vartheta,\sin\vartheta)$ and $\gamma(\vartheta)=\nf{\epsilon(\vartheta)}{\mu(\epsilon(\vartheta))}$. This is a $C^1$ parametrization of the unit sphere $\{\mu=1\}$, and since $\det(\epsilon,\epsilon)=0$ and $\det(\epsilon,\epsilon')=1$,
+\begin{equation*}
+\det\bigl(\gamma(\vartheta),\gamma'(\vartheta)\bigr)=\frac1{\mu(\epsilon(\vartheta))^2}>0\,.
+\end{equation*}
+So $\gamma'$ never vanishes and the unit sphere is a regular $C^1$ curve. Finally, a supporting line of $\{\mu\le1\}$ at a boundary point $w$ is $\{g=1\}$ for a linear $g$ with $g\le\mu$ and $g(w)=1$; such a $g$ is a subgradient of $\mu$ at $w$, hence unique.
+\end{proof}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.BigeodesicsA2.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.BigeodesicsA2.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA2.no_bigeodesic_a2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

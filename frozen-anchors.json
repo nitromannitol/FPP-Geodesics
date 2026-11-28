@@ -1,0 +1,2569 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "def_grid_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:246-250"
+      },
+      "contract": {
+        "id": "surface.grid",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Grid.lean",
+      "export": "AhlbergHoffman.grid",
+      "split_policy": {
+        "source_group": "surface.grid",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "2ec4174c009c4f71cb989941297d996bdc5e3fbf4958bb1e089831c8d9e8f443",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+    },
+    {
+      "id": "def_Edge_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:246"
+      },
+      "contract": {
+        "id": "surface.Edge",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Edge.lean",
+      "export": "AhlbergHoffman.Edge",
+      "split_policy": {
+        "source_group": "surface.Edge",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "3478f6d31dda4ce5996a39b2b27c98e172ee5d0951695a946de25c62c91bdaa1",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+    },
+    {
+      "id": "def_Config_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:246"
+      },
+      "contract": {
+        "id": "surface.Config",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Config.lean",
+      "export": "AhlbergHoffman.Config",
+      "split_policy": {
+        "source_group": "surface.Config",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "d8e88d4c911e67fee405fbb60fa7200102c3c4b9b15d2faea4d7e17a631def4d",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+    },
+    {
+      "id": "def_walkCost_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:246-250"
+      },
+      "contract": {
+        "id": "surface.walkCost",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/WalkCost.lean",
+      "export": "AhlbergHoffman.walkCost",
+      "split_policy": {
+        "source_group": "surface.walkCost",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "79027257943a0d235fa67a78d6b032bf84cb6631f3c905471181c2d895c81874",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+    },
+    {
+      "id": "def_passageTime_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:246-250"
+      },
+      "contract": {
+        "id": "surface.passageTime",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/PassageTime.lean",
+      "export": "AhlbergHoffman.passageTime",
+      "split_policy": {
+        "source_group": "surface.passageTime",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "93a14ce14d912c76dee6adfb1d4e6a4c66e165fde50f314f68ba857fbb185e28",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+    },
+    {
+      "id": "def_IsGeodesic_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:250"
+      },
+      "contract": {
+        "id": "surface.IsGeodesic",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+      "export": "AhlbergHoffman.IsGeodesic",
+      "split_policy": {
+        "source_group": "surface.IsGeodesic",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "9a00e80dc8104af302c7528a90d4106afeb1ec49321e63847fc1f8609c6b6778",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+    },
+    {
+      "id": "def_IsIIDWeights_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:372-385"
+      },
+      "contract": {
+        "id": "surface.IsIIDWeights",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+      "export": "AhlbergHoffman.IsIIDWeights",
+      "split_policy": {
+        "source_group": "surface.IsIIDWeights",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "bbddfa0890d6b50d09214f38eeb696360590a5e67566f0d075e4a563538a770e",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+    },
+    {
+      "id": "def_hEdge_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:372-385"
+      },
+      "contract": {
+        "id": "surface.hEdge",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/HEdge.lean",
+      "export": "AhlbergHoffman.hEdge",
+      "split_policy": {
+        "source_group": "surface.hEdge",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "f03f95b668566237f48caa3a8e4c264815a436ca210ecb58b6f39d32e2da7b4c",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+    },
+    {
+      "id": "def_vEdge_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:372-385"
+      },
+      "contract": {
+        "id": "surface.vEdge",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/VEdge.lean",
+      "export": "AhlbergHoffman.vEdge",
+      "split_policy": {
+        "source_group": "surface.vEdge",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "0c7efdc343c5b38375c9a71800d017e7dfaa7852b6ff66d4483dd25546b4bf89",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+    },
+    {
+      "id": "def_AssumptionA1_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:372-385"
+      },
+      "contract": {
+        "id": "surface.AssumptionA1",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+      "export": "AhlbergHoffman.AssumptionA1",
+      "split_policy": {
+        "source_group": "surface.AssumptionA1",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "4f526c8be7f17d77f5dc2f7b293c267cf274dad682db341798c36a8a6ca10cb2",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+    },
+    {
+      "id": "def_Plane_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:251,332-334"
+      },
+      "contract": {
+        "id": "surface.Plane",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Plane.lean",
+      "export": "AhlbergHoffman.Plane",
+      "split_policy": {
+        "source_group": "surface.Plane",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "b6bf25066d4fe814d74fedcd768d5fc481d18368e29ae0b9c2463c4c11bb393a",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+    },
+    {
+      "id": "def_toPlane_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:251"
+      },
+      "contract": {
+        "id": "surface.toPlane",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/ToPlane.lean",
+      "export": "AhlbergHoffman.toPlane",
+      "split_policy": {
+        "source_group": "surface.toPlane",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "50c57ad6e565a6d207af209bbf06bcfbacd474fa7b9ab336086d6fb59c3ba0cd",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+    },
+    {
+      "id": "def_PlaneNorm_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:332-334,443-460"
+      },
+      "contract": {
+        "id": "surface.PlaneNorm",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+      "export": "AhlbergHoffman.PlaneNorm",
+      "split_policy": {
+        "source_group": "surface.PlaneNorm",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "217610351fc850f7611aeb6dde412a36ae85f0b26f91fe3aa0d2dcef70485915",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+    },
+    {
+      "id": "def_IsShapeNorm_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:443-460"
+      },
+      "contract": {
+        "id": "surface.IsShapeNorm",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+      "export": "AhlbergHoffman.IsShapeNorm",
+      "split_policy": {
+        "source_group": "surface.IsShapeNorm",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "47533f266f7f5e978f676b5a015326e6184ac4f7cabbf37804ea48a1e4bcaea9",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+    },
+    {
+      "id": "def_IsSupporting_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:332-334"
+      },
+      "contract": {
+        "id": "surface.IsSupporting",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+      "export": "AhlbergHoffman.IsSupporting",
+      "split_policy": {
+        "source_group": "surface.IsSupporting",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "65bc89337673c74a9a683981121741a39e78e3f22640eb6741615664c286fa51",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+    },
+    {
+      "id": "def_IsTangent_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:332-334"
+      },
+      "contract": {
+        "id": "surface.IsTangent",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsTangent.lean",
+      "export": "AhlbergHoffman.IsTangent",
+      "split_policy": {
+        "source_group": "surface.IsTangent",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "dd24eca866c6278e031805602c74562d753e8f56c2dd9fae343e72fcfcd0bfcc",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "dce95f6d7994775792ed477ff9dfdc2a13dfd4947288ce08f6370b446b97efca"
+    },
+    {
+      "id": "def_contactArc_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:332-338"
+      },
+      "contract": {
+        "id": "surface.contactArc",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/ContactArc.lean",
+      "export": "AhlbergHoffman.contactArc",
+      "split_policy": {
+        "source_group": "surface.contactArc",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "d2db05f5943fcfc0b0dd6bdb8c41abadb2511a6b4d027e43e53f0eef7178e829",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "f2ceb34e65c81b5f2c0366025c158b08a3f4502fbd732bf3a3c768ad3e455f81"
+    },
+    {
+      "id": "def_raySegment_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:266-268"
+      },
+      "contract": {
+        "id": "surface.raySegment",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/RaySegment.lean",
+      "export": "AhlbergHoffman.raySegment",
+      "split_policy": {
+        "source_group": "surface.raySegment",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "6b67a15788a6f0eb90b288a0817c51b392337003aec66253849bcfe76f785233",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+    },
+    {
+      "id": "def_IsRay_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:266-268"
+      },
+      "contract": {
+        "id": "surface.IsRay",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsRay.lean",
+      "export": "AhlbergHoffman.IsRay",
+      "split_policy": {
+        "source_group": "surface.IsRay",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "9dd85b0a0e2950340b4fe271cb245e1c4bd5b8ff4bfe273880a12d2b5e5cfe1d",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+    },
+    {
+      "id": "def_rays_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:278"
+      },
+      "contract": {
+        "id": "surface.rays",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Rays.lean",
+      "export": "AhlbergHoffman.rays",
+      "split_policy": {
+        "source_group": "surface.rays",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "63d5323e6b5edc39dfe71394fc53123e5e1a4f141c234dcac2a67c984a5a1a3a",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+    },
+    {
+      "id": "def_IsBigeodesic_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:266-268"
+      },
+      "contract": {
+        "id": "surface.IsBigeodesic",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsBigeodesic.lean",
+      "export": "AhlbergHoffman.IsBigeodesic",
+      "split_policy": {
+        "source_group": "surface.IsBigeodesic",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "1ffe506d86f93bdc99a19f5f8fdcd4fd5e77ed13301a3aee91b667a051343f6e",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "8e7d9be05d133f8f4ff9941f2b91a8ce6794cad8e749a30335cc6cc6a14e3e47"
+    },
+    {
+      "id": "def_unitDir_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:268"
+      },
+      "contract": {
+        "id": "surface.unitDir",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/UnitDir.lean",
+      "export": "AhlbergHoffman.unitDir",
+      "split_policy": {
+        "source_group": "surface.unitDir",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "4675f948a6dca03e21ffb38e8598c464226ed3d2479caa90b7c0cae6bd76a125",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+    },
+    {
+      "id": "def_dir_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:268"
+      },
+      "contract": {
+        "id": "surface.dir",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Dir.lean",
+      "export": "AhlbergHoffman.dir",
+      "split_policy": {
+        "source_group": "surface.dir",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "1990b794f4a358624aec9f8f84678620d2b2eacfce6c6e3217781c1f07837eba",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/UnitDir.lean",
+          "sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "c07d76e5456f84dcba2a5929f8f28768ddfd13e1ed388570da2bcbc55d17838f"
+    },
+    {
+      "id": "def_biDir_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:268"
+      },
+      "contract": {
+        "id": "surface.biDir",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/BiDir.lean",
+      "export": "AhlbergHoffman.biDir",
+      "split_policy": {
+        "source_group": "surface.biDir",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "6582f3e6ad6881479e3b9ea9c3ebaa090c98941ba120a5b3a7f55fb645c56687",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/UnitDir.lean",
+          "sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "1d52c7b73ee4d4c058c820eda71262080eaaedbb05a08c1c2cb81cf83ed46af5"
+    },
+    {
+      "id": "def_IsBusemann_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:320-328"
+      },
+      "contract": {
+        "id": "surface.IsBusemann",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+      "export": "AhlbergHoffman.IsBusemann",
+      "split_policy": {
+        "source_group": "surface.IsBusemann",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "16daa69aa4a526a818de9b0b0bbc0db9dc53582b6566df288bf2fe75d177477a",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+    },
+    {
+      "id": "def_BusemannLinearTo_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:320-328"
+      },
+      "contract": {
+        "id": "surface.BusemannLinearTo",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+      "export": "AhlbergHoffman.BusemannLinearTo",
+      "split_policy": {
+        "source_group": "surface.BusemannLinearTo",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "e03f0e2b6b94e7c6fa70b9fe5bf6e937a7d340d65c26291c0237189345654430",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+    },
+    {
+      "id": "def_realized_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:340-345"
+      },
+      "contract": {
+        "id": "surface.realized",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Realized.lean",
+      "export": "AhlbergHoffman.realized",
+      "split_policy": {
+        "source_group": "surface.realized",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "46e2623f73460b867c607768bf8b8ea02aa6ebf43ec0bb3533c0492096d56136",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+          "sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+          "sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "ff8cee05182848dc7e537d5a6a2fe466e32f22783e17b57039cb4dd527e096ce"
+    },
+    {
+      "id": "midpoint_problem_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:79-81; paper/source/coalesing_geodesics_2019-07-16.tex:257-262"
+      },
+      "contract": {
+        "id": "R418.main.1",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/MidpointProblem.lean",
+      "export": "AhlbergHoffman.midpoint_problem",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.MidpointProblem",
+        "export": "AhlbergHoffman.Providers.MidpointProblem.midpoint_problem"
+      },
+      "split_policy": {
+        "source_group": "R418.main.1",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "528f715a50ccd2b3de848712ee8fa2bcf68f67a59994c2ea4d042b86cef72420",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "b41ca13663a25fa44d5303cf441aa0b02e74d6627aba4c804592685bead7cd2d",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "no_disjoint_rays_no_bigeodesic_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:82-84; paper/source/coalesing_geodesics_2019-07-16.tex:270-276"
+      },
+      "contract": {
+        "id": "R418.main.2",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/NoDisjointRaysNoBigeodesic.lean",
+      "export": "AhlbergHoffman.no_disjoint_rays_no_bigeodesic",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic",
+        "export": "AhlbergHoffman.Providers.NoDisjointRaysNoBigeodesic.no_disjoint_rays_no_bigeodesic"
+      },
+      "split_policy": {
+        "source_group": "R418.main.2",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "ad88af8985457f63e2a2349c1e4063bfff2abe4de8a937c6c6fc69efffc52c83",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BiDir.lean",
+          "sha256": "1d52c7b73ee4d4c058c820eda71262080eaaedbb05a08c1c2cb81cf83ed46af5"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Dir.lean",
+          "sha256": "c07d76e5456f84dcba2a5929f8f28768ddfd13e1ed388570da2bcbc55d17838f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBigeodesic.lean",
+          "sha256": "8e7d9be05d133f8f4ff9941f2b91a8ce6794cad8e749a30335cc6cc6a14e3e47"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/UnitDir.lean",
+          "sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "c05d46bd57e506cc106ced0f0f6945f593fc18ce68cdfa38c0b50ddbf4bc40a1",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "card_rays_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:85-86; paper/source/coalesing_geodesics_2019-07-16.tex:314-316"
+      },
+      "contract": {
+        "id": "R418.main.3",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/CardRays.lean",
+      "export": "AhlbergHoffman.card_rays",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.CardRays",
+        "export": "AhlbergHoffman.Providers.CardRays.card_rays"
+      },
+      "split_policy": {
+        "source_group": "R418.main.3",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "536f4a9c347f80ea3ce4092aceac42bfdf5efd4c27ad272c9344131ef877a8aa",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "804654e2d2d1c7afba6384dd02c62d3be4da7a21528de64af473c4015fc8d29f",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "all_rays_linear_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:87-90; paper/source/coalesing_geodesics_2019-07-16.tex:336-338"
+      },
+      "contract": {
+        "id": "R418.main.4",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/AllRaysLinear.lean",
+      "export": "AhlbergHoffman.all_rays_linear",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.AllRaysLinear",
+        "export": "AhlbergHoffman.Providers.AllRaysLinear.all_rays_linear"
+      },
+      "split_policy": {
+        "source_group": "R418.main.4",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "868b90053b5f748db90b10ca5b15d977d3a38189501a5a1fb4dca5b8494a152e",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+          "sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ContactArc.lean",
+          "sha256": "f2ceb34e65c81b5f2c0366025c158b08a3f4502fbd732bf3a3c768ad3e455f81"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Dir.lean",
+          "sha256": "c07d76e5456f84dcba2a5929f8f28768ddfd13e1ed388570da2bcbc55d17838f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+          "sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/UnitDir.lean",
+          "sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "e70fde0f0240d2244821ba3d0c7756a9f27c8c844a09b356796d44e6eb5e9363",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "realized_eq_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:340-352"
+      },
+      "contract": {
+        "id": "R418.main.5a",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/RealizedEq.lean",
+      "export": "AhlbergHoffman.realized_eq",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.RealizedEq",
+        "export": "AhlbergHoffman.Providers.RealizedEq.realized_eq"
+      },
+      "split_policy": {
+        "source_group": "R418.main.5",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "fbe77debd31689b48a0477cd5465bc70e68a36446f4ae91aded27d552803bfa4",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+          "sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+          "sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Realized.lean",
+          "sha256": "ff8cee05182848dc7e537d5a6a2fe466e32f22783e17b57039cb4dd527e096ce"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "9f4e6902938694a40314d5e7d1b5c258179827b450677c2c15a970d3c11dc1c8",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "unique_at_support_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "551982cd643e5966e3adcb637019eba3eb4ba07c8f935bb1ab3a22f8335787bc",
+        "range": "team/t345/a1-selfcontained-2026-11-06/work/final/proof.tex:91-98; paper/source/coalesing_geodesics_2019-07-16.tex:346-352"
+      },
+      "contract": {
+        "id": "R418.main.5b",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/UniqueAtSupport.lean",
+      "export": "AhlbergHoffman.unique_at_support",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.UniqueAtSupport",
+        "export": "AhlbergHoffman.Providers.UniqueAtSupport.unique_at_support"
+      },
+      "split_policy": {
+        "source_group": "R418.main.5",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "0cd40e53526ea7302641b9ea550be392f95b6bcac3259f2bfeee88a99ddee275",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+          "sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+          "sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "5b00ff909a904ad6bc29a7b97b4766735d5f73c41834e1f5bf6618a6ec2421ee",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ah_2_2_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:270-276"
+      },
+      "contract": {
+        "id": "AH.thm2.2",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/Ah22.lean",
+      "export": "AhlbergHoffman.ah_2_2",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.Ah22",
+        "export": "AhlbergHoffman.Providers.Ah22.ah_2_2"
+      },
+      "split_policy": {
+        "source_group": "AH.thm2.2",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "3a26af69d47da16d1b1ef7179f572185bde6cd3454617a8f506d149d7f70e002",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BiDir.lean",
+          "sha256": "1d52c7b73ee4d4c058c820eda71262080eaaedbb05a08c1c2cb81cf83ed46af5"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Dir.lean",
+          "sha256": "c07d76e5456f84dcba2a5929f8f28768ddfd13e1ed388570da2bcbc55d17838f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBigeodesic.lean",
+          "sha256": "8e7d9be05d133f8f4ff9941f2b91a8ce6794cad8e749a30335cc6cc6a14e3e47"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/UnitDir.lean",
+          "sha256": "3c41d2cde895ccd6a8f845c27c32cb5ac2bf606bf3cd124ed486158471a7d2fb"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "d38219d33d8a00c2e91693bee665f465206a0e0eca515e6402fd76831d559bdb",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ah_2_4_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:314-316"
+      },
+      "contract": {
+        "id": "AH.thm2.4pdf",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/Ah24.lean",
+      "export": "AhlbergHoffman.ah_2_4",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.Ah24",
+        "export": "AhlbergHoffman.Providers.Ah24.ah_2_4"
+      },
+      "split_policy": {
+        "source_group": "AH.thm2.4pdf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "36c74b18c9712269365aca2e1cf3863d0bc9fcedf5388200171cf651093e4569",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "8e5ec62e3e730f2a58d7b4913368c492dc1237a33431e1a9a486dbbb927f7591",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ah_2_6_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:340-352"
+      },
+      "contract": {
+        "id": "AH.thm2.6pdf",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/Ah26.lean",
+      "export": "AhlbergHoffman.ah_2_6",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.Ah26",
+        "export": "AhlbergHoffman.Providers.Ah26.ah_2_6"
+      },
+      "split_policy": {
+        "source_group": "AH.thm2.6pdf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "c18b7daec4cbb027d20ff33e80eb3e4900d78e6d4458ffa0a276a80987d1f0a8",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/BusemannLinearTo.lean",
+          "sha256": "6012d86273e0f47cb8b135ced7e2feeefe29a918a3d2c790e1201de47d3182e9"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBusemann.lean",
+          "sha256": "6be44e4f994c5bd6f8a3ac2a493d799b2fb6cf657ca1536d35bd95464673b755"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsSupporting.lean",
+          "sha256": "dbfb7dd96fd18ff509cf00276d5b2188ddb46c48bb69c72ca19185be14052591"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsTangent.lean",
+          "sha256": "dce95f6d7994775792ed477ff9dfdc2a13dfd4947288ce08f6370b446b97efca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Rays.lean",
+          "sha256": "43eb3339f8859edaadefc186ad39f9a4d00f535f1a4bf68d1bcca7aa6cf7d05e"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Realized.lean",
+          "sha256": "ff8cee05182848dc7e537d5a6a2fe466e32f22783e17b57039cb4dd527e096ce"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "c0365405d20b68add91896fb7671568ec00ab2855cb8aef3484fd32e6cb621f7",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "exists_isShapeNorm_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:443-460"
+      },
+      "contract": {
+        "id": "AH.shape.exists",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/ExistsIsShapeNorm.lean",
+      "export": "AhlbergHoffman.exists_isShapeNorm",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.ExistsIsShapeNorm",
+        "export": "AhlbergHoffman.Providers.ExistsIsShapeNorm.exists_isShapeNorm"
+      },
+      "split_policy": {
+        "source_group": "AH.shape.exists",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "f2046080cb8a39fec5460d641e91e3b99256ce24503c3eca4d2899985f4ab94c",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "fbd5ab15daf763243b17a667358d5a72cf2e892f240cbf588968baa0b03c2d87",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "differentiableAt_shapeNorm_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "f49f9764f8bca36cbac37c1289e2e77499d5e58a7f9536a96fb0c485a60e8f67",
+        "range": "checks/scott-regularity-generalization-2026-11-06/differentiability/corrected-round1/proof.md:14-40,624-642"
+      },
+      "contract": {
+        "id": "R413.thm1.A1",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/DifferentiableAtShapeNorm.lean",
+      "export": "AhlbergHoffman.differentiableAt_shapeNorm",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.DifferentiableAtShapeNorm",
+        "export": "AhlbergHoffman.Providers.DifferentiableAtShapeNorm.differentiableAt_shapeNorm"
+      },
+      "split_policy": {
+        "source_group": "R413.thm1.A1",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "50d08c36c870a58f23b1955e9173cc9ff2cf582e5fb3be05a875424632bb6444",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "c7f77491831d6c73e25a23b49f5f304b95d77f93a643431f340375ab9fa763f4",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "ae_pos_and_existsUnique_geodesic_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:251-252"
+      },
+      "contract": {
+        "id": "AH.geo.unique",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/AePosAndExistsUniqueGeodesic.lean",
+      "export": "AhlbergHoffman.ae_pos_and_existsUnique_geodesic",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic",
+        "export": "AhlbergHoffman.Providers.AePosAndExistsUniqueGeodesic.ae_pos_and_existsUnique_geodesic"
+      },
+      "split_policy": {
+        "source_group": "AH.geo.unique",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "c780aed968ea3cf2b9b8ea0df32a3e3ddd894ff7acf60ce947768948a2900668",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "175f337a795840deaf21afb193b48c31eadacb265beaf500f780b32d743d829d",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "isShapeNorm_unique_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-12",
+        "approval_ref": "lean/ledgers/RULINGS.md#S1",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "81ffb8f9ee01f4972acc7e7d3f7284eee049d177b00782693cf157136b0f5dd1",
+        "range": "paper/source/coalesing_geodesics_2019-07-16.tex:443-460"
+      },
+      "contract": {
+        "id": "AH.shape.unique",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/IsShapeNormUnique.lean",
+      "export": "AhlbergHoffman.isShapeNorm_unique",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.IsShapeNormUnique",
+        "export": "AhlbergHoffman.Providers.IsShapeNormUnique.isShapeNorm_unique"
+      },
+      "split_policy": {
+        "source_group": "AH.shape.unique",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S1"
+      },
+      "abi_sha256": "1acb806e0fe1debcf2544227555484fc9157a3f4f3290383a1c15ba059eec105",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "840a89a90c5d47297ff7469b6b43703b1a35d277b51b9b9ec6f70b43e279a1d8",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    }
+  ]
+}

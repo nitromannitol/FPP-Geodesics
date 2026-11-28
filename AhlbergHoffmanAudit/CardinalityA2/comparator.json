@@ -1,0 +1,18 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.CardinalityA2.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.CardinalityA2.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA2.exists_card_rays_eq",
+    "AhlbergHoffmanA2.gap_end_intervals_empty",
+    "AhlbergHoffmanA2.tendsto_timeConstant_floorPt_div",
+    "AhlbergHoffmanA2.shapeNorm_toPlane",
+    "AhlbergHoffmanA2.shapeNorm_isNorm",
+    "AhlbergHoffmanA2.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

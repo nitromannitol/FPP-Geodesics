@@ -1,0 +1,247 @@
+\section{Coalescence by a finite modification}\label{a1:s:coalescence}
+
+Fix either extreme selection $G$. Consistency makes it a directed
+forest. If its rays do not coalesce, we will protect one ray from
+all roots behind a finite rectangle. A mass transport then gives a
+contradiction. The bounded-weight case requires a cheap boundary
+route; the unbounded case needs only a sufficiently high barrier.
+
+We first make finite increases while preserving all probability-one
+properties needed to identify the selected rays.
+
+\begin{lemma}\label{a1:l:modify}
+For a fixed finite edge set $E_0$ and $u$ with $\nu((u,\infty))>0$,
+one can increase every weight on $E_0$ above $u$ while keeping every
+intermediate law absolutely continuous with respect to the original
+product law, starting from any absolutely continuous input law.
+If $t_{\max}=\operatorname{ess\,sup}\omega_e<\infty$ and $\bar t=\E \omega_e$, then
+$\bar t<t_{\max}$ and $\mu(z)\le \bar t|z|_1$.
+\end{lemma}
+\begin{proof}
+For each edited edge, independently draw $s$ from $\nu$ conditioned
+on $(u,\infty)$ and replace its old value $r$ by $\max(r,s)$.
+Conditionally on all other coordinates, both $r$ and $s$ have laws
+absolutely continuous with respect to $\nu$; their maximum avoids
+any $\nu$-null set because it equals one of them. Disintegration
+proves absolute continuity of the joint output law, and iteration
+proves the assertion. In particular every full-measure property
+survives all intermediate stages. Starting with the law conditioned
+on an event of positive probability, any property forced by this
+construction has positive probability under the original law.
+
+In the bounded case, atomlessness gives $\bar t<t_{\max}$. A coordinate path
+from $0$ to $nq$ has expected cost $\bar t n|q|_1$. Fatou and shape imply
+$\mu(q)\le \bar t|q|_1$ on lattice vectors. Homogeneity and continuity
+extend this to $\R^2$.
+\end{proof}
+
+The geometric input is a triple of disjoint rays whose outer
+crossings become arbitrarily narrow relative to their distance.
+
+\begin{lemma}\label{a1:l:three}
+If $G$ fails to coalesce with positive probability, there are fixed
+integers $i<j<k$ for which, with positive probability, the rays from
+$(0,i),(0,j),(0,k)$ are disjoint and remain in $\{s>0\}$ after
+their starts. If $a_N,c_N$ are the outer rays' first visits to $L_N$,
+then, almost surely on this event,
+\begin{equation}\label{a1:e:narrow}
+ \liminf_{N\to\infty}|a_N-c_N|_1/N=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Failure gives two fixed roots whose selected rays are disjoint on
+a positive-probability event. Take their last visits to a line
+beyond the roots and use consistency. Countable refinement fixes
+two starts on that line, with rays strictly to its right afterwards;
+translate the line to $L_0$. Poincar\'e recurrence \cite{Krengel}
+under transverse translation
+gives a jointly occurring translate whose starting interval is
+disjoint and above the first. Among the four ordered starts there
+are at least three classes. Indeed classes are consecutive: the two
+prefixes up to the first merger and the base interval form a simple
+polygon. An intervening ray starts toward its bounded side and must
+meet a prefix to escape; it cannot return through the base since it
+stays strictly right of $L_0$. Consistency puts it in their class.
+The first two and
+the last two starts belong to different classes. Select a fixed
+triple by a finite refinement.
+
+If $|a_N-c_N|_1$ were eventually at least $dN$ on a
+positive-probability event, for some rational $d>0$, recurrence would
+give arbitrarily many transverse translates of that event with
+disjoint starting intervals in one configuration. Fix $K$ such
+translates. Separation in the strip and consistency order their
+outer first-hit intervals, with disjoint interiors. They have total
+length at least $KdN$ for all large $N$. All these finitely many
+paths are directed in the same strict coordinate half-plane, so
+their first hits satisfy $|t|\le C N$ for all large $N$, with a
+deterministic $C$ depending only on the contact sector. Taking
+$K>2C/d$ contradicts the total length bound. Countably many $d$
+exclude a positive liminf. Only recurrence, not a limiting frequency,
+was used.
+\end{proof}
+
+\begin{lemma}\label{a1:l:shield}
+Under the failure in Lemma~\ref{a1:l:three}, there are deterministic
+$N,R,x_*$, with $x_*\in L_N$, such that for
+$\Delta=\{0\le s\le N,\ |t|\le R\}\cap\Z^2$ the event
+\begin{equation}\label{a1:e:shield}
+ G(z)\cap G(x_*)=\varnothing
+ \quad\text{for every }z\notin \Delta\text{ with }s(z)\le N
+\end{equation}
+has positive probability.
+\end{lemma}
+\begin{proof}
+\emph{The finite region.}
+Translate the lower outer start to $o=(0,0)$ and write the upper
+start as $v=(0,d)$, $d>0$. Let $A=G(o)$ and $C=G(v)$.
+These disjoint rays and the base interval $[o,v]$ enclose a forward
+region $W$ containing the middle ray. Strip separation gives
+$t(a_N)<t(c_N)$. The first-hit prefixes meet $L_0$ only at $o,v$ and
+$L_N$ only at $a_N,c_N$. Together with the base and top intervals
+they therefore form a simple polygon bounding
+$\mathcal V\subset\{0\le s\le N\}$.
+
+Let $x_*$ be the middle ray's last visit to $L_N$. Its suffix stays
+in $\{s>N\}$. Increase $R$ until all visits of the three rays to
+$\{s\le N\}$ lie in $\Delta$ and $W\cap\{s\le N\}\subset \Delta$.
+There are finitely many such visits. In $0\le s\le N$, a point
+above or below all boundary visits can be joined horizontally to
+$\{s<0\}$ without meeting the boundary, so is outside $W$. The
+half-plane $\{s<0\}$ is itself exterior. This proves the required
+boundedness of $W$ in the slab.
+
+Let $D_E$ be the lattice edges in the closed polygonal region $\mathcal V$,
+except edges of the \emph{full} rays $A,C$ and of the base and top.
+In particular returns of the outer rays after their first top visits
+are excluded. The suffix $G(x_*)$ avoids $D_E$. Countable refinement
+fixes the finite geometry, $N,R,x_*$ and $D_E$ on a positive-probability
+event. We preserve only $A,C,G(x_*)$, not the former middle prefix.
+Figure~\ref{a1:f:protection} identifies the crossing used in the
+protection argument below.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=.85cm,font=\small]
+ \fill[figurefill] (0,-1.4)--(1,-1.7)--(2.4,-1.5)--(4,-1.4)
+   --(4,1.6)--(2.5,1.5)--(1,1.7)--(0,1.4)--cycle;
+ \draw[guide] (0,-2.2) rectangle (4,2.2);
+ \node at (2,2.45) {$\Delta$};
+ \node at (0,2.55) {$L_0$}; \node at (4,2.55) {$L_N$};
+ \draw (0,-1.4)--(0,1.4);
+ \draw (4,-1.4)--(4,1.6);
+ \draw[boundary,->] (0,-1.4)--(1,-1.7)--(2.4,-1.5)--(4,-1.4)
+   --(5.1,-1.55)--(6.3,-1.25);
+ \draw[boundary,->] (0,1.4)--(1,1.7)--(2.5,1.5)--(4,1.6)
+   --(5.1,1.45)--(6.3,1.7);
+ \node[right] at (6.3,-1.25) {$A$}; \node[right] at (6.3,1.7) {$C$};
+ \draw[boundary,->] (4,-.4)--(5.3,-.25)--(6.3,-.1);
+ \node[right] at (6.3,-.1) {$G(x_*)$};
+ \draw[candidate,->] (-1,.6)--(0,.6)--(1,.3)--(2,1)--(3,.5)
+   --(4,.4)--(4.6,.15)--(5.3,-.25);
+ \foreach \p in {(0,-1.4),(0,1.4),(4,-1.4),(4,1.6),(-1,.6),
+   (0,.6),(4,.4),(4,-.4),(5.3,-.25)} \fill \p circle (1.4pt);
+ \node[left] at (0,-1.4) {$o$}; \node[left] at (0,1.4) {$v$};
+ \node[below right] at (4,-1.4) {$a_N$};
+ \node[above right] at (4,1.6) {$c_N$};
+ \node[above left] at (-1,.6) {$z$};
+ \node[above left] at (0,.6) {$p$};
+ \node[above right] at (4,.4) {$q$};
+ \node[below left] at (4,-.4) {$x_*$};
+ \node[below] at (5.3,-.25) {$y$};
+ \node at (2,-.6) {$\mathcal V$}; \node at (5.7,.75) {$W$};
+ \draw[->] (-1.5,-2.65)--(6.5,-2.65) node[right] {$s$};
+ \draw[->] (-1.5,-2.65)--(-1.5,2.5) node[above] {$t$};
+\end{tikzpicture}
+\caption{Schematic protection geometry. The gray region is
+$\mathcal V$; the dashed box is $\Delta$. On a hypothetical entering
+geodesic, $y$ is its first meeting with the protected suffix, $p$ its
+last base visit before $y$, and $q$ its first top visit after $p$.
+The segment $p\to q$ is the crossing excluded by the edit. Curves
+and scales are illustrative; monotonicity of paths is not assumed.}
+\label{a1:f:protection}
+\end{figure}
+
+\emph{Bounded weights.}
+If $t_{\max}=\operatorname{ess\,sup}\omega_e<\infty$, choose
+\[
+ \bar t<c_0<\lambda<t_{\max},\qquad
+ 0<\varepsilon<\frac{\lambda-c_0}{c_0+2t_{\max}+2\lambda}.
+\]
+Before fixing the finite geometry, use \eqref{a1:e:narrow} and shape
+to choose deterministic $N$ on a positive-probability event with
+\[
+ |a_N-c_N|_1\le \varepsilon N,\qquad d\le \varepsilon N,\qquad
+ T(o,a_N)\le c_0|a_N|_1.
+\]
+Raise all weights on $D_E$ above $\lambda$ by Lemma~\ref{a1:l:modify}.
+Lemma~\ref{a1:l:stable} preserves the three recorded rays, stage by
+stage; boundary costs stay unchanged. The resulting event has
+positive original probability.
+
+Put $w=(a_N+c_N)/2$, so $|w|_1\ge N$. A path from a base point
+$p$ to a top point $q$ that stays inside, avoids the outer rays,
+and takes no base or top edge uses only $D_E$. Its cost is at least
+\[
+ \lambda|q-p|_1
+ \ge\lambda(|w|_1-d-\varepsilon N)
+ \ge\lambda(1-2\varepsilon)|w|_1.
+\]
+The competitor following the base to $o$, the $A$ prefix to $a_N$,
+and the top to $q$ costs at most
+\[
+ t_{\max}d+c_0|a_N|_1+t_{\max}\varepsilon N
+ \le[c_0+(c_0+2t_{\max})\varepsilon]|w|_1.
+\]
+The choice of $\varepsilon$ makes the competitor strictly cheaper. Hence no
+such interior crossing is geodesic.
+
+\emph{Unbounded weights.}
+Fix any suitable $N\ge1$ in the first part. Restrict to a
+positive-probability event where the combined cost of the base,
+the first $A$ prefix and the top is at most deterministic $K$.
+Raise every edge of $D_E$ above $K+1$. An avoiding interior
+base-to-top crossing uses at least one edited edge, whereas its
+unchanged boundary competitor costs at most $K$. The same exclusion
+holds, with positive probability.
+
+\emph{Protection.}
+Suppose $z\notin \Delta$, $s(z)\le N$, and let $y$ be the first meeting
+of $G(z)$ with $G(x_*)$. The path cannot meet either outer ray,
+since consistency would merge it with that ray, which is disjoint
+from the protected suffix. Its start is outside $W$ and $y$ is
+inside, so it enters through the base. Let $p$ be its last base
+visit before $y$, and $q$ its first visit to $L_N$ after $p$.
+The segment from $p$ to $q$ stays in $\mathcal V$: an exit through an outer
+prefix is forbidden, an exit through the base contradicts the
+last-base choice, and an earlier top crossing contradicts the
+first-top choice. It ends on the top interval, avoids the full outer
+rays, and takes no base or top edge. This is exactly the geodesic
+crossing excluded above. Thus \eqref{a1:e:shield} holds.
+\end{proof}
+
+\begin{proposition}\label{a1:p:coalescence}
+Each extreme family $G^-$ and $G^+$ coalesces almost surely.
+\end{proposition}
+\begin{proof}
+For a covariant nonnegative mass $\mathsf m_\omega(x,y)$, stationarity and
+Tonelli give the mass-transport identity
+\begin{equation}\label{a1:e:transport}
+ \E\sum_y \mathsf m_\omega(0,y)=\E\sum_x \mathsf m_\omega(x,0).
+\end{equation}
+For each $w$, order its ancestors $\{z:w\in G(z)\}$ lexicographically
+by $(s(z),t(z))$. Send one unit from $w$ to the least ancestor if
+there is one, and otherwise send none. The rule is measurable and
+covariant. Outgoing mass is at most one, so each vertex receives
+finite mass almost surely, simultaneously at every vertex.
+
+On \eqref{a1:e:shield}, every ancestor of a vertex $w\in G(x_*)$
+whose $s$ coordinate is at most $N$ lies in the fixed finite $\Delta$.
+This subset contains $x_*$. Thus a least ancestor exists and is
+in $\Delta$; ancestors with $s>N$ cannot precede it. As $w$ advances
+along $G(x_*)$, its ancestor subsets in $\Delta$ increase and eventually
+stabilize. Their least member receives one unit from infinitely
+many distinct vertices of the ray, contradicting
+\eqref{a1:e:transport}. Lemmas~\ref{a1:l:three}--\ref{a1:l:shield} therefore
+exclude failure of coalescence.
+\end{proof}

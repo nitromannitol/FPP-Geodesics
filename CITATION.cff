@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below. S. Armstrong was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement No. 101200828."
+title: "FPP-Geodesics: a Lean 4 formalization of the geodesic theorems of Ahlberg and Hoffman, the regularity of the limit shape and the absence of bigeodesics in planar first-passage percolation"
+abstract: >-
+  A machine-checked Lean 4 / Mathlib formalization of results on infinite
+  geodesics and on the limit shape in first-passage percolation on Z^2. Under
+  assumption A1 of Ahlberg and Hoffman (independent edge weights with a common
+  atomless law, and a finite second moment of the minimum of the four weights
+  at a vertex), it proves the five theorems of Section 2 of their paper "Random
+  coalescing geodesics in first-passage percolation" (arXiv:1609.02447v2):
+  midpoint decay; no two disjoint rays and no bigeodesic in a fixed direction;
+  continuum many rays at every vertex; every ray from the origin
+  Busemann-linear to a supporting functional; and every supporting functional realized by a ray
+  from the origin, with, for each supporting functional, almost surely at most
+  one such ray. It also proves that the limit shape norm is
+  differentiable at every nonzero vector, and that almost surely there is no
+  bigeodesic. Under assumption A2 of Ahlberg and Hoffman (a stationary,
+  ergodic, lattice-symmetric law with a moment of order 2 + epsilon, a bounded
+  limit shape, no ties between simple paths, finite energy and geodesics of
+  linear length), it proves the same five theorems in the forms that hold
+  without regularity of the limit shape, with the realized slopes given by the
+  slopes of covariant coalescing families of rays, and that almost surely
+  there is no bigeodesic. For independent weights with a finite p-th moment for
+  some p > 1 and an atom of mass less than 1/2 at the essential infimum, it
+  proves that the limit shape is strictly convex. The theorems depend only on
+  the axioms propext, Classical.choice and Quot.sound. The proofs and the Lean
+  code were written by AI agents. The Lean kernel checks the formal proofs. AI
+  agents compared the Lean statements with the printed statements, and Scott
+  Armstrong approved the Lean statements. No person has checked the proofs.
+type: software
+date-released: 2026-11-20
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+    affiliation: "CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of Mathematics, Computing, and Data Science, New York University"
+  - family-names: Bou-Rabee
+    given-names: Ahmed
+    affiliation: "Department of Mathematics, University of Pennsylvania"
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - first-passage percolation
+  - geodesics
+  - bigeodesics
+  - Busemann functions
+  - limit shape
+license: Apache-2.0
+repository-code: "https://github.com/nitromannitol/FPP-Geodesics"
+references:
+  - type: article
+    title: "Random coalescing geodesics in first-passage percolation"
+    authors:
+      - family-names: Ahlberg
+        given-names: Daniel
+      - family-names: Hoffman
+        given-names: Christopher
+    year: 2019
+    identifiers:
+      - type: other
+        value: "arXiv:1609.02447v2"
+    url: "https://arxiv.org/abs/1609.02447v2"
+    notes: "The paper whose Section 2 theorems are formalized under its assumptions A1 and A2; only its definitions and statements are used, none of its lemmas."
+  - type: software
+    title: "FPPVariance: a Lean 4 formalization of fluctuation bounds for lattice and rotationally invariant first-passage percolation"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Bou-Rabee
+        given-names: Ahmed
+    repository-code: "https://github.com/nitromannitol/FPP-variance"
+    commit: "cfe58d1d241d86bd831c2e1b3c61273200fb780b"
+    notes: "A Lake dependency of this library (lattice first-passage percolation, bond percolation and Kesten's estimate), pinned at this commit."

@@ -1,0 +1,227 @@
+name: Comparators
+
+# Judges each AhlbergHoffmanAudit/<Name>/Solution.lean against
+# AhlbergHoffmanAudit/<Name>/Challenge.lean the way the registry does, with the
+# `lake comparator` that ships in the project's own toolchain (through
+# scripts/verify-comparators.sh): the Solution must prove theorems whose
+# statements, with their whole dependency closures, are identical to the
+# Mathlib-only Challenge's, using only the permitted axioms, and both Lean's
+# kernel and the independent kernels bundled with the toolchain must accept it.
+# One job per challenge, in parallel: 14 challenges, seven under A1, one for
+# strict convexity under its own hypotheses, and six under A2.
+#
+# This workflow does not build the library: it judges exactly the build that
+# "Build and verify" checked, and keeps each runner's time and disk for the
+# export and the replay. It starts when a "Build and verify" run on main has
+# completed, and runs only if that run succeeded and was a push or a manual run;
+# it then restores the build cache that run saved (`fail-on-cache-miss`). Pull
+# requests are built and checked by "Build and verify", which saves no cache for
+# them, so they are not judged here. A manual run restores the most recent build
+# cache of the commit it runs on, so run "Build and verify" there first.
+"on":
+  workflow_run:
+    workflows: ["Build and verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run in progress is never cancelled: one comparator run takes hours and
+# builds nothing that a later run could resume from.
+concurrency:
+  group: comparators-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comparators:
+    name: Check ${{ matrix.comparator }}
+    # After a build run: only if it succeeded, was a push to main or a manual
+    # run of main, and ran on this repository's own commit.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        comparator:
+          - Midpoint
+          - Directions
+          - Cardinality
+          - AllGeodesics
+          - Realized
+          - Differentiability
+          - Bigeodesics
+          - StrictConvexity
+          - MidpointA2
+          - DirectionsA2
+          - CardinalityA2
+          - AllGeodesicsA2
+          - RealizedA2
+          - BigeodesicsA2
+    # GitHub's hard maximum for a hosted job.
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The commit the build run built; the commit of the run itself when
+      # started manually.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # The exported environments of the Challenge and the Solution, the build
+      # artifacts, the toolchain, and the NanoDa replay need more disk than a
+      # hosted runner has free at start; without this step the replay ends with
+      # "no space left on device". Only remove preinstalled, unused SDKs on
+      # disposable hosted runners, and fail at once if less than 40 GiB is
+      # available. The runner of a private repository has a 72 GB disk (a
+      # public repository's has 145 GB), so the list is long.
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          # The system Python (/usr/bin/python3) and the hosted Python are kept.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            df -h .
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+              /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium \
+              /usr/local/share/boost /usr/lib/jvm /usr/local/julia* /opt/microsoft /opt/google /opt/az \
+              /opt/pipx /usr/lib/google-cloud-sdk /usr/local/aws-cli /usr/local/aws-sam-cli \
+              /usr/share/miniconda /opt/hostedtoolcache/go /opt/hostedtoolcache/PyPy \
+              /opt/hostedtoolcache/Ruby /opt/hostedtoolcache/Java_*
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 41943040
+
+      # The export and the NanoDa replay of a Solution can exceed the memory of
+      # a 16 GB runner, and a private repository's runner has 7.6 GiB. A swap
+      # file turns an out-of-memory kill into a slow step. It goes on /mnt. On
+      # hosted runners /mnt is usually on the same disk as the workspace, so the
+      # swap file is never allowed to take the 40 GiB that the toolchain, the
+      # Mathlib cache, the build artifacts (about 10 GiB) and the comparator's
+      # export and replay (30 GiB) need: its size is the smaller of 24 GiB and
+      # what is free beyond those 40 GiB, and below 2 GiB it is skipped. With a
+      # separate /mnt disk, 24 GiB is used if that disk has 28 GiB free.
+      - name: Add swap
+        run: |
+          set -Eeuo pipefail
+          gib=1048576
+          mnt_free_kib="$( (df -Pk /mnt 2>/dev/null || true) | awk 'NR==2 {print $4}')"
+          mnt_free_kib="${mnt_free_kib:-0}"
+          if [[ -d /mnt && "$(stat -c %d /mnt)" == "$(stat -c %d .)" ]]; then
+            swap_gib=$(( (mnt_free_kib - 40 * gib) / gib ))
+            (( swap_gib > 24 )) && swap_gib=24
+            echo "/mnt is on the workspace's disk ($((mnt_free_kib / gib)) GiB free): swap of up to ${swap_gib} GiB."
+          elif (( mnt_free_kib >= 28 * gib )); then
+            swap_gib=24
+            echo "/mnt is a separate disk ($((mnt_free_kib / gib)) GiB free): swap of 24 GiB."
+          else
+            swap_gib=0
+          fi
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] && (( swap_gib >= 2 )); then
+            sudo fallocate -l "${swap_gib}G" /mnt/ci-swap
+            sudo chmod 600 /mnt/ci-swap
+            sudo mkswap /mnt/ci-swap
+            sudo swapon /mnt/ci-swap
+          else
+            echo "No swap file added (/mnt has $((mnt_free_kib / gib)) GiB free)."
+          fi
+          df -h .
+          free -h
+
+      - name: Check Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+
+      # Install the toolchain from `lean-toolchain` and fetch the Mathlib cache.
+      # The action's own cache is off; the build cache is restored below.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # The exact entry that the "Build and verify" run saved (the paths must be
+      # the same as there): its commit, run id and attempt. If the build run's
+      # save failed (for instance on the cache quota), the most recent entry of
+      # the same commit is used; with none at all the step fails, and so does
+      # this run, because a cold build does not fit in this job. For a manual run
+      # the key never matches and the most recent entry of the commit is used.
+      # This workflow saves no cache.
+      - name: Restore the build run's artifacts
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/FPPVariance/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-${{ github.event.workflow_run.id || 'manual' }}-${{ github.event.workflow_run.run_attempt || '0' }}
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
+          fail-on-cache-miss: true
+
+      - name: Install bubblewrap for lake comparator's sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor,
+        # which bwrap needs; the runner is disposable.
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap time >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          df -h .
+          du -sh "$HOME/.cache/mathlib" "$HOME/.elan" .lake/packages .lake/build 2>/dev/null || true
+
+      # `lake comparator` finds the Challenge, the Solution and the library
+      # built, exports both environments and replays the Solution through the
+      # Lean kernel and the toolchain's independent kernels. On the authors'
+      # 8-core workstation one configuration took a few minutes; the solutions
+      # of the A2 challenges have the largest dependency closures. On a hosted
+      # runner this is expected to take longer, within the step limit. The step
+      # records the largest resident memory of one process (GNU time), and the
+      # least free disk and the most swap in use (sampled every 15 seconds).
+      - name: Run the toolchain's lake comparator
+        timeout-minutes: 300
+        env:
+          COMPARATOR: ${{ matrix.comparator }}
+        run: |
+          usage="$RUNNER_TEMP/comparator-usage"
+          (
+            least_free=$(df -Pk . | awk 'NR==2 {print $4}')
+            most_swap=0
+            while sleep 15; do
+              free_now=$(df -Pk . | awk 'NR==2 {print $4}')
+              swap_now=$(awk '/^SwapTotal:/ {t=$2} /^SwapFree:/ {f=$2} END {print t-f}' /proc/meminfo)
+              if (( free_now < least_free )); then least_free=$free_now; fi
+              if (( swap_now > most_swap )); then most_swap=$swap_now; fi
+              echo "$least_free $most_swap" > "$usage"
+              # Stop the comparator before the disk is full, so that the job
+              # still ends with its log and these numbers.
+              if (( free_now < 2 * 1048576 )); then
+                echo "error: less than 2 GiB of disk left; stopping the comparator" >&2
+                df -h .
+                free -h
+                pkill -TERM -f verify-comparators.sh || true
+                for tool in lake lean leanexport leanchecker nanoda_bin con-ron; do pkill -TERM -x "$tool" || true; done
+                break
+              fi
+            done
+          ) &
+          monitor=$!
+          status=0
+          /usr/bin/time -v ./scripts/verify-comparators.sh "$COMPARATOR" || status=$?
+          kill "$monitor" 2>/dev/null || true
+          if [[ -s "$usage" ]]; then
+            read -r least_free most_swap < "$usage"
+            echo "Least free disk: $((least_free / 1048576)) GiB; most swap in use: $((most_swap / 1048576)) GiB."
+          fi
+          df -h .
+          free -h
+          exit "$status"

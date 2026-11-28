@@ -1,0 +1,859 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,linktoc=all]{hyperref}
+\hypersetup{
+  pdftitle={Absence of Bigeodesics in Planar First-Passage Percolation under Displayed Assumption A2},
+  pdfauthor={Research Manuscript}
+}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=.3em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sdual}{\mathscr S}
+\newcommand{\G}{\operatorname{Geo}}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\Tree}{\mathscr T}
+\newcommand{\Cset}{\mathscr C}
+\newcommand{\Sbi}{\mathcal S_{\mathrm{bi}}}
+\newcommand{\Qbi}{\mathcal Q}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\title[Absence of Bigeodesics under Displayed Assumption A2]{Absence of Bigeodesics in Planar First-Passage Percolation\\ under Displayed Assumption A2}
+\date{November 19, 2026}
+\raggedbottom
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that under the displayed stationary dependent Assumption~\textbf{A2} of Ahlberg and Hoffman (\texttt{arXiv:1609.02447v2}), almost surely there is no bigeodesic anywhere in $\Z^2$. The proof assumes ergodicity only for the full two-dimensional translation group $\Z^2$ and imposes no independence, mixing, single-shift ergodicity, bulk perturbation, smoothness, or strict convexity on the asymptotic limit shape $\B$ (corners and flat faces are permitted in full generality). Starting from the unconditional A2 all-ray Busemann linearity theorem, we first prove via coarea contour dynamics and induced Atkinson recurrence that each corner normal arc $I_p$ contains at most one interior element of the coalescing-family slope set $D$, reducing any hypothetical bigeodesic to opposite smooth, strictly exposed random slopes $\pm\rho\in D_{\mathrm{sm}}$. On a narrow smooth chart $J$, horizontal telescoping of Busemann pairs and single-edge conditional lowering establish finite vertex slope multiplicity and a finite horizontal Palm system $(\mathcal X,\mathbf Q_0,T)$. Single-edge resampling counts then prove that no bigeodesic bin family can have finite maximal forward path-detour cost, which simultaneously forces every realized horizontal slope set $S_{H_0}(x,\rho)$ to be two-sided infinite and---combined with a deterministic non-coalescence defect bound for $G_{\rho\pm}$---eliminates the purely extremal Palm regime. In the remaining strictly interior Palm regime, zero-detour exclusion forces horizontal Busemann jumps $B_{\rho+}-B_{\rho-}$ to diverge on both sides along $S_{\mathrm{int}}(\rho)$; single-edge slope recovery and resampling counts then establish cylinder-supremum canonical excess divergence (with 4-end monotonicity and single-exception recovery) together with global coalescence of $G_{\rho+}$ and $G_{\rho-}$ on a covariant positive-flux slope family $\mathcal J_{\mathrm{int}}^+$. Finally, a multi-slope variation-parametrized contour system across $[G_{\rho+},G_{\rho-}]$, split along the covariant Borel dichotomy of endpoint-divergence sets $D_\pm$, produces a canonical contour bigeodesic whose induced record-return zero-defect identity contradicts strict cyclic order of ends.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction, Assumptions, and Inputs}\label{sec:intro}
+
+\subsection{Model and displayed Assumption A2}\label{subsec:model}
+
+Let $E$ denote the set of unoriented nearest-neighbor edges $\{x,y\}$ ($\norm{y-x}_1=1$) of $\Z^2$, let $\vec E:=\{(x,y)\in\Z^2\times\Z^2:\norm{y-x}_1=1\}$ be the set of directed nearest-neighbor edges, and let $\Omega:=[0,\infty)^E$ carry its product Borel $\sigma$-algebra $\mathcal F_0$ (and $\Pp$-completion $\mathcal F$). For $z\in\Z^2$, define the translation $\theta_z:\Omega\to\Omega$ by $(\theta_z\omega)_e:=\omega_{e+z}$ ($e\in E$). For a finite nearest-neighbor path $\pi=(v_0,v_1,\dots,v_m)$ in $\Z^2$ with edge set $E(\pi)$, vertex set $V(\pi)$, and step length $|\pi|:=m$, its passage time is $T_\omega(\pi):=\sum_{i=1}^m\omega_{\{v_{i-1},v_i\}}$, and the passage metric is $T_\omega(x,y):=\inf\{T_\omega(\pi):\pi\text{ from }x\text{ to }y\}$. Whenever a unique minimizing simple path from $x$ to $y$ exists, we denote it by $\G(x,y)=\G_\omega(x,y)$. Write $|x|=(x_1^2+x_2^2)^{1/2}$, $\norm x_1=|x_1|+|x_2|$, $\norm x_\infty=\max(|x_1|,|x_2|)$, $K_R:=[-R,R]^2\cap\Z^2$ ($R\ge0$), $K_R(x):=x+K_R$, $W_{K_R}(\omega):=\sum_{e\in E(K_R)}\omega_e$, and $\Rot(x_1,x_2):=(-x_2,x_1)$ for counterclockwise quarter-turn rotation.
+
+A \emph{geodesic ray} $g=(v_0,v_1,\dots)$ is a one-sided infinite simple nearest-neighbor path every finite subpath of which minimizes $T_\omega$. A \emph{bigeodesic} is a doubly infinite simple nearest-neighbor path $q=(q_j)_{j\in\Z}$ of distinct vertices every finite segment $q[-r,s]$ ($r,s\ge0$) of which minimizes $T_\omega$; we write $q^+:=(q_j)_{j\ge0}$ and $q^-:=(q_{-j})_{j\ge0}$ for its forward and backward rays from $q_0$. Let $\Sigma_4:=\{e_1,e_2,-e_1,-e_2\}$, and let $\Tree_x(\omega)\subseteq\Sigma_4^\N$ denote the compact space of geodesic rays rooted at $x$ with the product topology on step increments; similarly let $\mathcal P_x\subseteq\Sigma_4^\Z$ denote the compact space of two-sided infinite nearest-neighbor paths rooted at $q_0=x$. Two rays $g,h$ \emph{coalesce} if they share an identical tail; their coalescence class is the \emph{global end} $\operatorname{end}(g)$. For a ray $g=(v_0,v_1,\dots)$, its \emph{Busemann function} is $B_g(x,y)=B_g^\omega(x,y):=\lim_{k\to\infty}(T_\omega(x,v_k)-T_\omega(y,v_k))$, and its set of \emph{asymptotic directions} is $\Dir(g)\subseteq S^1:=\{u\in\R^2:|u|=1\}$, the set of accumulation points of $(v_k/|v_k|)_{k\ge1}$. For an additive cocycle $b:\Z^2\times\Z^2\to\R$ ($b(x,z)=b(x,y)+b(y,z)$) dominated by $T_\omega$ ($|b(x,y)|\le T_\omega(x,y)$), a directed edge $(x,y)\in\vec E$ is \emph{$b$-tight} if $b(x,y)=\omega_{\{x,y\}}$, a path is \emph{$b$-tight} if all its forward directed edges are $b$-tight, and the \emph{$b$-defect} between $x$ and $y$ is $d_b(x,y):=T_\omega(x,y)-b(x,y)\ge0$.
+
+Throughout this paper, $\Pp$ is a probability measure on $(\Omega,\mathcal F_0)$ satisfying the exact displayed assumption~\textbf{A2} of Ahlberg and Hoffman~\cite[Section~3, lines~382--413]{AH}:
+\begin{quote}
+\textbf{Assumption A2.} $\Pp$ is invariant and ergodic with respect to the full translation group $\{\theta_z:z\in\Z^2\}$ of $\Z^2$, and satisfies:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pp$ is invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn rotations);
+\item $\Ee[\omega_e^{2+\varepsilon}]<\infty$ for some $\varepsilon>0$;
+\item the asymptotic limit shape $\B=\{x\in\R^2:\mu(x)\le1\}$ is bounded;
+\item for any two finite paths $\pi$ and $\pi'$ whose edge sets differ in at least one edge, $\Pp(T(\pi)=T(\pi'))=0$;
+\item \textup{(upward finite energy)} for every $e\in E$ and every $s>0$ with $\Pp(\omega_e>s)>0$, almost surely
+\[
+  \Pp\bigl(\omega_e>s\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>0\,;
+\]
+\item there exists $L<\infty$ such that as $n\to\infty$,
+\[
+  \Pp\bigl(|\G(x,y)|\le Ln\text{ for all }x,y\in K_n\bigr)=1-o(1)\,;
+\]
+\item there exist constants $t_0,\delta_0,\gamma>0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $e\in E$, almost surely
+\[
+  \Pp\bigl(\omega_e<t_0-\delta_0\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>\delta_0\,;
+\]
+\item with probability $1-o(1)$ as $n\to\infty$, for every $x\in\partial K_n$ and every $y\in\partial K_{2n}$,
+\[
+  \bigl|\bigl\{e\in\G(x,y):\omega_e>t_0\bigr\}\bigr|>\gamma\,|\G(x,y)|\,.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{quote}
+(We denote the threshold and step in~\textbf{A2}\textup{(vii)} by $t_0,\delta_0$ so that $t$ may denote the variation parameter in Section~\ref{sec:case-a2}.) Note that~\textbf{A2} assumes ergodicity only for the full group $\Z^2$ (no single shift $\theta_z$ need be ergodic), no independence or mixing, and no differentiability, curvature, or strict convexity on $\B$.
+
+\begin{theorem}[Absence of bigeodesics under displayed Assumption A2]\label{thm:main}
+\textup{[PROVED]} Under displayed Assumption~\textbf{A2},
+\[
+  \Pp\bigl(\text{there exists a bigeodesic in }\Z^2\bigr)=0\,.
+\]
+\end{theorem}
+
+\subsection{Inputs}\label{subsec:inputs}
+
+No theorem, proposition, or lemma from Ahlberg--Hoffman~\cite{AH} or any external FPP literature is used as an input;~\cite{AH} is cited solely for definitions and the displayed statement of~\textbf{A2}. Every input used in this paper is either one of the following machine-checked, independently refereed statements proved under bare~\textbf{A2} in \texttt{sources/A2-AH25-corner-gaps-empty.tex}~\cite{A2AH25} (whose foundational coalescing-family and slope-set results are also established in \texttt{sources/A2-C-equals-D-raycount.tex} and \texttt{sources/A2-midpoint-allray.tex}), or a standard textbook theorem listed in~\textup{(T1)--(T5)} below.
+
+\paragraph{Inputs from \texttt{sources/A2-AH25-corner-gaps-empty.tex}~\cite{A2AH25} (all proved under bare~\textbf{A2}).}
+Let $\Sdual:=\{\rho\in(\R^2)^*:\max_{x\in\B}\rho(x)=1\}$ be the dual unit sphere of supporting functionals of $\B$, ordered counterclockwise by outward normals; for $\rho\in\Sdual$, write $S_\rho:=\{u\in S^1:\rho(u)=\mu(u)\}$, and for $p\in\partial\B$, write $I_p:=\{\rho\in\Sdual:\rho(p)=1\}$.
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item \textbf{Lemma~2.1} (\texttt{lem:shape}): There is a deterministic $D_4$-symmetric norm $\mu$ on $\R^2$ (with unit ball $\B$) and a translation-invariant Borel full event $\Omega_{\mathrm{metric}}$ on which $\omega_e>0$ for all $e\in E$, $T(\pi)\ne T(\pi')$ whenever $E(\pi)\ne E(\pi')$, metric balls are finite, finite geodesics $\G(x,y)$ exist uniquely, and $\sup_{x,y\in K_{Rn}}|T(x,y)-\mu(y-x)|=o(n)$ as $n\to\infty$ for every $R<\infty$.
+\item \textbf{Lemma~2.3} (\texttt{lem:variation}): On $\Omega_{\mathrm{metric}}$, global ends have a canonical counterclockwise planar circular order compatible with rooted geodesic trees, and for any cyclically ordered finite list of distinct ends $g_1,\dots,g_k$ ($g_{k+1}:=g_1$) and any $x,y\in\Z^2$, $\sum_{i=1}^k|B_{g_{i+1}}(x,y)-B_{g_i}(x,y)|\le 4T(x,y)$; in particular, four cyclically ordered ends cannot have Busemann values strictly alternating across a threshold.
+\item \textbf{Lemma~2.4} (\texttt{lem:compactness}): On $\Omega_{\mathrm{metric}}$, for every $x\in\Z^2$, (i) the set $\mathcal B_x(\omega)$ of geodesic rays from $x$ occurring as forward arms of bigeodesics through $x$ is closed in $\Tree_x(\omega)$; and (ii) if an end $H$ has coalescent representatives $\{H(z):z\in\Z^2\}$ whose cocycle $B_H$ has a unique tight successor at every vertex, then $H(x)\in\mathcal B_x(\omega)$ iff $x$ has infinitely many $H$-ancestors; in particular, for any environmental coalescing family $G_r$ with finite ancestor sets, $G_r(x)\notin\mathcal B_x(\omega)$.
+\item \textbf{Lemma~2.5} (\texttt{lem:wedge}): On $\Omega_{\mathrm{metric}}$, planar wedges $W_x(R^-(x),R^+(x))$ are geodesically convex ($y\in W_x\implies\G(x,y)\subseteq W_x$) and satisfy directional cone confinement.
+\item \textbf{Lemma~2.6} (\texttt{lem:cut-cylinders}): Cutting global circular end order immediately clockwise of a Borel exterior reference end $\Gamma_\star=\operatorname{end}(E(v))$ defines a linear order $\preceq$ with minimum $\Gamma_\star$; every cut-avoiding prefix cylinder $\mathrm{Cyl}_v(P;\omega)$ ($P\ne E(v)[0,|P|]$) is order-convex and compact with closed order $\preceq$ coinciding with intrinsic rooted-tree order (so it has a $\preceq$-minimum and $\preceq$-maximum), every rooted interval $[g_1,g_2]$ ($\operatorname{end}(g_1)\ne\Gamma_\star$) is closed in $\Tree_v(\omega)$, $\{\mathrm{Cyl}_v(P;\omega)\ne\varnothing\}$ is Borel, and $\{(\omega,g,g'):g\in\Tree_x(\omega),\,g'\in\Tree_y(\omega),\,\operatorname{end}(g)\preceq\operatorname{end}(g')\}$ is Borel.
+\item \textbf{Theorem~A} (\texttt{thm:families}) and \textbf{Lemma~3.5} (\texttt{lem:local}): There exists a deterministic compact $D_4$-symmetric set $D\subseteq\Sdual$ containing every tangent functional of $\partial\B$ and both endpoints of $I_p$ at every $p\in\partial\B$, such that: (i) each fixed $r\in D$ determines a unique environmental coalescing family $G_r$ with $B_r(0,z)=r(z)+o(|z|)$ uniformly in $z\in\Z^2$, $\Dir(G_r(x))\subseteq S_r$, and finite ancestor sets at every vertex; (ii) every connected component of $\Sdual\setminus D$ lies in $\operatorname{int}I_p$ for some corner $p\in\partial\B$; (iii) any prescribed countable set of canonical families has the counterclockwise circular order of its slopes simultaneously at all roots; (iv) for any prescribed fixed $r\in D$ and any $x,y\in\Z^2$, a.s.\ $B_g(x,y)=B_r(x,y)$ for all rays $g$ whose slope $\rho(g)$ is sufficiently close to $r$.
+\item \textbf{Theorem~1.2} (\texttt{thm:ah25}) and \textbf{Theorem~1.3} (\texttt{thm:ah26}): There is a translation-invariant Borel full event $\Omega_{\mathrm{all}}\subseteq\Omega_{\mathrm{metric}}$ on which, simultaneously for every $y\in\Z^2$ and every $g\in\Tree_y(\omega)$, there exists a unique $\rho(g)\in D$ such that for every $x\in\Z^2$,
+\begin{equation}\label{eq:ah25-input}
+  \lim_{N\to\infty}\;\sup_{y\in\Z^2}\;\sup_{g\in\Tree_y(\omega)}\;\sup_{|z|\ge N}\frac{|B_g(x,x+z)-\rho(g)(z)|}{|z|}=0\,,
+\end{equation}
+and $\Dir(g)\subseteq S_{\rho(g)}$. Moreover, for every fixed $\rho\in D$, a.s.\ $G_\rho(x)$ is the unique ray in $\Tree_x(\omega)$ linear to $\rho$, simultaneously at all $x\in\Z^2$.
+\item \textbf{Lemma~4.1} (\texttt{lem:count}): Let $\mathcal F_n:=\sigma(\omega_e:e\in E(K_n))$, and fix deterministic constants $a_{\mathrm{el}},b_{\mathrm{el}},p>0$ and $N_0\in\N$. Suppose a measurable event $A\in\mathcal F$ and an input selection produce, on $A\cap C_n$ where $\Pp(C_n)=1-o(1)$, at least $a_{\mathrm{el}}n$ eligible edges $e\notin E(K_n)$ such that conditionally redrawing any single eligible edge $e$ given $(\omega_f)_{f\ne e}$ lands with conditional probability $\ge p$ in an output set $R_e\subseteq A^c$ on which $e$ belongs to the union of at most $N_0$ fixed measurable output path selections of total edge count $\le b_{\mathrm{el}}n$. Then $\Pp(A)=0$.
+\item \textbf{Lemma~4.7} (\texttt{lem:defect}\textup{(ii)}): For each fixed $r\in D$, on a translation-invariant Borel full event, simultaneously for all $v\in\Z^2$ and all rays $g\ne G_r(v)$ from $v$, $d_{B_r}(v,g_j):=T(v,g_j)-B_r(v,g_j)\uparrow+\infty$ as $j\to\infty$.
+\item \textbf{Lemma~5.2} (\texttt{lem:packing}): Writing $K_n^{\mathrm{ray}}(\omega)$ for the maximum number of pairwise vertex-disjoint geodesic rays rooted in $K_n$, $\Ee[K_n^{\mathrm{ray}}]=o(n)$ as $n\to\infty$.
+\item \textbf{Lemma~6.4} (\texttt{lem:induced-atkinson}): If $(X,\mathcal B,\mu,T)$ is an invertible probability-preserving system and $f\in L^1(X,\mu)$ satisfies $\Ee_\mu[f\mid\mathcal I_T]=0$ $\mu$-a.s., then for every $U\in\mathcal B$ and $\varepsilon>0$, $\mu$-a.e.\ $x\in U$ has infinitely many $n\ge1$ with $T^n x\in U$ and $|\sum_{j=0}^{n-1}f(T^j x)|<\varepsilon$.
+\end{enumerate}
+
+\paragraph{Standard textbook inputs.}
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item Birkhoff's pointwise and $L^1$ ergodic theorems, Poincaré recurrence, and Kac's return-time bound on finite measure-preserving systems~\cite{Krengel} (no ergodicity of individual maps required).
+\item Invariant mass transport on $\Z$~\cite{LyonsPeres}.
+\item Regular conditional distributions on Polish spaces, Monotone Convergence, Fatou's lemma, and Fubini--Tonelli~\cite{Kallenberg}.
+\item Descriptive set theory~\cite{Kechris}: Lusin's theorem on universal measurability of analytic ($\Sigma_1^1$) projections of Borel sets~\cite[Theorem~21.10]{Kechris}, Arsenin--Kunugui Borel projection for Borel sets with compact sections~\cite[Theorem~28.8]{Kechris}, Jankov--von Neumann measurable uniformization~\cite[Theorem~18.1]{Kechris}, and Borel modifications of universally measurable sets and maps on Polish probability spaces.
+\item Rademacher/Lebesgue differentiation and absolute continuity of Lipschitz functions on compact intervals~\cite{Kallenberg}, König's infinity lemma, polygonal Jordan curve separation in $\R^2$, and elementary planar convex geometry.
+\end{enumerate}
+
+Every proposition, lemma, and theorem proved below is labeled \textbf{[PROVED]} and holds unconditionally under displayed~\textbf{A2}.
+
+\section{Exclusion of Multiple Interior Corner Functionals and Smooth-Slope Reduction}\label{sec:corners}
+
+Let $\mathcal T_{\mathrm{tri}}$ denote the translation-invariant triangulation of $\R^2$ splitting each unit square $z+[0,1]^2$ ($z\in\Z^2$) along its northeast diagonal $[z,z+e_1+e_2]$, and let $\vec E_{\mathrm{tri}}^0$ be the six orientations $\vec e=(x^-,x^+)$ of the three fundamental edges $\{0,e_1\},\{0,e_2\},\{0,e_1+e_2\}$ of $\mathcal T_{\mathrm{tri}}$ incident to $0$.
+
+We first record a planar topological fact used in Sections~\ref{sec:corners} and~\ref{sec:case-a2}. Suppose on $\Omega_{\mathrm{metric}}$ that a proper bi-infinite simple polygonal curve $\Gamma\subset\R^2$ crosses a $1$-simplex $\tilde e=(\tilde x^-,\tilde x^+)$ of $\mathcal T_{\mathrm{tri}}$ transversally at a unique point $p\in\operatorname{relint}(\tilde e)$, and that $g^-\in\Tree_{\tilde x^-}(\omega)$ and $g^+\in\Tree_{\tilde x^+}(\omega)$ are disjoint rays having $\Dir(g^-)=\Dir(g^+)=\{+u\}$ ($u\in S^1$) and meeting $\Gamma$ nowhere (so $\Lambda:=(g^+)^{-1}\cup\tilde e\cup g^-$, oriented from $e^+:=\operatorname{end}(g^+)$ through $\tilde e$ to $e^-:=\operatorname{end}(g^-)$, is a proper simple curve meeting $\Gamma$ solely and transversally at $p$). Write $W$ for the open component of $\R^2\setminus\Lambda$ on the right of $\Lambda$ and $U:=\R^2\setminus(\Lambda\cup W)$ for the open component on the left of $\Lambda$. Whenever $\Gamma(p,\infty)$ lies in $W$ and $\Gamma(-\infty,p)$ lies in $U$ (so $\overline W$ in the closed disk compactification $z\mapsto z/(1+|z|)$ meets $S^1$ solely at $+u$), for any ray $c$ with $\operatorname{end}(c)\notin\{e^+,e^-\}$: choosing a square $Q_R=[-R-\frac12,R+\frac12]^2$ enclosing $\tilde e$, the root of $c$, and all intersections among $g^+,g^-,c$, letting $\tau^+,\tau^-,\tau^c$ be their post-$K_R$ tails exiting $\partial Q_R$ at $q^+,q^-,q^c$, and replacing $\Lambda$ inside $Q_R$ by $\Lambda':=(\tau^+)^{-1}\cup\beta\cup\tau^-$ for a simple arc $\beta\subset\operatorname{int}(Q_R)$ from $q^+$ to $q^-$, outside a disk enclosing $Q_R$ and the pre-tail prefixes of $g^\pm$ the curves $\Lambda$ and $\Lambda'$ coincide and induce the same sides on the connected tail $\tau^c$. Facing outward along $\tau^-$ at $q^-$ places the counterclockwise arc of $\partial Q_R$ from $q^+$ to $q^-$ on the right of $\Lambda'$ ($W$) and the counterclockwise arc from $q^-$ to $q^+$ on the left of $\Lambda'$ ($U$). Thus the remote tail of $c$ lies in $U$ if and only if $(e^+,e^-,\operatorname{end}(c))$ is in strict counterclockwise cyclic order.
+
+\begin{theorem}[At most one interior corner functional in $D$]\label{thm:one-corner}
+\textup{[PROVED]} For every corner $p\in\partial\B$ with normal arc $I_p=[a,b]\subseteq\Sdual$ ($a\ne b$, ordered counterclockwise), $|D\cap\operatorname{int}(I_p)|\le1$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that there exist two distinct functionals $r_1,r_2\in D\cap\operatorname{int}(I_p)$, ordered counterclockwise as $a\prec r_1\prec r_2\prec b$, and set $u_p:=p/|p|\in S^1$. Work on the translation-invariant Borel full event $\Omega_*\subseteq\Omega_{\mathrm{all}}$ on which~\textup{(I6)} and~\textup{(I9)} hold for $a,r_1,r_2,b,-a\in D$. Since $r_1,r_2\in\operatorname{int}(I_p)$, $S_{r_1}=S_{r_2}=\{+u_p\}$, so $\Dir(G_{r_1}(x))=\Dir(G_{r_2}(x))=\{+u_p\}$ for all $x\in\Z^2$.
+
+Define the additive cocycle $A(x):=(B_{r_2}-B_{r_1})(0,x)$ ($x\in\Z^2$) and let $A^{\mathrm{aff}}:\R^2\to\R$ be its piecewise affine interpolant on $\mathcal T_{\mathrm{tri}}$. Along any edge $(u,v)$ of $G_{r_2}$, $A(v)-A(u)=T(u,v)-B_{r_1}(u,v)\ge0$, so $G_{r_2}(x)\subset\{A^{\mathrm{aff}}>s\}$ whenever $A(x)>s$; symmetrically, along $G_{r_1}$, $A(v)-A(u)=B_{r_2}(u,v)-T(u,v)\le0$, so $G_{r_1}(x)\subset\{A^{\mathrm{aff}}<s\}$ whenever $A(x)<s$. Consequently, for every regular level $s\in\R\setminus A(\Z^2)$, $\{A^{\mathrm{aff}}=s\}$ contains no compact loop: if a loop bounded a finite domain $U_{\mathrm{bdd}}$, a strict extremum (say $>s$) of $A^{\mathrm{aff}}|_{\overline U_{\mathrm{bdd}}}$ would occur at a lattice vertex $x_*\in U_{\mathrm{bdd}}$ with $A(x_*)>s$, trapping the infinite ray $G_{r_2}(x_*)$ inside $U_{\mathrm{bdd}}$ (and symmetrically for $<s$ with $G_{r_1}$). Thus every component $\Gamma$ of $\{A^{\mathrm{aff}}=s\}$ is a proper bi-infinite simple polygonal curve.
+
+Orient each component $\Gamma$ of $\{A^{\mathrm{aff}}=s\}$ with $\{A^{\mathrm{aff}}>s\}$ on its left and $\{A^{\mathrm{aff}}<s\}$ on its right, and define the Borel crossing space
+\[
+  \Sigma_{\mathrm{cross}}:=\bigl\{(\omega,s,\vec e):\omega\in\Omega_*,\,s\notin A(\Z^2),\,\vec e=(x^-,x^+)\in\vec E_{\mathrm{tri}}^0,\,A(x^-)>s>A(x^+)\bigr\}\,,
+\]
+with measure $dM:=\Pp(d\omega)\mathbf 1_{\{A(x^+)<s<A(x^-)\}}\,ds$. Since $|A(x^-)-A(x^+)|\le 2T(x^-,x^+)\le 2W_{K_2}(\omega)$ and $W_{K_2}\in L^{2+\varepsilon}(\Pp)$ by~\textbf{A2}\textup{(ii)}, $M(\Sigma_{\mathrm{cross}})\le 12\,\Ee[W_{K_2}]<\infty$. Stepping across the triangle entered from $\vec e$ to its unique exit edge $z_1+\vec e_1$ ($z_1\in\Z^2$, $\vec e_1\in\vec E_{\mathrm{tri}}^0$) and shifting by $z_1$ defines the Borel bijection $S(\omega,s,\vec e):=(\theta_{z_1}\omega,s-A(z_1),\vec e_1)$. Because $A^{\theta_{z_1}\omega}(x)=A^\omega(x+z_1)-A^\omega(z_1)$, $S$ preserves $M$. Along the $S$-orbit of $\chi=(\omega,s,\vec e)$, let $z_n(\chi)\in\Z^2$ ($z_0=0$, $z_{n+m}=z_n+z_m\circ S^n$) and $\tilde e_n(\chi):=z_n(\chi)+\vec e_n(\chi)=(\tilde x_n^-(\chi),\tilde x_n^+(\chi))$ be the sequence of crossed $1$-simplices.
+
+On each triangle $\Delta$ of $\mathcal T_{\mathrm{tri}}$ with affine gradient $g_\Delta$ of $A^{\mathrm{aff}}$, integrating the oriented level-chord vector over $s\in\R$ yields $-\Rot g_\Delta\cdot\operatorname{Area}(\Delta)$. Summing the two area-$\frac12$ triangles $\Delta_1=\operatorname{conv}(0,e_1,e_1+e_2)$ and $\Delta_2=\operatorname{conv}(0,e_2,e_1+e_2)$ of $[0,1]^2$ gives $-\frac12\Rot(g_{\Delta_1}+g_{\Delta_2})$, whose expectation (by $\Z^2$-stationarity of $\Pp$ and~\textup{(I6)}) is
+\[
+  \int_{\Sigma_{\mathrm{cross}}}d_{\mathrm{mid}}\,dM=-\Rot\bigl(\Ee[A(e_1)],\Ee[A(e_2)]\bigr)=-\Rot(r_2-r_1)=|r_2-r_1|\,u_p\,,
+\]
+where $d_{\mathrm{mid}}(\chi)$ is the displacement between midpoints of $\tilde e_0$ and $\tilde e_1$ (differing from $z_1(\chi)$ by a bounded coboundary), and the last equality holds because $(r_2-r_1)(p)=0$ with $r_2$ counterclockwise of $r_1$ along $I_p$ gives $r_2-r_1=|r_2-r_1|\Rot u_p$. By two-sided Birkhoff averaging~\textup{(T1)} on $(\Sigma_{\mathrm{cross}},S,M/M(\Sigma_{\mathrm{cross}}))$, $v(\chi):=\lim_{n\to\pm\infty}\tilde x_n^\pm(\chi)/n$ exists $M$-a.e.\ with $\int v\,dM=|r_2-r_1|u_p$. Because $\Gamma$ crosses $\Lambda_0:=(G_{r_1}(\tilde x_0^+))^{-1}\cup\tilde e_0\cup G_{r_2}(\tilde x_0^-)$ once transversally at $p_0:=\Gamma\cap\tilde e_0$ while $\Dir(G_{r_1})=\Dir(G_{r_2})=\{+u_p\}$, one of $\Gamma(p_0,\infty)$ or $\Gamma(-\infty,p_0)$ lies in the $+u_p$-pocket bounded by $\Lambda_0$, forcing $v(\chi)=(v(\chi)\cdot u_p)u_p$ $M$-a.e.\ and hence $M(\Sigma_{\mathrm{cross}}^+)>0$ for the $S$-invariant event $\Sigma_{\mathrm{cross}}^+:=\{v\cdot u_p>0\}$. Set $\Pp_+:=M(\cdot\mid\Sigma_{\mathrm{cross}}^+)$, so $\pi_\Omega\#\Pp_+\ll\Pp$.
+
+On $(\Sigma_{\mathrm{cross}}^+,S^{-1},\Pp_+)$, define $f(\chi):=(B_{r_2}-B_a)(\tilde x_0^-,\tilde x_{-1}^-)$. Because $\tilde x_0^-,\tilde x_{-1}^-\in K_2$, $|f(\chi)|\le 2W_{K_2}(\omega)$, so $\int_{\Sigma_{\mathrm{cross}}}|f|\,dM\le 24\,\Ee[W_{K_2}^2]<\infty$ by~\textbf{A2}\textup{(ii)}, placing $f\in L^1(\Pp_+)$. Its $N$-step sum is $S_N^{(-)}(\chi)=\sum_{j=0}^{N-1}f(S^{-j}\chi)=(B_{r_2}-B_a)(\tilde x_0^-,\tilde x_{-N}^-)=(r_2-a)(\tilde x_{-N}^--\tilde x_0^-)+o(N)$. Since $\tilde x_{-N}^-/N\to-|v(\chi)|u_p$ and $(r_2-a)(u_p)=0$ ($r_2,a\in I_p$), $N^{-1}S_N^{(-)}(\chi)\to0$ $\Pp_+$-a.s., so $\Ee_{\Pp_+}[f\mid\mathcal I_{S^{-1}}]=0$ $\Pp_+$-a.s.\ by~\textup{(T1)}. Applying~\textup{(I11)} to $U_M:=\{\chi\in\Sigma_{\mathrm{cross}}^+:T(\tilde x_0^-,\tilde x_0^+)\le M\}$ ($M\in\N$) with $\varepsilon=1$ yields, for $\Pp_+$-a.e.\ $\chi$, an integer $M(\chi)\ge1$ and $1\le N_1<N_2<\dots\to\infty$ such that $T(\tilde x_m^-,\tilde x_m^+)\le M(\chi)$ ($m\in\{0,-N_k\}$) and $|(B_a-B_{r_2})(\tilde x_0^-,\tilde x_{-N_k}^-)|<1$ for all $k\ge1$. Since $0<A(\tilde x_m^-)-s<A(\tilde x_m^-)-A(\tilde x_m^+)\le 2T(\tilde x_m^-,\tilde x_m^+)\le 2M(\chi)$ ($m\in\{0,-N_k\}$), subtracting gives $|(B_{r_2}-B_{r_1})(\tilde x_0^-,\tilde x_{-N_k}^-)|\le 2M(\chi)$, and $|(B_a-B_{r_1})(\tilde x_{-N_k}^-,\tilde x_{-N_k}^+)|\le 2M(\chi)$, so $M_0(\chi):=4M(\chi)+1$ satisfies
+\begin{equation}\label{eq:corner-rec}
+  \bigl|(B_a-B_{r_2})(\tilde x_0^-,\tilde x_{-N_k}^-)\bigr|\le M_0(\chi)\,,\qquad \bigl|(B_a-B_{r_1})(\tilde x_0^-,\tilde x_{-N_k}^+)\bigr|\le M_0(\chi)\qquad(k\ge1)\,.
+\end{equation}
+
+Fix such a $\chi\in\Sigma_{\mathrm{cross}}^+$. For every $N\ge1$, the proper simple curve $\Lambda_{-N}:=(G_{r_1}(\tilde x_{-N}^+))^{-1}\cup\tilde e_{-N}\cup G_{r_2}(\tilde x_{-N}^-)$ (oriented from $\operatorname{end}(G_{r_1})$ through $\tilde e_{-N}$ to $\operatorname{end}(G_{r_2})$) meets $\Gamma$ solely and transversally at $p_{-N}:=\Gamma\cap\tilde e_{-N}$. Since $v(\chi)=+|v(\chi)|u_p$ ($|v(\chi)|>0$), $\Gamma(p_{-N},\infty)$ enters the right pocket $W_{-N}$ (meeting $S^1$ solely at $+u_p$) while $\Gamma(-\infty,p_{-N})$ lies in the left domain $U_{-N}$. Because $\tilde x_{-N}^\pm/N\to-|v(\chi)|u_p$ while $a(-u_p)=-a(u_p)=-\mu(u_p)<0<\mu(-u_p)$ ensures $-u_p\notin S_a\supseteq\Dir(G_a(\tilde x_0^-))$ (including the lens-corner case $S_a=\{+u_p\}$), there exists $N_*(\chi)<\infty$ such that $\tilde e_{-N}\cap(\tilde e_0\cup G_a(\tilde x_0^-))=\varnothing$ for all $N\ge N_*(\chi)$. For $N\ge N_*(\chi)$, since $A^{\mathrm{aff}}\ge s$ on $[p_0,\tilde x_0^-]$, the ray $G_{r_1}(\tilde x_{-N}^+)\subset\{A^{\mathrm{aff}}<s\}$ misses $[p_0,\tilde x_0^-]$; likewise, the lattice ray $G_{r_2}(\tilde x_{-N}^-)\subset\{A^{\mathrm{aff}}>s\}$ misses $p_0$ (where $A^{\mathrm{aff}}(p_0)=s$) and cannot meet the open segment $(p_0,\tilde x_0^-)\subset\operatorname{relint}(\tilde e_0)$ (if $\tilde e_0$ is a diagonal simplex of $\mathcal T_{\mathrm{tri}}$, $\operatorname{relint}(\tilde e_0)$ intersects no lattice edge; if $\tilde e_0$ is a lattice edge, meeting $\operatorname{relint}(\tilde e_0)$ forces $G_{r_2}(\tilde x_{-N}^-)$ to traverse $\tilde e_0$ and visit $\tilde x_0^+$ where $A(\tilde x_0^+)<s$). Since $p_0\in\Gamma(p_{-N},\infty)\subset W_{-N}$ and $[p_0,\tilde x_0^-)\cap\Lambda_{-N}=\varnothing$, we obtain $\tilde x_0^-\in\overline W_{-N}\cap\Z^2$. Meanwhile, $a\prec r_1\prec r_2$ places $(\operatorname{end}(G_{r_1}),\operatorname{end}(G_{r_2}),\operatorname{end}(G_a))$ in strict counterclockwise cyclic order~\textup{(I6)}, so by the $\partial Q_R$ orientation criterion at the start of this section the remote tail of $G_a(\tilde x_0^-)$ lies in $U_{-N}$. By Jordan separation~\textup{(T5)} across $\Lambda_{-N}$ (with $\tilde e_{-N}\cap G_a(\tilde x_0^-)=\varnothing$), for every $N\ge N_*(\chi)$ there exists a vertex $w_N\in V(G_a(\tilde x_0^-))\cap(V(G_{r_2}(\tilde x_{-N}^-))\cup V(G_{r_1}(\tilde x_{-N}^+)))$.
+
+Along $N_k\ge N_*(\chi)$: if $w_{N_k}\in V(G_{r_2}(\tilde x_{-N_k}^-))$, $B_{r_2}$-tightness $B_{r_2}(\tilde x_{-N_k}^-,w_{N_k})=T(\tilde x_{-N_k}^-,w_{N_k})\ge B_a(\tilde x_{-N_k}^-,w_{N_k})$ and~\eqref{eq:corner-rec} give
+\[
+  d_{B_{r_2}}(\tilde x_0^-,w_{N_k})=(B_a-B_{r_2})(\tilde x_0^-,\tilde x_{-N_k}^-)+(B_a-B_{r_2})(\tilde x_{-N_k}^-,w_{N_k})\le M_0(\chi)\,;
+\]
+if $w_{N_k}\in V(G_{r_1}(\tilde x_{-N_k}^+))$, $B_{r_1}$-tightness and~\eqref{eq:corner-rec} likewise give $d_{B_{r_1}}(\tilde x_0^-,w_{N_k})\le M_0(\chi)$. By~\textup{(I9)} applied to $r_1,r_2\ne a$ in $D$, both $d_{B_{r_1}}(\tilde x_0^-,z)$ and $d_{B_{r_2}}(\tilde x_0^-,z)$ diverge to $+\infty$ along $G_a(\tilde x_0^-)$. Hence $\{w_{N_k}:N_k\ge N_*(\chi)\}$ is finite. Pigeonholing yields a single vertex $z_*\in V(G_a(\tilde x_0^-))$ and index $i\in\{1,2\}$ such that $z_*\in V(G_{r_i}(\tilde x_{-N_{k_j}}^\pm))$ for infinitely many $j$. Since $|\tilde x_{-N_{k_j}}^\pm|\to\infty$, $z_*$ has infinitely many distinct $G_{r_i}$-ancestors, contradicting~\textup{(I6)} under $\pi_\Omega\#\Pp_+\ll\Pp$.
+\end{proof}
+
+Fix a countable dense set $Q\subseteq D$ containing all endpoints of components of $\Sdual\setminus D$ and closed under $D_4$. Define the countable exceptional slope set
+\[
+  D_{\mathrm{flat}}:=\{\rho\in D:|S_\rho|>1\}\,,\qquad D_{\mathrm{corner}}:=\bigcup_{p\in\partial\B\text{ corner}}(D\cap I_p)\,,\qquad D_{\mathrm{bad}}:=D_{\mathrm{flat}}\cup D_{\mathrm{corner}}\cup Q\,,
+\]
+and set $D_{\mathrm{sm}}:=D\setminus D_{\mathrm{bad}}$. By planar convex geometry~\textup{(T5)}, $\partial\B$ has at most countably many flat faces and corners, so $D_{\mathrm{flat}}$ is countable, and Theorem~\ref{thm:one-corner} gives $|D\cap I_p|\le3$ for every corner $p$, making $D_{\mathrm{corner}}$ and $D_{\mathrm{bad}}$ countable. For every $\rho\in D_{\mathrm{sm}}$, $S_\rho=\{u_\rho\}$ is a singleton and $p_\rho:=u_\rho/\mu(u_\rho)\in\partial\B$ is a differentiability point of $\partial\B$ with $I_{p_\rho}=\{\rho\}$.
+
+\begin{corollary}[Smooth-slope opposite-end reduction]\label{cor:smooth-reduction}
+\textup{[PROVED]} There exists a translation-invariant Borel event $\Omega_1\subseteq\Omega_{\mathrm{all}}$ with $\Pp(\Omega_1)=1$ on which, simultaneously for every oriented bigeodesic $q=(q_j)_{j\in\Z}$ in $\omega$,
+\[
+  \rho(q^+)\in D_{\mathrm{sm}}\,,\qquad \rho(q^-)=-\rho(q^+)\in D_{\mathrm{sm}}\,,\qquad \Dir(q^\pm)=\{\pm u_{\rho(q^+)}\}\,.
+\]
+\end{corollary}
+\begin{proof}
+Intersect $\Omega_{\mathrm{all}}$ with the invariant Borel full events of~\textup{(I6)}, \textup{(I7)}, and~\textup{(I9)} over all $r\in D_{\mathrm{bad}}$ to form $\Omega_1$. Fix $\omega\in\Omega_1$ and any oriented bigeodesic $q=(q_j)_{j\in\Z}$ (reindexed with $q_0=x$). By~\textup{(I7)}, $\rho_+:=\rho(q^+)$ and $\rho_-:=\rho(q^-)$ belong to $D$ with $\Dir(q^\pm)\subseteq S_{\rho_\pm}$. If $\rho_+\in D_{\mathrm{bad}}$,~\textup{(I7)} forces $q^+=G_{\rho_+}(x)$, contradicting~\textup{(I3)} (finite ancestor sets of $G_{\rho_+}$); symmetrically $\rho_-\notin D_{\mathrm{bad}}$, so $\rho_+,\rho_-\in D_{\mathrm{sm}}$. For every $r,s\ge0$, $T(q_{-r},q_s)=T(q_{-r},x)+T(x,q_s)$; sending $s\to\infty$ gives $B_{q^+}(q_{-r},x)=T(q_{-r},x)$. By~\eqref{eq:ah25-input} and~\textup{(I1)}, $-\rho_+(q_{-r}-x)+o(|q_{-r}-x|)=\mu(q_{-r}-x)+o(|q_{-r}-x|)$. Dividing by $|q_{-r}-x|$ along the unique direction $v=u_{\rho_-}\in\Dir(q^-)=S_{\rho_-}$ yields $(-\rho_+)(v)=\mu(v)$, so $-\rho_+\in I_{v/\mu(v)}$. Since $\rho_-\in D_{\mathrm{sm}}$, $I_{v/\mu(v)}=\{\rho_-\}$, forcing $\rho_-=-\rho_+$ and $\Dir(q^\pm)=\{\pm u_{\rho_+}\}$.
+\end{proof}
+
+\section{Smooth Chart, Telescoping Bound, and Finite Vertex Multiplicity}\label{sec:chart}
+
+Assume for contradiction throughout Sections~\ref{sec:chart}--\ref{sec:case-a2} that $\Pp(\exists\text{ bigeodesic in }\Z^2)>0$, hence $=1$ by full-group $\Z^2$-ergodicity of~\textbf{A2}. For $\omega\in\Omega_1$ and $x\in\Z^2$, define the realized bigeodesic slope sets
+\[
+  \Sbi(x;\omega):=\bigl\{\rho(q^+):q\text{ oriented bigeodesic with }q_0=x\bigr\}\subseteq D_{\mathrm{sm}}\,,\qquad \Sbi(\omega):=\bigcup_{x\in\Z^2}\Sbi(x;\omega)\,.
+\]
+Because every $\rho_0\in D_{\mathrm{sm}}$ has a singleton contact direction $S_{\rho_0}=\{u_{\rho_0}\}$ and is a two-sided accumulation point of $Q$ (since $Q$ contains all endpoints of components of $\Sdual\setminus D$ by~\textup{(I6)}), upper semicontinuity of $\rho\mapsto S_\rho$~\textup{(T5)} together with $D_4$-invariance~\textbf{A2}\textup{(i)}, countable covering over $Q^2$, and full-group $\Z^2$-ergodicity lets us choose, after a fixed quarter-turn rotation, a closed arc $J=[\rho_\ell,\rho_r]\subseteq\Sdual$ with endpoints $\rho_\ell,\rho_r\in Q$ (ordered clockwise from $\rho_\ell$ to $\rho_r$) such that, setting $s_J:=1/3$ and $r_\star:=\Rot^{-1}\rho_\ell\in Q$:
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item $\bigcup_{\rho\in J}S_\rho$ lies in an open angular arc of width $<20^\circ$ contained in $\{d=(d_1,d_2)\in S^1:d_2>2s_J|d_1|\}$, so $S_{r_\star}=\Rot^{-1}S_{\rho_\ell}$ lies at angular distance $\ge70^\circ$ from both $\bigcup_{\rho\in J}S_\rho$ and $\bigcup_{\rho\in J}(-S_\rho)$;
+\item $\Pp(\Sbi(\omega)\cap\operatorname{int}(J)\ne\varnothing)=1$.
+\end{enumerate}
+Cut global circular end order immediately clockwise of $\Gamma_\star:=\operatorname{end}(G_{r_\star})$ to form the linear order $\preceq$ with minimum $\Gamma_\star$~\textup{(I5)}. By~\textup{(C1)} and~\textup{(I6)}, simultaneously on $\Omega_1$, for all $\alpha,\beta\in Q\cap J$ with $\alpha$ strictly clockwise before $\beta$,
+\[
+  \Gamma_\star\prec G_{\rho_r}\preceq G_\beta\prec G_\alpha\preceq G_{\rho_\ell}\prec G_{-\rho_r}\preceq G_{-\beta}\prec G_{-\alpha}\preceq G_{-\rho_\ell}\,,
+\]
+and by~\textup{(I7)} (where $\rho(g)\in D$ agrees with the circular order label relative to $Q$~\cite{A2AH25}) every $g\in\Tree_x(\omega)$ satisfies $G_\beta(x)\preceq g\preceq G_\alpha(x)\iff\rho(g)\in D\cap[\alpha,\beta]_J$ (and $G_{-\beta}(x)\preceq g\preceq G_{-\alpha}(x)\iff-\rho(g)\in D\cap[\alpha,\beta]_J$). Write $(\alpha,\beta)_J$ and $[\alpha,\beta]_J$ for the open and closed subarcs of $J$ between $\alpha$ and $\beta$, and let $D_{\mathrm{acc}}^-$ (resp.\ $D_{\mathrm{acc}}^+$) denote the set of slopes $\rho\in D\cap\operatorname{int}(J)$ that are accumulated from the left (resp.\ right) in $Q\cap J$ (with $r(\rho):=\rho(e_1)$ strictly increasing clockwise on $J$ by Lemma~\ref{lem:chart}\textup{(i)}). Because $Q\subseteq D$ is dense in $D$ and contains all endpoints of connected components of $\Sdual\setminus D$, and every such component lies in $\operatorname{int}(I_p)$ for a corner $p\in\partial\B$~\textup{(I6)}, we have $D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$ and $(D\cap\operatorname{int}(J))\setminus D_{\mathrm{acc}}^\pm\subseteq Q\cap\operatorname{int}(J)$ (every isolated side of $D$ in $\operatorname{int}(J)$ is a gap endpoint and therefore belongs to $Q$).
+
+For every $\rho\in D\cap\operatorname{int}(J)$ and $\omega\in\Omega_1$, since $q\mapsto G_q(x)$ is monotone in end order on $Q\cap J$ and $B_{G_q}(x,y)$ has bounded variation $\le 4T_\omega(x,y)$ by~\textup{(I2)}, define $G_{\rho-}(x),B_{\rho-}(x,y)$ (resp.\ $G_{\rho+}(x),B_{\rho+}(x,y)$) on each accumulated side $\rho\in D_{\mathrm{acc}}^-$ (resp.\ $\rho\in D_{\mathrm{acc}}^+$) by the one-sided prefix and cocycle limits
+\[
+  G_{\rho-}(x):=\lim_{\substack{q\in Q\cap J\\ r(q)\uparrow r(\rho)}}G_q(x)\,,\quad G_{\rho+}(x):=\lim_{\substack{q\in Q\cap J\\ r(q)\downarrow r(\rho)}}G_q(x)\,,\quad B_{\rho\pm}(x,y):=\lim_{\substack{q\in Q\cap J\\ r(q)\to r(\rho)\pm}}B_{G_q}(x,y)\,,
+\]
+and on any isolated side $\rho\in(D\cap\operatorname{int}(J))\setminus D_{\mathrm{acc}}^\pm\subseteq Q\cap\operatorname{int}(J)$ by the canonical endpoint family $G_{\rho\pm}(x):=G_\rho(x)$ and $B_{\rho\pm}(x,y):=B_{G_\rho}(x,y)$. On $\Omega_1$, by~\textup{(I6)}\textup{(iv)} and~\textup{(I7)}, every $r\in D_{\mathrm{bad}}\cap\operatorname{int}(J)$ satisfies $G_{r+}(x)=G_{r-}(x)=G_r(x)$ and $B_{r+}=B_{r-}=B_r$ on both accumulated and isolated sides. For every $\rho\in D\cap\operatorname{int}(J)$, $G_{\rho+}$ and $G_{\rho-}$ form compatible out-degree-$1$ geodesic graphs calibrated by the dominated additive cocycles $B_{\rho+}$ and $B_{\rho-}$ respectively, and satisfy $G_{\rho+}(x)=\min_\preceq\mathcal I_\rho(x)$ and $G_{\rho-}(x)=\max_\preceq\mathcal I_\rho(x)$ where $\mathcal I_\rho(x):=\{g\in\Tree_x(\omega):\rho(g)=\rho\}$ (using~\eqref{eq:ah25-input} and $I_{p_\rho}=\{\rho\}$ on $D_{\mathrm{sm}}$ and $\mathcal I_r(x)=\{G_r(x)\}$ on $D_{\mathrm{bad}}$). Likewise define $G_{(-\rho)\pm}(x)$ and $B_{(-\rho)\pm}(x,y)$ for $\rho\in D\cap\operatorname{int}(J)$ via $\lim_{q\in Q\cap J,\,r(q)\to r(\rho)\pm}G_{-q}(x),B_{G_{-q}}(x,y)$ on $\rho\in D_{\mathrm{acc}}^\pm$ and $G_{-\rho}(x),B_{G_{-\rho}}(x,y)$ on isolated sides, so $G_{(-\rho)+}(x)=\min_\preceq\mathcal I_{-\rho}(x)$ and $G_{(-\rho)-}(x)=\max_\preceq\mathcal I_{-\rho}(x)$. Moreover, $(\omega,\rho)\mapsto G_{\rho\pm}(x;\omega),B_{\rho\pm}^\omega(x,y)$ are jointly Borel on $\Omega_1\times(D\cap\operatorname{int}(J))$ (as $(D\cap\operatorname{int}(J))\setminus D_{\mathrm{acc}}^\pm\subseteq Q$ is countable and $D_{\mathrm{acc}}^\pm$ is Borel).
+
+\begin{lemma}[Horizontal coordinate chart, cone confinement, and cone-separated monotonicity]\label{lem:chart}
+\textup{[PROVED]}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The map $r(\rho):=\rho(e_1)$ is a strictly increasing homeomorphism from $J$ (with its clockwise order from $\rho_\ell$ to $\rho_r$) onto $[r(\rho_\ell),r(\rho_r)]\subset\R$.
+\item For $\omega\in\Omega_1$ and $z\in\Z^2$, put $Q^\pm(z,H):=\{w\in\Z^2:\pm(w_2-z_2)\ge s_J|w_1-z_1|-H\}$ and
+\begin{multline*}
+  H_J(z;\omega):=\max\Bigl(\sup_{w\in G_{\rho_\ell}(z)\cup G_{\rho_r}(z)}\bigl(s_J|w_1-z_1|-(w_2-z_2)\bigr),\\
+  \sup_{w\in G_{-\rho_\ell}(z)\cup G_{-\rho_r}(z)}\bigl(s_J|w_1-z_1|+(w_2-z_2)\bigr)\Bigr)\,.
+\end{multline*}
+Then $H_J(z;\omega)=H_J(0;\theta_z\omega)\in[0,\infty)$ is Borel and finite everywhere on $\Omega_1$, every ray $g\in\Tree_z(\omega)$ with $\rho(g)\in J$ lies in $Q^+(z,H_J(z;\omega))$, and every ray $g\in\Tree_z(\omega)$ with $\rho(g)\in -J$ lies in $Q^-(z,H_J(z;\omega))$.
+\item Let $H_0\ge1$ and $\ell(H_0):=\lceil(2H_0+10)/s_J\rceil+2$. Whenever $\omega\in\Omega_1$ and $x,y\in\Z^2$ satisfy $y_2=x_2$, $y_1-x_1\ge\ell(H_0)$, $H_J(x;\omega)\le H_0$, and $H_J(y;\omega)\le H_0$, then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Q^+(y,H_0)\cap Q^-(x,H_0)=\varnothing$, and $(Q^+(y,H_0)\cup Q^-(y,H_0))\cap K_1(x)=\varnothing$;
+\item for every $q_1,q_2\in Q\cap J$ with $r(q_1)<r(q_2)$, the rays $G_{q_1}(y)$ and $G_{q_2}(x)$ intersect at a lattice vertex $v\in Q^+(x,H_0)\cap Q^+(y,H_0)$ with $v_2-x_2\ge\frac12 s_J(y_1-x_1)-H_0$, and
+\begin{equation}\label{eq:cone-monotone}
+  B_{q_2}(x,y)-B_{q_1}(x,y)=d_{B_{q_1}}(x,v)+d_{B_{q_2}}(y,v)\ge0\,;
+\end{equation}
+\item consequently, for every $\rho\in D\cap\operatorname{int}(J)$, letting $z^+(x,y)$ be the first vertex of $G_{\rho+}(x)$ with $z_2-x_2\ge\frac12 s_J(y_1-x_1)-H_0$ and $z^-(x,y)$ the first vertex of $G_{\rho-}(y)$ with $z_2-y_2\ge\frac12 s_J(y_1-x_1)-H_0$,
+\begin{equation}\label{eq:jump-lower-defect}
+  B_{\rho+}(x,y)-B_{\rho-}(x,y)\ge\max\bigl(d_{B_{\rho-}}(x,z^+(x,y)),\;d_{B_{\rho+}}(y,z^-(x,y))\bigr)\ge0\,.
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(i)} Let $\rho_1,\rho_2\in J$ with $\rho_1$ strictly clockwise before $\rho_2$. Pick $u_i\in S_{\rho_i}$ and set $p_i=(x_i,y_i):=u_i/\mu(u_i)\in\partial\B$, so $y_i>0$ by~\textup{(C1)}, $\rho_i(p_i)=1$, and $\rho_1(p_2),\rho_2(p_1)\le1$. Write $\rho_i=(r_i,t_i)$ in the dual basis. If $r_1=r_2$, then $t_1\ne t_2$; if $t_2>t_1$ then $1\ge\rho_2(p_1)=1+(t_2-t_1)y_1>1$, and symmetrically if $t_1>t_2$, impossible. If $p_1\ne p_2$, clockwise order gives $x_1/y_1<x_2/y_2$, and subtracting $0\ge(\rho_2-\rho_1)(p_1)/y_1$ from $0\le(\rho_2-\rho_1)(p_2)/y_2$ gives $(r_2-r_1)(x_2/y_2-x_1/y_1)\ge0$, forcing $r_2>r_1$. If $p_1=p_2=(x,y)$, $\rho_2-\rho_1$ is clockwise orthogonal to $p_1$, i.e.\ $\rho_2-\rho_1=\lambda(y,-x)$ with $\lambda>0$, so $r_2-r_1=\lambda y>0$. Compactness of $J$ makes $r$ a homeomorphism.
+
+\textup{(ii)} By~\textup{(C1)}, $\Dir(G_{\rho_\ell}(z))\cup\Dir(G_{\rho_r}(z))\subseteq\{d_2>2s_J|d_1|\}$, so $s_J|w_1-z_1|-(w_2-z_2)\to-\infty$ along $G_{\rho_\ell}(z)$ and $G_{\rho_r}(z)$, and symmetrically on $-J$; hence $H_J(z;\omega)<\infty$ everywhere on $\Omega_1$. For any $g\in\Tree_z(\omega)$ with $\rho(g)\in J$, $G_{\rho_r}(z)\preceq g\preceq G_{\rho_\ell}(z)$, so $g$ lies in the wedge $W_z(G_{\rho_r}(z),G_{\rho_\ell}(z))$~\textup{(I4)}. Let $Q_{\R}^+(z,H):=\{p=(p_1,p_2)\in\R^2:p_2-z_2\ge s_J|p_1-z_1|-H\}$ be the closed convex planar cone containing both boundary rays $G_{\rho_r}(z),G_{\rho_\ell}(z)$ (by convexity of $Q_{\R}^+(z,H_J(z))$ on lattice unit edges). Its complement $\R^2\setminus Q_{\R}^+(z,H_J(z))$ is connected, disjoint from $G_{\rho_r}(z)\cup G_{\rho_\ell}(z)$, and contains the remote tail of $G_{-\rho_\ell}(z)$ (since $\Dir(G_{-\rho_\ell}(z))\subseteq -S_{\rho_\ell}\subset\{d_2<-2s_J|d_1|\}$, so $(w_2-z_2)-s_J|w_1-z_1|\to-\infty$ along $G_{-\rho_\ell}(z)$). Because $\operatorname{end}(G_{-\rho_\ell})\notin[\operatorname{end}(G_{\rho_r}),\operatorname{end}(G_{\rho_\ell})]$, that remote tail lies in the exterior component $U_{\mathrm{ext}}$ of $W_z(G_{\rho_r}(z),G_{\rho_\ell}(z))$, forcing $\R^2\setminus Q_{\R}^+(z,H_J(z))\subseteq U_{\mathrm{ext}}$ and hence $W_z(G_{\rho_r}(z),G_{\rho_\ell}(z))\cap\Z^2\subseteq Q^+(z,H_J(z))$. Symmetrically, using the remote tail of $G_{\rho_\ell}(z)$ inside $\R^2\setminus Q_{\R}^-(z,H_J(z))$, every ray with $\rho(g)\in -J$ lies in $Q^-(z,H_J(z))$.
+
+\textup{(iii)} For \textup{(a)}, if $w\in Q^+(y,H_0)\cap Q^-(x,H_0)$, adding $w_2-x_2\ge s_J|w_1-y_1|-H_0$ and $-(w_2-x_2)\ge s_J|w_1-x_1|-H_0$ gives $0\ge s_J(|w_1-y_1|+|w_1-x_1|)-2H_0\ge s_J(y_1-x_1)-2H_0\ge 10$, impossible; if $w\in K_1(x)$, then $|w_2-y_2|\le 1<H_0+9<s_J(\ell(H_0)-1)-H_0\le s_J|w_1-y_1|-H_0$, so $w\notin Q^\pm(y,H_0)$.
+
+For \textup{(b)}, form the proper bi-infinite simple curve $\Upsilon:=(G_{-\rho_\ell}(x)[y_{\mathrm{fork}},\infty))^{-1}\cup G_{q_2}(x)[y_{\mathrm{fork}},\infty)\subset Q^-(x,H_0)\cup Q^+(x,H_0)$, where $y_{\mathrm{fork}}$ is the last common vertex of $G_{-\rho_\ell}(x)$ and $G_{q_2}(x)$. Since $y\notin Q^\pm(x,H_0)$ with $y_1>x_1$ and $y_2=x_2$, $y$ lies strictly to the right of $\Upsilon$. Meanwhile $G_{q_1}(y)\subset Q^+(y,H_0)$ misses $Q^-(x,H_0)\supseteq G_{-\rho_\ell}(x)$ by \textup{(a)}, and $r(q_1)<r(q_2)$ places $(G_{-\rho_\ell},G_{q_2},G_{q_1})$ in strict counterclockwise cyclic order, so the remote tail of $G_{q_1}(y)$ lies strictly to the left of $\Upsilon$. By Jordan separation~\textup{(T5)}, $G_{q_1}(y)$ intersects $G_{q_2}(x)$ at a lattice vertex $v\in Q^+(x,H_0)\cap Q^+(y,H_0)$. Adding $v_2-x_2\ge s_J|v_1-x_1|-H_0$ and $v_2-x_2\ge s_J|v_1-y_1|-H_0$ gives $2(v_2-x_2)\ge s_J(y_1-x_1)-2H_0$. Using $B_{q_2}(x,v)=T(x,v)$ and $B_{q_1}(y,v)=T(y,v)$,
+\[
+  B_{q_2}(x,y)-B_{q_1}(x,y)=\bigl(T(x,v)-B_{q_2}(y,v)\bigr)-\bigl(B_{q_1}(x,v)-T(y,v)\bigr)=d_{B_{q_1}}(x,v)+d_{B_{q_2}}(y,v)\ge0\,.
+\]
+For \textup{(c)}, if $\rho\in D_{\mathrm{bad}}\cap\operatorname{int}(J)$ then $G_{\rho+}=G_{\rho-}=G_\rho$ and $B_{\rho+}=B_{\rho-}=B_\rho$ on $\Omega_1$, so~\eqref{eq:jump-lower-defect} reduces to $0=0$; otherwise $\rho\in D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$, and as $q_1,q_2\in Q\cap J$ satisfy $r(q_2)\downarrow r(\rho)$ and $r(q_1)\uparrow r(\rho)$, $G_{q_2}(x)\to G_{\rho+}(x)$ and $G_{q_1}(y)\to G_{\rho-}(y)$ in prefixes, so for all $r(q_1)<r(\rho)<r(q_2)$ sufficiently close to $r(\rho)$, $z^+(x,y)$ lies on $G_{q_2}(x)$ at or before $v$, and $z^-(x,y)$ lies on $G_{q_1}(y)$ at or before $v$. Since $d_{B_{q_1}}(x,\cdot)$ is nondecreasing along $G_{q_2}(x)$ and $d_{B_{q_2}}(y,\cdot)$ is nondecreasing along $G_{q_1}(y)$,~\eqref{eq:cone-monotone} gives $B_{q_2}(x,y)-B_{q_1}(x,y)\ge\max(d_{B_{q_1}}(x,z^+(x,y)),\,d_{B_{q_2}}(y,z^-(x,y)))$. Sending $r(q_1)\uparrow r(\rho)$ and $r(q_2)\downarrow r(\rho)$ yields~\eqref{eq:jump-lower-defect}.
+\end{proof}
+
+We record Borel measurability of bigeodesic families on bins. For $x\in\Z^2$, a rational bin $I=(\alpha,\beta)_J$ ($\alpha,\beta\in Q\cap J$, $r(\alpha)<r(\beta)$), and a finite simple path $P_*$ from $x$ of length $k_0\ge0$ (for $k_0=0$, $P_*=(x)$ imposes no prefix constraint), define
+\[
+  \Qbi_{x,I,P_*}(\omega):=\bigl\{q\in\mathcal P_x:q\text{ is a bigeodesic in }\omega,\;\rho(q^+)\in I,\;q^+[0,k_0]=P_*\bigr\}\,,
+\]
+writing $\Qbi_{x,I}(\omega):=\Qbi_{x,I,(x)}(\omega)$. On $\Omega_1$, Corollary~\ref{cor:smooth-reduction} excludes slopes $\alpha,\beta\in Q$, so $q\in\Qbi_{x,I,P_*}(\omega)$ iff $q$ is a bigeodesic through $x$ with $q^+[0,k_0]=P_*$, $G_\beta(x)\preceq q^+\preceq G_\alpha(x)$, and $G_{-\beta}(x)\preceq q^-\preceq G_{-\alpha}(x)$ (both closed intervals avoiding $\Gamma_\star$). By~\textup{(I3)} and~\textup{(I5)}, $\Qbi_{x,I,P_*}(\omega)$ is a compact subset of $\mathcal P_x$, and $\{(\omega,q)\in\Omega_1\times\mathcal P_x:q\in\Qbi_{x,I,P_*}(\omega)\}$ is Borel. By Arsenin--Kunugui~\textup{(T4)}, $\{\omega\in\Omega_1:\Qbi_{x,I,P_*}(\omega)\ne\varnothing\}$ is Borel (and likewise when requiring traversal of a fixed edge $e\ni x$ or any finite prefix window on $q$). Because $Q\cap J$ is dense in $D\cap J$ and contains all endpoints of complementary gaps of $\Sdual\setminus D$, for every $\rho\in\operatorname{int}(J)$ the intersection $\bigcap_{q_1,q_2\in Q\cap J,\,r(q_1)<r(\rho)<r(q_2)}(q_1,q_2)_J\cap D$ equals $\{\rho\}$ if $\rho\in D\cap\operatorname{int}(J)$ and $\varnothing$ if $\rho\in\operatorname{int}(J)\setminus D$ (a point in a gap $(\alpha,\beta)_J$ is eliminated by $(q_1,q_2)=(\alpha,\beta)$). Since every $q\in\Qbi_{x,(q_1,q_2)_J}(\omega)$ has $\rho(q^+)\in(q_1,q_2)_J\cap D_{\mathrm{sm}}$ on $\Omega_1$, compactness and the finite intersection property give, for every $(\omega,\rho)\in\Omega_1\times\operatorname{int}(J)$,
+\[
+  \rho\in\Sbi(x;\omega)\iff\forall q_1,q_2\in Q\cap J\text{ with }r(q_1)<r(\rho)<r(q_2),\quad\Qbi_{x,(q_1,q_2)_J}(\omega)\ne\varnothing\,,
+\]
+so $\{(\omega,\rho)\in\Omega_1\times\operatorname{int}(J):\rho\in\Sbi(x;\omega)\}$ is Borel.
+
+\begin{proposition}[Horizontal telescoping bound and finite vertex slope multiplicity]\label{prop:telescoping}
+\textup{[PROVED]}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Fix $H_0\ge1$, set $\ell:=\ell(H_0)=\lceil(2H_0+10)/s_J\rceil+2$ and $\Lambda:=\ell\Z e_1$, and let $I=(\alpha,\beta)_J$ ($\alpha,\beta\in Q\cap J$, $r(\alpha)<r(\beta)$). Let $B_I(x)\subseteq\{\omega\in\Omega_1:H_J(x;\omega)\le H_0,\,\Sbi(x;\omega)\cap I\ne\varnothing\}$ ($x\in\Lambda$) be any $\theta_{\ell e_1}$-covariant Borel event family ($B_I(x)=\theta_x^{-1}B_I(0)$). On $B_I(x)$, let $y_I(x):=\min\{y\in\Lambda\cap(x,\infty)e_1:\omega\in B_I(y)\}$ (finite a.s.\ on $B_I(x)$ by Poincaré recurrence~\textup{(T1)} under $\theta_{\ell e_1}$). Then for every $x\in\Lambda$ with $\omega\in B_I(x)$ and every $q\in\Qbi_{x,I}(\omega)$, $G_\alpha(y_I(x))$ meets $q^+$ at a vertex $w^+\notin K_1(x)$ and $G_{-\beta}(y_I(x))$ meets $q^-$ at a vertex $w^-\notin K_1(x)$, yielding
+\begin{multline}\label{eq:crossing-excess}
+  X_I(x):=\bigl(B_\alpha(y_I(x),x)+B_{-\beta}(y_I(x),x)\bigr)\mathbf 1_{B_I(x)}\\
+  =\bigl[\Delta(y_I(x);w^-,w^+)+d_{B_\alpha}(x,w^+)+d_{B_{-\beta}}(x,w^-)\bigr]\mathbf 1_{B_I(x)}\ge0\,,
+\end{multline}
+where $\Delta(y;w^-,w^+):=T(y,w^-)+T(y,w^+)-T(w^-,w^+)\ge0$, and
+\begin{equation}\label{eq:telescoping}
+  \Ee\bigl[X_I(0)\bigr]\le\ell\bigl(r(\beta)-r(\alpha)\bigr)\,.
+\end{equation}
+\item For each $H_0\ge1$ and each edge $e_0=\{0,v\}$ incident to $0$, define the heavy-edge cone-confined slope count
+\begin{multline*}
+  N_{e_0}(H_0;\omega):=\bigl|\bigl\{\rho\in\operatorname{int}(J):\exists q\text{ bigeodesic through }e_0\text{ with }\rho(q^+)=\rho\bigr\}\bigr|\\
+  \times\mathbf 1_{\{\omega_{e_0}>t_0,\,\max_{u\in K_1(0)}H_J(u;\omega)\le H_0\}}\,.
+\end{multline*}
+Then $\Ee[N_{e_0}(H_0)]\le\frac{\ell(H_0+2)}{\delta_0^2}(r(\rho_r)-r(\rho_\ell))<\infty$. Consequently, almost surely $|\Sbi(x;\omega)\cap\operatorname{int}(J)|<\infty$ simultaneously for every $x\in\Z^2$, and $\Sbi(\omega)\cap\operatorname{int}(J)$ is countable.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textup{(i)} On $B_I(x)$ with $y:=y_I(x)$, $q\in\Qbi_{x,I}(\omega)$ satisfies $q^+\subset Q^+(x,H_0)$ and $q^-\subset Q^-(x,H_0)$, while $y\notin Q^\pm(x,H_0)$ lies strictly to the right of $q$. By Lemma~\ref{lem:chart}\textup{(iii)(a)}, $G_\alpha(y)\subset Q^+(y,H_0)$ misses $Q^-(x,H_0)\cup K_1(x)\supseteq q^-\cup K_1(x)$, while $\rho(q^+)\in D_{\mathrm{sm}}$ with $r(\alpha)<r(\rho(q^+))$ places $S_\alpha\supseteq\Dir(G_\alpha(y))$ strictly counterclockwise (to the left) of $u_{\rho(q^+)}$, forcing $G_\alpha(y)$ to hit $q^+$ at some $w^+\notin K_1(x)$. Symmetrically, $G_{-\beta}(y)\subset Q^-(y,H_0)$ misses $q^+\cup K_1(x)$ and has $-S_\beta\supseteq\Dir(G_{-\beta}(y))$ strictly clockwise (to the left) of $-u_{\rho(q^+)}$, hitting $q^-$ at some $w^-\notin K_1(x)$. Using $B_\alpha(y,w^+)=T(y,w^+)$, $B_{-\beta}(y,w^-)=T(y,w^-)$, and $T(x,w^-)+T(x,w^+)=T(w^-,w^+)$ (since $x\in q[w^-,w^+]$),
+\begin{align*}
+  B_\alpha(y,x)+B_{-\beta}(y,x)
+  &=\bigl(T(y,w^+)-B_\alpha(x,w^+)\bigr)+\bigl(T(y,w^-)-B_{-\beta}(x,w^-)\bigr)\\
+  &=\bigl(T(y,w^-)+T(y,w^+)-T(w^-,w^+)\bigr)+d_{B_\alpha}(x,w^+)+d_{B_{-\beta}}(x,w^-)\ge0\,,
+\end{align*}
+proving~\eqref{eq:crossing-excess}.
+
+For~\eqref{eq:telescoping}, fix $M>0$. For any $N\ge1$, let $0\le k_1<k_2<\dots<k_r\le N-1$ be the indices with $\omega\in B_I(k_i\ell e_1)$. For $1\le i\le r-1$, $y_I(k_i\ell e_1)=k_{i+1}\ell e_1$, while the final term is bounded by $M$, so additivity telescopes:
+\[
+  \sum_{k=0}^{N-1}(X_I\wedge M)(\theta_{k\ell e_1}\omega)\le M+B_\alpha(k_r\ell e_1,k_1\ell e_1)+B_{-\beta}(k_r\ell e_1,k_1\ell e_1)\,.
+\]
+By~\textup{(I6)}, $B_\alpha(0,z)=\alpha(z)+o(|z|)$ and $B_{-\beta}(0,z)=-\beta(z)+o(|z|)$ uniformly in $z\in\Z^2$, so
+\[
+  B_\alpha(k_r\ell e_1,k_1\ell e_1)+B_{-\beta}(k_r\ell e_1,k_1\ell e_1)=\bigl(r(\beta)-r(\alpha)\bigr)(k_r-k_1)\ell+o(N)\le\ell\bigl(r(\beta)-r(\alpha)\bigr)N+o(N)\,.
+\]
+Dividing by $N$ and applying Birkhoff's ergodic theorem~\textup{(T1)} to the bounded observable $X_I\wedge M$ under $\theta_{\ell e_1}$ (without requiring ergodicity of $\theta_{\ell e_1}$) gives $\Ee[X_I(0)\wedge M\mid\mathcal I_{\theta_{\ell e_1}}]\le\ell(r(\beta)-r(\alpha))$ a.s. Taking expectations and letting $M\uparrow\infty$ by Monotone Convergence~\textup{(T3)} yields~\eqref{eq:telescoping}.
+
+\textup{(ii)} Fix $H_0\ge1$, $e_0=\{0,v\}$, and a rational bin $I=(\alpha,\beta)_J$. Define the Borel event
+\[
+  A_{e_0}^I(H_0):=\bigl\{\omega\in\Omega_1:\max_{u\in K_1(0)}H_J(u;\omega)\le H_0,\,\omega_{e_0}>t_0,\,\exists q\in\Qbi_{0,I}(\omega)\text{ with }e_0\in E(q)\bigr\}\,.
+\]
+Couple $(\omega',\omega)$ on $\Omega\times\Omega$ so that $\omega'_f=\omega_f$ for all $f\ne e_0$ and $\omega'_{e_0},\omega_{e_0}$ are conditionally independent draws from the regular conditional law of $\omega_{e_0}$ given $(\omega_f)_{f\ne e_0}$~\textup{(T3)}; both marginals equal $\Pp$. Suppose $\omega'\in A_{e_0}^I(H_0)$, $\omega\in\Omega_1$, and $\omega_{e_0}<t_0-\delta_0$ (which occurs with conditional probability $>\delta_0$ given $\omega'\in A_{e_0}^I(H_0)$ by~\textbf{A2}\textup{(vii)(a)} and $\Pp(\Omega_1)=1$). Set $d:=\omega'_{e_0}-\omega_{e_0}>\delta_0$.
+
+First, any witness $q\in\Qbi_{0,I}(\omega')$ with $e_0\in E(q)$ remains a bigeodesic in $\omega$ with unchanged slopes $\rho_\omega(q^\pm)=\rho_{\omega'}(q^\pm)\in\pm I$ (as $|T_\omega-T_{\omega'}|\le d$ everywhere), so $q\in\Qbi_{0,I}(\omega)$. Second, for each of the four boundary slopes $s\in\{\pm\rho_\ell,\pm\rho_r\}\subset Q$, if $G_s(0;\omega)$ avoids $e_0$ then it equals $G_s(0;\omega')\subset Q^\pm(0,H_0)$ by~\textup{(I7)}; if $G_s(0;\omega)$ traverses $e_0=(0,v)$ then its tail after $v$ avoids $e_0$ and equals $G_s(v;\omega')\subset Q^\pm(v,H_0)\subseteq Q^\pm(0,H_0+2)$ since $\max_{u\in K_1(0)}H_J(u;\omega')\le H_0$. Thus $H_J(0;\omega)\le H_0+2$, putting $\omega\in B_I(0):=\{\tilde\omega\in\Omega_1:H_J(0;\tilde\omega)\le H_0+2,\,\Sbi(0;\tilde\omega)\cap I\ne\varnothing\}$.
+
+Applying part~\textup{(i)} to $B_I$ with parameter $H_0+2$ and spacing $\ell_2:=\ell(H_0+2)$, let $y:=y_I(0;\omega)\in\ell_2\Z e_1$ and pick $w^+\in G_\alpha(y;\omega)\cap q^+$ and $w^-\in G_{-\beta}(y;\omega)\cap q^-$. By Lemma~\ref{lem:chart}\textup{(iii)(a)}, both $G_\alpha(y;\omega)[y,w^+]$ and $G_{-\beta}(y;\omega)[y,w^-]$ avoid $K_1(0)\supseteq\{0,v\}$ and hence avoid $e_0$, so $T_\omega(y,w^\pm)=T_{\omega'}(y,w^\pm)$, whereas $e_0\in E(q[w^-,w^+])$ gives $T_\omega(w^-,w^+)=T_{\omega'}(w^-,w^+)-d$. Therefore~\eqref{eq:crossing-excess} yields $X_I(0;\omega)\ge\Delta^\omega(y;w^-,w^+)=\Delta^{\omega'}(y;w^-,w^+)+d>\delta_0$. Integrating over the coupling and applying Markov's inequality with~\eqref{eq:telescoping} gives
+\[
+  \delta_0\,\Pp\bigl(A_{e_0}^I(H_0)\bigr)\le\Pp\bigl(\omega\in B_I(0),\,X_I(0;\omega)>\delta_0\bigr)\le\frac{1}{\delta_0}\Ee\bigl[X_I(0)\bigr]\le\frac{\ell(H_0+2)}{\delta_0}\bigl(r(\beta)-r(\alpha)\bigr)\,.
+\]
+Enumerating $Q\cap J=\{q_1,q_2,\dots\}$ ($q_1=\rho_\ell$, $q_2=\rho_r$) and letting $\Pi_j$ be the finite partition of $J$ into rational bins cut at $\{q_1,\dots,q_j\}$ (which separates every pair of distinct slopes in $D_{\mathrm{sm}}\cap\operatorname{int}(J)$ for large $j$, since $D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$), Monotone Convergence~\textup{(T3)} (as $\Sbi(0;\omega)\cap\operatorname{int}(J)\subseteq D_{\mathrm{sm}}$ avoids $Q$ on $\Omega_1$) yields $\Ee[N_{e_0}(H_0)]\le\frac{\ell(H_0+2)}{\delta_0^2}(r(\rho_r)-r(\rho_\ell))<\infty$.
+
+Taking the union over $H_0\in\N$ and $e\in E$, almost surely every heavy edge ($\omega_e>t_0$) lies on bigeodesics of only finitely many slopes in $\operatorname{int}(J)$. If $\Pp(|\Sbi(0;\omega)\cap\operatorname{int}(J)|=\infty)=p_0>0$, pick $n\ge1$ via~\textbf{A2}\textup{(vii)(b)} so that with probability $>1-p_0/2$ every geodesic from $\partial K_n$ to $\partial K_{2n}$ contains at least one heavy edge. On the intersection (probability $>p_0/2$), every bigeodesic $q$ through $0$ traverses a heavy edge in finite $E(K_{2n})$ along $q^+$; pigeonholing yields a heavy edge in $E(K_{2n})$ carrying infinitely many slopes, a contradiction. Translation invariance over $x\in\Z^2$ completes the proof.
+\end{proof}
+
+\section{Path-Detour Exclusion, Two-Sided Infinitude, and Non-Coalescence Bound}\label{sec:resampling}
+
+For $\omega\in\Omega_1$, a vertex $x\in\Z^2$, an oriented bigeodesic $q\in\mathcal P_x$, and an integer $k_0\ge0$, define for each $m>k_0$
+\begin{multline*}
+  \Delta_{m,k_0}(q;\omega):=\inf\Bigl\{T_\omega(\pi)-T_\omega(q[-r,s]):r\ge0,\;s\ge m,\\
+  \pi\text{ finite simple path }q_{-r}\to q_s,\;E(\pi)\cap E(q^+[k_0,m])=\varnothing\Bigr\}
+\end{multline*}
+and set $\Delta_\infty^{+,k_0}(q;\omega):=\sup_{m>k_0}\Delta_{m,k_0}(q;\omega)\in[0,\infty]$. Since $m\mapsto\Delta_{m,k_0}(q;\omega)$ is nondecreasing, $\Delta_\infty^{+,k_0}(q;\omega)=\lim_{m\to\infty}\Delta_{m,k_0}(q;\omega)$, and $\Delta_\infty^{+,k_0}$ is jointly Borel on $\{(\omega,q)\in\Omega_1\times\mathcal P_x:q\text{ bigeodesic}\}$. For a rational bin $I_0=(\alpha_0,\beta_0)_J$ and finite simple prefix $P_*$ from $x$ of length $k_0\ge0$, define
+\[
+  D_{\max}^{+,k_0}(x;I_0,P_*;\omega):=\sup\Bigl\{\Delta_\infty^{+,k_0}(q;\omega):q\in\Qbi_{x,I_0,P_*}(\omega),\;\Delta_\infty^{+,k_0}(q;\omega)<\infty\Bigr\}\in\{-\infty\}\cup[0,\infty]\,,
+\]
+with $\sup\varnothing:=-\infty$.
+
+\begin{theorem}[No finite maximal path-detour cost]\label{thm:detour}
+\textup{[PROVED]} For every $x\in\Z^2$, rational bin $I_0=(\alpha_0,\beta_0)_J$, integer $k_0\ge0$, and finite simple path $P_*$ from $x$ of length $k_0$,
+\[
+  \Pp\bigl(D_{\max}^{+,k_0}(x;I_0,P_*;\omega)\in[0,\infty)\bigr)=0\,.
+\]
+\end{theorem}
+\begin{proof}
+Translate $x$ to $0$. Covering $[0,\infty)$ by $[M,M+\delta_0/4)$ ($M=j\delta_0/4$, $j\ge0$), fix $M\ge0$ and put
+\[
+  A_M^{\mathrm{raw}}:=\bigl\{\omega\in\Omega_1:D_{\max}^{+,k_0}(0;I_0,P_*;\omega)\in[M,M+\delta_0/4)\bigr\}\,.
+\]
+The sets $E_1:=\{(\omega,q):q\in\Qbi_{0,I_0,P_*}(\omega),\,\Delta_\infty^{+,k_0}(q;\omega)\in(M-\delta_0/4,M+\delta_0/4)\}$ and $E_2:=\{(\omega,q):q\in\Qbi_{0,I_0,P_*}(\omega),\,\Delta_\infty^{+,k_0}(q;\omega)\in(M+\delta_0/4,\infty)\}$ are Borel, so their projections and $A_M^{\mathrm{raw}}$ are universally measurable~\textup{(T4)}, with $A_M^{\mathrm{raw}}\subseteq\pi_\Omega(E_1)$. By Jankov--von Neumann uniformization~\textup{(T4)}, pick universally measurable selectors $q_*:\pi_\Omega(E_1)\to\mathcal P_0$ and $q_{\mathrm{out}}:\pi_\Omega(E_2)\to\mathcal P_0$ with graphs in $E_1,E_2$. Pass to Borel modifications $\tilde A_M,\tilde q_*,\tilde q_{\mathrm{out}}$ agreeing on a Borel full event $\Omega_{\mathrm{mod}}\subseteq\Omega_1$ ($\Pp(\Omega_{\mathrm{mod}})=1$), and set $A:=\tilde A_M\cap\Omega_{\mathrm{mod}}$.
+
+For $n>k_0$, let $C_n$ be the $1-o(1)$ Borel event on which $|\G_\omega(u,u')|\le 2Ln$ for all $u,u'\in K_{2n}$ (\textbf{A2}\textup{(vi)}) and every geodesic from $\partial K_n$ to $\partial K_{2n}$ contains $>\gamma n$ heavy edges with $\omega_e>t_0$ (\textbf{A2}\textup{(vii)(b)}). On $A\cap C_n$, $q_*:=\tilde q_*(\omega)\in\Qbi_{0,I_0,P_*}(\omega)$ has $\Delta_\infty^{+,k_0}(q_*;\omega)\in(M-\delta_0/4,M+\delta_0/4)$. Let $y_n\in\partial K_{2n}$ be the first hit of $q_*^+$ on $\partial K_{2n}$ and let $x_n\in\partial K_n$ be the last visit of $q_*^+[0,y_n]$ to $\partial K_n$. Then $q_*^+[x_n,y_n]=\G_\omega(x_n,y_n)$ lies entirely in $E(K_{2n})\setminus E(K_n)$ and contains $>\gamma n$ eligible heavy edges $e\notin E(K_n)$ with $\omega_e>t_0$, each at step index $m_e\ge\norm{x_n}_\infty=n>k_0$ along $q_*^+$.
+
+Redraw a single eligible edge $\omega_e\mapsto\omega'_e$ conditionally given $(\omega_f)_{f\ne e}$. By~\textbf{A2}\textup{(vii)(a)} and $\Pp(\Omega_{\mathrm{mod}})=1$, with conditional probability $>\delta_0$ we land in $\Omega_{\mathrm{mod}}$ with $\omega'_e<t_0-\delta_0$, so $\Delta_e:=\omega_e-\omega'_e>\delta_0$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Since $e\in E(q_*)$ was lowered, $q_*\in\Qbi_{0,I_0,P_*}(\omega')$. For every $m\ge m_e$, $r\ge0$, $s\ge m$, and simple path $\pi:(q_*)_{-r}\to(q_*)_s$ with $E(\pi)\cap E(q_*^+[k_0,m])=\varnothing$, we have $e\notin E(\pi)$ and $e\in E(q_*[-r,s])$, so $T_{\omega'}(\pi)=T_\omega(\pi)$ while $T_{\omega'}(q_*[-r,s])=T_\omega(q_*[-r,s])-\Delta_e$. Taking $\inf_{r,s,\pi}$ and $m\to\infty$ gives
+\[
+  \Delta_\infty^{+,k_0}(q_*;\omega')=\Delta_\infty^{+,k_0}(q_*;\omega)+\Delta_e\in\bigl(M+\tfrac34\delta_0,\infty\bigr)\,.
+\]
+Hence $\omega'\in\pi_\Omega(E_2)$ and $D_{\max}^{+,k_0}(0;I_0,P_*;\omega')\ge M+\tfrac34\delta_0$, putting $\omega'\in A^c$.
+\item Let $q':=\tilde q_{\mathrm{out}}(\omega')\in\Qbi_{0,I_0,P_*}(\omega')$, so $\Delta_\infty^{+,k_0}(q';\omega')\in(M+\delta_0/4,\infty)$. If $e\notin E(q')$, then $q'\in\Qbi_{0,I_0,P_*}(\omega)$ and every simple competitor $\pi$ traverses $e$ at most once, giving $T_\omega(\pi)-\Delta_e\le T_{\omega'}(\pi)\le T_\omega(\pi)$ while $T_{\omega'}(q'[-r,s])=T_\omega(q'[-r,s])$, hence $\Delta_\infty^{+,k_0}(q';\omega)-\Delta_e\le\Delta_\infty^{+,k_0}(q';\omega')\le\Delta_\infty^{+,k_0}(q';\omega)$. Whether $\Delta_\infty^{+,k_0}(q';\omega)=\infty$ (forcing $\Delta_\infty^{+,k_0}(q';\omega')=\infty$) or $<M+\delta_0/4$ (forcing $\Delta_\infty^{+,k_0}(q';\omega')<M+\delta_0/4$), this contradicts $\Delta_\infty^{+,k_0}(q';\omega')\in(M+\delta_0/4,\infty)$. Thus $e\in E(q')$.
+\item Let $z_{\mathrm{first}},z_{\mathrm{last}}\in K_{2n}$ be the first and last visits of $q'$ to $K_{2n}$. Since $q'[z_{\mathrm{first}},z_{\mathrm{last}}]=\G_{\omega'}(z_{\mathrm{first}},z_{\mathrm{last}})$ is simple and traverses $e=\{u_1,u_2\}\subseteq E(K_{2n})$ once, its $e$-avoiding prefix and suffix equal $\G_\omega(z_{\mathrm{first}},u_1)$ and $\G_\omega(u_2,z_{\mathrm{last}})$, so $|q'[z_{\mathrm{first}},z_{\mathrm{last}}]|\le 4Ln+1$ whenever $\omega\in C_n$. Defining $S_{\mathrm{out}}(\omega'):=E(\tilde q_{\mathrm{out}}(\omega')[z_{\mathrm{first}},z_{\mathrm{last}}])$ when $\omega'\in\Omega_{\mathrm{mod}}\cap\pi_\Omega(E_2)$ and this length is $\le 4Ln+1$ (and $\varnothing$ otherwise) gives a measurable output selection containing $e$ of size $\le 4Ln+1$.
+\end{enumerate}
+Applying~\textup{(I8)} with $a_{\mathrm{el}}=\gamma$, $b_{\mathrm{el}}=4L+1$, $p=\delta_0$, $N_0=1$ yields $\Pp(A)=0$. Summing over $j\ge0$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Two-sided infinitude of every realized bigeodesic slope set on $\Lambda$]\label{cor:two-sided}
+\textup{[PROVED]} For each $H_0\in\N$, put $\ell:=\ell(H_0)$, $\Lambda_{H_0}:=\ell\Z e_1$, and for $x\in\Z^2$ define
+\[
+  \Sbi^{\mathrm{heavy}}(x;\omega):=\bigl\{\rho\in\operatorname{int}(J):\exists e\ni x\text{ with }\omega_e>t_0\text{ and }\exists q\in\Qbi_{x,\operatorname{int}(J)}(\omega)\text{ with }\rho(q^+)=\rho,\,e\in E(q)\bigr\}\,,
+\]
+\[
+  A_{H_0}(x):=\bigl\{\omega\in\Omega_1:\max_{u\in K_1(x)}H_J(u;\omega)\le H_0,\;\Sbi^{\mathrm{heavy}}(x;\omega)\ne\varnothing\bigr\}\,.
+\]
+Then there exists a translation-invariant Borel full event $\Omega_2\subseteq\Omega_1$ on which $|\Sbi(x;\omega)\cap\operatorname{int}(J)|<\infty$ for all $x\in\Z^2$, and simultaneously for every $H_0\in\N$, every $x\in\Z^2$ with $\omega\in A_{H_0}(x)$, and every $\rho\in\Sbi^{\mathrm{heavy}}(x;\omega)$, the horizontal set
+\[
+  S_{H_0}(x,\rho;\omega):=\bigl\{y\in x+\Lambda_{H_0}:\omega\in A_{H_0}(y),\;\rho\in\Sbi^{\mathrm{heavy}}(y;\omega)\bigr\}
+\]
+is two-sided infinite in $x+\Lambda_{H_0}$.
+\end{corollary}
+\begin{proof}
+Work on the translation-invariant Borel full event $\Omega_{1,\mathrm{fin}}\subseteq\Omega_1$ on which $|\Sbi(y;\omega)\cap\operatorname{int}(J)|<\infty$ for all $y\in\Z^2$ (Proposition~\ref{prop:telescoping}\textup{(ii)}). Fix $H_0\in\N$, $x=0$, and a rational bin $I_0=(\alpha_0,\beta_0)_J$. Let $E_{\mathrm{right}}(I_0)$ be the event on $\Omega_{1,\mathrm{fin}}$ where $\omega\in A_{H_0}(0)$, $|\Sbi(0;\omega)\cap I_0|=1$, the unique slope $\rho_0\in\Sbi(0;\omega)\cap I_0$ belongs to $\Sbi^{\mathrm{heavy}}(0;\omega)$, and $S_{H_0}(0,\rho_0;\omega)\cap(0,\infty)e_1=\varnothing$. On $\Omega_{1,\mathrm{fin}}$, $|\Sbi(0;\omega)\cap I_0|=1$ is Borel (existence of a slope in $I_0$ and absence of two disjoint rational subbins of $I_0$ both containing slopes), and $S_{H_0}(0,\rho_0;\omega)\cap(0,\infty)e_1=\varnothing$ holds iff for every $y\in\Lambda_{H_0}\cap(0,\infty)e_1$, either $\omega\notin A_{H_0}(y)$ or there exists a rational subbin $I\subset I_0$ with $\Sbi(0;\omega)\cap I\ne\varnothing$ and $\Sbi^{\mathrm{heavy}}(y;\omega)\cap I=\varnothing$; thus $E_{\mathrm{right}}(I_0)$ is Borel.
+
+Enumerate $Q\cap[\alpha_0,\beta_0]_J=\{q_1,q_2,\dots\}$ ($q_1=\alpha_0$, $q_2=\beta_0$) and let $\Pi_j$ be the finite partition of $I_0$ into rational bins $I=(\alpha,\beta)_J$ cut at $\{q_1,\dots,q_j\}$. For each $I\in\Pi_j$, apply Proposition~\ref{prop:telescoping}\textup{(i)} to $B_I(y):=\{\omega\in A_{H_0}(y):\Sbi^{\mathrm{heavy}}(y;\omega)\cap I\ne\varnothing\}$ to obtain $X_I(0)\ge0$ with $\Ee[X_I(0)]\le\ell(r(\beta)-r(\alpha))$. On $E_{\mathrm{right}}(I_0)$, let $I_j(\omega)=(\alpha_j,\beta_j)_J\in\Pi_j$ be the unique bin containing $\rho_0$; since $\rho_0\in D_{\mathrm{sm}}\cap I_0\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$, we have $\bigcap_{j\ge1}I_j(\omega)=\{\rho_0\}$. Because $|\Sbi^{\mathrm{heavy}}(y;\omega)\cap I_0|<\infty$ for every $y\in\Lambda_{H_0}$ and $y\notin S_{H_0}(0,\rho_0;\omega)$ for all $y\in\Lambda_{H_0}\cap(0,\infty)e_1$, we have $y_{I_j(\omega)}(0)_1\to+\infty$ pointwise on $E_{\mathrm{right}}(I_0)$ as $j\to\infty$.
+
+Fix any integer $m\ge1$. Once $y:=y_{I_j(\omega)}(0)$ satisfies $y_1>\lceil(2H_0+2m)/s_J\rceil+2$, we have $Q^\pm(y,H_0)\cap K_m(0)=\varnothing$. Hence for every $q\in\Qbi_{0,I_0}(\omega)$ simultaneously, $w^+\in G_{\alpha_j}(y)\cap q^+$ and $w^-\in G_{-\beta_j}(y)\cap q^-$ lie outside $K_m(0)$ (so $w^+=q_s^+$ with $s\ge m$), and the loop-erasure $\pi$ of $(G_{-\beta_j}(y)[y,w^-])^{-1}\cup G_{\alpha_j}(y)[y,w^+]$ is a simple path from $w^-$ to $w^+$ avoiding $K_m(0)\supseteq E(q^+[0,m])$. Therefore~\eqref{eq:crossing-excess} gives $X_{I_j(\omega)}(0)\ge\Delta(y;w^-,w^+)\ge\Delta_{m,0}(q;\omega)$ simultaneously for all $q\in\Qbi_{0,I_0}(\omega)$. Taking $\sup_{q\in\Qbi_{0,I_0}(\omega)}$, then $\liminf_{j\to\infty}$, and then $\sup_{m\ge1}$ yields $\sup_{q\in\Qbi_{0,I_0}(\omega)}\Delta_\infty^{+,0}(q;\omega)\le\liminf_{j\to\infty}X_{I_j(\omega)}(0)$ on $E_{\mathrm{right}}(I_0)$. Since $\mathbf 1_{E_{\mathrm{right}}(I_0)}X_{I_j(\omega)}(0)\le\sum_{I\in\Pi_j}X_I(0)$, Fatou's lemma~\textup{(T3)} and~\eqref{eq:telescoping} give
+\[
+  \Ee\Bigl[\mathbf 1_{E_{\mathrm{right}}(I_0)}\sup_{q\in\Qbi_{0,I_0}(\omega)}\Delta_\infty^{+,0}(q;\omega)\Bigr]\le\liminf_{j\to\infty}\sum_{I\in\Pi_j}\Ee[X_I(0)]\le\ell\bigl(r(\beta_0)-r(\alpha_0)\bigr)<\infty\,.
+\]
+Thus $D_{\max}^{+,0}(0;I_0,(0);\omega)\in[0,\infty)$ a.s.\ on $E_{\mathrm{right}}(I_0)$, forcing $\Pp(E_{\mathrm{right}}(I_0))=0$ by Theorem~\ref{thm:detour}. By horizontal reflection~\textbf{A2}\textup{(i)}, the left-empty event $E_{\mathrm{left}}(I_0)$ also has probability $0$. Intersecting over all countable $H_0,x,I_0$ yields $\Omega_2$.
+\end{proof}
+
+We next prove a purely deterministic defect and detour bound whenever two rays of $G_{\rho+}$ fail to coalesce.
+
+\begin{proposition}[Deterministic non-coalescence defect and detour bound]\label{prop:noncoal-bound}
+\textup{[PROVED]} Fix $\omega\in\Omega_1$, $\rho\in D\cap\operatorname{int}(J)$, and any two vertices $x_1,x_2\in\Z^2$ such that $\operatorname{end}(G_{\rho+}(x_2))\prec\operatorname{end}(G_{\rho+}(x_1))$. Set $g_1:=G_{\rho+}(x_1;\omega)$ and $g_2:=G_{\rho+}(x_2;\omega)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $z\in V(g_1)$,
+\begin{equation}\label{eq:noncoal-defect}
+  d_{B_{g_2}}(x_1,z)=T_\omega(x_1,z)-B_{g_2}(x_1,z)\le B_{\rho+}(x_1,x_2)-B_{g_2}(x_1,x_2)\le 2T_\omega(x_1,x_2)\,;
+\end{equation}
+\item setting $k_0:=\max\{i\ge0:(g_2)_i\in V(\G_\omega(x_2,x_1))\}+1<\infty$, every bigeodesic $q$ through $x_2$ with $q^+=g_2$ satisfies $\Delta_\infty^{+,k_0}(q;\omega)\le 4T_\omega(x_1,x_2)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textup{(i)} Because $G_{\rho+}$ is a compatible out-degree-$1$ geodesic graph and $\operatorname{end}(g_2)\ne\operatorname{end}(g_1)$, we have $V(g_1)\cap V(g_2)=\varnothing$. Fix $z\in V(g_1)$, so $G_{\rho+}(z)=g_1[z,\infty)$ has $\operatorname{end}(G_{\rho+}(z))=\operatorname{end}(g_1)\succ\operatorname{end}(g_2)$. Let $y_{\mathrm{fork}}$ be the last common vertex of $G_{-\rho_\ell}(x_2)$ and $g_2$, and form the proper bi-infinite simple curve $\Upsilon:=(G_{-\rho_\ell}(x_2)[y_{\mathrm{fork}},\infty))^{-1}\cup g_2[y_{\mathrm{fork}},\infty)$ oriented from $\operatorname{end}(G_{-\rho_\ell})$ through $y_{\mathrm{fork}}$ to $\operatorname{end}(g_2)$. Since $G_r$ is globally coalescent for every $r\in D_{\mathrm{bad}}$ on $\Omega_1$~\textup{(I6)}, the hypothesis $\operatorname{end}(g_2)\prec\operatorname{end}(g_1)$ forces $\rho\in D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^+$, so we may take a sequence $q_n\in Q\cap J$ with $r(q_n)\downarrow r(\rho)$. Since $\Gamma_\star\prec G_{q_n}\prec g_2\prec g_1\prec G_{-\rho_\ell}$, the remote tail of $G_{q_n}(z)$ lies on the right side $R(\Upsilon)$ of $\Upsilon$ for every $n$, whereas the remote tail of $G_{\rho+}(z)$ lies on the left side $L(\Upsilon)$.
+
+Fix any integer $M\ge1$. Notice that $Q^+(z,H_J(z))\cap Q^-(x_2,H_J(x_2))$ is finite: for any $w$ in this intersection, adding $w_2-z_2\ge s_J|w_1-z_1|-H_J(z)$ and $-(w_2-(x_2)_2)\ge s_J|w_1-(x_2)_1|-H_J(x_2)$ bounds $|w_1|$ and hence $|w_2|$. Choose $R\in\N$ so that $K_R$ contains $z$, $x_2$, $g_2[0,M]$, $Q^+(z,H_J(z))\cap Q^-(x_2,H_J(x_2))$, and all intersections of $G_{\rho+}(z)$ with $\Upsilon$, and set $L_R:=\max_{v\in K_R}|\G_\omega(z,v)|<\infty$. Choose $u=G_{\rho+}(z)_k$ with $k>L_R$ so large that $G_{\rho+}(z)[u,\infty)$ lies in $L(\Upsilon)\setminus K_R$. Since $G_{q_n}(z)\to G_{\rho+}(z)$ in prefixes, for all large $n$ we have $G_{q_n}(z)[0,k]=G_{\rho+}(z)[0,k]$. Then $G_{q_n}(z)[u,\infty)$ cannot re-enter $K_R$ (visiting $v\in K_R$ would give $|\G_\omega(z,v)|>k>L_R$), and since $G_{q_n}(z)\subseteq Q^+(z,H_J(z))$ while $G_{-\rho_\ell}(x_2)\subseteq Q^-(x_2,H_J(x_2))$, $G_{q_n}(z)[u,\infty)$ is disjoint from $G_{-\rho_\ell}(x_2)\cup g_2[0,M]$. By Jordan separation~\textup{(T5)} across $\Upsilon$, $G_{q_n}(z)[u,\infty)$ meets $g_2[M,\infty)$ at a vertex $w_n\in V(g_2[M,\infty))$. Since $M\ge1$ was arbitrary, $w_n\to\infty$ along $g_2$ as $n\to\infty$.
+
+Since $w_n\in V(G_{q_n}(z))$, $B_{q_n}(z,w_n)=T_\omega(z,w_n)$, while $|B_{q_n}(x_2,w_n)|\le T_\omega(x_2,w_n)$; hence
+\[
+  B_{q_n}(z,x_2)=B_{q_n}(z,w_n)-B_{q_n}(x_2,w_n)\ge T_\omega(z,w_n)-T_\omega(x_2,w_n)\,.
+\]
+Letting $n\to\infty$ yields $B_{\rho+}(z,x_2)\ge B_{g_2}(z,x_2)$. Because $z\in V(g_1)$ is $B_{\rho+}$-tight ($B_{\rho+}(x_1,z)=T_\omega(x_1,z)$), additivity gives
+\begin{align*}
+  d_{B_{g_2}}(x_1,z)&=B_{\rho+}(x_1,z)-B_{g_2}(x_1,z)\\
+  &=\bigl(B_{\rho+}(x_1,x_2)-B_{g_2}(x_1,x_2)\bigr)-\bigl(B_{\rho+}(z,x_2)-B_{g_2}(z,x_2)\bigr)\\
+  &\le B_{\rho+}(x_1,x_2)-B_{g_2}(x_1,x_2)\le 2T_\omega(x_1,x_2)\,.
+\end{align*}
+
+\textup{(ii)} Fix any $m>k_0$ and $\varepsilon>0$, and set $C_m:=\max_{u\in V(g_2[0,m])}T_\omega(x_2,u)<\infty$. Pick $z\in V(g_1)$ with $T_\omega(x_1,z)>C_m+3T_\omega(x_1,x_2)+1$. By~\eqref{eq:noncoal-defect},
+\[
+  T_\omega(x_1,z)-B_{g_2}(x_2,z)=d_{B_{g_2}}(x_1,z)-B_{g_2}(x_2,x_1)\le 3T_\omega(x_1,x_2)\,.
+\]
+We claim that $\G_\omega(z,(g_2)_r)$ avoids $V(g_2[0,m])$ for all large $r>m$. Otherwise some fixed $u_*\in V(g_2[0,m])$ lies on $\G_\omega(z,(g_2)_{r_j})$ for infinitely many $r_j\to\infty$, giving $T_\omega(z,(g_2)_{r_j})-T_\omega(x_2,(g_2)_{r_j})=T_\omega(z,u_*)-T_\omega(x_2,u_*)$ and hence $-B_{g_2}(x_2,z)=T_\omega(z,u_*)-T_\omega(x_2,u_*)$; this implies $T_\omega(x_1,z)\le T_\omega(x_1,z)+T_\omega(z,u_*)=T_\omega(x_2,u_*)+(T_\omega(x_1,z)-B_{g_2}(x_2,z))\le C_m+3T_\omega(x_1,x_2)$, a contradiction.
+
+Now choose $r>m$ so large that $\G_\omega(z,(g_2)_r)\cap V(g_2[0,m])=\varnothing$ and $T_\omega(z,(g_2)_r)-T_\omega(x_2,(g_2)_r)<-B_{g_2}(x_2,z)+\varepsilon$, and let $\pi_r$ be the loop-erasure of $\G_\omega(x_2,x_1)\cup g_1[x_1,z]\cup\G_\omega(z,(g_2)_r)$. Then $\pi_r$ is a simple path from $x_2=q_0$ to $(g_2)_r=q_r$ avoiding $E(g_2[k_0,m])$ (since $\G_\omega(x_2,x_1)$ avoids $V(g_2[k_0,\infty))$, $V(g_1)\cap V(g_2)=\varnothing$, and $\G_\omega(z,(g_2)_r)$ avoids $V(g_2[0,m])$), and
+\[
+  T_\omega(\pi_r)-T_\omega(q[0,r])\le T_\omega(x_2,x_1)+T_\omega(x_1,z)+T_\omega(z,(g_2)_r)-T_\omega(x_2,(g_2)_r)<4T_\omega(x_1,x_2)+\varepsilon\,.
+\]
+Letting $\varepsilon\downarrow0$ and $m\to\infty$ gives $\Delta_\infty^{+,k_0}(q;\omega)\le 4T_\omega(x_1,x_2)$.
+\end{proof}
+
+\section{Horizontal Palm System, Exclusion of Extremal Arms, and Vertical Flux}\label{sec:palm-extremal}
+
+By~\textup{(C2)}, stationarity,~\textbf{A2}\textup{(vii)(b)}, and finiteness of $H_J$, fix $H_0\in\N$ such that $\Pp(A_{H_0}(0))>0$, and set $\ell:=\ell(H_0)$, $\Lambda:=\ell\Z e_1$, and $S(\rho;\omega):=S_{H_0}(0,\rho;\omega)=\{y\in\Lambda:\omega\in A_{H_0}(y),\,\rho\in\Sbi^{\mathrm{heavy}}(y;\omega)\}$. Define the horizontal Palm space
+\[
+  \mathcal X:=\bigl\{(\omega,\rho)\in\Omega_2\times\operatorname{int}(J):\omega\in A_{H_0}(0),\;\rho\in\Sbi^{\mathrm{heavy}}(0;\omega)\bigr\}
+\]
+with the finite positive Borel measure
+\begin{multline*}
+  \mathbf Q_0(F):=\Ee\left[\sum_{\rho\in\Sbi^{\mathrm{heavy}}(0;\omega)}\mathbf 1_F(\omega,\rho)\,\mathbf 1_{A_{H_0}(0)}(\omega)\right]\,,\\
+  0<\Pp(A_{H_0}(0))\le\mathbf Q_0(\mathcal X)\le\sum_{e_0\ni 0}\Ee[N_{e_0}(H_0)]<\infty\,.
+\end{multline*}
+By Corollary~\ref{cor:two-sided}, for every $(\omega,\rho)\in\mathcal X$, the ordered set $S(\rho;\omega)=\{x_m(\omega,\rho):m\in\Z\}\subset\Lambda$ ($x_0=0$, $(x_m)_1<(x_{m+1})_1$) is two-sided infinite, and the Borel bijection $T:\mathcal X\to\mathcal X$ given by $T(\omega,\rho):=(\theta_{x_1(\omega,\rho)}\omega,\rho)$ preserves $\mathbf Q_0$ by $\theta_{k\ell e_1}$-invariance of $\Pp$ and mass transport on $\Z$~\textup{(T2)}, with $\pi_\Omega\#\mathbf Q_0\ll\Pp$.
+
+Define the two Borel subsets of $\mathcal X$:
+\begin{align*}
+  \mathcal X_{\mathrm{int}}^+&:=\bigl\{(\omega,\rho)\in\mathcal X:\exists q\in\Qbi_{0,\operatorname{int}(J)}(\omega)\text{ with }\rho(q^+)=\rho\text{ and }q^+\notin\{G_{\rho+}(0),G_{\rho-}(0)\}\bigr\}\,,\\
+  \mathcal X_{\mathrm{int}}^-&:=\bigl\{(\omega,\rho)\in\mathcal X:\exists q\in\Qbi_{0,\operatorname{int}(J)}(\omega)\text{ with }\rho(q^+)=\rho\text{ and }q^-\notin\{G_{(-\rho)+}(0),G_{(-\rho)-}(0)\}\bigr\}\,.
+\end{align*}
+(Indeed, $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+$ iff there exist $m\ge1$ and finite paths $P_+,P_-,P$ from $0$ of length $m$ with $P\notin\{P_+,P_-\}$ such that $G_{\rho+}(0)[0,m]=P_+$, $G_{\rho-}(0)[0,m]=P_-$, and $\forall q_1,q_2\in Q\cap J$ with $r(q_1)<r(\rho)<r(q_2)$, $\Qbi_{0,(q_1,q_2)_J,P}(\omega)\ne\varnothing$; hence $\mathcal X_{\mathrm{int}}^+$ and $\mathcal X_{\mathrm{int}}^-$ are Borel.)
+
+\begin{theorem}[Exclusion of the purely extremal Palm regime]\label{thm:no-extremal}
+\textup{[PROVED]} $\mathbf Q_0(\mathcal X_{\mathrm{int}}^+\cup\mathcal X_{\mathrm{int}}^-)>0$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $\mathbf Q_0(\mathcal X_{\mathrm{int}}^+\cup\mathcal X_{\mathrm{int}}^-)=0$. Then on the $T$-invariant full-measure Borel subset $\mathcal X_{\mathrm{ext}}:=\bigcap_{m\in\Z}T^{-m}(\mathcal X\setminus(\mathcal X_{\mathrm{int}}^+\cup\mathcal X_{\mathrm{int}}^-))$ ($\mathbf Q_0(\mathcal X_{\mathrm{ext}})=\mathbf Q_0(\mathcal X)>0$), for every $(\omega,\rho)\in\mathcal X_{\mathrm{ext}}$ and every $m\in\Z$, every bigeodesic $q$ of slope $\rho$ through $x_m:=x_m(\omega,\rho)$ satisfies $q^+\in\{G_{\rho+}(x_m),G_{\rho-}(x_m)\}$ and $q^-\in\{G_{(-\rho)+}(x_m),G_{(-\rho)-}(x_m)\}$.
+
+For each $(\omega,\rho)\in\mathcal X_{\mathrm{ext}}$, choose a canonical Borel bigeodesic $q_0(\omega,\rho)$ of slope $\rho$ through $0$ (by lexicographically minimizing steps at indices $0,1,-1,2,-2,\dots$ on the compact set $\{q\in\Qbi_{0,\operatorname{int}(J)}(\omega):\rho(q^+)=\rho\}$, Borel via Arsenin--Kunugui~\textup{(T4)}), and set $q_m(\omega,\rho):=q_0(T^m(\omega,\rho))+x_m$ through $x_m$, with sign pair $(\sigma_m^+,\sigma_m^-)\in\{+,-\}^2$ defined by $q_m^+=G_{\rho\sigma_m^+}(x_m)$ and $q_m^-=G_{(-\rho)\sigma_m^-}(x_m)$. Because $|x_n-x_m|\ge\ell$ for $m\ne n$ while $H_J(x_m)\le H_0$, Lemma~\ref{lem:chart}\textup{(iii)(a)} ensures $x_n\notin Q^\pm(x_m,H_0)\supseteq q_m$, so $q_m\ne q_n$. By unique finite geodesics~\textbf{A2}\textup{(iv)}, $q_m$ and $q_n$ cannot coalesce on both ends ($q_m^+\sim q_n^+$ and $q_m^-\sim q_n^-$ would yield two distinct geodesics between their upper and lower mergers). Since $S(\rho;\omega)$ is infinite, at least one of the four global-end sets
+\begin{align*}
+  \mathcal E_{\sigma}^+(\omega,\rho)&:=\bigl\{\operatorname{end}(G_{\rho\sigma}(x_m)):m\in\Z,\,\sigma_m^+=\sigma\bigr\}\,,\\
+  \mathcal E_{\sigma}^-(\omega,\rho)&:=\bigl\{\operatorname{end}(G_{(-\rho)\sigma}(x_m)):m\in\Z,\,\sigma_m^-=\sigma\bigr\}\qquad(\sigma\in\{+,-\})
+\end{align*}
+has cardinality $\ge2$ (in fact $\infty$). By $D_4$-invariance~\textbf{A2}\textup{(i)}---applying the $180^\circ$ rotation $\tilde\omega_e:=\omega_{-e}$ coupled with bigeodesic orientation reversal $\tilde q_j:=-q_{-j}$ if needed (which sends $q^-$ of slope $-\rho\in -J$ to $\tilde q^+$ of slope $+\rho\in J$, maps $G_{(-\rho)\pm}(\cdot;\omega)$ to $-G_{\rho\pm}(-\cdot;\tilde\omega)$ while preserving counterclockwise order inside both $J$ and $-J$ with cut point moved to $\operatorname{end}(G_{-r_\star})$, and swaps $\mathcal E_\sigma^-$ with $\mathcal E_\sigma^+$), and applying horizontal reflection $\mathcal H$ if needed (which replaces $J$ by $\mathcal H(J)$, preserving~\textup{(C1)}--\textup{(C2)}, reverses circular order, and swaps $G_{\rho-}$ with $G_{\mathcal H(\rho)+}$)---we may assume that the Borel set $E_+^+:=\{(\omega,\rho)\in\mathcal X_{\mathrm{ext}}:|\mathcal E_+^+(\omega,\rho)|\ge2\}$ has $\mathbf Q_0(E_+^+)>0$.
+
+Fix $(\omega,\rho)\in E_+^+$. Choose two sites $x_{m_1},x_{m_2}\in S(\rho;\omega)$ with $\sigma_{m_1}^+=\sigma_{m_2}^+=+$ and $\operatorname{end}(G_{\rho+}(x_{m_2}))\prec\operatorname{end}(G_{\rho+}(x_{m_1}))$. Since $|\Sbi(x_{m_2};\omega)\cap\operatorname{int}(J)|<\infty$ on $\Omega_2$, choose a rational bin $I_0=(\alpha_0,\beta_0)_J$ with $\Sbi(x_{m_2};\omega)\cap I_0=\{\rho\}$. Choose an integer $k_0\ge1$ strictly larger than $\max\{i\ge0:G_{\rho+}(x_{m_2})_i\in V(\G_\omega(x_{m_2},x_{m_1}))\}+1$ and (whenever $G_{\rho+}(x_{m_2})\ne G_{\rho-}(x_{m_2})$) strictly past the fork of $G_{\rho+}(x_{m_2})$ with $G_{\rho-}(x_{m_2})$, and set $P_*:=G_{\rho+}(x_{m_2})[0,k_0]$. Then $q_{m_2}\in\Qbi_{x_{m_2},I_0,P_*}(\omega)$ is a witness of nonemptiness, and every $q\in\Qbi_{x_{m_2},I_0,P_*}(\omega)$ satisfies $\rho(q^+)=\rho$, hence $q^+\in\{G_{\rho+}(x_{m_2}),G_{\rho-}(x_{m_2})\}$ (as $T^{m_2}(\omega,\rho)\in\mathcal X_{\mathrm{ext}}$), and therefore $q^+=G_{\rho+}(x_{m_2})$ by the prefix $P_*$. Proposition~\ref{prop:noncoal-bound}\textup{(ii)} yields $\Delta_\infty^{+,k_0}(q;\omega)\le 4T_\omega(x_{m_1},x_{m_2})$ simultaneously for all $q\in\Qbi_{x_{m_2},I_0,P_*}(\omega)$, so $D_{\max}^{+,k_0}(x_{m_2};I_0,P_*;\omega)\in[0,4T_\omega(x_{m_1},x_{m_2})]$. Since $\pi_\Omega\#\mathbf Q_0\ll\Pp$ and $(x_{m_2},I_0,k_0,P_*)$ range over a countable set, some deterministic tuple satisfies $\Pp(D_{\max}^{+,k_0}(x_{m_2};I_0,P_*;\omega)\in[0,\infty))>0$, contradicting Theorem~\ref{thm:detour}.
+\end{proof}
+
+Next, for $\omega\in\Omega_2$, set $\mathcal J(\omega):=\{\rho\in D\cap\operatorname{int}(J):B_{\rho+}^\omega\ne B_{\rho-}^\omega\}$. Note that on $\Omega_1$, every $r\in D_{\mathrm{bad}}\cap\operatorname{int}(J)$ satisfies $B_{r+}=B_r=B_{r-}$ (via~\textup{(I6)}\textup{(iv)} on accumulated sides and by definition on isolated sides), so $\mathcal J(\omega)\subseteq D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$ everywhere on $\Omega_2$.
+
+\begin{lemma}[Borel enumeration of jump slopes and vertical flux lower bound]\label{lem:jump-flux}
+\textup{[PROVED]}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There exists a sequence of Borel partial maps $\rho_m:\Omega_2\to\operatorname{int}(J)$ ($m\ge1$) enumerating $\mathcal J(\omega)$ without repetition for every $\omega\in\Omega_2$.
+\item Let $\mathcal J'(\omega)\subseteq\mathcal J(\omega)$ be any $\Z^2$-covariant Borel set ($\mathcal J'(\theta_z\omega)=\mathcal J'(\omega)$ for all $z\in\Z^2$, with $\{(\omega,\rho):\rho\in\mathcal J'(\omega)\}$ Borel). Then $\sum_{\rho\in\mathcal J'(\omega)}|B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)|\le 4T_\omega(0,e_1)\in L^1(\Pp)$ and
+\begin{multline}\label{eq:flux-lower}
+  \Ee\left[\sum_{\rho\in\mathcal J'(\omega)}\bigl(B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)\bigr)\right]\\
+  \ge\frac{1}{\ell}\int_{\{(\omega,\rho)\in\mathcal X:\rho\in\mathcal J'(\omega)\}}\bigl(B_{\rho+}(0,x_1(\omega,\rho))-B_{\rho-}(0,x_1(\omega,\rho))\bigr)\,d\mathbf Q_0(\omega,\rho)\ge0\,.
+\end{multline}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(i)} Fix any directed edge $e=(x,y)\in\vec E$, and write $\rho(r)\in J$ for the inverse of $r:J\to[r(\rho_\ell),r(\rho_r)]$. By~\textup{(I2)}, $g_e(r):=B_{G_{\rho(r)}}(x,y)$ ($r\in r(Q\cap J)$) has total variation $\le 4T_\omega(x,y)<\infty$. Extend $g_e$ to $\tilde g_e:[r(\rho_\ell),r(\rho_r)]\to\R$ by affine interpolation across each open complementary gap $(r(\alpha),r(\beta))$ of $[r(\rho_\ell),r(\rho_r)]\setminus r(D\cap J)$ ($\alpha,\beta\in Q\cap J$) and by $\tilde g_e(r):=B_{\rho(r)+}(x,y)$ at $r\in r(D\cap J)\setminus r(Q\cap J)$. Then $\tilde g_e$ has total variation $\le 4T_\omega(x,y)$ on $[r(\rho_\ell),r(\rho_r)]$, so one-sided limits $\tilde g_e(r\pm)$ exist for all $r\in(r(\rho_\ell),r(\rho_r))$; moreover, $\tilde g_e$ is continuous on every open complementary gap (being affine there) and at every $r\in r(D_{\mathrm{bad}}\cap\operatorname{int}(J))$ (by affine continuity on any adjacent gap and~\textup{(I6)}\textup{(iv)} on any accumulated side, which makes $g_e$---and hence affine gap values between nearby $Q$-endpoints---locally constant on that side), while at every $r\in r(D_{\mathrm{sm}}\cap\operatorname{int}(J))\subseteq r(D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+)$ we have $\tilde g_e(r\pm)=B_{\rho(r)\pm}(x,y)$. Thus $\tilde g_e(r+)\ne\tilde g_e(r-)$ iff $\rho(r)\in D_{\mathrm{sm}}\cap\operatorname{int}(J)$ and $B_{\rho(r)+}(x,y)\ne B_{\rho(r)-}(x,y)$. For every open rational interval $(a,b)\subseteq(r(\rho_\ell),r(\rho_r))$ (taking $\sup\varnothing:=0$),
+\[
+  \sup_{r\in(a,b)}|\tilde g_e(r+)-\tilde g_e(r-)|=\sup_{\substack{a<a'<b'<b\\ a',b'\in\mathbb Q}}\lim_{k\to\infty}\sup_{\substack{q_1,q_2\in r(Q\cap J)\cap[a',b']\\ 0<q_2-q_1<1/k}}|g_e(q_2)-g_e(q_1)|\,.
+\]
+(For $\le$, any jump location $r_*\in(a,b)$ lies in $r(D_{\mathrm{sm}}\cap\operatorname{int}(J))\subseteq r(D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+)$ and is approached from both sides in $r(Q\cap J)$. Conversely, if the right-hand side is $\ge c>0$ on $[a',b']$, passing to a convergent subsequence $q_1^{(k)},q_2^{(k)}\to r_*\in[a',b']\subset(a,b)$ gives $r_*\in r(D\cap J)$ by closedness of $D$, rules out $\rho(r_*)\in D_{\mathrm{bad}}$ because $g_e$ is constant on $r(Q\cap J)$ near $r_*$ by~\textup{(I6)}\textup{(iv)}, hence puts $\rho(r_*)\in D_{\mathrm{sm}}\cap\operatorname{int}(J)$, and forces $q_1^{(k)}<r_*<q_2^{(k)}$ eventually since one-sided limits give difference $0$, yielding $|\tilde g_e(r_*+)-\tilde g_e(r_*-)|=|B_{\rho(r_*)+}(x,y)-B_{\rho(r_*)-}(x,y)|\ge c$.) Hence for each $n\ge1$ and rational $(a,b)\subset(r(\rho_\ell),r(\rho_r))$, the finite cardinality $|\{r\in(a,b):|\tilde g_e(r+)-\tilde g_e(r-)|>1/n\}|\ge k$ is Borel (existence of rational cut points $a=c_0<c_1<\dots<c_k=b$ with jump supremum $>1/n$ on each $(c_{i-1},c_i)$), and testing $|\{r\in(a,q):|\tilde g_e(r+)-\tilde g_e(r-)|>1/n\}|\ge m$ for $q\in(a,b)\cap\mathbb Q$ shows that its elements in increasing order are Borel functions of $\omega$. Taking the countable union over $(e,n)\in\vec E\times\N$ and rational $(a,b)\subset(r(\rho_\ell),r(\rho_r))$, mapping via $r\mapsto\rho(r)$, and deduplicating yields $(\rho_m)_{m\ge1}$.
+
+\textup{(ii)} Set $\xi(\omega):=\sum_{\rho\in\mathcal J'(\omega)}(B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1))$. By~\textup{(I2)}, $|\xi(\omega)|\le\sum_{\rho\in\mathcal J(\omega)}|B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)|\le 4T_\omega(0,e_1)\in L^1(\Pp)$. Fix any integer $K\ge1$ and define the nonnegative $L^1(\Pp)$ observable
+\begin{multline*}
+  g_K(\omega):=\sum_{\rho\in\mathcal J'(\omega)\cap\Sbi^{\mathrm{heavy}}(0;\omega)}\mathbf 1_{A_{H_0}(0)}(\omega)\,\mathbf 1_{\{x_1(\omega,\rho)_1\le K\}}\\
+  \times\Bigl(\bigl(B_{\rho+}(0,x_1(\omega,\rho))-B_{\rho-}(0,x_1(\omega,\rho))\bigr)\wedge K\Bigr)\,,
+\end{multline*}
+noting $0\le g_K(\omega)\le K\sum_{e_0\ni 0}N_{e_0}(H_0;\omega)\in L^1(\Pp)$ and $B_{\rho+}(0,x_1)-B_{\rho-}(0,x_1)\ge0$ by~\eqref{eq:jump-lower-defect}.
+
+For $\Pp$-a.e.\ $\omega\in\Omega_2$, set $H_1(\omega):=\max(H_0,\lceil H_J(0;\omega)\rceil+1)$ and $\ell_1:=\ell(H_1(\omega))$. By Poincaré recurrence~\textup{(T1)} under $\theta_{\ell e_1}$ on $\{H_J(0)\le H_1\}$, there exist infinitely many integers $M_k\to+\infty$ ($N_k:=M_k\ell$) such that $H_J(N_k e_1;\omega)\le H_1(\omega)$. For any $N_k>2\ell_1+K$ and any $\rho\in\mathcal J'(\omega)$, let $a_1<\dots<a_r$ be all sites of $S(\rho;\omega)$ in $[\ell_1,N_k-\ell_1]e_1$. If $r\le1$, Lemma~\ref{lem:chart}\textup{(iii)(c)} gives $(B_{\rho+}-B_{\rho-})(0,N_k e_1)\ge0$. If $r\ge2$, telescoping across $0,a_1,\dots,a_r,N_k e_1$ yields
+\[
+  (B_{\rho+}-B_{\rho-})(0,N_k e_1)=(B_{\rho+}-B_{\rho-})(0,a_1)+\sum_{i=1}^{r-1}(B_{\rho+}-B_{\rho-})(a_i,a_{i+1})+(B_{\rho+}-B_{\rho-})(a_r,N_k e_1)\,,
+\]
+where every term is $\ge0$ by Lemma~\ref{lem:chart}\textup{(iii)(c)} (since $H_J(0),H_J(N_k e_1)\le H_1$, $H_J(a_i)\le H_0\le H_1$, $(a_1)_1\ge\ell_1$, $N_k-(a_r)_1\ge\ell_1$, and $(a_{i+1}-a_i)_1\ge\ell$). Keeping only indices $a_i\in[\ell_1,N_k-\ell_1-K]e_1$ with $(a_{i+1}-a_i)_1\le K$ and summing over $\rho\in\mathcal J'(\omega)$ (justified by absolute summability) gives
+\[
+  \frac{1}{N_k}\sum_{j=0}^{N_k-1}\xi(\theta_{j e_1}\omega)=\frac{1}{N_k}\sum_{\rho\in\mathcal J'(\omega)}(B_{\rho+}-B_{\rho-})(0,N_k e_1)\ge\frac{1}{M_k\ell}\sum_{m=\lceil\ell_1/\ell\rceil}^{M_k-\lceil(\ell_1+K)/\ell\rceil}g_K(\theta_{m\ell e_1}\omega)\,.
+\]
+Letting $k\to\infty$ via Birkhoff's ergodic theorem~\textup{(T1)} (under $\theta_{e_1}$ on the left and $\theta_{\ell e_1}$ on the right, without requiring ergodicity of single shifts) yields $\Ee[\xi\mid\mathcal I_{\theta_{e_1}}]\ge\ell^{-1}\Ee[g_K\mid\mathcal I_{\theta_{\ell e_1}}]$ a.s. Taking expectations and letting $K\uparrow\infty$ by Monotone Convergence~\textup{(T3)} proves~\eqref{eq:flux-lower}.
+\end{proof}
+
+\section{Exclusion of Strictly Interior Bigeodesic Arms and Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}\label{sec:case-a2}
+
+By Theorem~\ref{thm:no-extremal} and~\textbf{A2}\textup{(i)}---applying the $180^\circ$ rotation $\tilde\omega_e:=\omega_{-e}$ together with bigeodesic orientation reversal $\tilde q_j:=-q_{-j}$ if needed, which maps $q^-$ (of slope $-\rho\in -J$) to $\tilde q^+$ (of slope $+\rho\in J$), sends $G_{(-\rho)\pm}(\cdot;\omega)$ to $-G_{\rho\pm}(-\cdot;\tilde\omega)$ (preserving counterclockwise order inside $J$ and $-J$ with cut point moved to $\operatorname{end}(G_{-r_\star})$), and swaps $\mathcal X_{\mathrm{int}}^-$ with $\mathcal X_{\mathrm{int}}^+$---we may assume without loss of generality that
+\[
+  \mathbf Q_0(\mathcal X_{\mathrm{int}}^+)>0\,.
+\]
+Restrict $\mathcal X_{\mathrm{int}}^+$ to its two-sided Poincaré-recurrent full subset under $T$~\textup{(T1)} (keeping the same symbol), so that on $\mathcal X_{\mathrm{int}}^+$ the induced first-return map $T_{\mathrm{int}}(\omega,\rho):=(\theta_{y_1(\omega,\rho)}\omega,\rho)$ (where $S_{\mathrm{int}}(\rho;\omega):=\{y\in S(\rho;\omega):(\theta_y\omega,\rho)\in\mathcal X_{\mathrm{int}}^+\}=\{y_m(\omega,\rho):m\in\Z\}$ with $y_0=0$ is two-sided infinite in $\Lambda$) is a Borel bijection preserving $\mathbf Q_0|_{\mathcal X_{\mathrm{int}}^+}$.
+
+\subsection{Divergence of horizontal jumps, canonical excess, and global coalescence of \texorpdfstring{$G_{\rho\pm}$}{G\_rho+-}}\label{subsec:global-coal}
+
+\begin{proposition}[Divergence of horizontal Busemann jumps along $S_{\mathrm{int}}(\rho)$]\label{prop:jump-diverge}
+\textup{[PROVED]} For $\mathbf Q_0$-a.e.\ $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+$,
+\[
+  \lim_{m\to+\infty}\bigl(B_{\rho+}(0,y_m)-B_{\rho-}(0,y_m)\bigr)=+\infty\qquad\text{and}\qquad \lim_{m\to+\infty}\bigl(B_{\rho+}(y_{-m},0)-B_{\rho-}(y_{-m},0)\bigr)=+\infty\,.
+\]
+\end{proposition}
+\begin{proof}
+Set $\phi(\omega,\rho):=B_{\rho+}(0,y_1(\omega,\rho))-B_{\rho-}(0,y_1(\omega,\rho))\ge0$ on $\mathcal X_{\mathrm{int}}^+$ (nonnegative by~\eqref{eq:jump-lower-defect}). By additivity, $B_{\rho+}(0,y_M)-B_{\rho-}(0,y_M)=\sum_{m=0}^{M-1}\phi\circ T_{\mathrm{int}}^m$. Consider the $T_{\mathrm{int}}$-invariant Borel set $E_0:=\{(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+:\sum_{m=0}^\infty\phi\circ T_{\mathrm{int}}^m<\infty\}$. By Poincaré recurrence~\textup{(T1)} of $T_{\mathrm{int}}$ on the finite measure space $(E_0,\mathbf Q_0)$, we have $\phi=0$ $\mathbf Q_0$-a.e.\ on $E_0$, and hence $B_{\rho+}(0,y_m)-B_{\rho-}(0,y_m)=0$ for all $m\ge1$ for $\mathbf Q_0$-a.e.\ $(\omega,\rho)\in E_0$.
+
+Suppose for contradiction that $\mathbf Q_0(E_0)>0$. Fix a pair $(\omega,\rho)\in E_0$ with $B_{\rho+}(0,y_m)-B_{\rho-}(0,y_m)=0$ for all $m\ge1$. By~\eqref{eq:jump-lower-defect}, $d_{B_{\rho-}}(0,z^+(0,y_m))=0$ for every $m\ge1$; since $z^+(0,y_m)\to\infty$ along $G_{\rho+}(0)$, this forces $d_{B_{\rho-}}(0,z)=0$, i.e.\ $B_{\rho-}(0,z)=T_\omega(0,z)=B_{\rho+}(0,z)$, for all $z\in V(G_{\rho+}(0))$.
+
+Since $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+$, pick a bigeodesic $q_0$ of slope $\rho$ through $0$ with $G_{\rho+}(0)\prec q_0^+\prec G_{\rho-}(0)$. Choose a rational bin $I_0=(\alpha_0,\beta_0)_J$ with $\Sbi(0;\omega)\cap I_0=\{\rho\}$, choose $k_0\ge1$ strictly past the forks of $q_0^+$ with $G_{\rho+}(0)$ and $G_{\rho-}(0)$, and set $P_*:=q_0^+[0,k_0]$. Then every $q\in\Qbi_{0,I_0,P_*}(\omega)$ has $\rho(q^+)=\rho$ and satisfies $G_{\rho+}(0)\prec q^+\prec G_{\rho-}(0)\prec G_{-\rho_\ell}(0)$ in strict counterclockwise cyclic order. Applying 4-end nonalternation~\textup{(I2)} to $(G_{\rho+}(0),q^+,G_{\rho-}(0),G_{-\rho_\ell}(0))$ at $(0,z)$ for remote $z\in V(G_{\rho+}(0))$ (where $B_{\rho+}(0,z)=B_{\rho-}(0,z)=T_\omega(0,z)$ and $B_{-\rho_\ell}(0,z)<T_\omega(0,z)$ since $\rho\ne-\rho_\ell$) gives
+\[
+  T_\omega(0,z)=\min\bigl(B_{\rho+}(0,z),B_{\rho-}(0,z)\bigr)\le\max\bigl(B_{q^+}(0,z),B_{-\rho_\ell}(0,z)\bigr)=B_{q^+}(0,z)\le T_\omega(0,z)\,,
+\]
+forcing $B_{q^+}(0,z)=T_\omega(0,z)$ for all remote $z\in V(G_{\rho+}(0))$ and every $q\in\Qbi_{0,I_0,P_*}(\omega)$.
+
+Fix any $q\in\Qbi_{0,I_0,P_*}(\omega)$ and any integer $m>k_0$. Choose a remote vertex $z=G_{\rho+}(0)_R$ with $R>m+10$ (so $z\notin V(q^+[0,m])$ and $G_{\rho+}(0)[0,z]$ avoids $q^+[k_0,\infty)$) satisfying $B_{q^+}(0,z)=T_\omega(0,z)$, i.e.\ $\lim_{k\to\infty}(T_\omega(0,z)+T_\omega(z,q_k^+)-T_\omega(0,q_k^+))=0$. We claim $\G(z,q_k^+)$ avoids $V(q^+[0,m])$ for all large $k$: otherwise some fixed $u_*\in V(q^+[0,m])$ lies on $\G(z,q_{k_j}^+)$ for infinitely many $k_j\to\infty$, giving $T_\omega(z,q_{k_j}^+)=T_\omega(z,u_*)+T_\omega(0,q_{k_j}^+)-T_\omega(0,u_*)$ and hence $T_\omega(0,z)+T_\omega(z,u_*)-T_\omega(0,u_*)=0$, forcing $z\in\G(0,u_*)=q^+[0,u_*]\subseteq q^+[0,m]$ by~\textbf{A2}\textup{(iv)}, impossible. Thus for large $k>m$, the loop-erasure $\pi_k$ of $G_{\rho+}(0)[0,z]\cup\G(z,q_k^+)$ is a simple path avoiding $E(q^+[k_0,m])$ with $T_\omega(\pi_k)-T_\omega(q[0,k])\le T_\omega(0,z)+T_\omega(z,q_k^+)-T_\omega(0,q_k^+)\to0$. Hence $\Delta_{m,k_0}(q;\omega)=0$ for all $m>k_0$, giving $\Delta_\infty^{+,k_0}(q;\omega)=0$ for every $q\in\Qbi_{0,I_0,P_*}(\omega)$. Thus $D_{\max}^{+,k_0}(0;I_0,P_*;\omega)=0$ on a positive-$\Pp$-probability event (since $\pi_\Omega\#\mathbf Q_0\ll\Pp$ and $(I_0,k_0,P_*)$ range over a countable set), contradicting Theorem~\ref{thm:detour}. Therefore $\mathbf Q_0(E_0)=0$, and symmetrically for $m\to-\infty$ using $T_{\mathrm{int}}^{-1}$.
+\end{proof}
+
+Fix deterministic constants $A_0>6\mu(e_1)$ and $M_*:=\max(t_0,4A_0/\gamma)+1$. For $x\in\Z^2$, we say that a slope $\rho\in D\cap\operatorname{int}(J)$ is \emph{anchored on the left at $x$} (resp.\ \emph{on the right at $x$}) if there exists $w_0\in\Z^2$ such that $G_{\rho+}(w_0)\ne G_{\rho-}(w_0)$ and $B_{\rho+}(w_0,x)-B_{\rho-}(w_0,x)>2M_*$ (resp.\ $B_{\rho+}(x,w_0)-B_{\rho-}(x,w_0)>2M_*$). Note that any left- or right-anchored slope $\rho$ has $B_{\rho+}\ne B_{\rho-}$ and hence automatically belongs to $\mathcal J(\omega)\subseteq D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$. By Proposition~\ref{prop:jump-diverge}, for $\mathbf Q_0$-a.e.\ $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+$, taking $w_0=y_{-m}$ and $w_1=y_{+m}$ for large $m\in\N$ shows that $\rho$ is two-sided anchored at every $x\in\Z^2$ (since $|(B_{\rho+}-B_{\rho-})(y_{\pm m},x)-(B_{\rho+}-B_{\rho-})(y_{\pm m},0)|\le 2T_\omega(0,x)$ is independent of $m$). Under horizontal reflection $\mathcal H(u_1,u_2):=(-u_1,u_2)$ (which maps $J$ to $\mathcal H(J)$ and swaps $G_{\rho-}$ with $G_{\mathcal H(\rho)+}$), $B_{\mathcal H(\rho)+}(\mathcal H w_0,\mathcal H x)-B_{\mathcal H(\rho)-}(\mathcal H w_0,\mathcal H x)=B_{\rho-}(w_0,x)-B_{\rho+}(w_0,x)=B_{\rho+}(x,w_0)-B_{\rho-}(x,w_0)$, so right-anchoring of $\rho$ at $x$ in $\omega$ corresponds identically to left-anchoring of $\mathcal H(\rho)$ at $\mathcal H x$ in $\mathcal H\omega$.
+
+We first isolate the common single-edge slope recovery mechanism used in Lemma~\ref{lem:anchored-excess} and Proposition~\ref{prop:global-coal}. Fix $x_1,w_0\in\Z^2$ and a finite simple path $P_2$ from $w_0$ of length $m_2\ge1$ ending at $v_2:=(P_2)_{m_2}$. On the Borel event $\{\omega\in\Omega_2:P_2\ne G_{r_\star}(w_0;\omega)[0,m_2],\,\mathrm{Cyl}_{w_0}(P_2;\omega)\ne\varnothing\}$, let $\gamma_{\min}(w_0,P_2;\omega):=\min_\preceq\mathrm{Cyl}_{w_0}(P_2;\omega)$ (Borel by~\textup{(I5)}) and define the Borel slope selector
+\[
+  \rho^*(w_0,P_2;\omega):=\rho\bigl(\gamma_{\min}(w_0,P_2;\omega)\bigr)\in D
+\]
+(Borel since $\rho(\gamma)(e_i)=\lim_{N\to\infty}B_\gamma(0,Ne_i)/N$ on $\Omega_{\mathrm{all}}$ by~\eqref{eq:ah25-input}). Suppose $\omega\in\Omega_2$ has $\rho\in D\cap\operatorname{int}(J)$ satisfying $G_{\rho-}(w_0)[0,m_2]=P_2\notin\{G_{\rho+}(w_0)[0,m_2],\,G_{\rho_\ell}(w_0)[0,m_2],\,G_{r_\star}(w_0)[0,m_2]\}$ and $B_{\rho+}(w_0,x_1)-B_{\rho-}(w_0,x_1)>2M_*$ (so $\rho\in\mathcal J(\omega)\subseteq D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$). Because $\mathrm{Cyl}_{w_0}(P_2;\omega)$ is order-convex~\textup{(I5)}, contains $G_{\rho-}(w_0)$, and omits $G_{\rho+}(w_0)$ and $G_{\rho_\ell}(w_0)$, we have $\mathrm{Cyl}_{w_0}(P_2;\omega)\subseteq(G_{\rho+}(w_0;\omega),G_{\rho_\ell}(w_0;\omega))\subset[G_{\rho_r}(w_0;\omega),G_{\rho_\ell}(w_0;\omega)]$; thus every $\gamma\in\mathrm{Cyl}_{w_0}(P_2;\omega)$ lies in the chart $J$ with $\rho(\gamma)\in D\cap(\rho_\ell,\rho]_J$ (intersecting $D\cap[\rho_\ell,q_2]_J$ as $q_2\in Q\cap J$, $r(q_2)\downarrow r(\rho)$), and $G_{\rho+}(w_0;\omega)\prec\gamma_{\min}(w_0,P_2;\omega)\preceq G_{\rho-}(w_0;\omega)$ forces $\rho^*(w_0,P_2;\omega)=\rho$. Let $g:=G_{\rho+}(x_1;\omega)$. For $n>\norm{x_1}_\infty+\norm{w_0}_\infty+m_2$, let $y_n\in\partial K_{2n}$ be the first hit of $g$ on $\partial K_{2n}$ and $x_n\in\partial K_n$ be the last visit of $g[x_1,y_n]$ to $\partial K_n$, so $g[x_n,y_n]=\G_\omega(x_n,y_n)\subseteq E(K_{2n})\setminus E(K_n)$. Let $C_n^0$ be the $1-o(1)$ Borel event on which $|\G_\omega(u,u')|\le 2Ln$ for all $u,u'\in K_{2n}$ (\textbf{A2}\textup{(vi)}), every geodesic from $\partial K_n$ to $\partial K_{2n}$ contains $>\gamma n$ heavy edges with $\omega_e>t_0$ (\textbf{A2}\textup{(vii)(b)}), and $T_\omega(u,u')\le A_0 n$ for all $u\in\partial K_n,u'\in\partial K_{2n}$ (\textup{(I1)}, since $\norm{u'-u}_1\le 6n$ and $A_0>6\mu(e_1)$). On $C_n^0$, at most $A_0 n/M_*<\frac{\gamma}{4}n$ edges of $g[x_n,y_n]$ have $\omega_e>M_*$, leaving $>\frac{\gamma}{2}n$ eligible edges $e=(p,q)$ (oriented forward along $g[x_n,y_n]$) in $E(K_{2n})\setminus E(K_n)$ with $t_0<\omega_e\le M_*$. Whenever we lower a single such edge $\omega_e\mapsto\omega'_e<t_0-\delta_0$ ($\omega'\in\Omega_2$, $d:=\omega_e-\omega'_e\in(\delta_0,M_*]$), two deterministic identities hold:
+\begin{enumerate}[label=\textup{(S\arabic*)},leftmargin=2.4em]
+\item \emph{Recovery $\rho^*(w_0,P_2;\omega')=\rho$:} Put $\eta:=G_{\rho-}(w_0;\omega)$. Since $\eta$ is $B_{\rho-}$-tight and $g$ is $B_{\rho+}$-tight, for every $k\ge1$,
+\begin{align*}
+  T_\omega(w_0,p)+\omega_e+T_\omega(q,\eta_k)-T_\omega(w_0,\eta_k)
+  &\ge B_{\rho+}^\omega(w_0,p)+\omega_e-B_{\rho-}^\omega(w_0,q)\\
+  &=\bigl(B_{\rho+}^\omega(w_0,x_1)-B_{\rho-}^\omega(w_0,x_1)\bigr)+d_{B_{\rho-}}^\omega(x_1,q)>2M_*\,,
+\end{align*}
+and backward traversal $w_0\to q\to p\to\eta_k$ likewise has excess $\ge 2M_*+(\omega_e+B_{\rho-}^\omega(q,p))\ge 2M_*$. Since $d\le M_*<2M_*$, $\eta$ remains a geodesic ray of slope $\rho$ in $\omega'$, so $\eta\in\mathrm{Cyl}_{w_0}(P_2;\omega')$. Conversely, if any $\eta'\in\mathrm{Cyl}_{w_0}(P_2;\omega')$ traversed $e$ (first visiting $u_1\in\{p,q\}$), its $e$-avoiding prefix $\eta'[w_0,u_1]=\G_\omega(w_0,u_1)$ would pass through $v_2=(P_2)_{m_2}$, giving $T_\omega(w_0,u_1)=T_\omega(w_0,v_2)+T_\omega(v_2,u_1)$ and $T_\omega(x_1,u_1)\le T_\omega(x_1,v_2)+T_\omega(v_2,u_1)$; subtracting yields
+\[
+  T_\omega(w_0,v_2)-T_\omega(x_1,v_2)\ge T_\omega(w_0,u_1)-T_\omega(x_1,u_1)=T_\omega(w_0,u_1)-B_{\rho+}^\omega(x_1,u_1)\ge B_{\rho+}^\omega(w_0,x_1)\,,
+\]
+whereas $B_{\rho-}$-tightness of $\eta\ni v_2$ gives $T_\omega(w_0,v_2)-T_\omega(x_1,v_2)\le B_{\rho-}^\omega(w_0,v_2)-B_{\rho-}^\omega(x_1,v_2)=B_{\rho-}^\omega(w_0,x_1)<B_{\rho+}^\omega(w_0,x_1)-2M_*$, a contradiction. Thus every $\eta'\in\mathrm{Cyl}_{w_0}(P_2;\omega')$ avoids $e$, lies in $\mathrm{Cyl}_{w_0}(P_2;\omega)$, and therefore has unchanged slope $\rho_{\omega'}(\eta')=\rho_\omega(\eta')\in D\cap(\rho_\ell,\rho]_J\subset J$ (since $|T_{\omega'}-T_\omega|\le d$). In particular, $G_{r_\star}(w_0;\omega')\notin\mathrm{Cyl}_{w_0}(P_2;\omega')$ (as $r_\star\notin J$), so $P_2\ne G_{r_\star}(w_0;\omega')[0,m_2]$ and $\gamma'_{\min}:=\gamma_{\min}(w_0,P_2;\omega')$ is well-defined with $\gamma'_{\min}\preceq_{\omega'}\eta$ and slope $\sigma:=\rho_{\omega'}(\gamma'_{\min})\in D\cap(\rho_\ell,\rho]_J$. If $r(\sigma)<r(\rho)$, then since $\rho\in D_{\mathrm{acc}}^-$ we could pick $s\in Q\cap J$ with $r(\sigma)<r(s)<r(\rho)$, giving $\eta\preceq_{\omega'}G_{\rho-}(w_0;\omega')\prec_{\omega'}G_s(w_0;\omega')\prec_{\omega'}\gamma'_{\min}$ on $J$, contradicting $\gamma'_{\min}\preceq_{\omega'}\eta$. Hence $r(\sigma)=r(\rho)$ and $\rho^*(w_0,P_2;\omega')=\sigma=\rho$.
+\item \emph{Exact stability $G_{\rho+}(x_1;\omega')=g$:} Set $g':=G_{\rho+}(x_1;\omega')$. Since $e\in E(g)$ was lowered, $g$ remains a ray of slope $\rho$ in $\omega'$, so $g'\preceq g$. If $e\notin E(g')$, then $g'$ is an $\omega$-geodesic ray of slope $\rho$, so $g\preceq g'$ and hence $g'=g\ni e$, impossible. Thus $e\in E(g')$; its $e$-avoiding prefix to the first visited endpoint $u_1\in\{p,q\}$ equals $\G_\omega(x_1,u_1)=g[x_1,u_1]$, forcing $u_1=p$ and $g'[x_1,q]=g[x_1,q]$. Its tail $g'[q,\infty)$ avoids $e$, hence is an $\omega$-geodesic ray from $q$ of slope $\rho$; by compatibility of $G_{\rho+}(\cdot;\omega)$, $g[q,\infty)=G_{\rho+}(q;\omega)\preceq g'[q,\infty)$. Combining with $g'\preceq g$ forces $g'=g$. Moreover, its segment $g'[x_1,z_{\mathrm{last}}]$ to its last visit to $K_{2n}$ equals $\G_\omega(x_1,z_{\mathrm{last}})$, of length $\le 2Ln$ on $C_n^0$.
+\end{enumerate}
+
+For $\omega\in\Omega_2$, $x\in\Z^2$, $\rho\in D\cap\operatorname{int}(J)$, and any ray $\gamma\in\mathcal I_\rho(x)=[G_{\rho+}(x),G_{\rho-}(x)]$, define the canonical excess quantities
+\begin{align*}
+  F_x^+(\gamma)&:=\sup_{z\in V(G_{\rho+}(x))}d_{B_\gamma}^\omega(x,z)=\lim_{m\to\infty}\bigl(B_{\rho+}(x,G_{\rho+}(x)_m)-B_\gamma(x,G_{\rho+}(x)_m)\bigr)\in[0,\infty]\,,\\
+  F_x^-(\gamma)&:=\sup_{z\in V(G_{\rho-}(x))}d_{B_\gamma}^\omega(x,z)=\lim_{m\to\infty}\bigl(B_{\rho-}(x,G_{\rho-}(x)_m)-B_\gamma(x,G_{\rho-}(x)_m)\bigr)\in[0,\infty]
+\end{align*}
+(the supremum and limit agree because $B_{\rho\pm}(x,z)=T_\omega(x,z)$ on $G_{\rho\pm}(x)$ and $d_{B_\gamma}^\omega(x,\cdot)$ is nondecreasing along any geodesic from $x$). We call a prefix cylinder $C=\mathrm{Cyl}_x(P_1;\omega)$ ($P_1$ a finite simple path from $x$ of length $m_1\ge1$) \emph{$\rho$-admissible at $x$} if $C\ne\varnothing$, $C\subseteq\mathcal I_\rho(x)$, and $P_1\notin\{G_{\rho+}(x)[0,m_1],\,G_{\rho-}(x)[0,m_1],\,G_{r_\star}(x)[0,m_1]\}$.
+
+\begin{lemma}[Divergent canonical excess, monotonicity, and single-exception recovery]\label{lem:anchored-excess}
+\textup{[PROVED]} There exists a translation-invariant Borel event $\Omega_3\subseteq\Omega_2$ with $\Pp(\Omega_3)=1$ on which, simultaneously for every $x\in\Z^2$ and every $\rho\in D\cap\operatorname{int}(J)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Boundary divergence)} If $\rho$ is anchored on the left at $x$ and $G_{\rho+}(x)\ne G_{\rho-}(x)$, then $F_x^+(G_{\rho-}(x))=+\infty$; symmetrically, if $\rho$ is anchored on the right at $x$ and $G_{\rho+}(x)\ne G_{\rho-}(x)$, then $F_x^-(G_{\rho+}(x))=+\infty$.
+\item \textup{(Cylinder supremum divergence \textup{(C$\pm$)})} If $\rho$ is anchored on the left at $x$, then for every $\rho$-admissible cylinder $C$ at $x$,
+\begin{equation}\label{eq:cyl-plus}
+  \sup_{\gamma\in C}F_x^+(\gamma)=+\infty\,.
+\end{equation}
+Symmetrically, if $\rho$ is anchored on the right at $x$, then for every $\rho$-admissible cylinder $C$ at $x$,
+\begin{equation}\label{eq:cyl-minus}
+  \sup_{\gamma\in C}F_x^-(\gamma)=+\infty\,.
+\end{equation}
+\item \textup{(Monotonicity \textup{(M)} and single-exception recovery \textup{(R$\pm$)})} Whenever $\rho\in\operatorname{int}(J)\cap D_{\mathrm{sm}}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(M)} For any $\gamma,\gamma'\in\mathcal I_\rho(x)$ with $\gamma\preceq\gamma'$, $F_x^+(\gamma)\le F_x^+(\gamma')$ and $F_x^-(\gamma)\ge F_x^-(\gamma')$. In particular, for every $\rho$-admissible cylinder $C$ at $x$, $F_x^+(\max_\preceq C)=+\infty$ when $\rho$ is anchored on the left at $x$, and $F_x^-(\min_\preceq C)=+\infty$ when $\rho$ is anchored on the right at $x$.
+\item \textup{(R$+$)} If $\rho$ is anchored on the left at $x$, then every $h\in\mathcal I_\rho(x)$ with $G_{\rho+}(x)\prec h\prec G_{\rho-}(x)$ satisfies $F_x^+(h)=+\infty$, except possibly for a single ray at $x$: any such $h$ with $F_x^+(h)<\infty$ must be the immediate $\prec$-successor of $G_{\rho+}(x)$ in $\Tree_x(\omega)$ (no $w\in\Tree_x(\omega)$ has $G_{\rho+}(x)\prec w\prec h$) and must be a limit from above in $\mathcal I_\rho(x)$ (for every $m\ge1$ there exists $w\in\mathrm{Cyl}_x(h[0,m];\omega)\cap\mathcal I_\rho(x)$ with $h\prec w$).
+\item \textup{(R$-$)} Symmetrically, if $\rho$ is anchored on the right at $x$, any $h\in\mathcal I_\rho(x)$ with $G_{\rho+}(x)\prec h\prec G_{\rho-}(x)$ and $F_x^-(h)<\infty$ must be the immediate $\prec$-predecessor of $G_{\rho-}(x)$ in $\Tree_x(\omega)$ (no $w\in\Tree_x(\omega)$ has $h\prec w\prec G_{\rho-}(x)$) and must be a limit from below in $\mathcal I_\rho(x)$ (for every $m\ge1$ there exists $w\in\mathrm{Cyl}_x(h[0,m];\omega)\cap\mathcal I_\rho(x)$ with $w\prec h$).
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By horizontal reflection symmetry~\textbf{A2}\textup{(i)} (under $\mathcal H$, $J$ maps to $\mathcal H(J)$ with reflected cut ray $G_{\mathcal H(r_\star)}$ lying outside $\mathcal I_{\mathcal H(\rho)}$, left- and right-anchoring swap while $G_{\rho\pm}$ swaps with $G_{\mathcal H(\rho)\mp}$, and the left-anchored proof of~\textup{(i)}--\textup{(ii)} uses only that the cut end lies outside $\mathcal I_{\mathcal H(\rho)}$---note that any cylinder contained in $\mathcal I_{\mathcal H(\rho)}$ automatically avoids every exterior cut ray's prefix---so the reflected statements hold on the original chart) and translation invariance over countable $x\in\Z^2$, we prove the left-anchored statements~\textup{(i)} and~\textup{(ii)} at $x_1=0$. Note first that whenever $\omega,\omega'\in\Omega_2$ differ solely at a single edge $e$ with $\omega'_e\le\omega_e$, for every $r\in Q$ the ray $G_r(0;\omega')$ shares a tail with $G_r(0;\omega)$: if $e\notin E(G_r(0;\omega'))$ then $G_r(0;\omega')$ is an $\omega$-geodesic ray of slope $r$ and equals $G_r(0;\omega)$ by~\textup{(I7)}, while if $e\in E(G_r(0;\omega'))$ then its post-$e$ tail from its exit endpoint $u\in e$ avoids $e$, equals $G_r(u;\omega)$ by~\textup{(I7)}, and coalesces with $G_r(0;\omega)$ by~\textup{(I6)}.
+
+\emph{Proof of~\textup{(i)}.} Fix $w_0,P_2$, an integer $m_1\ge1$, and two distinct $m_1$-step paths $P_+\ne P_-$ from $0$. Define the Borel event $E_0(w_0,P_2,P_+,P_-)\subseteq\Omega_2$ on which $P_2\ne G_{r_\star}(w_0)[0,m_2]$, $\mathrm{Cyl}_{w_0}(P_2;\omega)\ne\varnothing$, $\rho:=\rho^*(w_0,P_2;\omega)\in D\cap\operatorname{int}(J)$ satisfies $G_{\rho-}(w_0)[0,m_2]=P_2\notin\{G_{\rho+}(w_0)[0,m_2],G_{\rho_\ell}(w_0)[0,m_2]\}$, $B_{\rho+}(w_0,0)-B_{\rho-}(w_0,0)>2M_*$, $G_{\rho+}(0)[0,m_1]=P_+$, and $G_{\rho-}(0)[0,m_1]=P_-$ (hence $\rho\in\mathcal J(\omega)\subseteq D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$). On $E_0$, put $\Phi_0^+(\omega):=\sup_{z\in V(G_{\rho+}(0))}d_{B_{\rho-}}^\omega(0,z)=F_0^+(G_{\rho-}(0))\in[0,\infty]$ (Borel). Whenever $\omega\in E_0\cap C_n^0$ ($n>\norm{w_0}_\infty+m_1+m_2$) has $\Phi_0^+(\omega)<\infty$ and we lower an eligible edge $e=(p,q)\in g[x_n,y_n]$ ($g:=G_{\rho+}(0;\omega)$, $t_0<\omega_e\le M_*$) to $\omega'_e<t_0-\delta_0$ ($\omega'\in\Omega_2$, $d:=\omega_e-\omega'_e\in(\delta_0,M_*]$), properties~\textup{(S1)}--\textup{(S2)} preserve $\rho$ and $g$. For any $z=g_m$ past $q$ with $T_\omega(0,z)>T_\omega(0,q)+(\Phi_0^+(\omega)+3)/2$ and any $s\in Q\cap J$ with $r(s)<r(\rho)$ close enough to $r(\rho)$ that $d_{B_s}^\omega(0,z)<\Phi_0^+(\omega)+1$, every path from $z$ to $w\in G_s(0;\omega)$ traversing $e=\{u_1,u_2\}$ has $\omega'$-length $\ge(T_\omega(0,z)-T_\omega(0,q))+(T_\omega(0,w)-T_\omega(0,q))>T_\omega(0,w)-B_s^\omega(0,z)+2$, forcing $T_{\omega'}(z,w)=T_\omega(z,w)$ for all large $w\in G_s(0;\omega)$. Meanwhile, every simple path from $0$ to $w$ in $\omega'$ avoids $e$ (cost $\ge T_\omega(0,w)$), traverses $p\to q$ (cost $\ge T_\omega(0,q)-d+T_\omega(q,w)$), or traverses $q\to p$ (cost $\ge T_\omega(0,q)+\omega'_e+T_\omega(p,w)$); letting $w\to G_s(0;\omega)$ (which shares a tail with $G_s(0;\omega')$) and using $|B_s^\omega(p,q)|\le\omega_e$ gives $B_s^{\omega'}(0,z)-B_s^\omega(0,z)\ge\min(0,\,d_{B_s}^\omega(0,q)-d)$. Subtracting from $T_{\omega'}(0,z)=T_\omega(0,z)-d$ and sending $r(s)\uparrow r(\rho)$ and $z\to g$ yields
+\begin{equation}\label{eq:phi0-drop}
+  \Phi_0^+(\omega')\le\Phi_0^+(\omega)-\min\bigl(d,\,d_{B_{\rho-}}^\omega(0,q)\bigr)\,.
+\end{equation}
+We now cover $[0,\infty)$ completely by three countable families of subcases via~\textup{(I8)}, charging $e$ in every subcase to the single Borel output segment $S_{\mathrm{out}}(\omega'):=E(G_{\rho^*(w_0,P_2;\omega')+}(0;\omega')[0,z_{\mathrm{last}}])$ up to its last visit $z_{\mathrm{last}}$ to $K_{2n}$ (taken to be $\varnothing$ if $P_2=G_{r_\star}(w_0;\omega')[0,m_2]$, $\mathrm{Cyl}_{w_0}(P_2;\omega')=\varnothing$, $\rho^*\notin D\cap\operatorname{int}(J)$, or the segment length exceeds $2Ln$; on $C_n^0$,~\textup{(S1)}--\textup{(S2)} ensure $e\in S_{\mathrm{out}}(\omega')$ and $|S_{\mathrm{out}}(\omega')|\le 2Ln$):
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{$\Phi_0^+\in[r_0,r_0+\delta_0/8)$ with $r_0=j\delta_0/8\ge\delta_0/4$ ($j\ge2$):} Set $A:=E_0\cap\{\Phi_0^+\in[r_0,r_0+\delta_0/8)\}$, intersecting $C_n^0$ with $\{d_{B_{\rho-}}(0,u)>r_0-\delta_0/16\text{ for all }u\in g\setminus K_n\text{ on }A\}$ ($1-o(1)$). By~\eqref{eq:phi0-drop}, $\Phi_0^+(\omega')<(r_0+\delta_0/8)-3\delta_0/16<r_0$, so $\omega'\in A^c$ and~\textup{(I8)} gives $\Pp(A)=0$.
+\item \emph{$\Phi_0^+\in[2^{-k-1},2^{-k})$ for all integers $k\in\Z$ with $2^{-k}\le\delta_0$:} Set $A_k:=E_0\cap\{\Phi_0^+\in[2^{-k-1},2^{-k})\}$, intersecting $C_n^0$ with $\{d_{B_{\rho-}}(0,u)>\frac34\Phi_0^+(\omega)\text{ for all }u\in g\setminus K_n\text{ on }A_k\}$ ($1-o(1)$). Since $\Phi_0^+(\omega)<2^{-k}\le\delta_0<d$ gives $d_{B_{\rho-}}^\omega(0,q)\le\Phi_0^+(\omega)<d$,~\eqref{eq:phi0-drop} yields $\Phi_0^+(\omega')<\frac14\Phi_0^+(\omega)<2^{-k-2}<2^{-k-1}$, so $\omega'\in A_k^c$ and~\textup{(I8)} gives $\Pp(A_k)=0$. (With $k_{\min}:=\lceil-\log_2\delta_0\rceil$, these dyadic intervals cover $(0,2^{-k_{\min}})\supseteq(0,\delta_0/2)\supset(0,\delta_0/4]$, leaving no gap below $\delta_0/4$.)
+\item \emph{$\Phi_0^+=0$:} Set $A_0:=E_0\cap\{\Phi_0^+=0\}$. For every $s\in Q\cap J$ with $r(s)<r(\rho)$ close enough to $r(\rho)$ that $d_{B_s}^\omega(0,q)<\delta_0/2<d$, routing $0\to p\to q\to w$ in $\omega'$ saves $d-d_{B_s}^\omega(0,q)+o(1)>\delta_0/2$ over $T_\omega(0,w)$ for all large $w\in G_s(0;\omega)$, forcing $\G_{\omega'}(0,w)$ to traverse $e$ and its $e$-avoiding prefix to equal $\G_\omega(0,u_1)=g[0,u_1]$ ($u_1\in\{p,q\}$); thus $G_s(0;\omega')[0,m_1]=P_+$. Sending $r(s)\uparrow r(\rho)$ gives $G_{\rho-}(0;\omega')[0,m_1]=P_+\ne P_-$, so $\omega'\in A_0^c$ and~\textup{(I8)} gives $\Pp(A_0)=0$.
+\end{itemize}
+Unioning over countable $(w_0,P_2,P_+,P_-)$ and intervals proves~\textup{(i)}.
+
+\emph{Proof of~\textup{(ii)}.} Fix $w_0,P_2$ and a finite simple path $P_1$ from $0$ of length $m_1\ge1$. Let $E_1(w_0,P_2,P_1)\subseteq\Omega_2$ be the Borel event on which $P_2\ne G_{r_\star}(w_0)[0,m_2]$, $\mathrm{Cyl}_{w_0}(P_2;\omega)\ne\varnothing$, $\rho:=\rho^*(w_0,P_2;\omega)\in D\cap\operatorname{int}(J)$ satisfies $G_{\rho-}(w_0)[0,m_2]=P_2\notin\{G_{\rho+}(w_0)[0,m_2],G_{\rho_\ell}(w_0)[0,m_2]\}$, $B_{\rho+}(w_0,0)-B_{\rho-}(w_0,0)>2M_*$, $\mathrm{Cyl}_0(P_1;\omega)\ne\varnothing$, $P_1\notin\{G_{\rho+}(0)[0,m_1],G_{\rho-}(0)[0,m_1],G_{r_\star}(0)[0,m_1]\}$, and $G_{\rho+}(0)\preceq\min_\preceq\mathrm{Cyl}_0(P_1;\omega)\preceq\max_\preceq\mathrm{Cyl}_0(P_1;\omega)\preceq G_{\rho-}(0)$ (equivalently $\mathrm{Cyl}_0(P_1;\omega)\subseteq\mathcal I_\rho(0)$, Borel by~\textup{(I5)}). On $E_1$, put
+\[
+  \Phi_{0,P_1}^+(\omega):=\sup_{z\in V(G_{\rho+}(0))}\sup_{\gamma\in\mathrm{Cyl}_0(P_1;\omega)}\bigl(T_\omega(0,z)-B_\gamma^\omega(0,z)\bigr)=\sup_{\gamma\in\mathrm{Cyl}_0(P_1;\omega)}F_0^+(\gamma)\,.
+\]
+For each fixed $z\in\Z^2$, the locally constant functions $f_k(\gamma):=T_\omega(0,z)+T_\omega(z,\gamma_k)-T_\omega(0,\gamma_k)$ ($k\ge m_1$) decrease monotonically on the compact set $C_1:=\mathrm{Cyl}_0(P_1;\omega)$ to $T_\omega(0,z)-B_\gamma^\omega(0,z)$. By compactness of the nested sets $\{\gamma\in C_1:f_k(\gamma)\ge c\}$, $\sup_{\gamma\in C_1}\inf_{k\ge m_1}f_k(\gamma)=\inf_{k\ge m_1}\max_{\gamma\in C_1}f_k(\gamma)$, where $\max_{\gamma\in C_1}f_k(\gamma)$ is the maximum over the finitely many $k$-step extensions $P'$ of $P_1$ with $\mathrm{Cyl}_0(P';\omega)\ne\varnothing$; hence $\Phi_{0,P_1}^+$ is Borel.
+
+Fix $r_0\ge0$, set $c:=r_0+\delta_0/2$ and $A:=E_1\cap\{r_0\le\Phi_{0,P_1}^+\le c\}$. On $A\cap C_n^0$ ($n>\norm{w_0}_\infty+m_1+m_2$), lower an eligible edge $e=(p,q)\in g[x_n,y_n]$ ($t_0<\omega_e\le M_*$) to $\omega'_e<t_0-\delta_0$ ($\omega'\in\Omega_2$, $d>\delta_0$). By~\textup{(S1)}--\textup{(S2)}, $\rho^*(w_0,P_2;\omega')=\rho$ and $G_{\rho+}(0;\omega')=g$. If $\mathrm{Cyl}_0(P_1;\omega')=\varnothing$, then $\omega'\in A^c$. Otherwise, any $\gamma\in\mathrm{Cyl}_0(P_1;\omega')$ avoids $e$ (traversing $e$ at $u_1\in\{p,q\}$ would give $\gamma[0,u_1]=\G_\omega(0,u_1)=g[0,u_1]$ of length $\ge n>m_1$, contradicting $P_1\ne g[0,m_1]$), so $\mathrm{Cyl}_0(P_1;\omega')\subseteq\mathrm{Cyl}_0(P_1;\omega)$ and $T_{\omega'}(0,\gamma_k)=T_\omega(0,\gamma_k)$. For any $z=g_m$ past $q$ with $T_\omega(0,z)>T_\omega(0,q)+c/2+1$ and any $\gamma\in\mathrm{Cyl}_0(P_1;\omega')$, any path $z\to u_1\to u_2\to\gamma_k$ traversing $e$ satisfies
+\[
+  T_\omega(z,u_1)+\omega'_e+T_\omega(u_2,\gamma_k)-T_\omega(0,\gamma_k)\ge T_\omega(0,z)-2T_\omega(0,q)>c-T_\omega(0,z)+2\ge-B_\gamma^\omega(0,z)+2\,,
+\]
+so $\G_{\omega'}(z,\gamma_k)$ avoids $e$ for all large $k$, giving $B_\gamma^{\omega'}(0,z)=B_\gamma^\omega(0,z)$ while $T_{\omega'}(0,z)=T_\omega(0,z)-d$. Hence $T_{\omega'}(0,z)-B_\gamma^{\omega'}(0,z)\le\Phi_{0,P_1}^+(\omega)-d<r_0$ for all remote $z=g_m$ and all $\gamma\in\mathrm{Cyl}_0(P_1;\omega')$, forcing $\Phi_{0,P_1}^+(\omega')<r_0$ and $\omega'\in A^c$, while charging $e$ to the single truncated Borel output segment $S_{\mathrm{out}}(\omega')$ of~\textup{(i)} (with the $\varnothing$ cutoff, containing $e$ of length $\le 2Ln$ on $C_n^0$ by~\textup{(S1)}--\textup{(S2)}). By~\textup{(I8)}, $\Pp(A)=0$. Covering $[0,\infty)$ by countably many intervals $[r_0,r_0+\delta_0/2]$ and intersecting over countable $(x,w_0,P_2,P_1)$ and their horizontal reflections yields a translation-invariant Borel full event $\Omega_3\subseteq\Omega_2$ on which~\textup{(i)} and~\textup{(ii)} hold.
+
+\emph{Proof of~\textup{(iii)}.} Fix $\omega\in\Omega_3$, $x\in\Z^2$, and $\rho\in\operatorname{int}(J)\cap D_{\mathrm{sm}}$.
+For~\textup{(a)}, take $\gamma,\gamma'\in\mathcal I_\rho(x)$ with $\gamma\preceq\gamma'$. If $\gamma=\gamma'$ or $\gamma=G_{\rho+}(x)$ (where $F_x^+(G_{\rho+}(x))=0$), $F_x^+(\gamma)\le F_x^+(\gamma')$ is immediate. Otherwise $\Gamma_\star\prec G_{\rho+}(x)\prec\gamma\prec\gamma'\preceq G_{\rho-}(x)$, so $(G_{\rho+}(x),\gamma,\gamma',G_{r_\star}(x))$ is in strict counterclockwise cyclic order. For every $z\in V(G_{\rho+}(x))$, $B_{\gamma'}(x,z)\le T_\omega(x,z)=B_{\rho+}(x,z)$, so 4-end nonalternation~\textup{(I2)} gives $B_{\gamma'}(x,z)=\min(B_{\rho+}(x,z),B_{\gamma'}(x,z))\le\max(B_\gamma(x,z),B_{r_\star}(x,z))$, hence
+\[
+  (B_{\rho+}-B_{\gamma'})(x,z)\ge\min\bigl((B_{\rho+}-B_\gamma)(x,z),\;(B_{\rho+}-B_{r_\star})(x,z)\bigr)\,.
+\]
+Because $\Dir(G_{\rho+}(x))=\{u_\rho\}$ and $u_\rho\notin S_{r_\star}$ by~\textup{(C1)},~\textup{(I1)} and~\eqref{eq:ah25-input} give $(B_{\rho+}-B_{r_\star})(x,z)\to+\infty$ as $z\to G_{\rho+}(x)$. Letting $z\to G_{\rho+}(x)$ yields $F_x^+(\gamma')\ge F_x^+(\gamma)$. Symmetrically, for $G_{\rho+}(x)\preceq\gamma\prec\gamma'\prec G_{\rho-}(x)$, $(G_{\rho-}(x),G_{r_\star}(x),\gamma,\gamma')$ is strictly counterclockwise, giving $(B_{\rho-}-B_\gamma)(x,z)\ge\min((B_{\rho-}-B_{\gamma'})(x,z),(B_{\rho-}-B_{r_\star})(x,z))$ along $G_{\rho-}(x)$ and hence $F_x^-(\gamma)\ge F_x^-(\gamma')$. Combining with~\eqref{eq:cyl-plus}--\eqref{eq:cyl-minus} on any $\rho$-admissible cylinder $C$ at $x$ gives $F_x^+(\max_\preceq C)\ge\sup_{\gamma\in C}F_x^+(\gamma)=+\infty$ and $F_x^-(\min_\preceq C)\ge\sup_{\gamma\in C}F_x^-(\gamma)=+\infty$.
+
+For~\textup{(b)}, suppose $\rho$ is anchored on the left at $x$ and $h\in\mathcal I_\rho(x)$ satisfies $G_{\rho+}(x)\prec h\prec G_{\rho-}(x)$ with $F_x^+(h)<\infty$. If there existed $w\in\Tree_x(\omega)$ with $G_{\rho+}(x)\prec w\prec h$, then choosing $m\ge1$ strictly past the forks of $w$ with $G_{\rho+}(x),h,G_{\rho-}(x),G_{r_\star}(x)$ would make $C:=\mathrm{Cyl}_x(w[0,m];\omega)$ order-convex~\textup{(I5)} with $C\subseteq(G_{\rho+}(x),h)\subseteq\mathcal I_\rho(x)$, so $C$ is $\rho$-admissible at $x$ with $\max_\preceq C\prec h$; part~\textup{(a)} would then force $F_x^+(h)\ge F_x^+(\max_\preceq C)=+\infty$, a contradiction. Thus $h$ is the immediate $\prec$-successor of $G_{\rho+}(x)$ in $\Tree_x(\omega)$ (hence unique at $x$). Next, if there existed $m_0\ge1$ such that $\mathrm{Cyl}_x(h[0,m_0];\omega)\cap\mathcal I_\rho(x)$ contained no ray $w$ with $h\prec w$, then taking $m\ge m_0$ strictly past the forks of $h$ with $G_{\rho+}(x),G_{\rho-}(x),G_{r_\star}(x)$ would make $C:=\mathrm{Cyl}_x(h[0,m];\omega)\subseteq(G_{\rho+}(x),G_{\rho-}(x))$ $\rho$-admissible at $x$ with $\max_\preceq C=h$, again forcing $F_x^+(h)=+\infty$ by part~\textup{(a)}, a contradiction. Thus $h$ is a limit from above in $\mathcal I_\rho(x)$. Part~\textup{(c)} is completely symmetric.
+\end{proof}
+
+We now combine Proposition~\ref{prop:noncoal-bound}\textup{(i)} with the recovery mechanism~\textup{(S1)}--\textup{(S2)} to establish global coalescence of $G_{\rho+}$ and $G_{\rho-}$ at every two-sided anchored slope directly via~\textup{(I8)}.
+
+\begin{proposition}[Global coalescence of $G_{\rho\pm}$ and positive vertical flux on $\mathcal J_{\mathrm{int}}^+$]\label{prop:global-coal}
+\textup{[PROVED]}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There exists a translation-invariant Borel event $\Omega_4\subseteq\Omega_3$ with $\Pp(\Omega_4)=1$ on which, simultaneously for every $\rho\in D\cap\operatorname{int}(J)$ that is anchored on the left (resp.\ right) at every $x\in\Z^2$, the compatible geodesic graph $G_{\rho+}(\cdot;\omega)$ (resp.\ $G_{\rho-}(\cdot;\omega)$) is globally coalescent.
+\item Define the $\Z^2$-covariant Borel slope set
+\begin{multline*}
+  \mathcal J_{\mathrm{int}}^+(\omega):=\bigl\{\rho\in\mathcal J(\omega):\exists z\in\Z^2\text{ with }(\theta_z\omega,\rho)\in\mathcal X_{\mathrm{int}}^+,\;\rho\text{ is two-sided anchored at every }x\in\Z^2,\\
+  \text{and both }G_{\rho+}(\cdot;\omega)\text{ and }G_{\rho-}(\cdot;\omega)\text{ are globally coalescent}\bigr\}\,.
+\end{multline*}
+Then $\Pp(\mathcal J_{\mathrm{int}}^+(\omega)\ne\varnothing)=1$, and
+\begin{equation}\label{eq:positive-flux-final}
+  \Ee\left[\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\bigl(B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)\bigr)\right]>0\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textup{(i)} By horizontal reflection symmetry~\textbf{A2}\textup{(i)}, it suffices to prove global coalescence of $G_{\rho+}(\cdot;\omega)$ whenever $\rho\in D\cap\operatorname{int}(J)$ is anchored on the left at every $x\in\Z^2$. Fix $x_1,x_2,w_0\in\Z^2$ and a finite simple path $P_2$ from $w_0$ of length $m_2\ge1$. Define the Borel event $E_{\mathrm{nc}}(x_1,x_2,w_0,P_2)\subseteq\Omega_3$ on which $P_2\ne G_{r_\star}(w_0)[0,m_2]$, $\mathrm{Cyl}_{w_0}(P_2;\omega)\ne\varnothing$, $\rho:=\rho^*(w_0,P_2;\omega)\in D\cap\operatorname{int}(J)$ satisfies $G_{\rho-}(w_0)[0,m_2]=P_2\notin\{G_{\rho+}(w_0)[0,m_2],G_{\rho_\ell}(w_0)[0,m_2]\}$, $B_{\rho+}(w_0,x_1)-B_{\rho-}(w_0,x_1)>2M_*$, and $\operatorname{end}(G_{\rho+}(x_2))\prec\operatorname{end}(G_{\rho+}(x_1))$ (hence $\rho\in\mathcal J(\omega)\subseteq D_{\mathrm{sm}}\cap\operatorname{int}(J)\subseteq D_{\mathrm{acc}}^-\cap D_{\mathrm{acc}}^+$). Set $g_1:=G_{\rho+}(x_1;\omega)$ and $g_2:=G_{\rho+}(x_2;\omega)$. By Proposition~\ref{prop:noncoal-bound}\textup{(i)}, on $E_{\mathrm{nc}}$ the Borel observables
+\[
+  \Phi(\omega):=\sup_{z\in V(g_1)}d_{B_{g_2}}^\omega(x_1,z)=\lim_{m\to\infty}d_{B_{g_2}}^\omega(x_1,(g_1)_m)\,,\qquad \Psi(\omega):=B_{g_2}^\omega(x_1,x_2)
+\]
+satisfy $\Phi(\omega)\in[0,2T_\omega(x_1,x_2)]\subset[0,\infty)$ everywhere on $E_{\mathrm{nc}}$.
+
+Fix $n>\norm{x_1}_\infty+\norm{x_2}_\infty+\norm{w_0}_\infty+m_2$, and on $E_{\mathrm{nc}}\cap C_n^0$ lower a single eligible edge $e=(p,q)\in g_1[x_n,y_n]\subseteq E(K_{2n})\setminus E(K_n)$ ($t_0<\omega_e\le M_*$) to $\omega'_e<t_0-\delta_0$ ($\omega'\in\Omega_3$, $d:=\omega_e-\omega'_e\in(\delta_0,M_*]$). By~\textup{(S1)}--\textup{(S2)}, $\rho^*(w_0,P_2;\omega')=\rho$ and $G_{\rho+}(x_1;\omega')=g_1$. Consider $g_2':=G_{\rho+}(x_2;\omega')=\lim_{s\in Q\cap J,\,r(s)\downarrow r(\rho)}G_s(x_2;\omega')$ via the rational approximants $G_s(x_2;\omega')$:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case~B: there exists $s_0\in Q\cap J$ with $r(s_0)>r(\rho)$ such that $e\in E(G_s(x_2;\omega'))$ for all $s\in Q\cap J$ with $r(\rho)<r(s)<r(s_0)$.} Every such ray $G_s(x_2;\omega')$ first enters $e=\{p,q\}$ at some endpoint $u\in\{p,q\}$ along the unique $\omega'$-geodesic $\G_{\omega'}(x_2,u)$ and immediately traverses $e$; thus every $G_s(x_2;\omega')$ starts with one of the two fixed finite paths $\G_{\omega'}(x_2,p)\cup\{e\}$ or $\G_{\omega'}(x_2,q)\cup\{e\}$. Passing to the prefix limit as $r(s)\downarrow r(\rho)$ puts $e\in E(g_2')$. Since $e\in E(g_1)=E(G_{\rho+}(x_1;\omega'))$, compatibility of $G_{\rho+}(\cdot;\omega')$ forces $g_2'$ to coalesce with $G_{\rho+}(x_1;\omega')$, so $\omega'\notin E_{\mathrm{nc}}$.
+\item \emph{Case~A: there exists a sequence $s_j\in Q\cap J$ with $r(s_j)\downarrow r(\rho)$ such that $e\notin E(G_{s_j}(x_2;\omega'))$ for all $j\ge1$.} For each $j$, since $G_{s_j}(x_2;\omega')$ avoids $e$ and $\omega'\le\omega$ agrees with $\omega$ off $e$, $G_{s_j}(x_2;\omega')$ is an $\omega$-geodesic ray from $x_2$ of slope $s_j$, hence equals $G_{s_j}(x_2;\omega)$ by fixed-slope uniqueness~\textup{(I7)} on $\Omega_3$. Taking prefix limits as $j\to\infty$ yields
+\[
+  g_2'=\lim_{j\to\infty}G_{s_j}(x_2;\omega')=\lim_{j\to\infty}G_{s_j}(x_2;\omega)=g_2\,.
+\]
+In particular, $g_2=g_2'$ is an $\omega'$-geodesic ray from $x_2$ avoiding $e\in E(g_1)$ (as $V(g_1)\cap V(g_2)=\varnothing$), so $T_{\omega'}(x_2,(g_2)_k)=T_{\omega'}(g_2[0,k])=T_\omega(g_2[0,k])=T_\omega(x_2,(g_2)_k)$ for all $k\ge0$. For any $z=(g_1)_m$ past $q$ with $T_\omega(x_1,z)>T_\omega(x_1,q)+T_\omega(x_1,x_2)+\Phi(\omega)/2+1$, any path from $z$ to $(g_2)_k$ traversing $e=\{u_1,u_2\}$ satisfies
+\begin{align*}
+  \bigl[T_\omega(z,u_1)+\omega'_e+T_\omega(u_2,(g_2)_k)\bigr]-T_\omega(x_2,(g_2)_k)
+  &\ge T_\omega(x_1,z)-2T_\omega(x_1,q)-T_\omega(x_1,x_2)\\
+  &>T_\omega(x_1,x_2)+\Phi(\omega)-T_\omega(x_1,z)+2\\
+  &\ge -B_{g_2}^\omega(x_2,z)+2\,,
+\end{align*}
+so $\G_{\omega'}(z,(g_2)_k)$ avoids $e$ for all large $k$, yielding $B_{g_2}^{\omega'}(x_2,z)=B_{g_2}^\omega(x_2,z)$. Meanwhile, decomposing simple paths from $x_1$ to $(g_2)_k$ in $\omega'$ into $e$-avoiding, $p\to q$, and $q\to p$ (and routing $x_1\xrightarrow{g_1}p\xrightarrow{e}q\to(g_2)_k$ for the upper bound) yields, upon subtracting $T_{\omega'}(x_2,(g_2)_k)=T_\omega(x_2,(g_2)_k)$ and sending $k\to\infty$,
+\begin{equation}\label{eq:psi-shift}
+  B_{g_2}^\omega(x_1,x_2)+\min\bigl(0,\,d_{B_{g_2}}^\omega(x_1,q)-d\bigr)\le B_{g_2}^{\omega'}(x_1,x_2)\le B_{g_2}^\omega(x_1,x_2)+d_{B_{g_2}}^\omega(x_1,q)-d\,.
+\end{equation}
+Subtracting $B_{g_2}^{\omega'}(x_1,z)=B_{g_2}^{\omega'}(x_1,x_2)+B_{g_2}^\omega(x_2,z)$ from $T_{\omega'}(x_1,z)=T_\omega(x_1,z)-d$ via the left inequality of~\eqref{eq:psi-shift} and letting $z\to g_1$ gives $\Phi(\omega')\le\Phi(\omega)-\min(d,\,d_{B_{g_2}}^\omega(x_1,q))$.
+\end{itemize}
+We now apply~\textup{(I8)} to eliminate all three exhaustive regimes covering $\Phi\in[0,\infty)$, charging $e$ in every subcase to the single Borel output segment $S_{\mathrm{out}}(\omega'):=E(G_{\rho^*(w_0,P_2;\omega')+}(x_1;\omega')[x_1,z_{\mathrm{last}}])$ up to its last visit $z_{\mathrm{last}}$ to $K_{2n}$ (taken to be $\varnothing$ if $P_2=G_{r_\star}(w_0;\omega')[0,m_2]$, $\mathrm{Cyl}_{w_0}(P_2;\omega')=\varnothing$, $\rho^*\notin D\cap\operatorname{int}(J)$, or the segment length exceeds $2Ln$; on $C_n^0$,~\textup{(S1)}--\textup{(S2)} ensure $e\in S_{\mathrm{out}}(\omega')$ and $|S_{\mathrm{out}}(\omega')|\le 2Ln$):
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{$\Phi\in[r_0,r_0+\delta_0/8)$ ($r_0=j\delta_0/8\ge\delta_0/4$, $j\ge2$):} intersect $C_n^0$ with $\{d_{B_{g_2}}(x_1,u)>r_0-\delta_0/16\text{ for all }u\in g_1\setminus K_n\}$, forcing either $\omega'\notin E_{\mathrm{nc}}$ (Case~B) or $\Phi(\omega')<r_0$ (Case~A).
+\item \emph{$\Phi\in[2^{-k-1},2^{-k})$ for all integers $k\in\Z$ with $2^{-k}\le\delta_0$:} intersect $C_n^0$ with $\{d_{B_{g_2}}(x_1,u)>\frac34\Phi(\omega)\text{ for all }u\in g_1\setminus K_n\}$; since $\Phi(\omega)<2^{-k}\le\delta_0<d$, this forces either $\omega'\notin E_{\mathrm{nc}}$ or $\Phi(\omega')<\frac14\Phi(\omega)<2^{-k-2}<2^{-k-1}$. (Again $\bigcup_{2^{-k}\le\delta_0}[2^{-k-1},2^{-k})\supseteq(0,\delta_0/2)\supset(0,\delta_0/4]$.)
+\item \emph{$\Phi=0$ and $\Psi\in[j\delta_0/2,(j+1)\delta_0/2)$ ($j\in\Z$):} here $d_{B_{g_2}}^\omega(x_1,q)=0$, so the right inequality of~\eqref{eq:psi-shift} forces either $\omega'\notin E_{\mathrm{nc}}$ or $\Psi(\omega')\le\Psi(\omega)-d<j\delta_0/2$.
+\end{itemize}
+Hence $\Pp(E_{\mathrm{nc}}(x_1,x_2,w_0,P_2))=0$. Intersecting $\Omega_3$ with the complements of $E_{\mathrm{nc}}(x_1,x_2,w_0,P_2)$ (and their horizontal reflections) over all countable tuples $(x_1,x_2,w_0,P_2)$ produces a translation-invariant Borel full event $\Omega_4\subseteq\Omega_3$ on which, whenever $\rho\in D\cap\operatorname{int}(J)$ is left-anchored at every $x\in\Z^2$, neither $\operatorname{end}(G_{\rho+}(x_2))\prec\operatorname{end}(G_{\rho+}(x_1))$ nor $\operatorname{end}(G_{\rho+}(x_1))\prec\operatorname{end}(G_{\rho+}(x_2))$ can occur for any $x_1,x_2\in\Z^2$; hence $G_{\rho+}(\cdot;\omega)$ is globally coalescent, and symmetrically for $G_{\rho-}(\cdot;\omega)$.
+
+\textup{(ii)} By Proposition~\ref{prop:jump-diverge} and part~\textup{(i)}, for $\mathbf Q_0$-a.e.\ $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+$, $\rho$ is two-sided anchored at every $x\in\Z^2$ and $\omega\in\Omega_4$, placing $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)$. Since $\mathbf Q_0(\mathcal X_{\mathrm{int}}^+)>0$ and $\pi_\Omega\#\mathbf Q_0\ll\Pp$, full-group $\Z^2$-ergodicity gives $\Pp(\mathcal J_{\mathrm{int}}^+(\omega)\ne\varnothing)=1$. Moreover, on the $T$-invariant Borel saturation $\widehat{\mathcal X}_{\mathrm{int}}^+:=\{(\omega,\rho)\in\mathcal X:\rho\in\mathcal J_{\mathrm{int}}^+(\omega)\}$, every $(\omega,\rho)\in\mathcal X_{\mathrm{int}}^+\cap\widehat{\mathcal X}_{\mathrm{int}}^+$ has $B_{\rho+}(0,y_m)-B_{\rho-}(0,y_m)=\sum_{j=0}^{k_m-1}(B_{\rho+}(0,x_1)-B_{\rho-}(0,x_1))\circ T^j\to+\infty$ as $m\to+\infty$ (where $y_m=x_{k_m}\in S(\rho;\omega)$), so the nonnegative observable $B_{\rho+}(0,x_1)-B_{\rho-}(0,x_1)$ cannot vanish $\mathbf Q_0$-a.e.\ on $\widehat{\mathcal X}_{\mathrm{int}}^+$. Lemma~\ref{lem:jump-flux}\textup{(ii)} therefore yields
+\[
+  \Ee\left[\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\bigl(B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)\bigr)\right]\ge\frac{1}{\ell}\int_{\widehat{\mathcal X}_{\mathrm{int}}^+}\bigl(B_{\rho+}(0,x_1)-B_{\rho-}(0,x_1)\bigr)\,d\mathbf Q_0>0\,.\qedhere
+\]
+\end{proof}
+
+\subsection{Multi-slope variation parametrization, divergence dichotomy, and proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}\label{subsec:var-param}
+
+Work on the translation-invariant Borel full event $\Omega_5\subseteq\Omega_4$ obtained by intersecting $\Omega_4$ with $\{\sum_{e=(x,x+e_i)}2^{-\norm x_1}\omega_e<\infty\}$, setting $c_e:=2^{-\norm x_1}$ for positively oriented edges $e=(x,x+e_i)$ ($x\in\Z^2$, $i\in\{1,2\}$). For every $\omega\in\Omega_5$ and $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)$:
+\begin{itemize}[leftmargin=1.8em]
+\item $G_{\rho+}$ and $G_{\rho-}$ are globally coalescent with $B_{G_{\rho\pm}}=B_{\rho\pm}$ (at any $x,y\in\Z^2$, coalescence at $z\in G_{\rho\pm}(x)\cap G_{\rho\pm}(y)$ gives $B_{G_{\rho\pm}}(x,y)=T(x,z)-T(y,z)=B_{\rho\pm}(x,z)-B_{\rho\pm}(y,z)=B_{\rho\pm}(x,y)$) and $\operatorname{end}(G_{\rho+})\prec\operatorname{end}(G_{\rho-})$.
+\item Let $\mathcal T_\rho(\omega)$ consist of $\{G_{\rho+}(y),G_{\rho-}(y):y\in\Z^2\}$ together with every ray in $\mathcal I_\rho(y;\omega)=[G_{\rho+}(y),G_{\rho-}(y)]$ that is $\min_\preceq$ or $\max_\preceq$ of a nonempty compact cylinder $\mathrm{Cyl}_y(P;\omega)\cap\mathcal I_\rho(y;\omega)$ ($y\in\Z^2$, $P$ finite path from $y$ with $P\ne G_{r_\star}(y)[0,|P|]$). Put
+\[
+  V_\rho(g):=\sum_e c_e\operatorname{Var}_{\mathcal T_\rho\cap[G_{\rho+},g]}B_\cdot(e)\quad(g\in\mathcal T_\rho)\,,\quad \mathfrak L_\rho(\omega):=V_\rho(G_{\rho-})\,,\quad K_\rho(\omega):=\overline{V_\rho(\mathcal T_\rho)}\subseteq[0,\mathfrak L_\rho(\omega)]\,.
+\]
+\end{itemize}
+
+\begin{lemma}[Multi-slope variation parametrization and endpoint-divergence dichotomy on $\mathcal J_{\mathrm{int}}^+$]\label{lem:var-param}
+\textup{[PROVED]} For every $\omega\in\Omega_5$ and every $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal T_\rho(\omega)$ is countable and $\Z^2$-covariant, $V_\rho(G_{\rho+}(y))=0$ and $V_\rho(G_{\rho-}(y))=\mathfrak L_\rho(\omega)$ for all $y\in\Z^2$, $K_\rho(\omega)\cap(0,\mathfrak L_\rho(\omega))\ne\varnothing$, and $\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\mathfrak L_\rho(\omega)\le 4\sum_e c_e\omega_e\in L^1(\Pp)$.
+\item There exist dominated additive cocycles $(b_{\rho,t})_{0\le t\le\mathfrak L_\rho(\omega)}$ with $b_{\rho,V_\rho(g)}=B_g$ ($g\in\mathcal T_\rho$), $b_{\rho,0}=B_{\rho+}$, and $b_{\rho,\mathfrak L_\rho}=B_{\rho-}$, such that $t\mapsto b_{\rho,t}(e)$ is $c_e^{-1}$-Lipschitz on $[0,\mathfrak L_\rho]$, affine on each gap $(l,r)$ of $(0,\mathfrak L_\rho)\setminus K_\rho$, and satisfies $t'-t=\sum_e c_e\operatorname{Var}_{[t,t']}b_{\rho,\cdot}(e)$.
+\item Let $\mathcal D_\rho(\omega)\subseteq(0,\mathfrak L_\rho(\omega))$ be the full-Lebesgue-measure set of $t$ at which every $b_{\rho,\cdot}(e)$ is differentiable, $\sum_e c_e|\partial_t b_{\rho,t}(e)|=1$, and $r_{\rho,z}(t):=\int_0^t m_{\rho,z}(v)\,dv$ ($m_{\rho,z}(v):=\sum_e c_{e-z}|\partial_v b_{\rho,v}(e)|$) satisfies $r'_{\rho,z}(t)=m_{\rho,z}(t)$ for all $z\in\Z^2$. For $t\in\mathcal D_\rho(\omega)$, $a_{\rho,t}(x):=\partial_t b_{\rho,t}(0,x)$ is constant along $b_{\rho,t}$-tight paths when $t\in K_\rho(\omega)$, and on a gap $(l,r)\subseteq(0,\mathfrak L_\rho)\setminus K_\rho$ equals $(b_{\rho,r}(0,x)-b_{\rho,l}(0,x))/(r-l)$ (nondecreasing along $b_{\rho,r}$-tight paths and nonincreasing along $b_{\rho,l}$-tight paths). Moreover,
+\begin{equation}\label{eq:multi-var-bound}
+  \sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\int_0^{\mathfrak L_\rho(\omega)}\bigl|a_{\rho,t}(y)-a_{\rho,t}(x)\bigr|\,dt\le 4T_\omega(x,y)\,,\quad \int_0^{\mathfrak L_\rho(\omega)}\bigl(a_{\rho,t}(y)-a_{\rho,t}(x)\bigr)\,dt=(B_{\rho-}-B_{\rho+})(x,y)\,.
+\end{equation}
+\item For every $z\in\Z^2$, $r_{\rho,z}:[0,\mathfrak L_\rho(\omega)]\to[0,\mathfrak L_\rho(\theta_z\omega)]$ is an increasing bi-Lipschitz bijection mapping $K_\rho(\omega)\to K_\rho(\theta_z\omega)$ and $\mathcal D_\rho(\omega)\to\mathcal D_\rho(\theta_z\omega)$, with $b_{\rho,r_{\rho,z}(t)}^{\theta_z\omega}(x,y)=b_{\rho,t}^\omega(x+z,y+z)$ and $a_{\rho,r_{\rho,z}(t)}^{\theta_z\omega}(x)=(a_{\rho,t}^\omega(x+z)-a_{\rho,t}^\omega(z))/m_{\rho,z}(t)$; hence $(\omega,\rho,t,s)\mapsto(\theta_z\omega,\rho,r_{\rho,z}(t),(s-a_{\rho,t}(z))/m_{\rho,z}(t))$ preserves $\Pp(d\omega)\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\mathbf 1_{\{0<t<\mathfrak L_\rho(\omega)\}}\,dt\,ds$.
+\item Define the endpoint-divergence subsets of $K_\rho(\omega)$ by
+\[
+  D_\pm(\omega,\rho):=\Bigl\{u\in K_\rho(\omega):\lim_{z\to G_{\rho\pm}(0)}\bigl(B_{\rho\pm}(0,z)-b_{\rho,u}(0,z)\bigr)=+\infty\Bigr\}\,,
+\]
+and for $t\in[0,\mathfrak L_\rho(\omega)]$ set $t^-:=\max(K_\rho(\omega)\cap[0,t])$ and $t^+:=\min(K_\rho(\omega)\cap[t,\mathfrak L_\rho(\omega)])$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Root independence)} $u\in D_\pm(\omega,\rho)$ iff $\lim_{z\to G_{\rho\pm}(x)}(B_{\rho\pm}(x,z)-b_{\rho,u}(x,z))=+\infty$ for every $x\in\Z^2$; for $g\in\mathcal T_\rho(\omega)$ rooted at $y$, $V_\rho(g)\in D_\pm(\omega,\rho)\iff F_y^\pm(g)=+\infty$; and $0\in D_-\setminus D_+$, $\mathfrak L_\rho(\omega)\in D_+\setminus D_-$.
+\item \textup{(Monotonicity)} $D_+(\omega,\rho)$ is an up-set in $K_\rho(\omega)$ ($u_1<u_2$ in $K_\rho$ and $u_1\in D_+\implies u_2\in D_+$), and $D_-(\omega,\rho)$ is a down-set in $K_\rho(\omega)$ ($u_1<u_2$ in $K_\rho$ and $u_2\in D_-\implies u_1\in D_-$).
+\item \textup{(Dichotomy \textup{(D)})} For every $t\in[0,\mathfrak L_\rho(\omega)]$, either $\{t^-,t^+\}\subseteq D_+(\omega,\rho)$ or $\{t^-,t^+\}\subseteq D_-(\omega,\rho)$.
+\item \textup{(Borel measurability and covariance)} The maps $t^\pm(\omega,\rho,t)$ and $b_{\rho,u}(0,z)$ and the sets $\{(\omega,\rho,u):u\in D_\pm(\omega,\rho)\}$ are jointly Borel, and for every $z\in\Z^2$, $(r_{\rho,z}(t))^\pm(\theta_z\omega,\rho)=r_{\rho,z}(t^\pm(\omega,\rho,t))$ and $r_{\rho,z}(D_\pm(\omega,\rho))=D_\pm(\theta_z\omega,\rho)$.
+\end{enumerate}
+\item For every $u\in K_\rho(\omega)$, there is a Borel $(\theta_z,r_{\rho,z})$-covariant compatible out-degree-$1$ geodesic graph $\mathcal G_{\rho,u}(\omega)$ whose rays $\gamma_{\rho,u}(x;\omega)$ are $b_{\rho,u}$-tight and lie in $\mathcal I_\rho(x;\omega)$ (with $\mathcal G_{\rho,0}=G_{\rho+}$ and $\mathcal G_{\rho,\mathfrak L_\rho}=G_{\rho-}$). All objects in~\textup{(a)--(f)} are jointly Borel in $(\omega,\rho,t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(a)} Because the closed end intervals $[G_{\rho+},G_{\rho-}]$ for distinct $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)\subseteq\operatorname{int}(J)$ are pairwise disjoint subintervals of $[G_{\rho_r},G_{\rho_\ell}]$,~\textup{(I2)} gives $\sum_{\rho\in\mathcal J_{\mathrm{int}}^+}\operatorname{Var}_{\mathcal T_\rho}B_\cdot(x,y)\le\operatorname{Var}_{[G_{\rho_r},G_{\rho_\ell}]}B_\cdot(x,y)\le 4T_\omega(x,y)$, yielding $\sum_{\rho\in\mathcal J_{\mathrm{int}}^+}\mathfrak L_\rho(\omega)\le 4\sum_e c_e\omega_e\in L^1(\Pp)$. Global coalescence of $G_{\rho\pm}$ gives $V_\rho(G_{\rho+}(y))=0$ and $V_\rho(G_{\rho-}(y))=\mathfrak L_\rho(\omega)$ for all $y\in\Z^2$.
+
+To prove $K_\rho(\omega)\cap(0,\mathfrak L_\rho(\omega))\ne\varnothing$, suppose for contradiction that $V_\rho(\mathcal T_\rho(\omega))\subseteq\{0,\mathfrak L_\rho(\omega)\}$. By definition of $\mathcal J_{\mathrm{int}}^+(\omega)$, there exist $v\in\Z^2$ and a bigeodesic $q$ of slope $\rho$ through $v$ with $G_{\rho+}(v)\prec q^+\prec G_{\rho-}(v)$. Let $m_0\ge1$ be strictly past the forks of $q^+$ with $G_{\rho+}(v),G_{\rho-}(v),G_{r_\star}(v)$. For every $m\ge m_0$, the cylinder $C_m:=\mathrm{Cyl}_v(q^+[0,m];\omega)$ is order-convex~\textup{(I5)} and contained in $(G_{\rho+}(v),G_{\rho-}(v))\subseteq\mathcal I_\rho(v)$, hence is $\rho$-admissible at $v$, and both $g_m:=\max_\preceq C_m$ and $g'_m:=\min_\preceq C_m$ belong to $\mathcal T_\rho(\omega)$. By Lemma~\ref{lem:anchored-excess}\textup{(iii)(a)}, $F_v^+(g_m)=+\infty$, so $B_{g_m}\ne B_{\rho+}$ and hence $V_\rho(g_m)>0$. By our assumption $V_\rho(\mathcal T_\rho)\subseteq\{0,\mathfrak L_\rho\}$, this forces $V_\rho(g_m)=\mathfrak L_\rho(\omega)$, hence $B_{g_m}=B_{\rho-}$ (as $c_e>0$ for all $e$) and $F_v^-(g_m)=0<\infty$. By Lemma~\ref{lem:anchored-excess}\textup{(iii)(c)} \textup{(R$-$)}, $g_m$ must equal the unique immediate $\prec$-predecessor $h_-(v)$ of $G_{\rho-}(v)$ in $\Tree_v(\omega)$ for every $m\ge m_0$. Since $g_m\in C_m$ and $\bigcap_{m\ge m_0}C_m=\{q^+\}$, this forces $q^+=h_-(v)=g_m$ and hence $B_{q^+}=B_{\rho-}$. Symmetrically, Lemma~\ref{lem:anchored-excess}\textup{(iii)(a)} gives $F_v^-(g'_m)=+\infty$, forcing $V_\rho(g'_m)=0$, $B_{g'_m}=B_{\rho+}$, $F_v^+(g'_m)=0<\infty$, and by \textup{(R$+$)} $g'_m=h_+(v)=q^+$, hence $B_{q^+}=B_{\rho+}$. Therefore $B_{\rho+}=B_{\rho-}$, contradicting $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)\subseteq\mathcal J(\omega)$ (by definition of $\mathcal J(\omega)$, $B_{\rho+}\ne B_{\rho-}$). Thus $K_\rho(\omega)\cap(0,\mathfrak L_\rho(\omega))\ne\varnothing$.
+
+\textup{(b)--(d)} For $g_1\preceq g_2$ in $\mathcal T_\rho(\omega)$ and any $e=(x,x+e_i)$, $c_e|B_{g_2}(e)-B_{g_1}(e)|\le c_e\operatorname{Var}_{\mathcal T_\rho\cap[g_1,g_2]}B_\cdot(e)\le V_\rho(g_2)-V_\rho(g_1)$, so $V_\rho(g)\mapsto B_g(e)$ is well-defined and $c_e^{-1}$-Lipschitz on $V_\rho(\mathcal T_\rho)$, extending uniquely by continuity to $K_\rho(\omega)$ and affinely across each gap $(l,r)$ of $(0,\mathfrak L_\rho)\setminus K_\rho$. Additivity and domination $|b_{\rho,t}(x,y)|\le T_\omega(x,y)$ pass to closures and convex combinations. Since affine interpolation across gaps does not increase variation, $V_\rho(g_2)-V_\rho(g_1)=\sum_e c_e\operatorname{Var}_{[V_\rho(g_1),V_\rho(g_2)]}b_{\rho,\cdot}(e)$, which by continuity and gap-affinity extends to $t'-t=\sum_e c_e\operatorname{Var}_{[t,t']}b_{\rho,\cdot}(e)$ for all $0\le t\le t'\le\mathfrak L_\rho$.
+
+By Rademacher/Lebesgue differentiation~\textup{(T5)}, for a.e.\ $t\in(0,\mathfrak L_\rho)$ every $b_{\rho,\cdot}(e)$ is differentiable at $t$ with $\operatorname{Var}_{[t_1,t_2]}b_{\rho,\cdot}(e)=\int_{t_1}^{t_2}|\partial_v b_{\rho,v}(e)|\,dv$. Summing $c_e$ via Tonelli~\textup{(T3)} yields $t'-t=\int_t^{t'}\sum_e c_e|\partial_v b_{\rho,v}(e)|\,dv$, so $\sum_e c_e|\partial_t b_{\rho,t}(e)|=1$ a.e. For $t\in K_\rho(\omega)\cap\mathcal D_\rho(\omega)$, along any $b_{\rho,t}$-tight edge $(x,y)\in\vec E$, the function $v\mapsto b_{\rho,v}(x,y)\le\omega_{\{x,y\}}$ attains an interior maximum at $t\in(0,\mathfrak L_\rho)$, forcing $\partial_t b_{\rho,t}(x,y)=0$ and thus $a_{\rho,t}(y)=a_{\rho,t}(x)$. On a gap $(l,r)$, $a_{\rho,t}(y)-a_{\rho,t}(x)=(b_{\rho,r}(x,y)-b_{\rho,l}(x,y))/(r-l)$ is $\ge0$ on $b_{\rho,r}$-tight edges ($b_{\rho,r}(x,y)=\omega_{\{x,y\}}\ge b_{\rho,l}(x,y)$) and $\le0$ on $b_{\rho,l}$-tight edges. Moreover, $\int_0^{\mathfrak L_\rho}|a_{\rho,t}(y)-a_{\rho,t}(x)|\,dt=\operatorname{Var}_{\mathcal T_\rho}B_\cdot(x,y)$ sums over $\rho\in\mathcal J_{\mathrm{int}}^+(\omega)$ to $\le 4T_\omega(x,y)$, while absolute continuity~\textup{(T5)} gives $\int_0^{\mathfrak L_\rho}(a_{\rho,t}(y)-a_{\rho,t}(x))\,dt=(B_{\rho-}-B_{\rho+})(x,y)$, proving~\eqref{eq:multi-var-bound}.
+
+For $z\in\Z^2$, $2^{-\norm z_1}c_e\le c_{e-z}\le 2^{\norm z_1}c_e$ places $m_{\rho,z}(t)\in[2^{-\norm z_1},2^{\norm z_1}]$ a.e., making $r_{\rho,z}(t)=\int_0^t m_{\rho,z}(v)\,dv$ an increasing bi-Lipschitz bijection. At $t=V_\rho^\omega(g)$ ($g\in\mathcal T_\rho(\omega)$), $r_{\rho,z}(t)=\sum_e c_{e-z}\operatorname{Var}_{[0,t]}b_{\rho,\cdot}(e)=V_\rho^{\theta_z\omega}(g-z)$, so $r_{\rho,z}(K_\rho(\omega))=K_\rho(\theta_z\omega)$ and $b_{\rho,r_{\rho,z}(t)}^{\theta_z\omega}(x,y)=b_{\rho,t}^\omega(x+z,y+z)$ everywhere by continuity and gap-affinity. The chain rule gives $a_{\rho,r_{\rho,z}(t)}^{\theta_z\omega}(x)=(a_{\rho,t}^\omega(x+z)-a_{\rho,t}^\omega(z))/m_{\rho,z}(t)$ for $t\in\mathcal D_\rho(\omega)$, and $(t,s)\mapsto(r_{\rho,z}(t),(s-a_{\rho,t}(z))/m_{\rho,z}(t))$ has Jacobian $r'_{\rho,z}(t)\,m_{\rho,z}(t)^{-1}=1$, proving~\textup{(d)}.
+
+\textup{(e)} \emph{Proof of~\textup{(1)}.} For any $x\in\Z^2$, global coalescence of $G_{\rho\pm}$ implies that $G_{\rho\pm}(x)$ and $G_{\rho\pm}(0)$ share an identical tail, along which $(B_{\rho\pm}-b_{\rho,u})(x,z)=(B_{\rho\pm}-b_{\rho,u})(x,0)+(B_{\rho\pm}-b_{\rho,u})(0,z)$; hence divergence along $G_{\rho\pm}(0)$ is equivalent to divergence along $G_{\rho\pm}(x)$ for every $x\in\Z^2$. For $g\in\mathcal T_\rho(\omega)$ rooted at $y$, $b_{\rho,V_\rho(g)}=B_g$, so $V_\rho(g)\in D_\pm(\omega,\rho)\iff F_y^\pm(g)=+\infty$. Since $G_{\rho+}(0)\ne G_{\rho-}(0)$ ($\operatorname{end}(G_{\rho+})\prec\operatorname{end}(G_{\rho-})$), Lemma~\ref{lem:anchored-excess}\textup{(i)} gives $0\in D_-\setminus D_+$ and $\mathfrak L_\rho(\omega)\in D_+\setminus D_-$.
+
+\emph{Proof of~\textup{(2)}.} Suppose $u_1<u_2$ in $K_\rho(\omega)$ and $u_1\in D_+(\omega,\rho)$. Fix any $K>0$. Choose $k_0\ge0$ so that $(B_{\rho+}-b_{\rho,u_1})(0,z)>K+1$ and $(B_{\rho+}-B_{r_\star})(0,z)>K+1$ for all $z=G_{\rho+}(0)_k$ ($k\ge k_0$). Fix any single $z=G_{\rho+}(0)_k$ ($k\ge k_0$). Taking $g_n,h_m\in\mathcal T_\rho(\omega)$ with $V_\rho(g_n)\to u_1$ and $V_\rho(h_m)\to u_2$, choose $n$ (depending on $z$) with $V_\rho(g_n)<(u_1+u_2)/2$ and $(B_{\rho+}-B_{g_n})(0,z)>K$ (which forces $\operatorname{end}(G_{\rho+})\prec\operatorname{end}(g_n)$). For all sufficiently large $m$, $V_\rho(h_m)>(u_1+u_2)/2>V_\rho(g_n)$, which forces $\operatorname{end}(g_n)\prec\operatorname{end}(h_m)$ (since $V_\rho$ is nondecreasing in $\preceq$). Applying 4-end nonalternation~\textup{(I2)} to the strictly counterclockwise quadruple $(G_{\rho+},g_n,h_m,G_{r_\star})$ at $(0,z)$ gives
+\[
+  (B_{\rho+}-B_{h_m})(0,z)\ge\min\bigl((B_{\rho+}-B_{g_n})(0,z),\;(B_{\rho+}-B_{r_\star})(0,z)\bigr)>K\,.
+\]
+Letting $m\to\infty$ yields $(B_{\rho+}-b_{\rho,u_2})(0,z)\ge K$ for every $z=G_{\rho+}(0)_k$ ($k\ge k_0$); since $K>0$ was arbitrary, $u_2\in D_+(\omega,\rho)$. Symmetrically, if $u_1<u_2$ in $K_\rho(\omega)$ and $u_2\in D_-(\omega,\rho)$, fixing $z=G_{\rho-}(0)_k$ ($k\ge k_0$) and applying 4-end nonalternation to $(G_{\rho-},G_{r_\star},g_n,h_m)$ gives $(B_{\rho-}-b_{\rho,u_1})(0,z)\ge K$ and hence $u_1\in D_-(\omega,\rho)$.
+
+\emph{Proof of~\textup{(3)} \textup{(Dichotomy (D))}.} Suppose for contradiction that for some $t\in[0,\mathfrak L_\rho(\omega)]$, neither $\{t^-,t^+\}\subseteq D_+(\omega,\rho)$ nor $\{t^-,t^+\}\subseteq D_-(\omega,\rho)$. Set $l:=t^-\in K_\rho(\omega)$ and $r:=t^+\in K_\rho(\omega)$, so $0\le l\le r\le\mathfrak L_\rho(\omega)$ and $K_\rho(\omega)\cap(l,r)=\varnothing$. By~\textup{(2)}, $\{l,r\}\not\subseteq D_+$ implies $l\notin D_+$ and $\{l,r\}\not\subseteq D_-$ implies $r\notin D_-$. By part~\textup{(a)}, $K_\rho(\omega)\cap(0,\mathfrak L_\rho(\omega))\ne\varnothing$, so since $K_\rho(\omega)=\overline{V_\rho(\mathcal T_\rho(\omega))}$ there exists $g\in\mathcal T_\rho(\omega)$ (rooted at some $y\in\Z^2$) with $V_\rho(g)\in(0,\mathfrak L_\rho(\omega))$ (hence $G_{\rho+}(y)\prec g\prec G_{\rho-}(y)$ strictly). Since $V_\rho(g)\in K_\rho(\omega)$ and $K_\rho(\omega)\cap(l,r)=\varnothing$, either $V_\rho(g)\le l$ or $V_\rho(g)\ge r$.
+\begin{itemize}[leftmargin=1.8em]
+\item If $V_\rho(g)\le l$, then $V_\rho(g)\notin D_+$ by~\textup{(2)}, so $F_y^+(g)<\infty$ by~\textup{(1)}. By Lemma~\ref{lem:anchored-excess}\textup{(iii)(b)} \textup{(R$+$)}, choosing $m$ past the forks of $g$ with $G_{\rho+}(y),G_{\rho-}(y),G_{r_\star}(y)$ yields a ray $w\in\mathrm{Cyl}_y(g[0,m];\omega)\cap\mathcal I_\rho(y)$ with $G_{\rho+}(y)\prec g\prec w\prec G_{\rho-}(y)$. Taking $m_1$ past the forks of $w$ with $g,G_{\rho+}(y),G_{\rho-}(y),G_{r_\star}(y)$, the cylinder $C:=\mathrm{Cyl}_y(w[0,m_1];\omega)$ is order-convex~\textup{(I5)} with $C\subseteq(g,G_{\rho-}(y))\subseteq\mathcal I_\rho(y)$, hence is $\rho$-admissible at $y$, and $g'':=\min_\preceq C\in\mathcal T_\rho(\omega)$ satisfies $G_{\rho+}(y)\prec g\prec g''\prec G_{\rho-}(y)$. Because $g$ lies strictly between $G_{\rho+}(y)$ and $g''$, \textup{(R$+$)} forces $F_y^+(g'')=+\infty$, so $V_\rho(g'')\in D_+$ by~\textup{(1)}; because $g''=\min_\preceq C$, Lemma~\ref{lem:anchored-excess}\textup{(iii)(a)} forces $F_y^-(g'')=+\infty$, so $V_\rho(g'')\in D_-$. By~\textup{(2)}, $V_\rho(g'')\in D_+$ with $l\notin D_+$ gives $V_\rho(g'')>l$, while $V_\rho(g'')\in D_-$ with $r\notin D_-$ gives $V_\rho(g'')<r$, placing $V_\rho(g'')\in K_\rho(\omega)\cap(l,r)=\varnothing$, a contradiction.
+\item If $V_\rho(g)\ge r$, then $V_\rho(g)\notin D_-$ by~\textup{(2)}, so $F_y^-(g)<\infty$. Symmetrically, Lemma~\ref{lem:anchored-excess}\textup{(iii)(c)} \textup{(R$-$)} yields $w\in\mathcal I_\rho(y)$ with $G_{\rho+}(y)\prec w\prec g\prec G_{\rho-}(y)$, a deep $\rho$-admissible cylinder $C=\mathrm{Cyl}_y(w[0,m_1];\omega)\subseteq(G_{\rho+}(y),g)$, and $g'':=\max_\preceq C\in\mathcal T_\rho(\omega)$ with $G_{\rho+}(y)\prec g''\prec g\prec G_{\rho-}(y)$. By Lemma~\ref{lem:anchored-excess}\textup{(iii)(a)} and \textup{(R$-$)}, $V_\rho(g'')\in D_+\cap D_-$, again forcing $l<V_\rho(g'')<r$ and contradicting $K_\rho(\omega)\cap(l,r)=\varnothing$.
+\end{itemize}
+
+\emph{Proof of~\textup{(4)}.} Work on the Borel domain $\mathcal U:=\{(\omega,\rho)\in\Omega_5\times\operatorname{int}(J):\rho\in\mathcal J_{\mathrm{int}}^+(\omega)\}$, noting that $(\omega,\rho)\mapsto G_{\rho\pm}(y;\omega)$ is jointly Borel for each $y\in\Z^2$ (as the pointwise limit of $G_{q_n^\pm(\rho)}(y;\omega)$ along a Borel choice of $q_n^\pm(\rho)\in Q\cap J$ with $r(q_n^\pm(\rho))\to r(\rho)\pm$). Index $\mathcal T_\rho(\omega)$ by the countable set of triples $(y,P,\mathrm{ext})$ ($y\in\Z^2$, $P$ a finite simple path from $y$, $\mathrm{ext}\in\{\min,\max\}$): for $|P|=0$ take $G_{\rho+}(y;\omega)$ ($\min$) and $G_{\rho-}(y;\omega)$ ($\max$); for $|P|=m\ge1$, the compact set $C_{y,P}(\omega,\rho):=\mathrm{Cyl}_y(P;\omega)\cap[G_{\rho+}(y;\omega),G_{\rho-}(y;\omega)]$ is the $g$-section of a Borel subset of $\mathcal U\times\Sigma_4^\N$ by~\textup{(I5)}, so $A_{y,P}:=\{(\omega,\rho)\in\mathcal U:P\ne G_{r_\star}(y;\omega)[0,m],\,C_{y,P}(\omega,\rho)\ne\varnothing\}$ is Borel by compact-section Arsenin--Kunugui~\textup{(T4)}. On $A_{y,P}$, since $P\ne G_{r_\star}(y;\omega)[0,m]$, intrinsic rooted-tree order~\textup{(I5)} determines $\min_\preceq C_{y,P}(\omega,\rho)$ (resp.\ $\max_\preceq C_{y,P}(\omega,\rho)$) step-by-step for $k\ge m$ as the first (resp.\ last) simple $(k+1)$-step extension $P'$ of the $k$-step prefix---ordered right turn, straight, left turn---with $(\omega,\rho)\in A_{y,P'}$; extending by $G_{\rho+}(y;\omega)$ off $A_{y,P}$ produces a jointly Borel sequence $(g_k(\omega,\rho))_{k\ge1}$ (with deterministic roots $y_k\in\Z^2$) enumerating $\mathcal T_\rho(\omega)$ on $\mathcal U$. For each $k\ge1$ and positively oriented edge $e=(x,x')$, $B_{g_k(\omega,\rho)}(e)=\lim_{m\to\infty}(T_\omega(x,(g_k)_m)-T_\omega(x',(g_k)_m))$ is jointly Borel, and by~\textup{(I5)} so is
+\begin{multline*}
+  \operatorname{Var}_{\mathcal T_\rho\cap[G_{\rho+},g_k]}B_\cdot(e)\\
+  =\sup_{N\ge2}\;\sup_{j_1,\dots,j_N\ge1}\mathbf 1_{\{\operatorname{end}(G_{\rho+}(0))\preceq\operatorname{end}(g_{j_1})\preceq\dots\preceq\operatorname{end}(g_{j_N})\preceq\operatorname{end}(g_k)\}}\sum_{i=1}^{N-1}\bigl|B_{g_{j_{i+1}}}(e)-B_{g_{j_i}}(e)\bigr|\,;
+\end{multline*}
+summing over $e$ with weights $c_e$ makes $V_\rho(g_k(\omega,\rho))$ and $\mathfrak L_\rho(\omega)=V_\rho(G_{\rho-}(0;\omega))$ jointly Borel on $\mathcal U$. Because $K_\rho(\omega)=\overline{\{V_\rho(g_k(\omega,\rho)):k\ge1\}}$ is closed, for every $a\le t$ compactness of $[a,t]$ gives
+\[
+  t^-(\omega,\rho,t)\ge a\iff K_\rho(\omega)\cap[a,t]\ne\varnothing\iff\forall n\in\N\;\exists k\ge1,\quad V_\rho(g_k(\omega,\rho))\in\Bigl(a-\frac1n,\,t+\frac1n\Bigr)\,,
+\]
+and symmetrically $t^+(\omega,\rho,t)\le b\iff\forall n\in\N\,\exists k\ge1,\,V_\rho(g_k(\omega,\rho))\in(t-1/n,\,b+1/n)$ for $b\ge t$; hence $t^\pm(\omega,\rho,t)$ are jointly Borel, and $\{(\omega,\rho,u):u\in K_\rho(\omega)\}=\{0\le u\le\mathfrak L_\rho(\omega),\,u^-(\omega,\rho,u)=u\}$ is Borel. For fixed $z\in\Z^2$ and $u\in K_\rho(\omega)$, setting $k_n(\omega,\rho,u):=\min\{k\ge1:|V_\rho(g_k(\omega,\rho))-u|<1/n\}$ gives $b_{\rho,u}(0,z)=\lim_{n\to\infty}B_{g_{k_n(\omega,\rho,u)}}(0,z)$ (jointly Borel), and affine interpolation on $\{u^-<u<u^+\}$ between $b_{\rho,u^-}(0,z)$ and $b_{\rho,u^+}(0,z)$ makes $b_{\rho,u}(0,z)$ jointly Borel on $\{0\le u\le\mathfrak L_\rho(\omega)\}$. Since $m\mapsto(B_{\rho\pm}-b_{\rho,u})(0,G_{\rho\pm}(0)_m)=d_{b_{\rho,u}}(0,G_{\rho\pm}(0)_m)$ is nondecreasing,
+\[
+  u\in D_\pm(\omega,\rho)\iff u\in K_\rho(\omega)\text{ and }\forall M\in\N\;\exists m\ge0,\quad(B_{\rho\pm}-b_{\rho,u})\bigl(0,G_{\rho\pm}(0)_m\bigr)\ge M\,,
+\]
+which is jointly Borel in $(\omega,\rho,u)$. Finally, for every $z\in\Z^2$, part~\textup{(d)} gives $(r_{\rho,z}(t))^\pm(\theta_z\omega,\rho)=r_{\rho,z}(t^\pm(\omega,\rho,t))$ (as $r_{\rho,z}$ is an increasing bijection sending $K_\rho(\omega)$ onto $K_\rho(\theta_z\omega)$) and
+\[
+  \bigl(B_{\rho\pm}^{\theta_z\omega}-b_{\rho,r_{\rho,z}(u)}^{\theta_z\omega}\bigr)\bigl(0,G_{\rho\pm}(0;\theta_z\omega)_m\bigr)=\bigl(B_{\rho\pm}^\omega-b_{\rho,u}^\omega\bigr)\bigl(z,G_{\rho\pm}(z;\omega)_m\bigr)\,,
+\]
+which diverges as $m\to\infty$ iff $u\in D_\pm(\omega,\rho)$ by~\textup{(1)}; hence $r_{\rho,z}(D_\pm(\omega,\rho))=D_\pm(\theta_z\omega,\rho)$.
+
+\textup{(f)} Put $\mathcal G_{\rho,0}:=G_{\rho+}$ and $\mathcal G_{\rho,\mathfrak L_\rho}:=G_{\rho-}$. For $u\in K_\rho(\omega)\cap(0,\mathfrak L_\rho(\omega))$, note first that by~\eqref{eq:ah25-input} passed to pointwise limits along $\mathcal T_\rho$, $b_{\rho,u}(x,x+z)=\rho(z)+o(|z|)$ uniformly in $z\in\Z^2$; hence every $b_{\rho,u}$-tight geodesic ray $\gamma$ from $x$ satisfies $\mu(\gamma_k-x)=\rho(\gamma_k-x)+o(|\gamma_k-x|)$, forcing $\Dir(\gamma)\subseteq S_\rho=\{u_\rho\}$ and (since $\rho\in D_{\mathrm{sm}}$ has $I_{p_\rho}=\{\rho\}$) $\rho(\gamma)=\rho$, i.e.\ $\gamma\in\mathcal I_\rho(x;\omega)$ automatically. Taking $h_m\in\mathcal T_\rho$ with $V_\rho(h_m)\to u$, any subsequential prefix limit $w_m$ of $\G_\omega(x,(h_m)_k)$ is $B_{h_m}$-tight, and any prefix cluster point of $(w_m)$ is a $b_{\rho,u}$-tight ray from $x$, so the set of $b_{\rho,u}$-tight rays from $x$ is nonempty. Define $\mathcal G_{\rho,u}(\omega)(x)$ to be the first neighbor $y$ of $x$ in $\Sigma_4$ starting some $b_{\rho,u}$-tight ray from $x$; by König's lemma~\textup{(T5)}, this holds iff for every $m\ge1$ there exists an $m$-step $b_{\rho,u}$-tight path from $x$ starting with $(x,y)$, which is Borel and $(\theta_z,r_{\rho,z})$-covariant. Inductively, the trajectories $\gamma_{\rho,u}(x;\omega)$ of $\mathcal G_{\rho,u}(\omega)$ are $b_{\rho,u}$-tight rays in $\mathcal I_\rho(x;\omega)$.
+
+Finally, to verify joint Borel measurability of all remaining objects in~\textup{(a)--(f)}, note that by~\textup{(e)(4)} each $b_{\rho,t}(e)$ is jointly Borel on $\mathcal V:=\{(\omega,\rho,t)\in\mathcal U\times\R:0\le t\le\mathfrak L_\rho(\omega)\}$ and continuous (in fact $c_e^{-1}$-Lipschitz) in $t$. Hence on the Borel set $\mathcal V^\circ:=\{(\omega,\rho,t)\in\mathcal U\times\R:0<t<\mathfrak L_\rho(\omega)\}$, for each positively oriented edge $e$ the finite upper and lower rational difference-quotient limits $\limsup/\liminf_{q\in\mathbb Q\setminus\{0\},\,q\to0}(b_{\rho,t+q}(e)-b_{\rho,t}(e))/q$ (evaluated over $0<t+q<\mathfrak L_\rho(\omega)$) are jointly Borel and coincide iff $b_{\rho,\cdot}(e)$ is differentiable at $t$; setting $\partial_t b_{\rho,t}(e)$ to their common value there and $0$ otherwise makes $\partial_t b_{\rho,t}(e)$, $a_{\rho,t}(x)=\partial_t b_{\rho,t}(0,x)$ (a finite signed sum along a lattice path $0\to x$), and $m_{\rho,z}(t)=\sum_e c_{e-z}|\partial_t b_{\rho,t}(e)|$ jointly Borel on $\mathcal V^\circ$ (altering the integrand only on a Lebesgue-null set for each $(\omega,\rho)$). By Tonelli's theorem~\textup{(T3)}, $r_{\rho,z}(t)=\int_0^t m_{\rho,z}(v)\,dv$ is jointly Borel on $\mathcal V$ and continuous (in fact $2^{\norm z_1}$-Lipschitz) in $t$; testing $r'_{\rho,z}(t)=m_{\rho,z}(t)$ for every $z\in\Z^2$ via rational difference quotients together with $m_{\rho,0}(t)=1$ shows that $\{(\omega,\rho,t)\in\mathcal V^\circ:t\in\mathcal D_\rho(\omega)\}$ is Borel. Combined with the König-lemma tightness criterion above (using joint Borelness of $b_{\rho,u}$) and $\mathcal G_{\rho,0}=G_{\rho+}$, $\mathcal G_{\rho,\mathfrak L_\rho}=G_{\rho-}$, the graph $\mathcal G_{\rho,u}(\omega)$ and its trajectories $\gamma_{\rho,u}(x;\omega)$ are jointly Borel on $\{(\omega,\rho,u)\in\mathcal V:u\in K_\rho(\omega)\}$, completing the proof that all objects in~\textup{(a)--(f)} are jointly Borel in $(\omega,\rho,t)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Form the variation-parametrized contour crossing space
+\begin{multline*}
+  \Sigma_{\mathrm{var}}:=\bigl\{(\omega,\rho,t,s,\vec e):\omega\in\Omega_5,\,\rho\in\mathcal J_{\mathrm{int}}^+(\omega),\,t\in\mathcal D_\rho(\omega),\\
+  s\notin a_{\rho,t}(\Z^2),\,\vec e=(x^-,x^+)\in\vec E_{\mathrm{tri}}^0,\,a_{\rho,t}(x^-)>s>a_{\rho,t}(x^+)\bigr\}\,,
+\end{multline*}
+with measure
+\[
+  dM_{\mathrm{var}}:=\Pp(d\omega)\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\mathbf 1_{\{0<t<\mathfrak L_\rho(\omega)\}}\,dt\,\mathbf 1_{\{a_{\rho,t}(x^+)<s<a_{\rho,t}(x^-)\}}\,ds
+\]
+and curve-following Borel bijection $S(\omega,\rho,t,s,\vec e):=(\theta_{z_1}\omega,\rho,r_{\rho,z_1}(t),(s-a_{\rho,t}(z_1))/m_{\rho,z_1}(t),\vec e_1)$ across the entered triangle of $\mathcal T_{\mathrm{tri}}$ (with $z_n(\chi)$ and $\tilde e_n(\chi)=(\tilde x_n^-(\chi),\tilde x_n^+(\chi))$ defined as in Section~\ref{sec:corners}). By Lemma~\ref{lem:var-param}\textup{(c),(d),(f)} and~\eqref{eq:multi-var-bound}, $M_{\mathrm{var}}(\Sigma_{\mathrm{var}})\le 24\,\Ee[W_{K_2}]<\infty$, $S$ preserves $M_{\mathrm{var}}$, and the trajectories $g_n^-:=\gamma_{\rho,t^+}(\tilde x_n^-)\subset\{a_{\rho,t}^{\mathrm{aff}}>s\}$ and $g_n^+:=\gamma_{\rho,t^-}(\tilde x_n^+)\subset\{a_{\rho,t}^{\mathrm{aff}}<s\}$ rule out compact loops in $\{a_{\rho,t}^{\mathrm{aff}}=s\}$. Because $\Dir(g_0^-)=\Dir(g_0^+)=\{+u_\rho\}$, $\Gamma$ crosses $\Lambda_0:=(g_0^+)^{-1}\cup\tilde e_0\cup g_0^-$ solely and transversally at $p_0:=\Gamma\cap\tilde e_0$, so one of $\Gamma(p_0,\infty)$ or $\Gamma(-\infty,p_0)$ lies in the $+u_\rho$-pocket bounded by $\Lambda_0$, forcing $v(\chi):=\lim_{n\to\pm\infty}\tilde x_n^\pm(\chi)/n$ (existing $M_{\mathrm{var}}$-a.e.\ by~\textup{(T1)}) to satisfy $v(\chi)=(v(\chi)\cdot u_\rho)u_\rho$ $M_{\mathrm{var}}$-a.e. Summing the triangle flux $-\Rot g_\Delta\cdot\operatorname{Area}(\Delta)$ (whose $e_2$-component is $-(g_\Delta)_1$) over the two area-$\frac12$ triangles of $[0,1]^2$, taking expectation via $\theta_{e_2}$-invariance of $\Pp$, and integrating $t\in(0,\mathfrak L_\rho(\omega))$ via~\eqref{eq:multi-var-bound} yields, by Proposition~\ref{prop:global-coal}\textup{(ii)},
+\[
+  \int_{\Sigma_{\mathrm{var}}}(v(\chi)\cdot e_2)\,dM_{\mathrm{var}}(\chi)=\Ee\left[\sum_{\rho\in\mathcal J_{\mathrm{int}}^+(\omega)}\bigl(B_{\rho+}(0,e_1)-B_{\rho-}(0,e_1)\bigr)\right]>0\,.
+\]
+Since $u_\rho\cdot e_2>0$, $\Sigma_{\mathrm{var}}^+:=\{v(\chi)\cdot e_2>0\}=\{v(\chi)\cdot u_\rho>0\}$ has $M_{\mathrm{var}}(\Sigma_{\mathrm{var}}^+)>0$; put $\Pp_+:=M_{\mathrm{var}}(\cdot\mid\Sigma_{\mathrm{var}}^+)$, so $\pi_\Omega\#\Pp_+\ll\Pp$.
+
+\emph{Step 1: Contour ray coalescence and covariant divergence split on $\Sigma_{\mathrm{var}}^+$.}
+On $(\Sigma_{\mathrm{var}}^+,S,\Pp_+)$, the equivalence relation $m\sim_-n\iff\operatorname{end}(g_m^-)=\operatorname{end}(g_n^-)$ is Borel~\textup{(I5)} and $S$-covariant. Invariant mass transport~\textup{(T2)} rules out bounded-below or bounded-above infinite classes of $\sim_-$. If $A_{\mathrm{fin}}:=\{\chi:|C(0;\chi)|<\infty,\,0=\min C(0;\chi)\}$ had $\Pp_+(A_{\mathrm{fin}})>0$, Birkhoff's theorem~\textup{(T1)} and $|\tilde x_j^-|/j\to|v(\chi)|>0$ would give $\delta_1>0,C_1<\infty$ and a $\Pp_+$-positive event where $\ge\delta_1 M$ distinct $\sim_-$-classes start in $K_{\lceil C_1 M\rceil}$ for large $M$; because non-coalescing trajectories of the single compatible out-degree-$1$ graph $\mathcal G_{\rho,t^+}$ are pairwise vertex-disjoint, this would force $K_{\lceil C_1 M\rceil}^{\mathrm{ray}}(\omega)\ge\delta_1 M$, contradicting~\textup{(I10)} under $\pi_\Omega\#\Pp_+\ll\Pp$. Hence $\Pp_+$-a.s.\ every $\sim_-$-class is two-sided unbounded in $\Z$. Whenever $m_1<n<m_2$ satisfy $m_1\sim_-m_2$, letting $w_*$ be the first common vertex of $g_{m_1}^-$ and $g_{m_2}^-$ and $p_k:=\Gamma\cap\tilde e_k$, the simple closed polygonal Jordan curve $\alpha:=\Gamma[p_{m_1},p_{m_2}]\cup[p_{m_2},\tilde x_{m_2}^-]\cup g_{m_2}^-[\tilde x_{m_2}^-,w_*]\cup g_{m_1}^-[\tilde x_{m_1}^-,w_*]\cup[p_{m_1},\tilde x_{m_1}^-]\subset\{a_{\rho,t}^{\mathrm{aff}}\ge s\}$ leaves $(p_n,\tilde x_n^+]\cup g_n^+\subset\{a_{\rho,t}^{\mathrm{aff}}<s\}$ in $\operatorname{ext}(\alpha)$ and places $(p_n,\tilde x_n^-)\subset\operatorname{int}(\alpha)$, forcing $g_n^-\subset\{a_{\rho,t}^{\mathrm{aff}}>s\}$ to hit $g_{m_1}^-[\tilde x_{m_1}^-,w_*]\cup g_{m_2}^-[\tilde x_{m_2}^-,w_*]$ and pass through $w_*$ by compatibility of $\mathcal G_{\rho,t^+}$. Thus on an $S$-invariant Borel full subset $\Sigma_{\mathrm{good}}^+\subseteq\Sigma_{\mathrm{var}}^+$, all $g_n^-$ coalesce into one end $e^-(\chi)$, and symmetrically (via the lower loop $\alpha^+\subset\{a_{\rho,t}^{\mathrm{aff}}\le s\}$) all $g_n^+$ coalesce into one end $e^+(\chi)$, with $g_0^-\cap g_0^+=\varnothing\implies e^+(\chi)\ne e^-(\chi)$. Moreover, on $\Sigma_{\mathrm{good}}^+$, $v(\chi)=+|v(\chi)|u_\rho$ forces $\Gamma(p_0,\infty)$ into the right pocket $W_0$ of $\Lambda_0$, while $\Dir(G_{r_\star}(\tilde x_0^-))\subseteq S_{r_\star}\not\ni+u_\rho$ places the remote tail of $G_{r_\star}(\tilde x_0^-)$ in the left domain $U_0$; by the $\partial Q_R$ orientation criterion of Section~\ref{sec:corners}, $(e^+(\chi),e^-(\chi),\Gamma_\star)$ is in strict counterclockwise cyclic order, i.e.\ $\operatorname{end}(G_{\rho+})\preceq e^+(\chi)\prec e^-(\chi)\preceq\operatorname{end}(G_{\rho-})$.
+
+Partition $\Sigma_{\mathrm{good}}^+$ into the two disjoint sets
+\[
+  \Sigma_{\mathrm{var}}^{(+)}:=\bigl\{\chi\in\Sigma_{\mathrm{good}}^+:\{t^-,t^+\}\subseteq D_+(\omega,\rho)\bigr\}\,,\qquad \Sigma_{\mathrm{var}}^{(-)}:=\Sigma_{\mathrm{good}}^+\setminus\Sigma_{\mathrm{var}}^{(+)}\,.
+\]
+By Lemma~\ref{lem:var-param}\textup{(e)(4)}, both $\Sigma_{\mathrm{var}}^{(+)}$ and $\Sigma_{\mathrm{var}}^{(-)}$ are Borel and $S$-invariant, and by Lemma~\ref{lem:var-param}\textup{(e)(3)} \textup{(Dichotomy (D))}, every $\chi\in\Sigma_{\mathrm{var}}^{(-)}$ satisfies $\{t^-,t^+\}\subseteq D_-(\omega,\rho)$. Fix $\iota\in\{+,-\}$ with $M_{\mathrm{var}}(\Sigma_{\mathrm{var}}^{(\iota)})>0$, set $\Pp_\iota:=M_{\mathrm{var}}(\cdot\mid\Sigma_{\mathrm{var}}^{(\iota)})$ ($\pi_\Omega\#\Pp_\iota\ll\Pp$), and choose the exterior reference family $(G_{\mathrm{ref}},B_{\mathrm{ref}}):=(G_{\rho\iota},B_{\rho\iota})$. By Lemma~\ref{lem:var-param}\textup{(e)(1)}, for every $\chi\in\Sigma_{\mathrm{var}}^{(\iota)}$, every $x\in\Z^2$, and both $u\in\{t^-,t^+\}$,
+\begin{equation}\label{eq:ref-diverge}
+  \lim_{z\to G_{\mathrm{ref}}(x)}\bigl(B_{\mathrm{ref}}(x,z)-b_{\rho,u}(x,z)\bigr)=+\infty\,.
+\end{equation}
+In particular, neither $g_0^-$ nor $g_0^+$ can coalesce with $G_{\mathrm{ref}}$ (since coalescence would make $B_{\mathrm{ref}}-b_{\rho,u}$ constant on their shared tail), so both $\iota=+$ ($\operatorname{end}(G_{\rho+})\prec e^+\prec e^-$) and $\iota=-$ ($e^+\prec e^-\prec\operatorname{end}(G_{\rho-})$) place $(e^+(\chi),e^-(\chi),\operatorname{end}(G_{\mathrm{ref}}))$ in strict counterclockwise cyclic order.
+
+\emph{Step 2: Zero-drift Atkinson recurrence and canonical $S$-covariant bigeodesic.}
+On $(\Sigma_{\mathrm{var}}^{(\iota)},S^{-1},\Pp_\iota)$, define $f(\chi):=(b_{\rho,t^+}-B_{\mathrm{ref}})(\tilde x_0^-,\tilde x_{-1}^-)$. By~\eqref{eq:multi-var-bound}, $|f(\chi)|\le 2W_{K_2}(\omega)$ and $\int_{\Sigma_{\mathrm{var}}}|f|\,dM_{\mathrm{var}}\le 48\,\Ee[W_{K_2}^2]<\infty$ by~\textbf{A2}\textup{(ii)}, so $f\in L^1(\Pp_\iota)$. By~\eqref{eq:ah25-input} passed to pointwise limits $b_{\rho,u},B_{\mathrm{ref}}$, $|b_{\rho,t^+}(0,z)-B_{\mathrm{ref}}(0,z)|=o(|z|)$ uniformly, so $N^{-1}\sum_{j=0}^{N-1}f(S^{-j}\chi)=N^{-1}(b_{\rho,t^+}-B_{\mathrm{ref}})(\tilde x_0^-,\tilde x_{-N}^-)\to0$ $\Pp_\iota$-a.s.\ along $\tilde x_{-N}^-/N\to-|v(\chi)|u_\rho$, giving $\Ee_{\Pp_\iota}[f\mid\mathcal I_{S^{-1}}]=0$ $\Pp_\iota$-a.s.~\textup{(T1)}.
+
+Applying~\textup{(I11)} to $U_M^0:=\{\chi\in\Sigma_{\mathrm{var}}^{(\iota)}:T_\omega(\tilde x_0^-,\tilde x_0^+)\le M\}$ ($M\in\N$) with $\varepsilon=1$ yields, for $\Pp_\iota$-a.e.\ $\chi$, $M(\chi)\in\N$ and $1\le N_1<N_2<\dots\to\infty$ with $T_\omega(\tilde x_m^-,\tilde x_m^+)\le M(\chi)$ ($m\in\{0,-N_k\}$) and $|(B_{\mathrm{ref}}-b_{\rho,t^+})(\tilde x_0^-,\tilde x_{-N_k}^-)|<1$. When $t\in K_\rho(\omega)$, $b_{\rho,t^+}=b_{\rho,t^-}$; when $t\in(l,r)\subseteq(0,\mathfrak L_\rho)\setminus K_\rho$, $0<(r-l)(a_{\rho,t}(\tilde x_m^-)-s)<(r-l)(a_{\rho,t}(\tilde x_m^-)-a_{\rho,t}(\tilde x_m^+))=(b_{\rho,r}-b_{\rho,l})(\tilde x_m^+,\tilde x_m^-)\le 2M(\chi)$ ($m\in\{0,-N_k\}$), so subtracting $m=0$ and $m=-N_k$ gives $|(b_{\rho,t^+}-b_{\rho,t^-})(\tilde x_0^-,\tilde x_{-N_k}^-)|\le 2M(\chi)$. Thus $M_0(\chi):=4M(\chi)+1$ satisfies
+\[
+  \bigl|(B_{\mathrm{ref}}-b_{\rho,t^+})(\tilde x_0^-,\tilde x_{-N_k}^-)\bigr|\le M_0(\chi)\,,\qquad\bigl|(B_{\mathrm{ref}}-b_{\rho,t^-})(\tilde x_0^-,\tilde x_{-N_k}^+)\bigr|\le M_0(\chi)\qquad(k\ge1)\,.
+\]
+Since $\tilde x_{-N}^\pm/N\to-|v(\chi)|u_\rho$ while $\Dir(G_{\mathrm{ref}}(\tilde x_0^-))=\{+u_\rho\}\not\ni-u_\rho$ and $(e^+(\chi),e^-(\chi),\operatorname{end}(G_{\mathrm{ref}}))$ is in strict counterclockwise cyclic order, by the $\partial Q_R$ orientation criterion of Section~\ref{sec:corners} and Jordan separation across $\Lambda_{-N}:=(g_{-N}^+)^{-1}\cup\tilde e_{-N}\cup g_{-N}^-$ (just as in Theorem~\ref{thm:one-corner}), there exists $N_*(\chi)<\infty$ such that for every $N\ge N_*(\chi)$ there is a vertex $w_N\in V(G_{\mathrm{ref}}(\tilde x_0^-))\cap(V(g_{-N}^-)\cup V(g_{-N}^+))$. Along $N_k\ge N_*(\chi)$, $b_{\rho,t^\pm}$-tightness gives $(B_{\mathrm{ref}}-b_{\rho,t^\pm})(\tilde x_0^-,w_{N_k})\le M_0(\chi)$, so~\eqref{eq:ref-diverge} forces $\{w_{N_k}:N_k\ge N_*(\chi)\}$ to be finite. Pigeonholing yields a vertex $z_*$, a sign $\sigma\in\{-,+\}$, and $N_{k_j}\to\infty$ with $z_*\in V(g_{-N_{k_j}}^\sigma(\chi))$ for all $j\ge1$.
+
+Putting $u_\sigma(\chi):=t^+$ if $\sigma=-$ and $t^-$ if $\sigma=+$, define the Borel $S$-covariant vertex set $\Lambda_*^\sigma(\chi):=\liminf_{N\to\infty}V(g_{-N}^\sigma(\chi))$ and $\Sigma_\sigma:=\{\chi\in\Sigma_{\mathrm{var}}^{(\iota)}:\Lambda_*^\sigma(\chi)\ne\varnothing\}$. For any integer $N>N_{k_1}$, picking $j$ with $N_{k_j}>N$ gives $-N_{k_j}<-N<-N_{k_1}$; by the Jordan trapping in Step~1 (using $\alpha$ for $\sigma=-$ or $\alpha^+$ for $\sigma=+$), the first merger $w_*$ of $g_{-N_{k_j}}^\sigma$ and $g_{-N_{k_1}}^\sigma$ precedes or equals $z_*$ along $g_{-N_{k_1}}^\sigma$ and lies on $g_{-N}^\sigma$, so $z_*\in V(g_{-N}^\sigma)$ for all $N\ge N_{k_1}$. Hence $z_*\in\Lambda_*^\sigma(\chi)$ and $\Pp_\iota(\Sigma_-\cup\Sigma_+)=1$. Moreover, for every $\chi\in\Sigma_\sigma$: each $v\in\Lambda_*^\sigma(\chi)$ has unique $\mathcal G_{\rho,u_\sigma}$-successor in $\Lambda_*^\sigma(\chi)$; for $N\ge N_1(v)$ large enough that $v\in V(g_{-N}^\sigma)\setminus\{\tilde x_{-N}^\sigma\}$, let $u_N\in\{v\pm e_1,v\pm e_2\}$ be the incoming neighbor of $v$ along $g_{-N}^\sigma$. If $N_1(v)\le N'<N''<N'''$ had $u_{N'}=u_{N'''}=u'$, then the first merger $w_*$ of $g_{-N'}^\sigma$ and $g_{-N'''}^\sigma$ would occur at or before $u'$, and Jordan trapping for $-N'''<-N''<-N'$ would send $g_{-N''}^\sigma$ through $w_*$ and $u'\to v$, forcing $u_{N''}=u'$. Thus $u_N$ changes value at most $3$ times, stabilizing to a unique predecessor $u_*(v)\in\Lambda_*^\sigma(\chi)$. Finally, any two vertices $v_1,v_2\in\Lambda_*^\sigma(\chi)$ both lie on $g_{-N}^\sigma$ for large $N$, so the $\mathcal G_{\rho,u_\sigma}$-segment between them lies in $\Lambda_*^\sigma(\chi)$. Therefore $\Lambda_*^\sigma(\chi)$ is a single $S$-covariant $b_{\rho,u_\sigma}$-tight oriented bigeodesic $L_*^\sigma(\chi)$ with forward end $e^\sigma(\chi)$.
+
+\emph{Step 3: Induced record returns and zero-$B_{\mathrm{ref}}$-defect contradiction.}
+Fix $\sigma\in\{-,+\}$ with $\Pp_\iota(\Sigma_\sigma)>0$, put $\Pp_\sigma:=\Pp_\iota(\cdot\mid\Sigma_\sigma)$ and $L_*(\chi):=L_*^\sigma(\chi)$. Let $y_0(\chi)\in V(L_*(\chi))$ be the vertex of $V(L_*(\chi))$ minimal in $\norm y_1$ (ties broken lexicographically), and put $w_n(\chi):=z_n(\chi)+y_0(S^n\chi)\in V(L_*(\chi))$ ($n\in\Z$). Choose $R_0\in\N$ so $U:=\{\chi\in\Sigma_\sigma:\norm{y_0(\chi)}_1\le R_0\}$ (restricted to its two-sided Poincaré-recurrent full subset~\textup{(T1)}) has $\Pp_\sigma(U)>0$, with invertible first-return map $S_U=S^{r_U}$ on $(U,\Pp_U)$ and two-sided return times $(n_m)_{m\in\Z}$. Let $K_U^{(m)}(\chi)\in\Z$ be the signed step distance along $L_*(\chi)$ from $w_0(\chi)$ to $w_{n_m(\chi)}(\chi)$ ($K_U^{(i+j)}=K_U^{(i)}+K_U^{(j)}\circ S_U^i$). Since $n_m(\chi)^{-1}w_{n_m(\chi)}(\chi)\to+|v(\chi)|u_\rho$ as $m\to\pm\infty$ and $\rho(u_\rho)=\mu(u_\rho)>0$,~\eqref{eq:ah25-input} gives $n_m(\chi)^{-1}b_{\rho,u_\sigma}(w_0,w_{n_m})\to+|v(\chi)|\mu(u_\rho)>0$ as $m\to+\infty$ (whereas $b_{\rho,u_\sigma}(w_0,\ell_k)=-T_\omega(\ell_k,w_0)\le0$ for $k\le0$) and $|n_m(\chi)|^{-1}b_{\rho,u_\sigma}(w_0,w_{n_m})\to-|v(\chi)|\mu(u_\rho)<0$ as $m\to-\infty$, forcing $K_U^{(m)}(\chi)\to\pm\infty$ as $m\to\pm\infty$.
+
+Hence the Borel record-return set $\widetilde U:=\{\chi\in U:K_U^{(m)}(\chi)\ge1\text{ for all }m\ge1\}$ is visited infinitely often both forward and backward from every $\chi\in U$, so $\Pp_\sigma(\widetilde U)>0$, and the first-return map $S_{\widetilde U}(\chi):=S^{r_{\widetilde U}(\chi)}\chi$ preserves $\Pp_{\widetilde U}:=\Pp_\sigma(\cdot\cap\widetilde U)/\Pp_\sigma(\widetilde U)$ with $\int_{\widetilde U}r_{\widetilde U}\,d\Pp_\sigma\le1$~\textup{(T1)}. Writing $(\ell_k(\chi))_{k\in\Z}$ ($\ell_0=w_0$) for the vertices of $L_*(\chi)$, $w_{r_{\widetilde U}(\chi)}(\chi)=\ell_{K_{\widetilde U}(\chi)}(\chi)$ with $K_{\widetilde U}(\chi)\ge1$. Setting $\Delta_{\mathrm{ref}}(x,y;\omega):=\omega_{\{x,y\}}-B_{\mathrm{ref}}^\omega(x,y)\ge0$, define on $\widetilde U$
+\[
+  D_{\widetilde U}(\chi):=\sum_{k=0}^{K_{\widetilde U}(\chi)-1}\Delta_{\mathrm{ref}}(\ell_k,\ell_{k+1};\omega)=T_\omega\bigl(w_0(\chi),w_{r_{\widetilde U}(\chi)}(\chi)\bigr)-B_{\mathrm{ref}}^\omega\bigl(w_0(\chi),w_{r_{\widetilde U}(\chi)}(\chi)\bigr)\ge0\,.
+\]
+Because $\norm{w_0}_1\le R_0$, $\norm{w_{r_{\widetilde U}}-z_{r_{\widetilde U}}}_1\le R_0$, and $z_{j+1}-z_j\in K_1\subseteq K_2$,
+\[
+  0\le D_{\widetilde U}(\chi)\le 2W_{K_{R_0}}\bigl(\pi_\Omega(\chi)\bigr)+2\sum_{j=0}^{r_{\widetilde U}(\chi)-1}W_{K_2}\bigl(\pi_\Omega(S^j\chi)\bigr)+2W_{K_{R_0}}\bigl(\pi_\Omega(S_{\widetilde U}\chi)\bigr)\,.
+\]
+By~\eqref{eq:multi-var-bound}, Cauchy--Schwarz,~\textbf{A2}\textup{(ii)}, $S_{\widetilde U}$-invariance of $\Pp_\sigma|_{\widetilde U}$, and tower disjointness, $\int_{\widetilde U}D_{\widetilde U}\,d\Pp_\sigma\le\frac{96}{M_{\mathrm{var}}(\Sigma_\sigma)}\Ee[W_{K_{R_0}}W_{K_2}]+\frac{48}{M_{\mathrm{var}}(\Sigma_\sigma)}\Ee[W_{K_2}^2]<\infty$, so $D_{\widetilde U}\in L^1(\widetilde U,\Pp_{\widetilde U})$. At the $q$-th return time $\tilde n_q(\chi):=\sum_{i=0}^{q-1}r_{\widetilde U}(S_{\widetilde U}^i\chi)\ge q$ and $\tilde K_q(\chi):=\sum_{i=0}^{q-1}K_{\widetilde U}(S_{\widetilde U}^i\chi)\ge q$,
+\[
+  \sum_{i=0}^{q-1}D_{\widetilde U}(S_{\widetilde U}^i\chi)=T_\omega\bigl(w_0(\chi),w_{\tilde n_q(\chi)}(\chi)\bigr)-B_{\mathrm{ref}}^\omega\bigl(w_0(\chi),w_{\tilde n_q(\chi)}(\chi)\bigr)\,.
+\]
+As $q\to\infty$, $\tilde n_q(\chi)^{-1}w_{\tilde n_q(\chi)}(\chi)\to+|v(\chi)|u_\rho$, so~\textup{(I1)} and~\eqref{eq:ah25-input} ($\rho(u_\rho)=\mu(u_\rho)$) give $\tilde n_q^{-1}[T_\omega(w_0,w_{\tilde n_q})-B_{\mathrm{ref}}^\omega(w_0,w_{\tilde n_q})]\to0$ everywhere on $\widetilde U$, while Birkhoff's theorem~\textup{(T1)} gives $q^{-1}\tilde n_q\to\Ee_{\Pp_{\widetilde U}}[r_{\widetilde U}\mid\mathcal I_{S_{\widetilde U}}]<\infty$ $\Pp_{\widetilde U}$-a.s. Hence $\Ee_{\Pp_{\widetilde U}}[D_{\widetilde U}\mid\mathcal I_{S_{\widetilde U}}]=0$ $\Pp_{\widetilde U}$-a.s.; since $D_{\widetilde U}\ge0$, $D_{\widetilde U}=0$ $\Pp_{\widetilde U}$-a.s.
+
+Pick $\chi\in\widetilde U$ with $D_{\widetilde U}(S_{\widetilde U}^i\chi)=0$ for all $i\ge0$. Since $\tilde K_q(\chi)\to+\infty$ and $\Delta_{\mathrm{ref}}\ge0$, every forward edge $(\ell_k,\ell_{k+1})$ ($k\ge0$) satisfies $\omega_{\{\ell_k,\ell_{k+1}\}}=B_{\mathrm{ref}}^\omega(\ell_k,\ell_{k+1})$. Because $G_{\mathrm{ref}}$ is globally coalescent on $\mathcal J_{\mathrm{int}}^+(\omega)$, concatenating $(\ell_k,\ell_{k+1})$ with $G_{\mathrm{ref}}(\ell_{k+1})$ to a merger $z\in G_{\mathrm{ref}}(\ell_k)\cap G_{\mathrm{ref}}(\ell_{k+1})$ has cost $B_{\mathrm{ref}}^\omega(\ell_k,z)=T_\omega(\ell_k,z)$, forcing $\ell_{k+1}$ to be the first step of $G_{\mathrm{ref}}(\ell_k)$ by~\textbf{A2}\textup{(iv)}. By induction on $k\ge0$, $(\ell_k)_{k\ge0}=G_{\mathrm{ref}}(\ell_0)$, so $e^\sigma(\chi)=\operatorname{end}(G_{\mathrm{ref}})$, contradicting the strict cyclic order $(e^+(\chi),e^-(\chi),\operatorname{end}(G_{\mathrm{ref}}))$.
+
+This contradiction refutes $\mathbf Q_0(\mathcal X_{\mathrm{int}}^+)>0$, which together with Theorem~\ref{thm:no-extremal} refutes the assumption that a bigeodesic exists with positive probability. Hence $\Pp(\text{there exists a bigeodesic in }\Z^2)=0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AH}
+D.~Ahlberg and C.~Hoffman,
+\emph{Random coalescing geodesics in first-passage percolation},
+arXiv:1609.02447v2 (cited solely for definitions and the displayed statement of Assumption~\textbf{A2}).
+
+\bibitem{A2AH25}
+\emph{Unconditional proof of Ahlberg--Hoffman Theorem~2.5 under stationary dependent assumption~A2},
+project source manuscript \texttt{sources/A2-AH25-corner-gaps-empty.tex} (machine-checked A2 input).
+
+\bibitem{Kallenberg}
+O.~Kallenberg,
+\emph{Foundations of Modern Probability},
+3rd ed., Springer, Cham, 2021.
+
+\bibitem{Kechris}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem{Krengel}
+U.~Krengel,
+\emph{Ergodic Theorems},
+de Gruyter Studies in Mathematics \textbf{6}, Walter de Gruyter, Berlin, 1985.
+
+\bibitem{LyonsPeres}
+R.~Lyons and Y.~Peres,
+\emph{Probability on Trees and Networks},
+Cambridge University Press, Cambridge, 2016.
+
+\end{thebibliography}
+
+\end{document}

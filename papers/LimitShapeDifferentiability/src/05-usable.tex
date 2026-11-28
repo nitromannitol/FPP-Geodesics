@@ -1,0 +1,114 @@
+\section{Usable vertices}\label{s:usable}
+
+The weights may be unbounded, and the moment hypothesis does not prevent a vertex from being surrounded by expensive edges. This section isolates a random set $\Use$ of usable vertices with three properties: a path can be trimmed to its first and last usable vertices without increasing its passage time and with a small change of its endpoints (Lemma~\ref{l:runs}); two usable vertices in a square of side $\ell$ are joined by a path of passage time $O(\ell)$, except on an event of probability at most $2^{-12\ell}$ (Lemma~\ref{l:localconn}); and membership in $\Use$ agrees, where holes are small, with a test that reads only the weights near the vertex (Lemma~\ref{l:escape}).
+
+All hole-size parameters $h$, and the radii $R$ in the escape test $\mathcal U_R$, are positive integers.
+
+\subsection{Bad vertices and holes}\label{ss:holes}
+
+Fix $M<\infty$ such that
+\begin{equation}\label{e:M}
+\rho:=4\,\nu\bigl((M,\infty)\bigr)\le2^{-40}\,.
+\end{equation}
+A vertex is \emph{bad} if one of its four incident edges has weight larger than $M$, and \emph{good} otherwise; $\Bad$ is the set of bad vertices. A \emph{cluster} is a star-connected component of $\Bad$, and a \emph{hole} is the filled set $\Fill(C)$ of a cluster $C$. A vertex is \emph{usable} if it lies in no hole, and $\Use$ is the set of usable vertices. A bad vertex lies in its own cluster, so usable vertices are good, and every edge with a good endpoint has weight at most $M$.
+
+\begin{lemma}\label{l:animals}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every finite $I\subset\Z^2$, $\P(I\subset\Bad)\le\rho^{\nf{|I|}2}$.
+\item For every vertex $y$ and $n\ge1$, the probability that the cluster of $y$ is infinite or has at least $n$ vertices is at most $4^{-n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) A vertex is bad with probability at most $\rho$. Two vertices share an incident edge only if they are adjacent, so the badness events of the vertices of $I$ with even coordinate sum are independent, and likewise for odd sums; one of the two classes has at least $\nf{|I|}2$ elements.
+
+(ii) If the cluster of $y$ has at least $n$ vertices, it contains a star-connected set of exactly $n$ bad vertices containing $y$. Such a set is visited by a depth-first traversal of a spanning tree, a walk of length $2(n-1)$ from $y$ with steps of sup norm $1$, so there are at most $64^{n-1}$ such sets. By~(i) and~\eqref{e:M} the probability is at most $64^n\rho^{\nf n2}\le(2^62^{-20})^n\le4^{-n}$.
+\end{proof}
+
+We say that the holes at $v$ are \emph{$h$-small} if every cluster $C$ with $v\in\Fill(C)$ is finite and has at most $h$ vertices. For $V\subset\Z^2$ let $\mathcal H_h(V)$ be the event that the holes at every vertex of $V$ are $h$-small.
+
+\begin{lemma}\label{l:smallholes}
+For every vertex $v$ and $h\ge1$, the probability that the holes at $v$ are not $h$-small is at most $2^{-h}$. Hence $\P(\mathcal H_h(V)^c)\le|V|\,2^{-h}$ for finite $V$, and almost surely every cluster is finite.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be a cluster with $v\in\Fill(C)$ which is infinite or has more than $h$ vertices. The ray $(v+ke_1)_{k\ge0}$ meets $C$, since $v$ does not escape $C$; let $k$ be the first index with $v+ke_1\in C$. If $C$ is finite with $n$ vertices, $v$ lies in the coordinate rectangle of $C$ (Lemma~\ref{l:fill}(ii)), whose sides have length at most $n-1$, so $k\le n-1$. Thus the cluster of $v+ke_1$ is infinite or has at least $\max(h,k)+1$ vertices. By Lemma~\ref{l:animals}(ii) the probability is at most $\sum_{k\ge0}4^{-\max(h,k)-1}\le(h+2)4^{-h-1}\le2^{-h}$. The last assertion follows since a cluster contains each of its vertices in its filled set.
+\end{proof}
+
+\begin{lemma}\label{l:maximal}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $F=\Fill(C)$ be a hole not strictly contained in any other hole. Every vertex outside $F$ within sup distance $1$ of $C$ is usable.
+\item If the holes at $v$ are $h$-small and $v\notin\Use$, there is a hole $F=\Fill(C)$ as in~\textup{(i)} with $v\in F\subset v+[-(h-1),h-1]^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $w\notin F$ with $\|w-y\|_\infty\le1$ for some $y\in C$. Then $w$ is good, since otherwise it would belong to the cluster $C$. Suppose that $w\in\Fill(C')$ for a cluster $C'$; then $C'\ne C$ and $w\notin C'$. Two star-adjacent vertices of $C$, or $w$ and $y$, are joined by a path with at most two steps whose vertices other than $w$ are adjacent or equal to a vertex of $C$; these vertices are not in $C'$, since a vertex of $C'$ star-adjacent to a vertex of $C$ would merge the two clusters. Escaping $C'$ passes along paths avoiding $C'$, so $y$ does not escape $C'$, and then no vertex of the star-connected set $C$ does. Thus $C\subset\Fill(C')$, and $F\subset\Fill(C')$ by Lemma~\ref{l:fill}(iii), strictly because $w\in\Fill(C')\setminus F$. This contradicts the choice of $F$, so $w$ lies in no hole.
+
+(ii) Every hole containing $v$ comes from a cluster with at most $h$ vertices whose coordinate rectangle contains $v$ and has sides of length at most $h-1$ (Lemma~\ref{l:fill}(ii)). There are finitely many such holes, and one of them is not strictly contained in another, for instance one of maximal cardinality. It lies in the rectangle of its cluster, hence in $v+[-(h-1),h-1]^2$.
+\end{proof}
+
+\subsection{Runs, exits and trimming}\label{ss:trim}
+
+\begin{lemma}\label{l:runs}
+Let $h\ge1$ and let $v$ be a vertex whose holes are $h$-small.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A path from $v$ none of whose vertices is usable lies in $v+[-(h-1),h-1]^2$.
+\item If $v\notin\Use$, then for every $e\in\{e_1,-e_1,e_2,-e_2\}$ there is $k\in\{1,\dots,h\}$ with $v+ke\in\Use$.
+\item Let $\pi$ be a path from $v$ to $v'$, where the holes at $v'$ are also $h$-small, and let $g$ be linear. If $\pi$ has no usable vertex, then $\Def_g(\pi)\ge-(h-1)\|g\|$. Otherwise its subpath $\pi'$ from its first to its last usable vertex satisfies $t(\pi')\le t(\pi)$, its endpoints are within sup distance $h$ of $v$ and $v'$, and $\Def_g(\pi')\le\Def_g(\pi)+2h\|g\|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $F=\Fill(C)$ be the hole of Lemma~\ref{l:maximal}(ii). If the path left $F$, its first vertex outside $F$ would be adjacent to a vertex of $F$, which lies in $C$ by Lemma~\ref{l:fill}(i); by Lemma~\ref{l:maximal}(i) it would be usable. So the path stays in $F\subset v+[-(h-1),h-1]^2$.
+
+(ii) With $F$ as in~(i), $v+he\notin F$. For the first $k$ with $v+ke\notin F$ we have $k\le h$, and $v+(k-1)e\in C$ by Lemma~\ref{l:fill}(i), so $v+ke\in\Use$ by Lemma~\ref{l:maximal}(i).
+
+(iii) If $\pi$ has no usable vertex, (i) gives $\|\Delta\pi\|_\infty\le h-1$, and $t(\pi)\ge0$ gives the bound on $\Def_g(\pi)$. Otherwise the piece of $\pi$ before its first usable vertex has no usable vertex, so by~(i) that vertex is within sup distance $h$ of $v$; the same holds at the other end, reversing $\pi$. Weights are nonnegative, so $t(\pi')\le t(\pi)$, and $|g(\Delta\pi)-g(\Delta\pi')|\le2h\|g\|$.
+\end{proof}
+
+\subsection{Detours and local connections}\label{ss:detours}
+
+For a path $\gamma$ let $S(\gamma)$ be the total number of vertices of the clusters that meet $\gamma$.
+
+\begin{lemma}\label{l:detour}
+Let $\gamma=(v_0,\dots,v_n)$ be a path with $v_0,v_n\in\Use$, such that every cluster meeting $\gamma$ is finite. There is a path from $v_0$ to $v_n$ of length at most $n+8S(\gamma)$, all of whose vertices are usable and within sup distance $S(\gamma)$ of $\gamma$.
+\end{lemma}
+
+\begin{proof}
+A hole $\Fill(C)$ containing some $v_i$ comes from a cluster meeting $\gamma$: since $v_0\notin\Fill(C)$, the first vertex of $\gamma$ in $\Fill(C)$ lies in $C$ by Lemma~\ref{l:fill}(i). So only finitely many holes meet $\gamma$, all finite.
+
+If all $v_i$ are usable there is nothing to do. Otherwise let $i$ be the first index with $v_i\notin\Use$, and among the holes containing $v_i$ choose one, $F=\Fill(C)$, of maximal cardinality; a hole containing $F$ contains $v_i$, so $F$ is not strictly contained in another hole. Let $j$ be the last index with $v_j\in F$; then $0<i\le j<n$. The vertices $v_{i-1}$ and $v_{j+1}$ lie outside $F$ and are adjacent to $F$, so by Corollary~\ref{c:exterior} they are joined by a path $\omega$ of length at most $8|C|$, outside $F$ and within sup distance $1$ of $C$. Its vertices are usable by Lemma~\ref{l:maximal}(i). Replace $(v_{i-1},\dots,v_{j+1})$ by $\omega$ and repeat the construction on the remaining part $(v_{j+1},\dots,v_n)$, which starts at the usable vertex $v_{j+1}$.
+
+Each repetition uses a hole containing a vertex $v_{i'}$ with $i'>j$, which is not the hole $F$; so the clusters used are distinct, and each meets $\gamma$ (as $v_{i-1}\notin F\ni v_i$ forces $v_i\in C$). The added length is at most $8S(\gamma)$, and since $C$ is star-connected and meets $\gamma$, its vertices are within sup distance $|C|-1$ of $\gamma$, so those of $\omega$ are within $|C|\le S(\gamma)$.
+\end{proof}
+
+For a vertex $q$ and an integer $\ell\ge1$, the \emph{square} of side $\ell$ at $q$ is $Q=q+\{0,\dots,\ell\}^2$. An \emph{L-path} in $Q$ is a path between two vertices of $Q$ that first moves horizontally and then vertically. Let $\mathrm{Conn}(Q)$ be the event that for every L-path $\gamma$ in $Q$, every cluster meeting $\gamma$ is finite and $S(\gamma)<4\ell+2$.
+
+\begin{lemma}\label{l:localconn}
+For every square $Q$ of side $\ell$, $\P(\mathrm{Conn}(Q)^c)\le2^{-12\ell}$. On $\mathrm{Conn}(Q)$, any two usable vertices of $Q$ are joined by a path of usable vertices with passage time at most $50M\ell$, lying within sup distance $6\ell$ of $Q$.
+\end{lemma}
+
+\begin{proof}
+Fix an L-path $\gamma$ from $p$, with at most $2\ell+1$ vertices, and let $\kappa=4\ell+2\ge2|\gamma|$. Let $A$ be the union of $\gamma$ and the clusters meeting it; it is star-connected. If some cluster meeting $\gamma$ is infinite or $S(\gamma)\ge\kappa$, then $A\setminus\gamma$ has at least $\kappa-|\gamma|$ vertices, all bad, and adding vertices of $A\setminus\gamma$ to $\gamma$ one at a time, each star-adjacent to the current set, gives a star-connected set $A'\ni p$ of exactly $\kappa$ vertices with $A'\setminus\gamma\subset\Bad$ and $|A'\setminus\gamma|\ge\nf\kappa2$. As in the proof of Lemma~\ref{l:animals} there are at most $64^\kappa$ candidates for $A'$, and each has probability at most $\rho^{\nf\kappa4}$, so the probability is at most $(64\rho^{\nf14})^\kappa\le16^{-\kappa}$. There are at most $(\ell+1)^4\le2^{4\ell}$ L-paths in $Q$, so $\P(\mathrm{Conn}(Q)^c)\le2^{4\ell}2^{-16\ell-8}\le2^{-12\ell}$.
+
+On $\mathrm{Conn}(Q)$, apply Lemma~\ref{l:detour} to the L-path between two usable vertices of $Q$. It gives a path of usable vertices of length at most $2\ell+8(4\ell+1)\le42\ell$, within sup distance $4\ell+1$ of $Q$. Its edges have usable, hence good, endpoints, so they have weight at most $M$.
+\end{proof}
+
+\subsection{The local escape test}\label{ss:escape}
+
+Membership in $\Use$ depends on the weights in an unbounded region. For the independence arguments of Section~\ref{s:fast} we replace it by a test that reads only the weights near the vertex. For $R\ge1$ let $\mathcal U_R$ be the set of vertices $v$ from which a path of good vertices, contained in $v+[-R,R]^2$, reaches sup distance $R$ from $v$. Whether $v\in\mathcal U_R$ is determined by the weights of the edges incident to $v+[-R,R]^2$.
+
+\begin{lemma}\label{l:escape}
+Let $h\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If the holes at $v$ are $h$-small and $v\in\mathcal U_h$, then $v\in\Use$.
+\item If $v\in\Use$ and the holes at $v+ke_1$ are $h$-small for $0\le k\le2h$, then $v\in\mathcal U_h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Suppose $v\notin\Use$, and let $F=\Fill(C)$ be as in Lemma~\ref{l:maximal}(ii). A path of good vertices from $v$ cannot leave $F$, since its last vertex in $F$ before leaving would lie in $C\subset\Bad$ by Lemma~\ref{l:fill}(i). So it stays within sup distance $h-1$ of $v$, and $v\notin\mathcal U_h$.
+
+(ii) Let $w=v+he_1$, and let $w'=w$ if $w\in\Use$; otherwise let $w'=w+ke_1\in\Use$ with $1\le k\le h$, given by Lemma~\ref{l:runs}(ii). The horizontal path $\gamma$ from $v$ to $w'$ has only finite clusters meeting it, because each such cluster contains a vertex of $\gamma$, at which holes are $h$-small. Lemma~\ref{l:detour} gives a path of usable, hence good, vertices from $v$ to $w'$, and $\|w'-v\|_\infty\ge h$. Its initial piece up to the first vertex at sup distance $h$ from $v$ shows $v\in\mathcal U_h$.
+\end{proof}

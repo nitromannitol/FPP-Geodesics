@@ -1,0 +1,20 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.StrictConvexity.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.StrictConvexity.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanStrict.strictConvex_shapeNorm",
+    "AhlbergHoffmanStrict.strictConvex_shapeNorm_of_noAtoms",
+    "AhlbergHoffmanStrict.weightLaw_iid",
+    "AhlbergHoffmanStrict.eq_weightLaw",
+    "AhlbergHoffmanStrict.weightEssInf_spec",
+    "AhlbergHoffmanStrict.tendsto_integral_passageTime_div",
+    "AhlbergHoffmanStrict.shapeNorm_isNorm",
+    "AhlbergHoffmanStrict.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

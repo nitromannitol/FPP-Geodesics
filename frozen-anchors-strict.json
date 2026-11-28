@@ -1,0 +1,2345 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "strict_def_ContractionProperty_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:379-383,422-424; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex:715-796",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/improvement.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex",
+            "sha256": "a26cb6533cede35004089e0ed5017b31ae42e13ca6b0e36a95295b78268dc04f"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.ContractionProperty",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/ContractionProperty.lean",
+      "export": "AhlbergHoffman.Strict.ContractionProperty",
+      "split_policy": {
+        "source_group": "strict.surface.ContractionProperty",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "1a84b3c7594c43be9bb1481ae34769a9cd727e14cdb0d6d727d6359f426d9bfb",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+          "sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "893b1fc6cd222d43931162ec881a0326f2eabc94c348cd67f7108626f419a872",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_assumptionA1_of_noAtoms_moment_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:93-98",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.assumptionA1_of_noAtoms_moment",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Interfaces/AssumptionA1OfNoAtomsMoment.lean",
+      "export": "AhlbergHoffman.Strict.assumptionA1_of_noAtoms_moment",
+      "split_policy": {
+        "source_group": "strict.surface.assumptionA1_of_noAtoms_moment",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "76e3374dd1e103f557e9aa3e63e7f16f52ec1303bd0c04d4435f69d28e3692f0",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Interfaces.AssumptionA1OfNoAtomsMoment",
+        "export": "AhlbergHoffman.Strict.Providers.Interfaces.AssumptionA1OfNoAtomsMoment.assumptionA1_of_noAtoms_moment"
+      },
+      "prefix_sha256": "568e5ded11ee5dba70e4dbe11c5a6404646d471affcc98e6aa48969c86cb6972",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_le_roadInfimum_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:304-319",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.le_roadInfimum",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Interfaces/RoadInfimumPos.lean",
+      "export": "AhlbergHoffman.Strict.le_roadInfimum",
+      "split_policy": {
+        "source_group": "strict.surface.le_roadInfimum",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "632f5968dd5901a20b26e82c1abdf098bb9c20aa5bef14765a651e1f5e8110d4",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+          "sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos",
+        "export": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumPos.le_roadInfimum"
+      },
+      "prefix_sha256": "774de749c6e5c0f348ab24ba263f3b0502773b7ddfd72ce91e3480089cbc7278",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_roadInfimum_nonneg_le_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:272-276,294-302",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.roadInfimum_nonneg_le",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Interfaces/RoadInfimumUpper.lean",
+      "export": "AhlbergHoffman.Strict.roadInfimum_nonneg_le",
+      "split_policy": {
+        "source_group": "strict.surface.roadInfimum_nonneg_le",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "42595560b340aa99eb5af71ffc59f335517f69fdeb3385a247b1958e274d2362",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+          "sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumUpper",
+        "export": "AhlbergHoffman.Strict.Providers.Interfaces.RoadInfimumUpper.roadInfimum_nonneg_le"
+      },
+      "prefix_sha256": "1b9c2bf75547582dcd9a49341b698f30b99f12e128efac10a4381a913974d433",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_contraction_property_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:379-383; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex:715-796",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/improvement.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/improvement.tex",
+            "sha256": "a26cb6533cede35004089e0ed5017b31ae42e13ca6b0e36a95295b78268dc04f"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.contraction_property",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Main/Contraction.lean",
+      "export": "AhlbergHoffman.Strict.contraction_property",
+      "split_policy": {
+        "source_group": "strict.surface.contraction_property",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "18dedb3c788b675dafaa7c2b6ef996b37d843db451a00593f1ac52c90fd706ff",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/ContractionProperty.lean",
+          "sha256": "893b1fc6cd222d43931162ec881a0326f2eabc94c348cd67f7108626f419a872"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+          "sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Main.Contraction",
+        "export": "AhlbergHoffman.Strict.Providers.Main.Contraction.contraction_property"
+      },
+      "prefix_sha256": "26670b30fb21d7a86981034f67a5b683e288cdf7191d1571ca8fae5c6836f330",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_exists_isShapeNorm_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:23,37,93-98",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.exists_isShapeNorm",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Main/ExistsIsShapeNorm.lean",
+      "export": "AhlbergHoffman.Strict.exists_isShapeNorm",
+      "split_policy": {
+        "source_group": "strict.surface.exists_isShapeNorm",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "bc70daa79049131e53494ce69b361b2c95888cabedb270d6cbe972c83269794d",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Main.ExistsIsShapeNorm",
+        "export": "AhlbergHoffman.Strict.Providers.Main.ExistsIsShapeNorm.exists_isShapeNorm"
+      },
+      "prefix_sha256": "0e38a3beab0b73076b0b5725514b4351a5087bbb3c8293e9315fb54a7060ae91",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_strictConvex_of_contraction_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:420-426; checks/scott-next-2026-11-12/strict-convexity/report.md:98-103",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/report.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/report.md",
+            "sha256": "efd66509c1f3be5b8858bcfd09f99ac3e361c8dbf40eb1629e8f9330d37cb31a"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.strictConvex_of_contraction",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Main/StrictConvexOfContraction.lean",
+      "export": "AhlbergHoffman.Strict.strictConvex_of_contraction",
+      "split_policy": {
+        "source_group": "strict.surface.strictConvex_of_contraction",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "048ec74ed194b087e1b8315e7dda899991761725b67fb2ce3d6bf436a2973a7e",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/ContractionProperty.lean",
+          "sha256": "893b1fc6cd222d43931162ec881a0326f2eabc94c348cd67f7108626f419a872"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+          "sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction",
+        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexOfContraction.strictConvex_of_contraction"
+      },
+      "prefix_sha256": "52e42a5b385c6b803260c04018746e76b0516a47ca3077b505c098a9b125dd9e",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_strictConvex_shapeNorm_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:18-25,420-426",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.strictConvex_shapeNorm",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Main/StrictConvexShapeNorm.lean",
+      "export": "AhlbergHoffman.Strict.strictConvex_shapeNorm",
+      "split_policy": {
+        "source_group": "strict.surface.strictConvex_shapeNorm",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "b00310fe6205dc6f40126192e831c4c5eeb5a9e7431313d62c239df50ba948a6",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm",
+        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNorm.strictConvex_shapeNorm"
+      },
+      "prefix_sha256": "e91816cae23a1d30284a516aaaaa8d06a317c3b863f64442ed9277b3b92ae459",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_strictConvex_shapeNorm_of_noAtoms_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:18-25,428-430",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.strictConvex_shapeNorm_of_noAtoms",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Main/StrictConvexShapeNormOfNoAtoms.lean",
+      "export": "AhlbergHoffman.Strict.strictConvex_shapeNorm_of_noAtoms",
+      "split_policy": {
+        "source_group": "strict.surface.strictConvex_shapeNorm_of_noAtoms",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "ffe453462bf209959e2c967c31ab582a30784582d20455912eac6530311cefea",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNormOfNoAtoms",
+        "export": "AhlbergHoffman.Strict.Providers.Main.StrictConvexShapeNormOfNoAtoms.strictConvex_shapeNorm_of_noAtoms"
+      },
+      "prefix_sha256": "ed52668ed50745cac4cc553ee2d94c03e7c8cf547d0c9e3bc028ad5fcc82e6f4",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_half_le_bondCriticalProb_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:39",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.half_le_bondCriticalProb",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Percolation/HalfLeBondCriticalProb.lean",
+      "export": "AhlbergHoffman.Strict.half_le_bondCriticalProb",
+      "split_policy": {
+        "source_group": "strict.surface.half_le_bondCriticalProb",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "2ae882ece0371e08c63bcc1ae9d9775f0b1a400661ec18d26a86b57fb305c632",
+      "definition_closure": [
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Edge.lean",
+          "sha256": "b369f4c9d533c99d979127ed29b7d0a0dc25c09dd72f880e1729192368fa0fbf"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/LatticeGraph.lean",
+          "sha256": "7c21489d12e4de56866bd19c7c97a7777e2f179f54dd104bbcb2cf483a8c9a53"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Vertex.lean",
+          "sha256": "816c030f9e2798bcb8ca42015d99e027037ffb8f37b81564964344c0c1514055"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/BondCriticalProb.lean",
+          "sha256": "6103c8a585b5c50f4a129c5bcacd390e97cc1cc86aa8f77cfc9c39b76fd18b6b"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/OpenGraph.lean",
+          "sha256": "27a4aae47e53f6d239826f1396c814563be55e7a660de0f73c7c43631e2fefaa"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/PercolationProb.lean",
+          "sha256": "b26f84456ef13d835527b883fe10d73496c133f07be3b34c927168b70174fc09"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Percolation.HalfLeBondCriticalProb",
+        "export": "AhlbergHoffman.Strict.Providers.Percolation.HalfLeBondCriticalProb.half_le_bondCriticalProb"
+      },
+      "prefix_sha256": "4a3d885b1d72fd9bab0111da3d26b99b240b913430d8a8fe1f659826d203a476",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_measure_longPaths_cheap_le_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:82-85",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.measure_longPaths_cheap_le",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Percolation/LongPathsCheap.lean",
+      "export": "AhlbergHoffman.Strict.measure_longPaths_cheap_le",
+      "split_policy": {
+        "source_group": "strict.surface.measure_longPaths_cheap_le",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "deb18b77101abc745bf733ce4a03c069bd6b84a4d41180a1229d07375e0801c0",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap",
+        "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsCheap.measure_longPaths_cheap_le"
+      },
+      "prefix_sha256": "0c446d8f71036a8f9982190f5f0f0026502cb3f44272c2c44739827c8529bbd5",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_measure_longPaths_fewClosed_le_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:61-76",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.measure_longPaths_fewClosed_le",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Percolation/LongPathsClosedEdges.lean",
+      "export": "AhlbergHoffman.Strict.measure_longPaths_fewClosed_le",
+      "split_policy": {
+        "source_group": "strict.surface.measure_longPaths_fewClosed_le",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "dbfedf71273ce458858ac98c9eb0a91b36c870de376b45b0faf887fb15ca2336",
+      "definition_closure": [
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Edge.lean",
+          "sha256": "b369f4c9d533c99d979127ed29b7d0a0dc25c09dd72f880e1729192368fa0fbf"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/LatticeGraph.lean",
+          "sha256": "7c21489d12e4de56866bd19c7c97a7777e2f179f54dd104bbcb2cf483a8c9a53"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Vertex.lean",
+          "sha256": "816c030f9e2798bcb8ca42015d99e027037ffb8f37b81564964344c0c1514055"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/BondCriticalProb.lean",
+          "sha256": "6103c8a585b5c50f4a129c5bcacd390e97cc1cc86aa8f77cfc9c39b76fd18b6b"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/OpenGraph.lean",
+          "sha256": "27a4aae47e53f6d239826f1396c814563be55e7a660de0f73c7c43631e2fefaa"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/PercolationProb.lean",
+          "sha256": "b26f84456ef13d835527b883fe10d73496c133f07be3b34c927168b70174fc09"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsClosedEdges",
+        "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsClosedEdges.measure_longPaths_fewClosed_le"
+      },
+      "prefix_sha256": "886c3a0858325e1e24c040f76f3bdb53d504e719d88db2616626ade35903486f",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_measure_longPaths_fewHigh_le_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:78-80",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.measure_longPaths_fewHigh_le",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Percolation/LongPathsHighEdges.lean",
+      "export": "AhlbergHoffman.Strict.measure_longPaths_fewHigh_le",
+      "split_policy": {
+        "source_group": "strict.surface.measure_longPaths_fewHigh_le",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "25f8b7711fa241947a94380c518681b930fcdaf853796dccf9565e15d91c7073",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsHighEdges",
+        "export": "AhlbergHoffman.Strict.Providers.Percolation.LongPathsHighEdges.measure_longPaths_fewHigh_le"
+      },
+      "prefix_sha256": "0c1391839c607459a14916f9cc50bdcf8c6d1bc7e329ba5b64fd125d3492f2e8",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_measure_clusterRadius_ge_le_v1",
+      "kind": "theorem",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:39,63-76",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.measure_clusterRadius_ge_le",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Percolation/SubcriticalRadius.lean",
+      "export": "AhlbergHoffman.Strict.measure_clusterRadius_ge_le",
+      "split_policy": {
+        "source_group": "strict.surface.measure_clusterRadius_ge_le",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "417f36b55d89b7cdfe2ebdc5692fd2b9f1009fc9b77ab9df08d975c3cb399c5d",
+      "definition_closure": [
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Edge.lean",
+          "sha256": "b369f4c9d533c99d979127ed29b7d0a0dc25c09dd72f880e1729192368fa0fbf"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/LatticeGraph.lean",
+          "sha256": "7c21489d12e4de56866bd19c7c97a7777e2f179f54dd104bbcb2cf483a8c9a53"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Lattice/Vertex.lean",
+          "sha256": "816c030f9e2798bcb8ca42015d99e027037ffb8f37b81564964344c0c1514055"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/BondCriticalProb.lean",
+          "sha256": "6103c8a585b5c50f4a129c5bcacd390e97cc1cc86aa8f77cfc9c39b76fd18b6b"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/OpenGraph.lean",
+          "sha256": "27a4aae47e53f6d239826f1396c814563be55e7a660de0f73c7c43631e2fefaa"
+        },
+        {
+          "path": ".lake/packages/FPPVariance/CurvatureVariance/Statements/Percolation/PercolationProb.lean",
+          "sha256": "b26f84456ef13d835527b883fe10d73496c133f07be3b34c927168b70174fc09"
+        }
+      ],
+      "state": "SEALED",
+      "implementation": {
+        "module": "AhlbergHoffman.Strict.Providers.Percolation.SubcriticalRadius",
+        "export": "AhlbergHoffman.Strict.Providers.Percolation.SubcriticalRadius.measure_clusterRadius_ge_le"
+      },
+      "prefix_sha256": "62e757ea9eeae91edca1b67bf347d2145462321983efe8d44c7e1994f0832a66",
+      "suffix_sha256": "808b8b424727a132255249c385bbb58ce5a34bc42c94285b106b6a782cfe0eeb",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      },
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_AdmissibleRoad_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.AdmissibleRoad",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+      "export": "AhlbergHoffman.Strict.AdmissibleRoad",
+      "split_policy": {
+        "source_group": "strict.surface.AdmissibleRoad",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "3a046bce4b54c1eec511001b1026b50203bbc2701d58365b92398d6a88e21edd",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_cutParameter_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270-274; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.cutParameter",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+      "export": "AhlbergHoffman.Strict.cutParameter",
+      "split_policy": {
+        "source_group": "strict.surface.cutParameter",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "c4d04d2d520b712b6af0000cfdf5aabf78458b04fc604f169985e6372fb0718f",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_FlatFace_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:44,422-426; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.FlatFace",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+      "export": "AhlbergHoffman.Strict.FlatFace",
+      "split_policy": {
+        "source_group": "strict.surface.FlatFace",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "7ae924ad567f515f569007cffce36e76176b5a88c6e1245c93ed8ba85a4bfbd0",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_ParametrizedWalk_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.ParametrizedWalk",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+      "export": "AhlbergHoffman.Strict.ParametrizedWalk",
+      "split_policy": {
+        "source_group": "strict.surface.ParametrizedWalk",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "7e127cf9519a7b61611f1b06278cfa631a97e770c57f7bbf4944cc89f2e8dfa5",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_PrivateField_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.PrivateField",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+      "export": "AhlbergHoffman.Strict.PrivateField",
+      "split_policy": {
+        "source_group": "strict.surface.PrivateField",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "d260d5ab8e9c46cde5eaf0e75df58b37053308bed4799b21c4b22bbb83ebf67d",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_RoadGeometry_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:266-270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.RoadGeometry",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+      "export": "AhlbergHoffman.Strict.RoadGeometry",
+      "split_policy": {
+        "source_group": "strict.surface.RoadGeometry",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "cb2a27569949c245dc60a8d88ee1de5748f983693dcb685e9b43bc86e2f32299",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_roadInfimum_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:272-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.roadInfimum",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/RoadInfimum.lean",
+      "export": "AhlbergHoffman.Strict.roadInfimum",
+      "split_policy": {
+        "source_group": "strict.surface.roadInfimum",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "001867634e50a6e916df42d7f20babf3c8a71022f51175abbea299979517ea32",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Bridge/IsoWalk.lean",
+          "sha256": "24f8bf282a9a255a5e85bde59be3e0bbde51c951e9af0524a0b434f72c6f167d"
+        },
+        {
+          "path": "AhlbergHoffman/Bridge/Shift.lean",
+          "sha256": "93efdb9d8582fb77bfd792c477af2580c5179e199a4a82614ea4c34317b6ecd1"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Birkhoff.lean",
+          "sha256": "bf4b5f4595ebf69836d7587df124ba59a91e9f91651f1cf3f09b76925c01e541"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutation.lean",
+          "sha256": "da0b576f342b5cc4a767b84fd88be5cc4bdcabc891bb33b8e7e25d895e63a583"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/IIDPermutationEquiv.lean",
+          "sha256": "6042e3c74e359c570c21a6752210e55a5fb5cf52ccb73e83f73f7081cbce88f8"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/MaximalLemma.lean",
+          "sha256": "fa75e8e06185e8dbc398f76e1cbc0427a281d33d0fbe30c67122314943cb047e"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/Square.lean",
+          "sha256": "b5e5110ba006ce640a78df230b5a8a6a1d4b831feea32f9da815cfe2d2e11dfe"
+        },
+        {
+          "path": "AhlbergHoffman/Infra/Ergodic/TwoSided.lean",
+          "sha256": "114c9185a2aea7c45b237d7bcad9cd1c0f40cbf489a20dcc489208e9c5894c38"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/AdmissibleRoad.lean",
+          "sha256": "b1bd03c54676053f2779f4da9c55c38634f979f7276fcb5342d47531ddd981b3"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/FlatFace.lean",
+          "sha256": "d61859633800c63797f45c168dd1e001771762d4e0d0402920fc936f7c846870"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/PrivateField.lean",
+          "sha256": "14b23adc6d09006b5834eb4b1386c609bda2615cd8ac47bb444fe238b8f5845b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadGeometry.lean",
+          "sha256": "f0fc38dca45a95eb89408dddab5329fb68f2f7b62903d330b01676521bbfd6b2"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+          "sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+          "sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "4edfd3517ae4093c1a10226e42a1f208ff2199e8bf0e0b0da6c3a100340b9b4d",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_roadPeriodCost_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:13,270-276; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.roadPeriodCost",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/RoadPeriodCost.lean",
+      "export": "AhlbergHoffman.Strict.roadPeriodCost",
+      "split_policy": {
+        "source_group": "strict.surface.roadPeriodCost",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "68e87a546345054b96d4829e236d8fa284e940a7bd2601fcbf8a7251e9a1a26a",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "51e2a80c6d19ab7bc0067e1f98357199b5fa304bcddce170c4af62459b18e5d5",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_roadRecord_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:97-177",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.roadRecord",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/RoadRecord.lean",
+      "export": "AhlbergHoffman.Strict.roadRecord",
+      "split_policy": {
+        "source_group": "strict.surface.roadRecord",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "75d33f4c4946bf48fbbce51592d4949303c8221746af9f3f3a489942d29d2f28",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/CutParameter.lean",
+          "sha256": "6d19fb8f535cf0257bd3b2f485e57db8177d5c9edba88417d148e1ca7afd2dba"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+          "sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "c1098f103e6fb495e6db4d8c74241299f5feeb76dda280d61181c6f6921831f9",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_walkPoint_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:256-258,270; checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex:70-92,179-223",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          },
+          {
+            "path": "sources/strict/R415/roads-and-gauges.tex",
+            "origin": "checks/scott-regularity-generalization-2026-11-06/strict-convexity/architecture-round2/roads-and-gauges.tex",
+            "sha256": "bd01a0e3b9625d1e32a0f02dd703f1bc22fabbd944df0c396299b9a14ffb2632"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.walkPoint",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/Roads/WalkPoint.lean",
+      "export": "AhlbergHoffman.Strict.walkPoint",
+      "split_policy": {
+        "source_group": "strict.surface.walkPoint",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "afa4c9bfcafbf100a6254d58ac20a5267b4bb89d43a815d392d20a690bb5bbcf",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/Roads/ParametrizedWalk.lean",
+          "sha256": "641a792d3bcf6addc94beb1d1c71196a56d27cb727621777369070ca0ec4dfb9"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "36096e6bd84eecb39cc513c8d4f0fc80aa00ea573740d307dac52d1a6f61b646",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    },
+    {
+      "id": "strict_def_weightEssInf_v1",
+      "kind": "definition",
+      "source": {
+        "revision": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29",
+        "range": "checks/scott-next-2026-11-12/strict-convexity/proof.md:13-19",
+        "files": [
+          {
+            "path": "sources/strict/proof.md",
+            "origin": "checks/scott-next-2026-11-12/strict-convexity/proof.md",
+            "sha256": "970f2e27b49be011762e5e156e141039711dccefa47dfd60af4abe2b636b0c29"
+          }
+        ]
+      },
+      "contract": {
+        "id": "strict.surface.weightEssInf",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+      "export": "AhlbergHoffman.Strict.weightEssInf",
+      "split_policy": {
+        "source_group": "strict.surface.weightEssInf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "lean/ledgers/RULINGS.md#S2"
+      },
+      "abi_sha256": "17970830ca8216165173108d4d060dd15e0fbae68afc82f5fa1c933b386ea94a",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935",
+      "author_approval": {
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-11-13",
+        "approval_ref": "lean/ledgers/RULINGS.md#S2",
+        "approval_version": "1"
+      }
+    }
+  ]
+}

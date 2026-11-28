@@ -1,0 +1,19 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.Cardinality.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.Cardinality.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA1.ah_2_4",
+    "AhlbergHoffmanA1.card_rays",
+    "AhlbergHoffmanA1.weightLaw_iid",
+    "AhlbergHoffmanA1.eq_weightLaw",
+    "AhlbergHoffmanA1.tendsto_integral_passageTime_div",
+    "AhlbergHoffmanA1.shapeNorm_isNorm",
+    "AhlbergHoffmanA1.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

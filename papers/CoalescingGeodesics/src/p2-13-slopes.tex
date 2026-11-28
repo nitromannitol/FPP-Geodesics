@@ -1,0 +1,102 @@
+\section{Fixed slopes, realized slopes and fixed directions}\label{sec:slopes}
+
+\begin{theorem}[Fixed-slope uniqueness]\label{thm:fixed}
+ For each fixed deterministic $r\in D$, $\Pp$-almost surely every ray $g$ from every root $v\in\Z^2$ satisfying $B_g(0,z)=r(z)+o(|z|)$ uniformly as $|z|\to\infty$ equals $G_r(v)$. Any prescribed countable subset of $D$ shares one invariant full event.
+\end{theorem}
+\begin{proof}
+Write~$G=G_r$. Choose an axial or diagonal integer normal strictly positive on~$S_r$, and all translates of the corresponding forward half-plane~$H$. Up to lattice symmetry these are~$\{x_1\ge0\}$ with comparison sites~$p_j=(0,j)$, or~$\{x_1+x_2\ge0\}$ with peaks~$p_j=(j,1-j)$ of the staircase boundary. Put~$\tau=p_{j+1}-p_j$. Compactness of~$S_r$ gives
+\begin{equation}\label{eq:transverse-gap}
+ \mu(s\tau)-r(s\tau)\ge\kappa|s|\qquad(s\in\R)
+\end{equation}
+for~$\kappa>0$. The restricted metric~$T_H$ is proper, connected and has unique finite minimizers (Lemma~\ref{lem:shape}). For~$W_j=T_H(p_j,p_{j+1})$, a one- or two-edge boundary path gives integrability. Conditional Birkhoff for its two-sided sums gives
+\begin{equation*}
+ S_j=mj+o(|j|),\qquad m=\Ee[W_0\mid\mathcal I_\tau]<\infty\,.
+\end{equation*}
+In particular~$|S_k-S_j|=o(|j|)$ when~$|k-j|=o(|j|)$.
+
+A boundary index is good if~$G(p_j)$ stays in~$H$. There is always one: take the last comparison-line visit of a canonical ray. Stationarity on the boundary makes the good indices unbounded in both directions, since a nonempty set bounded on one side would select a least or greatest integer of translation-invariant distribution. Choose good~$i<a<j$. Their finite canonical connecting path, together with the boundary arc, encloses the finite component incident to~$p_a$. Every path to a sufficiently late common-tail target meets that connecting path and then follows the canonical suffix through its merger, by finite uniqueness. Thus restricted target paths stabilize to a ray~$R_a$ coalescing with~$G$. For good~$a$, $R_a=G(p_a)$. Their common-tail restricted cocycle is~$B_G^H$.
+
+A candidate~$g$ has directions in~$S_r$ and eventually lies in~$H$. Delete its earlier portion. The decreasing finite-target potentials
+\begin{equation*}
+ q_n(x)=T(x,g_n)-T(g_0,g_n),\qquad
+ q_n^H(x)=T_H(x,g_n)-T(g_0,g_n)
+\end{equation*}
+have limits~$q,q_H$, with~$q_H\ge q$ and~$q(x)=-r(x)+o(|x|)$. For fixed~$j$ choose~$N(j)$ with~$q_n(p_j)\le q(p_j)+1$ for~$n\ge N(j)$. If the full geodesic visits~$p_k$, tightness gives~$T(p_j,p_k)\le q(p_j)+1-q(p_k)$. Equations~\eqref{eq:root-shape} and~\eqref{eq:transverse-gap} imply, for each~$\eta>0$,
+\begin{equation*}
+ \kappa|k-j|\le c_1 \eta(|j|+|k-j|)+c_{g,\eta}+1\,.
+\end{equation*}
+Absorbing the~$|k-j|$ term proves~$|k-j|=o(|j|)$ uniformly over these targets. After the last comparison-line visit the path stays in~$H$. Joining~$p_j$ to that~$p_k$ along the boundary therefore gives
+\begin{equation*}
+ 0\le T_H(p_j,g_n)-T(p_j,g_n)\le|S_k-S_j|=o(|j|)\,.
+\end{equation*}
+Take the target limit separately at each~$j$. It follows, simultaneously for every candidate, that
+\begin{equation}\label{eq:restricted-drift}
+ B_g^H(p_0,p_j)=r(j\tau)+o(|j|)\qquad(j\to\pm\infty)\,.
+\end{equation}
+The same holds for~$G$.
+
+Order forward ends so increasing boundary indices and increasing end order give the crossing convention. If~$g<h$, then
+\begin{equation}\label{eq:Horder}
+ B_g^H(p_i,p_j)\le B_h^H(p_i,p_j)\qquad(i<j)\,.
+\end{equation}
+To justify it, write~$d=T_H$, $a=p_i,b=p_j$, and~$Q_l=d(a,h_l)-d(h_0,h_l)\downarrow Q_\infty$. For fixed~$l$, take~$k$ so late that the~$g$-tail after~$g_k$ misses the finite path~$a\to h_l$. Append tails to the finite paths~$a\to h_l$ and~$b\to g_k$ and erase loops. Reversed boundary/end orders force an intersection. If the finite paths meet, exchange suffixes to get~$d(a,g_k)-d(b,g_k)\le d(a,h_l)-d(b,h_l)$. Otherwise the~$b$-path meets~$h$ at some~$h_t$, $t\ge l$; the competitor through~$h_l,h_t$ gives the same bound at~$h_t$ with error~$Q_l-Q_t$. The other path-to-tail intersection was excluded by the choice of~$k$. First let~$k\to\infty$, then~$l\to\infty$; both errors vanish. Coalescent tails give equality.
+
+For candidates above~$G$, put~$\mathfrak d_g(k)=B_g^H(p_k,p_{k+1})-B_G^H(p_k,p_{k+1})$. These fields are nonnegative, ordered in~$g$, and have symmetric averages tending to zero by~\eqref{eq:restricted-drift}. Let~$A$ be the event that some~$\mathfrak d_g(0)>\epsilon$, and choose a measurable witness~$h_0$ there. Existence is an analytic projection of the Borel rooted-ray, tail-in-$H$, full/restricted-limit and full-linearity conditions; completed measurable uniformization~\cite{Kechris} supplies the witness. Let~$A_k,h_k$ be its translates. On~$A_0$,
+\begin{equation*}
+ 1_{A_k}1_{\{h_k\le h_0\}}\le \mathfrak d_{h_0}(k)/\epsilon\,.
+\end{equation*}
+Symmetric averages of the left side tend to zero; bounded convergence does the same for their expectations~$a_k$. Stationarity and total order give~$a_k+a_{-k}\ge\Pp(A_0\cap A_k)$. Conditional Birkhoff, with~$p=\Ee[1_A\mid\mathcal I_\tau]$, gives a lower limit at least~$\Ee p^2/2\ge\Pp(A)^2/2$, a contradiction unless~$\Pp(A)=0$. Rational~$\epsilon$ and all boundary translates imply~$\mathfrak d_g\equiv0$ for all candidates. Reverse order and sign below~$G$. Thus
+\begin{equation}\label{eq:H-equality}
+ B_g^H(p_i,p_j)=B_G^H(p_i,p_j)
+\end{equation}
+simultaneously for all candidates and all translated half-planes.
+
+Suppose~$g$ does not coalesce with~$G$ and is above it. Fix a prefix~$P$ of~$R_a$. Finite canonical ancestry lets us choose a good~$b>a$ whose~$R_b=G(p_b)$ misses~$P$. Separation forces late restricted~$p_a$-to-$g_n$ paths to meet~$R_b$; its tail and the~$g$-tail are disjoint. Let~$w$ be the first merger of~$R_a,R_b$. At every~$z$ in the finite segment~$R_b[p_b,w)$,
+\begin{equation*}
+ T_H(p_a,z)-T_H(p_b,z)-B_G^H(p_a,p_b)
+ =T_H(p_a,z)+T_H(z,w)-T_H(p_a,w)>0\,.
+\end{equation*}
+If a target path meets~$R_b$ at~$z_n$, its minimizing prefix and a competitor from~$p_b$ give
+\begin{equation*}
+ T_H(p_a,g_n)-T_H(p_b,g_n)\ge T_H(p_a,z_n)-T_H(p_b,z_n)\,.
+\end{equation*}
+The left side tends to~\eqref{eq:H-equality}. The finite strict excesses exclude intersections before~$w$ eventually. Its prefix therefore contains~$P$. Every restricted target sequence converges to~$R_a$; below~$G$ choose good~$b<a$ instead.
+
+Finally translate~$H$ so~$g$ has a last comparison-line visit~$x$ and its remaining tail stays in~$H$. Good sites on either side of~$x$ form a finite canonical arch with the boundary. The escaping tail meets that arch, unless it starts there. At a meeting~$z\in R_a$, the prefix convergence just proved makes late restricted target paths from~$p_a$ pass through~$z$. Their suffixes are the unique~$g$-segments. Hence~$R_a$ has that same tail, a contradiction. At a common root, coalescence and finite uniqueness identify the entire rays. Every exceptional event was for the fixed~$r$, countably many half-planes and boundary tests, not for individual candidate rays.
+\end{proof}
+
+\begin{theorem}[Realized linear slopes]\label{thm:slopes}
+Under~\textbf{A2} there exists a deterministic compact set $C\supset D$ in $\Sdual$ such that, on one invariant full-probability event, the set of slopes of Busemann-linear rays from $x$ equals $C$ at every $x\in\Z^2$. Each nonempty $\cO_J$ either contains no Busemann-linear ray or consists entirely of rays linear to a single deterministic slope $r_J\in(a,b)$; thus $C\setminus D$ has at most one point per component $J$, each isolated in $C$. Moreover, for each fixed deterministic $r\in D$, almost surely at every root $x\in\Z^2$, $G_r(x)$ is the unique ray from $x$ linear to $r$ \textup{(Theorem~\ref{thm:fixed})}.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:slopes}]
+In a nonempty~$J=(a,b)$ choose~$w\in\Z^2$ with~$d=(b-a)(w)>0$, and put~$\alpha=a(w)$, $\beta=b(w)$. For every interior end define
+\begin{equation*}
+ p_n^+(g)=B_g(0,nw)/n,\qquad p_n^-(g)=B_g(0,-nw)/(-n)\,.
+\end{equation*}
+The endpoint bound gives an error~$\eta_n\downarrow0$ with both quotients in~$[\alpha-\eta_n,\beta+\eta_n]$, uniformly over interior ends. Enlarge $\eta_n$, taking a decreasing tail majorant if necessary, to include the four canonical errors from Theorem~\ref{thm:families}\textup{(i)}, so that
+\begin{equation*}
+ |p_n^\sigma(G_a)-\alpha|\le\eta_n,\qquad
+ |p_n^\sigma(G_b)-\beta|\le\eta_n
+ \qquad(\sigma\in\{+,-\}).
+\end{equation*}
+If~$g<h$, then~$p_n^\sigma(g)\le p_n^\sigma(h)+4\eta_n$. Otherwise a threshold between~$\max(p_n^\sigma(G_a),p_n^\sigma(h))$ and~$\min(p_n^\sigma(g),p_n^\sigma(G_b))$ would alternate along~$G_a,g,h,G_b$. For the minus sign use the pair~$(-nw,0)$.
+
+Each of the four liminf/limsup functions is therefore nondecreasing in global end order. It is tail invariant and invariant under joint translation: moving a test root by fixed~$z$ changes its quotient by at most~$[T(0,z)+T(nw,nw+z)]/n=o(1)$, with the analogous negative bound. For each rational threshold its strict sublevel class is a covariant order ideal. Its nonemptiness event is an analytic projection and is invariant. Proposition~\ref{prop:gapset}'s convex-class argument makes that class empty everywhere or the whole complementary interval. Intersect the four countable collections of threshold events over all complementary intervals. Each of the four limits is now one deterministic number, common to all complementary interval ends and all roots.
+
+If the four constants coincide at~$c$, then for each individual~$g$,
+\begin{equation*}
+ B_g(0,kw)=ck+o(|k|)\quad(k\to\pm\infty),\qquad
+ r_J=a+\frac{c-\alpha}{d}(b-a)\,.
+\end{equation*}
+For~$k(z)=\lfloor(b-a)(z)/d\rfloor$, the displacement~$z-k(z)w$ has transverse coordinate in~$[0,d)$. Equation~\eqref{eq:segment} gives, uniformly for~$z\in K_n$,
+\begin{equation*}
+ |B_g(0,z)-a(z)-B_g(0,k(z)w)+a(k(z)w)|\le d+o(n)\,.
+\end{equation*}
+The two line limits imply the uniform spatial asymptote~$r_J$ for each~$g$. Conversely any Busemann-linear ray makes all four constants equal. Thus either no interior ray is linear, or every one is linear to this deterministic~$r_J\in[a,b]$. Theorem~\ref{thm:fixed}, intersected over the countably many deterministic complementary interval endpoints, excludes~$a,b$ for an interior ray.
+
+Define~$C=D\cup\{r_J:\cO_J\text{ is nonempty and linear}\}$. Proposition~\ref{prop:retained} and the preceding alternative identify this set with the slopes realized at every root. Every linear slope is supporting by domination and tightness along an escaping ray. Distinct complementary arcs of the compact supporting circle have summable lengths. Along any sequence of distinct extra slopes their distances to endpoints in~$D$ tend to zero; every cluster point is in compact~$D$. Thus~$C$ is closed. Each extra slope is strictly inside its own complementary interval, where there is no other point of~$C$, so it is isolated. Symmetry follows from symmetry of the physical law and determinism of the slope set. Multiplicity and disjoint tails follow from Proposition~\ref{prop:gapset} and finite uniqueness. No common convergence rate over all rays in a linear complementary interval was used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A2}\textup{(ii)}]
+Fix $u$ and its unique support $r_u$. Theorem~\ref{thm:families} gives $r_u\in D$. Work on the simultaneous event of Theorem~\ref{thm:main}, intersected with the fixed-$r_u$ event of Lemma~\ref{lem:local}. Every interior ray has a genuine corner direction $p_J/|p_J|$ by Proposition~\ref{prop:corner}. This cannot equal $u$: otherwise $p_J=u/\mu(u)$ would be both a corner and a differentiability point. Thus no interior ray accumulates at $u$. A retained ray $g$ accumulating at $u$ is linear to its label $\ell(g)$, and tightness and shape give $\ell(g)(u)=\mu(u)$. Uniqueness of the support at $u/\mu(u)$ implies $\ell(g)=r_u$. Lemma~\ref{lem:local} now identifies $g$ with $G_{r_u}$ at its root. These canonical rays coalesce. If a bigeodesic had such a forward arm, $B_{r_u}$ would be tight from every preceding vertex toward that arm. A canonical cocycle has a unique tight successor, so all those vertices would be ancestors of an arm vertex, contradicting Theorem~\ref{thm:families}\textup{(i)}. This is an event for the fixed direction $u$; prescribed countably many directions may be intersected.
+\end{proof}

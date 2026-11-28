@@ -1,0 +1,231 @@
+\section{Roads and the two bounds}\label{s:roads}
+
+Assume throughout this section that the unit ball of $\mu$ has a nontrivial flat face, and let $h$, $a$, $b$, and the cone $\mathcal{C}=\{\lambda a+\lambda' b:\lambda,\lambda'\ge 0\}$ be as in Lemma~\ref{lem:face}. We introduce a class of local stationary randomized walks tracking two directions in $\mathcal{C}$ at spatial scale $n$, and prove both a sublinear upper bound and a uniform positive lower bound on the infimum $b(n)$ of their mean defect per period.
+
+\subsection{Geometry}\label{sec:fb-geometry}
+
+By Lemma~\ref{lem:face}, the endpoints $a,b$ of the flat face satisfy $h(a)=h(b)=1$ and $\mu(a)=\mu(b)=1$, are extreme points of the unit ball, and are linearly independent, and $\mu=h$ on $\mathcal{C}$. Write $|\cdot|=|\cdot|_2$ for the Euclidean norm on $\R^2$. Because $a$ and $b$ are linearly independent, we may fix once and for all a neighborhood radius $\bar\eta>0$, depending only on the face, such that every pair $v,w\in\mathcal{C}$ with $|v-a|<\bar\eta$ and $|w-b|<\bar\eta$ is linearly independent, satisfies $h(v),h(w)\ge 1/2$, and has the $\ell^\infty$ operator norm of $[v\ w]^{-1}$ and $|v|_2,|w|_2$ bounded uniformly in $(v,w)$.
+
+Choose rational vectors $v,w\in\mathcal{C}$ with $|v-a|<\bar\eta$ and $|w-b|<\bar\eta$, and a rational number $0<s<1/4$. Set
+\begin{equation*}
+ A=v+sw,\qquad B=w+sv,\qquad r=s/1000.
+\end{equation*}
+Since $v,w\in\mathcal{C}$ and $s>0$, we have $A,B\in\mathcal{C}\setminus\{0\}$, and therefore $\mu(A)=h(A)$ and $\mu(B)=h(B)$. Call a positive integer $n$ \emph{admissible} if $nA$ and $nB$ are lattice vectors in $\Z^2$; we restrict throughout to admissible $n$.
+
+All road tracking distances and input-dependence radii are measured in the fixed oblique norm
+\begin{equation*}
+ \|x\|_*=\bigl|[v\ w]^{-1}x\bigr|_\infty,
+\end{equation*}
+where $[v\ w]$ denotes the $2\times 2$ matrix with columns $v$ and $w$. In $(v,w)$-coordinates we have $A=(1,s)$ and $B=(s,1)$; since $0<s<1/4$,
+\begin{equation}
+ \bigl|[A\ B]^{-1}x\bigr|_\infty\le 2\|x\|_*,
+ \qquad
+ \|x\|_*\ge\tfrac34\bigl|[A\ B]^{-1}x\bigr|_\infty.
+ \label{eq:fb-coordinate-comparison}
+\end{equation}
+The conversion from $\|\cdot\|_*$ to $(v,B)$-coordinates has operator norm at most $2$ as well. Thus changes between these oblique coordinates have uniform constants over all $0<s<1/4$. Conversion to microscopic lattice coordinates depends only on the fixed face: by our choice of $\bar\eta$, there exist constants $K_{\mathrm{lat}},M_{\mathrm{geo}}\ge 1$, depending only on the face and uniform over all $v,w\in\mathcal{C}$ with $|v-a|,|w-b|<\bar\eta$ and over all $0<s<1/4$, such that for the standard basis vectors $e_1,e_2$,
+\begin{equation}
+ \max_{i=1,2}\|e_i\|_*\le K_{\mathrm{lat}},
+ \qquad |A|_2,|B|_2\le M_{\mathrm{geo}}.
+ \label{eq:fb-geometry-constants}
+\end{equation}
+
+\subsection{The class of local randomized roads}\label{sec:fb-roads}
+
+\begin{definition}[Admissible road]
+\label{def:fb-road}
+For $d\in\{A,B\}$, an admissible $d$-road is a measurable oriented two-sided lattice walk on $\mathcal{G}_n$ together with a continuous nondecreasing nominal parameter on its edge occurrences. The nominal parameter tends to $-\infty$ and $+\infty$ at the two ends. Every compact parameter interval contains finitely many edge occurrences. A point $x$ on the road with nominal parameter $t$ satisfies $\|x-td\|_*\le r$.
+
+The construction uses the edge environment and a private product field $U=(U_\iota)_{\iota\in\mathcal{I}}$ independent of it. Each coordinate has a spatial location and, when needed, a road-position or auxiliary type label. For every $z\in\mathcal{G}_n$, the shift $\theta_z$ acts measurably by translating the spatial and road-position indices together and preserves the product law. Thus $(\theta_z\omega,\theta_z U)$ has the same law as $(\omega,U)$. Marginals may depend on a type left unchanged by translations. The road's restriction to a parameter interval $I$, including all cuts and occurrences, is a function of inputs at $\|\cdot\|_*$-distance at most $10$ from $\{td:t\in I\}$. The rule commutes with translation by $d$ and a unit shift of nominal parameter. At an integer parameter level use the first occurrence of that level as the marked cut $X_i$. In particular,
+\begin{equation}
+ X_i(\omega,U)
+ =id+X_0(\theta_{id}\omega,\theta_{id}U).
+ \label{eq:fb-cut-covariance}
+\end{equation}
+The cost between consecutive marked cuts has finite expectation. Translated copies are obtained by translating this same rule, using fresh private inputs when independence of the private randomizations is required.
+\end{definition}
+
+A pause at an integer level belongs to the following period under this convention; any other covariant marking gives the same accounting. Locality applies to private inputs as well as edge weights. In particular, it does not permit a global random phase shared by distant parts of a road.
+
+Measurability of a parametrized walk is understood in the following standard Borel coding. In a compact parameter window, record the finite ordered list of labeled closed subintervals of oriented edge occurrences, their endpoint fractions in the original edges, and their continuous nominal maps after linear reparametrization to $[0,1]$. Use the usual Borel structure of $C([0,1])$ with its uniform topology, together with the discrete edge and occurrence labels. Marked occurrences are part of this local record, and repeated visits retain distinct labels. This coding also applies to every bounded road portion below.
+
+\begin{lemma}[Random-cut period identity]
+\label{lem:fb-random-cuts}
+For any admissible $d$-road,
+\begin{equation}
+ \E [P_n(X_{i+1})-P_n(X_i)]=0,
+ \qquad
+ \E D_n(\gamma[i,i+1])
+ =\E Q_n(\gamma[i,i+1])\ge 0.
+ \label{eq:fb-period-identity}
+\end{equation}
+Here $\gamma[i,i+1]$ denotes the oriented road portion between its marked cuts.
+\end{lemma}
+
+\begin{proof}
+By the joint stationarity of the edge and private inputs under $\theta_{id}$ (note $id\in\mathcal{G}_n$ since $n$ is admissible), it suffices to consider $i=0$. Combining the centered cocycle identity deduced from~\eqref{eq:fb-calibration} with~\eqref{eq:fb-cut-covariance} gives
+\begin{equation*}
+ P_{n,\omega}(X_1)
+ =P_{n,\omega}(d)
+  +P_{n,\theta_d\omega}
+       \bigl(X_0(\theta_d\omega,\theta_d U)\bigr).
+\end{equation*}
+The first term has mean zero by~\eqref{eq:fb-calibration}, and the second has the law of $P_n(X_0)$ by joint stationarity. To check integrability, observe that by the tracking bound $\|X_0\|_*\le r$, the point $X_0$ lies on one of finitely many deterministic edges of $\mathcal{G}_n$. By affine interpolation along each edge and~\eqref{eq:fb-calibration}, $|B_n(0,X_0)|$ is bounded by $\max_{u} T(0,u)$ over the finitely many microscopic endpoints $u\in\Z^2$ of those edges, which is integrable by Lemma~\ref{lem:shape-inputs}(c); moreover $n|h(X_0)|$ is deterministically bounded. Thus $P_n(X_0)$, $P_n(d)$, and $P_n(X_1)$ are integrable, and taking expectations proves the first identity in~\eqref{eq:fb-period-identity}. Because $\gamma[i,i+1]$ has finite expected cost and bounded endpoint displacement, $Q_n(\gamma[i,i+1])$ is integrable, and~\eqref{eq:fb-defect} gives the second identity. The mean of $P_n(X_0)$ itself need not vanish.
+\end{proof}
+
+For a pair of admissible roads $(\gamma_A,\gamma_B)$ define its common period bound as
+\begin{equation*}
+ \beta=\max\bigl\{
+ \E Q_n(\gamma_A[0,1]),\,
+ \E Q_n(\gamma_B[0,1])\bigr\},
+\end{equation*}
+and let $b(n)$ be the infimum of $\beta$ over all admissible pairs at scale $n$, with the convention $b(n)=+\infty$ if no admissible pair exists (the class is nonempty along an arithmetic progression of scales by Proposition~\ref{prop:fb-upper}). Lemma~\ref{lem:fb-random-cuts} gives $b(n)\ge 0$. More generally, a forward portion of an admissible road between parameter levels $t_1\le t_2$ has defect bounded by the sum of the complete-period defects whose parameter intervals meet $[t_1,t_2]$. Nonnegativity of defect on forward subpaths makes this a pathwise bound, valid for environment-selected endpoints. We will repeatedly use it to bound a random road portion by a fixed number of periods.
+
+\subsection{Zero weights}\label{ss:zero-weights}
+
+\begin{remark}\label{rem:zero-weights}
+Because edge weights are nonnegative and a partial traversal charges the corresponding fraction of the edge weight (with reverse traversals charged their own nonnegative costs rather than cancelling earlier traversals), every full or partial traversal is charged a nonnegative amount. Consequently, any subpath of a walk costs no more than the whole walk, and deleting loops or discarding initial and terminal partial edges does not increase cost while retaining a subsequence of the traversal order (so spatial confinement and the band and drawdown constraints of Section~\ref{links:section} are preserved). Every extremum over physical competitors used later is a minimum over walks in a bounded region; deleting loops reduces it to a minimum over finitely many loop-free route types, with endpoint fractions in compact sets when endpoints lie inside edges, so it is attained. No supremum used later is taken over physical routes.
+\end{remark}
+
+\subsection{Initialization}\label{ss:initialization}
+
+\begin{proposition}[Sublinear initialization]
+\label{prop:fb-upper}
+For $v,w,s$ as in Section~\ref{sec:fb-geometry}, there exist a constant $C_s<\infty$ and an arithmetic progression $q_s\N$ of admissible integers $n$ (with $q_s\ge 1$ an integer) such that, for all sufficiently large $n\in q_s\N$, admissible pairs of roads exist and
+\begin{equation}
+ 0\le b(n)\le C_s n^{\alpha_0},
+ \label{eq:fb-upper}
+\end{equation}
+where $\alpha_0=\max\{\chi,(3-p)/2\}<1$ is the exponent in~\eqref{eq:exponents}.
+\end{proposition}
+
+\begin{proof}
+Let $K_{\mathrm{geo}}$ be the geodesic-length constant of Lemma~\ref{lem:geodesics}(c) (replacing $K_{\mathrm{geo}}$ by $\max\{K_{\mathrm{geo}},1\}$ keeps Lemma~\ref{lem:geodesics}(c) true, so we assume $K_{\mathrm{geo}}\ge 1$). Choose an integer $m_\delta\ge 1$ large enough that, with $\delta=1/m_\delta$,
+\begin{equation*}
+ \delta\max\bigl(|A|_1,|B|_1\bigr)\le \frac{r}{1000 K_{\mathrm{lat}} K_{\mathrm{geo}}}.
+\end{equation*}
+Since $A,B$ and $\delta$ have rational coordinates, there is an integer $q_s\ge 1$ such that $n\delta A,n\delta B\in\Z^2$ for every $n\in q_s\N$; because $nA=m_\delta(n\delta A)$ and $nB=m_\delta(n\delta B)$, every $n\in q_s\N$ is admissible.
+
+Fix $d\in\{A,B\}$ and $n\in q_s\N$. For $k\in\Z$, put $a_k=k\delta d\in\mathcal{G}_n$, and let $\mathsf{B}_k=\{x\in\R^2:\|x-a_k\|_*\le r/4\}$ be the closed $\|\cdot\|_*$-ball of radius $r/4$ about $a_k$. Let $\mathcal{P}_k$ be the family of self-avoiding nearest-neighbor paths in $\Z^2$ from $na_k$ to $na_{k+1}$ whose vertices all lie in $n\mathsf{B}_k\cap\Z^2$. To see that $\mathcal{P}_k$ is finite and nonempty, note that $n\mathsf{B}_k\cap\Z^2$ is finite, and let $\pi_k$ be a fixed nearest-neighbor coordinate path in $\Z^2$ from $na_k$ to $na_{k+1}$ (translated from $\pi_0$ by $na_k$), which has $R:=|n\delta d|_1\ge 1$ edges. By~\eqref{eq:fb-geometry-constants}, every vertex $u$ of $\pi_k$ satisfies
+\begin{equation*}
+ \norm{\frac{u}{n}-a_k}_*\le \frac{K_{\mathrm{lat}} R}{n}
+ =K_{\mathrm{lat}}\delta|d|_1\le \frac{r}{1000}<\frac{r}{4},
+\end{equation*}
+so $\pi_k\in\mathcal{P}_k$. Choose $\gamma_k^{\mathrm{res}}$ to be the first minimum-cost member of $\mathcal{P}_k$ in the fixed order on step sequences relative to $na_k$ (Section~\ref{s:metric}). Since edge weights are nonnegative (Remark~\ref{rem:zero-weights}), loop erasure of any walk from $na_k$ to $na_{k+1}$ confined to $n\mathsf{B}_k\cap\Z^2$ preserves its endpoints and vertex confinement and does not increase its cost, so $\tau(\gamma_k^{\mathrm{res}})$ equals the infimum of $\tau$ over all walks confined to $n\mathsf{B}_k\cap\Z^2$. This selector is measurable and translation-covariant: $\gamma_k^{\mathrm{res}}(\omega)=na_k+\gamma_0^{\mathrm{res}}(\theta_{a_k}\omega)$.
+
+At each step of $\pi_k$, joining some $u$ and $u+e_i$ in either orientation, the four local paths of Lemma~\ref{lem:shape-inputs}(d) remain within $\ell^\infty$-distance $2$ (hence scaled $\|\cdot\|_*$-distance at most $4K_{\mathrm{lat}}/n$) of $u$. For all sufficiently large $n\in q_s\N$, all vertices of these local paths therefore lie within $\|\cdot\|_*$-distance $r/1000+4K_{\mathrm{lat}}/n<r/4$ of $a_k$, hence in $n\mathsf{B}_k\cap\Z^2$. Concatenating a minimal-cost local path along each step of $\pi_k$ and loop-erasing inside $n\mathsf{B}_k\cap\Z^2$ yields a member of $\mathcal{P}_k$, so
+\begin{equation*}
+ \tau(\gamma_k^{\mathrm{res}})\le \sigma_k:=\sum_{\text{steps }\{u,u+e_i\}\text{ of }\pi_k}\ell_i(u),
+ \qquad
+ \|\sigma_k\|_2\le R\,\max_{i=1,2}\|\ell_i(0)\|_2\le C_s n,
+\end{equation*}
+by Minkowski's inequality and Lemma~\ref{lem:shape-inputs}(d).
+
+Let $\gamma_k=\gamma(na_k,na_{k+1})$ be the selected unrestricted geodesic of Lemma~\ref{lem:geodesics}. If all vertices of $\gamma_k$ lie in $n\mathsf{B}_k$, then $\gamma_k\in\mathcal{P}_k$ and $\tau(\gamma_k^{\mathrm{res}})=T(na_k,na_{k+1})$. Otherwise $\gamma_k$ reaches $\|\cdot\|_*$-distance exceeding $rn/4$ from $na_k$, so by~\eqref{eq:fb-geometry-constants} it traverses at least $m:=\lceil rn/(4K_{\mathrm{lat}})\rceil\ge rn/(4K_{\mathrm{lat}})\ge K_{\mathrm{geo}} R$ edges. Lemma~\ref{lem:geodesics}(c) then gives
+\begin{equation*}
+ \PP(\gamma_k\not\subset n\mathsf{B}_k)\le \PP(|\gamma_k|\ge m)
+ \le C R m^{-p}+C e^{-cm}\le C_s n^{1-p}.
+\end{equation*}
+By Cauchy--Schwarz and $T(na_k,na_{k+1})\ge 0$,
+\begin{equation*}
+ \E\bigl[\tau(\gamma_k^{\mathrm{res}})-T(na_k,na_{k+1})\bigr]
+ \le \|\sigma_k\|_2\,\PP(\gamma_k\not\subset n\mathsf{B}_k)^{1/2}
+ \le C_s n^{(3-p)/2}.
+\end{equation*}
+By Lemma~\ref{lem:nonrandom}, $\E T(na_k,na_{k+1})=g(n\delta d)\le \mu(n\delta d)+C_s n^\chi$, and because $d\in\mathcal{C}$, Lemma~\ref{lem:face} gives $\mu(n\delta d)=n\delta h(d)$. Summing over the $m_\delta$ patches $k=0,1,\dots,m_\delta-1$ of a unit period yields
+\begin{equation*}
+ \sum_{k=0}^{m_\delta-1}\bigl(\E\tau(\gamma_k^{\mathrm{res}})-n\delta h(d)\bigr)
+ \le C_s\bigl(n^\chi+n^{(3-p)/2}\bigr)\le 2C_s n^{\alpha_0}.
+\end{equation*}
+
+Concatenate the scaled paths $n^{-1}\gamma_k^{\mathrm{res}}$ ($k\in\Z$) to form a two-sided walk $\gamma_d$ on $\mathcal{G}_n$, and parametrize each patch $n^{-1}\gamma_k^{\mathrm{res}}$ monotonically from $k\delta$ to $(k+1)\delta$ proportionally to its number of edge occurrences (note $na_k\ne na_{k+1}$, so each patch has at least one edge). Every point $x$ on $n^{-1}\gamma_k^{\mathrm{res}}$ with parameter $t\in[k\delta,(k+1)\delta]$ lies in $\mathsf{B}_k$ and satisfies $\|x-td\|_*\le r/4+K_{\mathrm{lat}}\delta|d|_1<r$. For an arbitrary parameter interval $I$, if $I$ meets $[k\delta,(k+1)\delta]$, pick $t\in I\cap[k\delta,(k+1)\delta]$; every edge read by the $k$th patch selector joins two vertices of $n\mathsf{B}_k$, so by convexity of $\mathsf{B}_k$ every point $x$ of the scaled edge lies in $\mathsf{B}_k$ and satisfies $\|x-td\|_*\le r/4+K_{\mathrm{lat}}\delta|d|_1<r<10$. At a boundary level $k\delta\in I$ both adjacent patches are treated in this way, and only finitely many patches meet a bounded interval; hence the restriction of the road to $I$ is determined by the inputs within $\|\cdot\|_*$-distance $10$ of $\{td:t\in I\}$. The rule commutes with translation by $d=m_\delta\delta d$ together with a unit parameter shift; the marked cut at integer level $i$ is the vertex $a_{im_\delta}=id$ (microscopically $na_{im_\delta}$); and the period cost has finite expectation at most $\sum_{k=0}^{m_\delta-1}\E\sigma_k$. Hence $\gamma_d$ is an admissible $d$-road. Applying this construction to $d=A$ and $d=B$ gives an admissible pair and proves~\eqref{eq:fb-upper} (with $b(n)\ge 0$ from Lemma~\ref{lem:fb-random-cuts}).
+\end{proof}
+
+\subsection{A uniform positive lower bound}\label{ss:positive}
+
+\begin{proposition}[Uniform positive lower bound]
+\label{prop:fb-positive}
+There is $c_0>0$, depending only on the law $\nu$, the flat face, and the locality radius $10$ (and independent of the road rules, of $0<s<1/4$, and of the rational directions $v,w\in\mathcal{C}$ within $\bar\eta$ of $a,b$), such that for every choice of $v,w,s$ as in Section~\ref{sec:fb-geometry},
+\begin{equation}
+ b(n)\ge c_0
+ \label{eq:fb-positive}
+\end{equation}
+for all sufficiently large admissible $n$.
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \filldraw[fill=black!12, draw=black!55] (2.05,-0.45) rectangle (2.95,0.45);
+ \node[font=\small] at (2.5,0.72) {$S$};
+ \node[font=\small] at (2.5,-0.75) {$\tfrac{L}{2}A$};
+ \draw[thin, gray!70, dotted] (0,0) rectangle (5,5);
+ \coordinate (C00) at (0.06,-0.05);
+ \coordinate (CL0) at (4.95,0.06);
+ \coordinate (C0L) at (-0.05,4.94);
+ \coordinate (CLL) at (5.04,5.05);
+ \draw[thin, gray] (-0.45,-0.08) -- (C00) (CL0) -- (5.45,0.09);
+ \draw[thin, gray] (-0.45,4.97) -- (C0L) (CLL) -- (5.45,5.02);
+ \draw[thin, gray] (0.09,-0.45) -- (C00) (C0L) -- (-0.08,5.45);
+ \draw[thin, gray] (4.92,-0.45) -- (CL0) (CLL) -- (5.07,5.45);
+ \draw[thick, -{Stealth[length=2.2mm]}] plot[smooth] coordinates {(C00) (1.2,0.08) (2.5,-0.07) (3.8,0.09) (CL0)};
+ \draw[thick, -{Stealth[length=2.2mm]}] plot[smooth] coordinates {(CL0) (5.06,1.4) (4.93,2.7) (5.07,3.9) (CLL)};
+ \draw[thick, densely dashed, -{Stealth[length=2.2mm]}] plot[smooth] coordinates {(C00) (-0.07,1.3) (0.08,2.6) (-0.06,3.8) (C0L)};
+ \draw[thick, densely dashed, -{Stealth[length=2.2mm]}] plot[smooth] coordinates {(C0L) (1.3,5.06) (2.6,4.93) (3.9,5.07) (CLL)};
+ \foreach \p in {C00,CL0,C0L,CLL} \fill (\p) circle (1.5pt);
+ \node[font=\small, below left] at (-0.05,-0.08) {$0$};
+ \node[font=\small, below right] at (5.02,-0.08) {$LA$};
+ \node[font=\small, above left] at (-0.05,5.05) {$LB$};
+ \node[font=\small, above right] at (5.05,5.05) {$LA+LB$};
+ \node[font=\small] at (5.45,2.6) {$R_1$};
+ \node[font=\small] at (-0.45,2.6) {$R_2$};
+\end{tikzpicture}
+\caption{In $(A,B)$-coordinates, two translated $A$-roads and two translated $B$-roads track the sides of $[0,L]^2$ and intersect near its four corners. Route $R_1$ (solid, bottom then right) crosses the shaded square $S$ around $(L/2)A$, while route $R_2$ (dashed, left then top) stays well outside the locality neighborhood of $S$.}
+\label{fig:routes}
+\end{figure}
+
+\begin{proof}
+If no admissible pair exists at scale $n$, then $b(n)=+\infty\ge c_0$ by convention. Otherwise fix an admissible pair with common period bound $\beta<\infty$. Write $(\xi,\eta)=[A\ B]^{-1}x$ for $(A,B)$-coordinates and put $\rho=2r=s/500$; the conversion bounds~\eqref{eq:fb-coordinate-comparison} give $|(\xi,\eta)|_\infty\le 2\|x\|_*$ and $\|x\|_*\ge\frac34|(\xi,\eta)|_\infty$.
+
+\emph{Two routes.} Put $L=200$. Take two translated $A$-roads on the nominal lines $\eta=0$ and $\eta=L$ (translated by $0$ and $LB\in\mathcal{G}_n$) and two translated $B$-roads on the nominal lines $\xi=0$ and $\xi=L$ (translated by $0$ and $LA\in\mathcal{G}_n$), all evaluated on the same edge weights $\tau$ and four independent copies of the private input field (see Figure~\ref{fig:routes}). Each road stays within $(A,B)$-coordinate distance $\rho$ of its nominal line. At each of the four nominal corners $(\xi_*,\eta_*)\in\{0,L\}^2$, as the nominal parameter runs over $[\xi_*-4\rho,\xi_*+4\rho]$ on the incident $A$-road and $[\eta_*-4\rho,\eta_*+4\rho]$ on the incident $B$-road, the two road windows cross the coordinate square $[\xi_*-2\rho,\xi_*+2\rho]\times[\eta_*-2\rho,\eta_*+2\rho]$ from left to right and from bottom to top, respectively, within strips of half-width $\rho$. By the planar crossing property of a rectangle, they meet inside $[\xi_*-\rho,\xi_*+\rho]\times[\eta_*-\rho,\eta_*+\rho]$. Nearest-neighbor edges of $\mathcal{G}_n$ can meet only at a common vertex or along a common edge. Assume $K_{\mathrm{lat}}/n\le r$, so every microscopic edge has $(A,B)$-coordinate length at most $2K_{\mathrm{lat}}/n\le\rho$. Moving from an interior edge intersection to an endpoint of that edge changes coordinates by at most $\rho$ and therefore changes nominal parameters from the corner values by at most $2\rho+\rho=3\rho<4\rho$, so neither window can start or end inside that edge and both windows visit a common vertex $y\in\mathcal{G}_n$ within coordinate distance $2\rho$ of $(\xi_*,\eta_*)$ and within parameter distance $3\rho$ of $\xi_*$ and $\eta_*$. Select the lexicographically first such vertex and then the first eligible pair of occurrences on the two roads; this is a finite measurable local rule inspecting only the windows of parameter half-width $4\rho$.
+
+Let $R_1$ be the concatenation of the forward bottom $A$-road portion and right $B$-road portion between these selected corner occurrences, and let $R_2$ be the concatenation of the forward left $B$-road portion and top $A$-road portion. Then $R_1$ and $R_2$ share the same initial and terminal vertices $x_{\mathrm{start}},x_{\mathrm{end}}\in\mathcal{G}_n$. Since $3\rho<1$, each of the four side portions is a subpath of the periods with indices $-1,0,\dots,L$, so with $C_R=2(L+2)$, nonnegativity of defects, $D_n(R_1)-D_n(R_2)=\tau(R_1)-\tau(R_2)$, and Lemma~\ref{lem:fb-random-cuts} give
+\begin{equation}
+ \E D_n(R_j)\le C_R\beta\quad(j=1,2),
+ \qquad
+ |\tau(R_1)-\tau(R_2)|\le D_n(R_1)+D_n(R_2).
+ \label{eq:fb-route-defects}
+\end{equation}
+
+\emph{A region crossed only by $R_1$.} Define the deterministic region
+\begin{equation*}
+ S=\bigl\{\xi A+\eta B:|\xi-L/2|\le 2,\ |\eta|\le 2\bigr\},
+\end{equation*}
+and let $\mathcal{E}_n(S)$ be the set of microscopic edges having both endpoints in $nS\cap\Z^2$ (equivalently, edges of $\mathcal{G}_n$ with both endpoints in $S\cap\mathcal{G}_n$). By~\eqref{eq:fb-geometry-constants}, every $x\in S$ satisfies $|x-(L/2)A|_2\le 4M_{\mathrm{geo}}$, so $|S\cap\mathcal{G}_n|\le C_V n^2$ with $C_V=(8M_{\mathrm{geo}}+3)^2$, and $|\mathcal{E}_n(S)|\le 2C_V n^2$. The entire input support of $R_2$, including its endpoints and corner selections, lies in the $\|\cdot\|_*$-neighborhood of radius $10$ of the left and top nominal segments together with all four nominal corner windows of parameter half-width $4\rho$. In $(A,B)$-coordinates, that union lies at $\ell^\infty$-distance at least $L/2-2-4\rho$ from $S$, hence by~\eqref{eq:fb-coordinate-comparison} at $\|\cdot\|_*$-distance at least $\frac34(L/2-2-4\rho)>10$ (since $L=200$ and $\rho<1/2000$). Consequently, changing weights only in $\mathcal{E}_n(S)$ leaves $R_2$ and its selected endpoints $x_{\mathrm{start}},x_{\mathrm{end}}$ unchanged, even when all road and corner rules are recomputed.
+
+On the other hand, since $3\rho<1<L/2-1$, the bottom $A$-road portion with nominal parameters in $[L/2-1,L/2+1]$ is a subpath of $R_1$. A point of this portion has $(A,B)$-coordinates within $\rho$ of $[L/2-1,L/2+1]\times\{0\}$, so for sufficiently large $n$ every edge meeting this portion has both endpoints in $S\cap\mathcal{G}_n$. Discarding its first and last partial edges leaves a lattice walk in $\mathcal{E}_n(S)$ whose endpoints have $(A,B)$-coordinate separation at least $2-2\rho-4K_{\mathrm{lat}}/n\ge 1$ for large $n$; since each edge has $(A,B)$-coordinate length at most $2K_{\mathrm{lat}}/n$, loop-erasing this walk (Remark~\ref{rem:zero-weights}) produces a self-avoiding path $\pi_1$ with all its edges in $\mathcal{E}_n(S)$, at least $m:=\lceil n/(4K_{\mathrm{lat}})\rceil$ edges (for large $n$), and cost no larger than that of the portion, selected as a measurable function of the original inputs $(\tau,U)$.
+
+\emph{Lowering and transfer.} Let $\Delta>0$ be as in Lemma~\ref{lem:levels} and put $\lambda=\Delta/2$. With $\theta_1>0$ from Corollary~\ref{cor:high-edges}, fix $H>0$ so large that $e^{-\theta_1 H/(4K_{\mathrm{lat}})}\le 1/8$. For $n>2H$, apply Lemma~\ref{lem:likelihood} on $\mathcal{E}_n(S)$ with $\eps=H/n$, keeping all private inputs $U$ unchanged, and write $\PP$ and $\mathbb{Q}$ for the joint laws of $(\tau,U)$ and $(\tau',U)$. Since $|\mathcal{E}_n(S)|\le 2C_V n^2$, Lemma~\ref{lem:likelihood} gives
+\begin{equation*}
+ \E_{\PP}\!\left[\left(\frac{\dd\mathbb{Q}}{\dd\PP}\right)^2\right]
+ \le \mathcal{K}:=\exp\bigl(2C_\nu C_V H^2\bigr),
+\end{equation*}
+where $\mathcal{K}$ depends only on $\nu$ and the face, and $\mathbb{Q}(W)^2\le\mathcal{K}\,\PP(W)$ for every measurable event $W$.
+
+Let $W$ be the event on which the recomputed route $R_2$ has cost at least $\lambda$ greater than the passage time between its recomputed endpoints. In the coupling of Lemmas~\ref{lem:likelihood} and~\ref{lem:saving}, consider the intersection of three events: the complement $\F_n^c$ of the exceptional event of Lemma~\ref{lem:saving} applied to $nS\cap\Z^2$ and $\pi_1$, which depends only on $(\tau,U)$ and satisfies $\PP(\F_n)\le q_n:=C C_V n^2 e^{-cn/(4K_{\mathrm{lat}})}$; the event $\{\tau'(\pi_1)\le\tau(\pi_1)-\Delta\}$, which on $\F_n^c$ has conditional probability given $(\tau,U)$ at least $1-e^{-\theta_1 m H/n}\ge 1-e^{-\theta_1 H/(4K_{\mathrm{lat}})}\ge 7/8$; and the event $\{D_n(R_1)+D_n(R_2)\le\lambda\}$ of $(\tau,U)$, which by~\eqref{eq:fb-route-defects} and Markov's inequality has probability at least $1-2C_R\beta/\lambda$. Because $\tau'\le\tau$ edgewise and every edge of $\pi_1$ is traversed in full at least once by the original walk $R_1=R_1(\tau,U)$, on this intersection we have $\tau(R_1)-\tau'(R_1)\ge\tau(\pi_1)-\tau'(\pi_1)\ge\Delta$, while $R_2(\tau',U)=R_2(\tau,U)$ and its endpoints $x_{\mathrm{start}},x_{\mathrm{end}}$ are unchanged; hence $R_1(\tau,U)$ is a walk between $nx_{\mathrm{start}}$ and $nx_{\mathrm{end}}$ satisfying
+\begin{equation*}
+ T_{\tau'}(nx_{\mathrm{start}},nx_{\mathrm{end}})
+ \le \tau'(R_1)\le \tau(R_1)-\Delta
+ \le \tau(R_2)+\lambda-\Delta
+ =\tau'(R_2)-\lambda,
+\end{equation*}
+so $(\tau',U)\in W$. Taking probabilities in the coupling yields
+\begin{equation*}
+ \mathbb{Q}(W)\ge 1-q_n-\tfrac18-\frac{2C_R\beta}{\lambda}.
+\end{equation*}
+Under $\PP$, on $W$ the domination $|B_n(x_{\mathrm{start}},x_{\mathrm{end}})|\le T_\tau(nx_{\mathrm{start}},nx_{\mathrm{end}})$ in~\eqref{eq:fb-calibration} gives $D_n(R_2)\ge \tau(R_2)-T_\tau(nx_{\mathrm{start}},nx_{\mathrm{end}})\ge\lambda$, so $\PP(W)\le C_R\beta/\lambda$ by~\eqref{eq:fb-route-defects} and Markov's inequality, and Lemma~\ref{lem:likelihood} gives $\mathbb{Q}(W)^2\le \mathcal{K}\,\PP(W)\le \mathcal{K}C_R\beta/\lambda$. Choose $n$ sufficiently large that $q_n\le 1/8$ (along with the geometric thresholds above). If $\beta<\lambda/(8C_R)$, then $\mathbb{Q}(W)\ge 1/2$ and hence $1/4\le \mathcal{K}C_R\beta/\lambda$, giving $\beta\ge \lambda/(4C_R\mathcal{K})$. Since $\mathcal{K}>1$, in all cases we obtain
+\begin{equation*}
+ \beta\ge c_0:=\frac{\lambda}{8C_R\mathcal{K}}>0.
+\end{equation*}
+Taking the infimum over admissible pairs proves~\eqref{eq:fb-positive}. Only the original walk $R_1(\tau,U)$ is used as a competitor under $\tau'$; no cocycle for the output law $\mathbb{Q}$ is used.
+\end{proof}

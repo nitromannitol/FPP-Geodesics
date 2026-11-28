@@ -1,0 +1,87 @@
+\section{A cocycle with prescribed mean}\label{s:cocycle}
+
+Given a linear functional $h\le\mu$ that agrees with $\mu$ in at least one nonzero direction, we construct a stationary additive cocycle $\Bcal(x,y)$ dominated by the passage time $T(x,y)$ whose expectation equals $h(y-x)$. Subtracting $\Bcal(x,y)$ from path cost defines an additive nonnegative defect on paths; along geodesics in a direction where $\mu=h$, its mean per unit length tends to $0$. The construction averages finite-box boundary potentials and does not require infinite geodesics.
+
+\begin{lemma}[A dominated cocycle with prescribed mean]\label{calibration:construction}
+Let $h$ be a linear functional on $\R^2$ with $h\le\mu$ and $h(v)=\mu(v)$ for some $v\ne 0$. There is an edge-measurable random function $\Bcal(x,y)$, defined for $x,y\in\Z^2$, such that almost surely, simultaneously for all $x,y,z,u\in\Z^2$,
+\begin{equation*}
+ \Bcal(x,z)=\Bcal(x,y)+\Bcal(y,z),\qquad
+ |\Bcal(x,y)|\le T(x,y),\qquad
+ \Bcal_{\theta_u\omega}(x,y)=\Bcal_\omega(x+u,y+u).
+\end{equation*}
+Its increments are integrable, and $\E\Bcal(0,x)=h(x)$ for all $x\in\Z^2$.
+\end{lemma}
+
+\begin{proof}
+Normalize $v$ so that $|v|_\infty=1$. For each integer $N\ge 4$, let $Q_N=[-N,N]^2\cap\Z^2$ and $\partial Q_N=\{y\in\Z^2:|y|_\infty=N\}$, and define, for every $x\in\Z^2$,
+\begin{equation*}
+ p_N(x)=\max_{y\in\partial Q_N}\{h(y)-T(x,y)\}.
+\end{equation*}
+Because $\partial Q_N$ is finite, the maximum is finite. The triangle inequality gives $|p_N(x)-p_N(x')|\le T(x,x')$ for all $x,x'\in\Z^2$.
+
+Let $|x|_\infty\le N/2+1$. For every $y\in\partial Q_N$, linearity of $h$ and $h\le\mu$ give
+\begin{equation*}
+ h(y)-T(x,y)=h(x)+h(y-x)-T(x,y)\le h(x)+\mu(y-x)-T(x,y).
+\end{equation*}
+In the opposite direction, the ray $x+tv$, $t\ge 0$, first meets the boundary of $[-N,N]^2$ at a point $y_*$. Keep one coordinate of $y_*$ equal to $N$ or $-N$ and round the other coordinate to a nearest integer. The resulting vertex $\hat y\in\partial Q_N$ lies within Euclidean distance $1$ of $y_*$. Since $y_*-x=tv$ for some $t\ge 0$ and $\mu(tv)=h(tv)$, Lipschitz continuity of the norm $\mu$ and of $h$ gives $|\mu(\hat y-x)-h(\hat y-x)|\le C$. Combining these two bounds yields
+\begin{equation*}
+ |p_N(x)-h(x)|\le C+\max_{y\in\partial Q_N}|T(x,y)-\mu(y-x)|.
+\end{equation*}
+For $|x|_\infty\le N/2+1$ and $y\in\partial Q_N$, we have $|y-x|_\infty\le 2N$. By translation invariance of the edge weights and Lemma~\ref{lem:boundary-mean},
+\begin{equation}
+ \sup_{|x|_\infty\le N/2+1}\bigl|\E p_N(x)-h(x)\bigr|
+ \le C+\E\max_{|w|_\infty\le 2N}|T(0,w)-\mu(w)|=:\eps_N N,
+ \qquad \eps_N\longrightarrow 0
+ \label{calibration:boundary-mean}
+\end{equation}
+as $N\to\infty$.
+
+Let $R_N=\lfloor N/2\rfloor$, and let $\lambda_N$ be the average over $z\in Q_{R_N}$ of the laws of the pairs
+\begin{equation*}
+ \Bigl(\theta_z\omega,\bigl(p_N(y+z)-p_N(x+z)\bigr)_{x,y\in\Z^2}\Bigr)
+\end{equation*}
+on the countable product space $[0,\infty)^E\times\R^{\Z^2\times\Z^2}$, whose generic element we write as $(\omega,B)$ with $B=(B(x,y))_{x,y\in\Z^2}$. Under every $\lambda_N$, the first marginal is the original product law $\nu^{\otimes E}$. For every pair $x,y\in\Z^2$, $|B(x,y)|$ is bounded $\lambda_N$-almost surely by the first-coordinate cost $\tau(\pi)$ of any fixed finite path $\pi$ from $x$ to $y$. Choosing compact intervals in each coordinate whose exceptional probabilities sum to less than an arbitrary prescribed positive number produces a compact product set of uniformly high $\lambda_N$-probability. Thus the sequence $(\lambda_N)_{N\ge 4}$ is tight on this countable product of Polish spaces, and a subsequence converges weakly to a probability measure $\lambda$.
+
+Additivity $B(x,z)=B(x,y)+B(y,z)$ is a closed condition on each finite set of increment coordinates, and for every fixed finite path $\pi$ from $x$ to $y$ the inequality $|B(x,y)|\le\tau(\pi)$ is also a closed condition on finitely many coordinates. Both therefore pass to the weak limit and hold $\lambda$-almost surely simultaneously over the countable families of triples $(x,y,z)$ and finite paths $\pi$. Taking the infimum over finite paths $\pi$ from $x$ to $y$ gives $|B(x,y)|\le T(x,y)$ $\lambda$-almost surely. For a fixed translation $u\in\Z^2$, shifting $\lambda_N$ jointly by $u$ replaces the averaging set $Q_{R_N}$ by $Q_{R_N}+u$; its total variation distance from $\lambda_N$ is at most $|Q_{R_N}\mathbin{\triangle}(Q_{R_N}+u)|/|Q_{R_N}|\to 0$ as $N\to\infty$. Hence $\lambda$ is jointly stationary.
+
+To compute the mean increment along a coordinate edge, put $q_N(x)=\E p_N(x)-h(x)$. For $z\in Q_{R_N}$ and $i\in\{1,2\}$, both $z$ and $z+e_i$ have $\ell^\infty$-norm at most $R_N+1\le N/2+1$, and linearity of $h$ gives
+\begin{equation*}
+ \E_{\lambda_N} B(0,e_i)-h(e_i)
+ =\frac{1}{|Q_{R_N}|}\sum_{z\in Q_{R_N}}\bigl\{q_N(z+e_i)-q_N(z)\bigr\}.
+\end{equation*}
+The sum telescopes along each of the $2R_N+1$ lines of $Q_{R_N}$ parallel to $e_i$, so~\eqref{calibration:boundary-mean} bounds the absolute value of the normalized sum by $2\eps_N N/(2R_N+1)\to 0$ as $N\to\infty$. Under every $\lambda_N$, we have $|B(0,e_i)|\le T(0,e_i)$ evaluated in the first coordinate, whose law is that of $T(0,e_i)$ under $\nu^{\otimes E}$ and is integrable by Lemma~\ref{lem:shape-inputs}(c); the same domination $|B(0,e_i)|\le T(0,e_i)$ holds under $\lambda$. For every $K>0$, expectations of the bounded continuous truncation $(B(0,e_i)\wedge K)\vee(-K)$ converge along the subsequence from $\lambda_N$ to $\lambda$, while under both $\lambda_N$ and $\lambda$ the truncation error is at most $\E[T(0,e_i)\1\{T(0,e_i)>K\}]$, uniformly in $N$. Letting $N\to\infty$ along the subsequence and then $K\to\infty$ gives $\E_{\lambda_N} B(0,e_i)\to\E_\lambda B(0,e_i)$, so $\E_\lambda B(0,e_i)=h(e_i)$ for $i=1,2$. Additivity and stationarity under $\lambda$ then give integrability of all increments and $\E_\lambda B(0,x)=h(x)$ for all $x\in\Z^2$.
+
+Finally, condition the limiting increment field on the edge environment by setting $\Bcal(x,y)=\E_\lambda[B(x,y)\mid\omega]$. Conditional expectation preserves integrability, additivity, the mean $\E\Bcal(0,x)=h(x)$, and the domination $|\Bcal(x,y)|\le T(x,y)$ almost surely, because every finite path cost $\tau(\pi)$ is $\omega$-measurable. Joint stationarity of $\lambda$ implies
+\begin{equation*}
+ \E_\lambda[B(x+u,y+u)\mid\omega]
+ =\E_\lambda[B(x,y)\mid\omega]\circ\theta_u
+\end{equation*}
+almost surely for each $x,y,u\in\Z^2$, as follows by testing both sides against bounded measurable functions of $\omega$ and changing variables by the joint shift. There are countably many vertices, finite paths, and lattice shifts. Remove the union of their null exceptional sets together with all $\Z^2$-translates of that union, and set $\Bcal(x,y)=0$ on the resulting shift-invariant null set. On its complement, the conditional expectations define the required edge-measurable covariant cocycle $\Bcal(x,y)$.
+\end{proof}
+
+\subsection{The scaled cocycle and the defect}\label{ss:scaled-cocycle}
+
+Let $h$ now support a hypothetical nontrivial flat face of the unit ball as in Lemma~\ref{lem:face}, and let $\Bcal(x,y)$ be the cocycle given by Lemma~\ref{calibration:construction} (applied with $v=a$). For an integer $n\ge 1$, write $\mathcal{G}_n=n^{-1}\Z^2$ for the scaled lattice; scaling positions does not change the microscopic edge weights. For $x,y\in\mathcal{G}_n$, put $B_n(x,y)=\Bcal(nx,ny)$. A shift $\theta_z$ indexed by $z\in\mathcal{G}_n$ translates all microscopic inputs by $nz\in\Z^2$. Lemma~\ref{calibration:construction} gives the following identities for all $x,y,z\in\mathcal{G}_n$; the first, second and fourth hold almost surely, simultaneously for all such points:
+\begin{equation}
+ \begin{split}
+ B_n(x,z)&=B_n(x,y)+B_n(y,z),\\
+ |B_n(x,y)|&\le T(nx,ny),\\
+ \E B_n(x,y)&=nh(y-x),\\
+ B_{n,\omega}(x+z,y+z)&=B_{n,\theta_z\omega}(x,y).
+ \end{split}
+ \label{eq:fb-calibration}
+\end{equation}
+Adjoining private random inputs independent of the edge weights preserves these identities.
+
+For a point inside an edge of $\mathcal{G}_n$, extend $B_n(0,\cdot)$ by affine interpolation along each edge, and put $B_n(x,y)=B_n(0,y)-B_n(0,x)$ for all metric-graph points $x,y$; additivity and shift covariance under $z\in\mathcal{G}_n$ continue to hold for all metric-graph points. For a path $\gamma$ between metric-graph points $x$ and $y$, where a partial traversal of an edge charges the corresponding fraction of its nonnegative edge weight and repeated traversals are counted with multiplicity, define
+\begin{equation*}
+ P_n(x)=B_n(0,x)-nh(x),\qquad
+ Q_n(\gamma)=\tau(\gamma)-nh(y-x).
+\end{equation*}
+Its defect is
+\begin{equation}
+ D_n(\gamma)=Q_n(\gamma)-P_n(y)+P_n(x)
+            =\tau(\gamma)-B_n(x,y)\ge 0.
+ \label{eq:fb-defect}
+\end{equation}
+For a partial traversal along an edge $\{nu,nu'\}$ from $(1-t_1)u+t_1u'$ to $(1-t_2)u+t_2u'$ ($0\le t_1,t_2\le 1$), affine interpolation gives $B_n(x,y)=(t_2-t_1)\Bcal(nu,nu')$; since $|\Bcal(nu,nu')|\le T(nu,nu')\le\tau_{\{nu,nu'\}}$ holds for both edge orientations, we have $B_n(x,y)\le |t_2-t_1|\tau_{\{nu,nu'\}}$, so the partial traversal has nonnegative defect. Additivity of $B_n$ and of path cost under concatenation then implies that $D_n$ is additive under concatenation and nonnegative on every path between metric-graph points and on every forward subpath, counting repeated traversals with their multiplicity.

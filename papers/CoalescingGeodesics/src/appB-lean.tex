@@ -1,0 +1,44 @@
+\section{The Lean formalization}\label{app:lean}
+
+The results listed in Table~\ref{tab:lean} are stated and proved in Lean~4 with the Mathlib library, in the forms described below, in the Lean development at \url{https://github.com/nitromannitol/FPP-Geodesics}, release \texttt{v1.0}. The Lean kernel checks the proofs, and they use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proofs were also written by AI agents. They do not follow the proofs of this paper step by step, so the kernel check concerns the formal statements, not the text. In particular, the proof in Part~\ref{part:A2} uses no flows, but the formal proof of Theorem~\ref{thm:A2}\textup{(v)} uses the equal-splitting flows of~\cite[Section~6]{AH}. There the flows are averaged over the blocks of a randomly shifted partition of $\Z^2$ in place of Voronoi cells, Lusin's theorem replaces the closedness of the events of Section~\ref{err:3}, and the limit of the flow is used only along counterclockwise-isolated rays, where the flow is constant after a finite depth, so the exchange of limits of Section~\ref{err:4} is not needed. The comparison of each formal statement with the statement in the paper was made by AI agents; it is a reading, not a machine check. For each of the five conclusions of Theorems~\ref{thm:A1} and~\ref{thm:A2}, and for the differentiability quoted in Part~\ref{part:A1}, a second version of the formal statement, written with Mathlib definitions only, is proved from the theorems of the table, so that the formal statements can be read without the definitions of the development.
+
+The formal statements use the following encodings. The event $0\in\Geo(u,v)$ is written as the event that some geodesic walk from $u$ to $v$ visits $0$; the two agree on the full event of unique geodesics. A ray is a nearest-neighbour sequence all of whose finite segments are geodesic walks; on the full event of positive weights such a sequence is simple, so it is a ray in the sense of this paper. The end interval $\cO_J(x)$ consists of the rays $g$ from $x$ such that, for all large $n$, the points where $G_a(x)$, $g$ and $G_b(x)$ leave $[-n,n]^2$ for the last time are in strict counterclockwise order. Assumption~A2(iv) is assumed only for pairs of simple paths, a weaker hypothesis. The theorems that involve the limit shape take as a hypothesis a norm $\mu$ satisfying the conclusion of the shape theorem; under A1 or A2 such a norm exists and is unique by the theorems listed for the shape theorem and for Lemma~\ref{lem:shape}. Almost sure statements do not assert that the exceptional event is Borel or translation invariant.
+
+The formal statements differ from those of the paper in four further points. First, the formal set of realized functionals in Theorem~\ref{thm:A1}\textup{(v)} is taken at the root~$0$ and consists, by definition, of supporting functionals; the inclusion $\Cset_0(\omega)\subseteq\supps$ follows from Theorem~\ref{thm:A1}\textup{(iv)}, since a ray is linear to at most one functional. Second, \texttt{all\_rays\_linear} and \texttt{realized\_eq} are stated at the root~$0$. Theorem~\ref{thm:A1}\textup{(iv)} and the first sentence of~\textup{(v)}, at every root on one event, follow from \texttt{R418.Allrays.allrays}, the differentiability of $\mu$, and \texttt{R418.Deductions.\allowbreak eq\_of\_busemannLinearTo} (a ray is linear to at most one functional). The second sentence of Theorem~\ref{thm:A1}\textup{(v)} is stated at the root~$0$ only, on one event for each fixed $\rho$; the statement at every root follows by translation invariance of $\Pp$ and a countable intersection over roots. Third, the profile of Theorem~\ref{thm:main}\textup{(ii)} is stated with the values of $B_g(0,z)/n$ at the lattice points $z$ with $|z|\le Rn$, in place of affine interpolants. Fourth, Lemmas~\ref{a1:l:metric} and~\ref{lem:shape} are stated in part. For Lemma~\ref{a1:l:metric} the formal statement gives positive weights and unique geodesics; finite balls, the integrability bound and~\eqref{a1:e:moving} are not stated. For Lemma~\ref{lem:shape} the formal statements give the norm $\mu$, the estimates~\eqref{eq:moving} and~\eqref{eq:root-shape}, positive weights and unique geodesics, each almost surely; finite balls, the absence of ties as a conclusion, and one event for all clauses are not stated. Names are listed without the prefix \texttt{AhlbergHoffman.}
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\caption{Results of this paper and the Lean theorems that state them, in the forms described in the text.}\label{tab:lean}\\
+\toprule
+Result & Lean theorems\\
+\midrule
+\endfirsthead
+\toprule
+Result & Lean theorems\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Thm.~\ref{thm:A1}\textup{(i)} & \texttt{midpoint\_problem}\\
+Thm.~\ref{thm:A1}\textup{(ii)} & \texttt{no\_disjoint\_rays\_no\_bigeodesic}, \texttt{ah\_2\_2}\\
+Thm.~\ref{thm:A1}\textup{(iii)} & \texttt{card\_rays}, \texttt{ah\_2\_4}\\
+Thm.~\ref{thm:A1}\textup{(iv)} & \texttt{all\_rays\_linear} (root $0$),\newline \texttt{R418.Allrays.allrays}\\
+Thm.~\ref{thm:A1}\textup{(v)} & \texttt{realized\_eq}, \texttt{ah\_2\_6} (root $0$),\newline \texttt{R418.Allrays.allrays},\newline \texttt{unique\_at\_support} (root $0$)\\
+Differentiability under~\eqref{eq:A1} & \texttt{differentiableAt\_shapeNorm}\\
+Shape theorem under~\eqref{eq:A1} & \texttt{exists\_isShapeNorm}, \texttt{isShapeNorm\_unique}\\
+Lemma~\ref{a1:l:metric} (in part) & \texttt{ae\_pos\_and\_existsUnique\_geodesic}\\
+\midrule
+Thm.~\ref{thm:A2}\textup{(i)} & \texttt{A2.midpoint\_decay}\\
+Thm.~\ref{thm:A2}\textup{(ii)} & \texttt{A2.fixed\_direction\_coalescence}\\
+Thm.~\ref{thm:A2}\textup{(iii)} & \texttt{A2.exists\_card\_rays\_eq} with\newline \texttt{A2.gap\_end\_intervals\_empty}\\
+Thm.~\ref{thm:A2}\textup{(iv)} & \texttt{A2.all\_rays\_busemann\_linear}\\
+Thm.~\ref{thm:A2}\textup{(v)} & \texttt{A2.realized\_slopes\_eq\_slopeSet},\newline \texttt{A2.slopeSet\_subset\_isCompact\_symmetric},\newline \texttt{A2.slopeSet\_supports\_and\_gaps},\newline \texttt{A2.realized\_slopes}\\
+Thm.~\ref{thm:families}\textup{(i)--(iv)} & \texttt{A2.slopeSet\_subset\_isCompact\_symmetric},\newline \texttt{A2.coalescingFamily\_slope\_bijection},\newline \texttt{A2.slopeSet\_supports\_and\_gaps},\newline \texttt{A2.canonicalFamily\_cyclic\_order},\newline \texttt{A2.canonicalFamily\_monotone\_limit}\\
+Thm.~\ref{thm:families}\textup{(v)} & \texttt{A2.gap\_end\_intervals\_empty}\\
+Cor.~\ref{cor:line-intersection} & \texttt{A2.geodesic\_chord\_intersection},\newline \texttt{A2.geodesic\_line\_window\_intersection},\newline \texttt{A2.geodesic\_line\_intersection\_of\_lowerBound},\newline \texttt{A2.geodesic\_line\_intersection\_tendsto\_probability}\\
+Lemma~\ref{lem:shape} (in part) & \texttt{A2.exists\_isShapeNorm\_of\_assumptionA2},\newline \texttt{A2.ae\_moving\_roots\_of\_assumptionA2},\newline \texttt{A2.ae\_remote\_roots\_of\_assumptionA2},\newline \texttt{A2.ae\_pos\_and\_existsUnique\_geodesic\_of\_assumptionA2}\\
+Thm.~\ref{thm:main} & \texttt{A2.retained\_busemann\_linear},\newline \texttt{A2.gap\_direction\_profile}\\
+Thm.~\ref{thm:fixed} & \texttt{A2.fixed\_slope\_uniqueness}\\
+Thm.~\ref{thm:slopes} & \texttt{A2.realized\_slopes}\\
+\end{longtable}
+\endgroup

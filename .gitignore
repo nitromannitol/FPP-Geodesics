@@ -1,0 +1,11 @@
+# Lake build directory, dependency checkouts and Lean build outputs
+/.lake/
+*.olean
+*.ilean
+
+# Build log written by the CI build step
+/build.log
+
+# Python bytecode of the check scripts
+__pycache__/
+*.pyc

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "manifest_state": "AUTHOR_APPROVED",
+  "seal_limits": {
+    "max_body_lines": 3,
+    "max_body_bytes": 240
+  },
+  "anchors": [
+    {
+      "id": "bigeo_no_bigeodesic_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Scott Armstrong (author), after the temporary orchestrator approval of 2026-11-16T13:57Z and the independent audit lean/runs/bigeo/SURFACE-AUDIT-3.md (APPROVE)",
+        "approved_at": "2026-11-16T19:25Z",
+        "approval_ref": "checks/scott-next-2026-11-12/bigeodesic-lean-plan/DEFERRED-APPROVALS.md (Scott Armstrong's approval)",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "f32030f71a3bb844deb1e69274ecb545f42adfdfa2241c0361a0f48648c77308",
+        "range": "checks/scott-next-2026-11-12/bigeodesic-referee/final/proof.tex:99-109,113-118,168,1609",
+        "files": [
+          {
+            "path": "sources/bigeo/proof.tex",
+            "origin": "checks/scott-next-2026-11-12/bigeodesic-referee/final/proof.tex",
+            "sha256": "f32030f71a3bb844deb1e69274ecb545f42adfdfa2241c0361a0f48648c77308"
+          }
+        ]
+      },
+      "contract": {
+        "id": "bigeo.surface.no_bigeodesic",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Bigeo/Surface/Main/NoBigeodesic.lean",
+      "export": "AhlbergHoffman.Bigeo.no_bigeodesic",
+      "implementation": {
+        "module": "AhlbergHoffman.Bigeo.Providers.NoBigeodesic",
+        "export": "AhlbergHoffman.Bigeo.Providers.NoBigeodesic.no_bigeodesic"
+      },
+      "split_policy": {
+        "source_group": "bigeo.thm1.1",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "checks/scott-next-2026-11-12/bigeodesic-lean-plan/PLAN.md line 3 (Scott's decisions of 2026-11-16 12:00 UTC: D2 freeze only Theorem 1.1, one joint root)"
+      },
+      "abi_sha256": "aaa141d6fac07445ec1927e5dc815b3da3c185cf4c3d57c716d7fecb09bc7c28",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/AssumptionA1.lean",
+          "sha256": "a4ffcf16c05265fb904b4165b040d90f7bd92a9e6a15ea8c4d9785f78aa4b82b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsBigeodesic.lean",
+          "sha256": "8e7d9be05d133f8f4ff9941f2b91a8ce6794cad8e749a30335cc6cc6a14e3e47"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsGeodesic.lean",
+          "sha256": "fad214d4cfdf37ba1fdb57ab571274585ad32458d21c86884273dcf06bde54ca"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsRay.lean",
+          "sha256": "2978a8684e77bc6afe4d9d7ee98af0df5944d2c5e10c5daf821c95416d5bd458"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/RaySegment.lean",
+          "sha256": "116a520db006e965c69778b3ca21568b7fe3b8df08912b8a170946df6d5b62dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "6dcd067918bf3751c7e9407a92fd17f57b136fcb4ab90c593b5f51868ff475e4",
+      "suffix_sha256": "4d7583089a629e4d966a114ad0b9ab98a6a2c764656342ad58af3a2215a620df",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1333 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,linktoc=all]{hyperref}
+\hypersetup{
+  pdftitle={Unconditional Midpoint Decay and Geodesic Classification in Planar First-Passage Percolation under A2},
+  pdfauthor={Combined A2 proof assembly}
+}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=.3em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+
+\newtheorem{familytheorem}{Theorem}
+\renewcommand{\thefamilytheorem}{A}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{B}
+\newtheorem{slopetheorem}{Theorem}
+\renewcommand{\theslopetheorem}{C}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sdual}{\mathscr S}
+\newcommand{\G}{\operatorname{Geo}}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Eret}{\mathscr E_*}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\title[Midpoint Decay and Geodesic Structure under A2]{Midpoint Decay and Geodesic Structure\\ under the Displayed Stationary A2 Assumptions}
+\date{November 15, 2026}
+\raggedbottom
+
+\begin{document}
+
+\begin{abstract}
+Under the displayed stationary dependent assumptions A2, with ergodicity only for the full $\Z^2$ action, we prove midpoint decay for every pair of deterministic escaping endpoint sequences. No comparison of their distances from the origin and no smoothness or strict convexity of the limit shape is assumed. We also prove the classification of environmental coalescing families, uniform Busemann linearity outside the complementary end intervals, genuine corner direction and transverse profile bounds inside those intervals, fixed-slope uniqueness on the canonical slope set, a deterministic compact set of realized linear slopes, fixed differentiability-direction coalescence, and the two determined cardinality regimes.
+
+The proof uses finite canonical comparisons for uniform linearity, rooted prefix approximations for corner barriers, ordered strips with arbitrary primitive integer normals, and an expectation bound for the final finite collection of translates. All proof inputs beyond textbook mathematics are proved here. Interior-gap Busemann linearity and the further conclusions depending on it are not asserted.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction, Assumptions, and Main Results}\label{sec:intro}
+
+\subsection{Model, shift conventions, and the displayed A2 assumptions}\label{subsec:assumptions}
+Let $E$ denote the set of unoriented nearest-neighbor edges of $\Z^2$, and let $\Omega=[0,\infty)^E$ be equipped with its product Borel $\sigma$-algebra, completed under $\Pp$ when needed. For $z\in\Z^2$, the lattice shift $\theta_z:\Omega\to\Omega$ is defined by
+\begin{equation}\label{eq:shift}
+ (\theta_z\omega)_e:=\omega_{e+z}\qquad(e\in E)\,.
+\end{equation}
+For a finite nearest-neighbor path $\pi=(v_0,v_1,\dots,v_m)$ in $\Z^2$ with edges $e_i=\{v_{i-1},v_i\}$, its passage time is $T_\omega(\pi):=\sum_{i=1}^m\omega_{e_i}$, and the passage metric is
+\[
+ T_\omega(x,y):=\inf\bigl\{T_\omega(\pi):\pi\text{ is a finite nearest-neighbor path from }x\text{ to }y\bigr\}\qquad(x,y\in\Z^2)\,.
+\]
+Under~\eqref{eq:shift} we have $T_{\theta_z\omega}(x,y)=T_\omega(x+z,y+z)$. Whenever a unique simple minimizing path from $x$ to $y$ exists, we denote it by $\G(x,y)=\G_\omega(x,y)$, which satisfies $\G_{\theta_z\omega}(x,y)=\G_\omega(x+z,y+z)-z$. Write $|x|$ for the Euclidean norm on $\R^2$, $\norm x_1=|x_1|+|x_2|$, $\norm x_\infty=\max(|x_1|,|x_2|)$, $K_R:=[-R,R]^2\cap\Z^2$ for $R\ge0$, and $\Rot(x_1,x_2):=(-x_2,x_1)$ for counterclockwise quarter-turn rotation.
+
+Throughout this paper, $\Pp$ is a translation-invariant probability measure on $\Omega$ satisfying the exact displayed assumptions~\textbf{A2} of Ahlberg and Hoffman~\cite[Section~3]{AH}:
+\begin{quote}
+\textbf{Assumption A2.} $\Pp$ is invariant and ergodic with respect to the full translation group $\{\theta_z:z\in\Z^2\}$ of $\Z^2$, and satisfies:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pp$ is invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn rotations);
+\item $\Ee[\omega_e^{2+\varepsilon}]<\infty$ for some $\varepsilon>0$;
+\item the asymptotic limit shape $\B=\{x\in\R^2:\mu(x)\le 1\}$ is bounded;
+\item for any two finite paths $\pi$ and $\pi'$ whose edge sets differ in at least one edge, $\Pp(T(\pi)=T(\pi'))=0$;
+\item \textup{(upward finite energy)} for every $e\in E$ and every $s>0$ with $\Pp(\omega_e>s)>0$, almost surely
+\[
+ \Pp\bigl(\omega_e>s\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>0\,;
+\]
+\item there exists $L<\infty$ such that as $n\to\infty$,
+\[
+ \Pp\bigl(|\G(x,y)|\le Ln\text{ for all }x,y\in K_n\bigr)=1-o(1)\,,
+\]
+where $|\pi|$ denotes the number of edges of $\pi$;
+\item there exist common constants $t,\delta,\gamma>0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $e\in E$, almost surely
+\[
+ \Pp\bigl(\omega_e<t-\delta\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>\delta\,;
+\]
+\item with probability $1-o(1)$ as $n\to\infty$, for every $x\in\partial K_n$ and every $y\in\partial K_{2n}$,
+\[
+ \bigl|\bigl\{e\in\G(x,y):\omega_e>t\bigr\}\bigr|>\gamma\,|\G(x,y)|\,.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{quote}
+Ergodicity in~\textbf{A2} is for the full two-dimensional group $\Z^2$ only; individual shifts $\theta_z$ ($z\ne 0$) are \emph{not} assumed ergodic. Conditional probabilities in~\textup{(v)} and~\textup{(vii)(a)} are regular conditional distributions on the Polish space $\Omega$; conditional densities are not assumed, and no quantitative rate is assumed in the $1-o(1)$ clauses of~\textup{(vi)} or~\textup{(vii)(b)}.
+
+A \emph{geodesic ray} (or simply \emph{ray}) $g=(g_0,g_1,\dots)$ is a one-sided infinite simple nearest-neighbor path in $\Z^2$ every finite segment of which minimizes passage time; a \emph{bigeodesic} is a two-sided infinite simple path $(v_j)_{j\in\Z}$ every finite segment of which minimizes passage time. Two rays $g,h$ \emph{coalesce} when they have the same ordered tail ($g_{i+k}=h_{j+k}$ for some $i,j\ge0$ and all $k\ge0$, equivalently finite symmetric difference of edge sets under finite uniqueness). A \emph{global end} is an equivalence class of rays under coalescence. At a fixed root $x\in\Z^2$, convergence of rays means stabilization of every finite prefix.
+
+For any ray $g=(g_0,g_1,\dots)$ on the positive proper metric event of Lemma~\ref{lem:shape}, its \emph{Busemann function} is
+\begin{equation}\label{eq:busemann}
+ B_g(x,y):=\lim_{j\to\infty}\bigl(T(x,g_j)-T(y,g_j)\bigr)\qquad(x,y\in\Z^2)\,.
+\end{equation}
+We say $B_g$ is \emph{linear to $r$} if $B_g(0,z)=r(z)+o(|z|)$ uniformly as $|z|\to\infty$. The \emph{direction set} $\Dir(g)\subset S^1$ is the set of cluster points of $g_j/|g_j|$ as $j\to\infty$; $g$ has \emph{genuine direction} $u\in S^1$ if $\Dir(g)=\{u\}$. For an additive cocycle $b:\Z^2\times\Z^2\to\R$ ($b(x,z)=b(x,y)+b(y,z)$), a neighbor $y\sim x$ is a \emph{tight successor} of $x$ when $b(x,y)=\omega_{\{x,y\}}$.
+
+Write $\mu:\R^2\to[0,\infty)$ for the passage norm of Lemma~\ref{lem:shape}, $\B=\{x\in\R^2:\mu(x)\le1\}$ for the limit shape, and $\Sdual:=\partial\{r\in(\R^2)^*:r\le\mu\}$ for the boundary of the dual unit ball, ordered counterclockwise by outward normals. Each $r\in\Sdual$ is a \emph{supporting functional}, with primal contact face $F_r:=\{p\in\B:r(p)=1\}$ and contact direction arc $S_r:=\{u\in S^1:r(u)=\mu(u)\}$. For $p\in\partial\B$, set $I_p:=\{r\in\Sdual:r(p)=1\}$. A boundary point $p\in\partial\B$ is a \emph{differentiability point} if $I_p$ is a singleton (its unique element is a \emph{tangent functional}), and a \emph{corner} if $I_p=[r_p^-,r_p^+]$ is a nondegenerate closed arc of $\Sdual$.
+
+An \emph{environmental coalescing family} is a measurable map $\omega\mapsto(G_\omega(x))_{x\in\Z^2}$ of the weights alone assigning a ray $G_\omega(x)$ from $x$ to every $x\in\Z^2$, translation-covariant in the sense $G_{\theta_z\omega}(x)=G_\omega(x+z)-z$, such that $\Pp$-almost surely all rays $\{G_\omega(x):x\in\Z^2\}$ coalesce. An \emph{ancestor} of $y$ in $G$ is a vertex $x\in\Z^2$ with $y\in G(x)$. Let $D\subset\Sdual$ be the deterministic compact set of slopes of environmental coalescing families constructed in Theorem~\ref{thm:families}. Each connected component $J=(a,b)$ of $\Sdual\setminus D$ is an open subarc of $\operatorname{int}I_{p_J}$ for a corner $p_J\in\partial\B$. Let $\cO_J$ denote the open interval of global ends strictly between $G_a$ and $G_b$ in counterclockwise planar order, and let $\Eret$ denote all remaining global ends (including $G_a$ and $G_b$). A ray is \emph{interior} if its end belongs to some $\cO_J$. Fix a countable dense set $Q\subset D$ containing all endpoints of components of $\Sdual\setminus D$ and four $\Rot$-symmetric reference slopes; for $g\in\Eret$, its \emph{label} $\ell(g)\in D$ is the unique $r\in D$ with $G_q<g$ for $q\in Q$ clockwise of $r$ and $g<G_q$ for $q\in Q$ counterclockwise of $r$ (cut at an exterior reference end). The cut is a canonical reference with slope in $Q$; an empty lower or upper $Q$-cut is assigned that slope, viewed at the corresponding endpoint of the linear chart.
+
+\subsection{Primary result: unconditional midpoint decay under A2}\label{subsec:primary}
+
+Our main theorem resolves the Benjamini--Kalai--Schramm midpoint problem~\cite[Theorem~2.1]{AH} unconditionally under displayed~\textbf{A2}.
+
+\begin{theorem}[Unconditional midpoint decay under A2]\label{thm:midpoint}
+\textup{[PROVED]}
+Assume~\textbf{A2}. For every pair of deterministic sequences $(u_k)_{k\ge1}$ and $(v_k)_{k\ge1}$ in $\Z^2$ satisfying $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$ as $k\to\infty$,
+\begin{equation}\label{eq:midpoint-seq}
+ \lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k)\bigr)=0\,.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:midpoint-uniform}
+ \lim_{R\to\infty}\;\sup_{\min(\norm u_\infty,\norm v_\infty)\ge R}\Pp\bigl(0\in\G(u,v)\bigr)=0\,.
+\end{equation}
+\end{theorem}
+
+Neither comparability of $|u_k|$ and $|v_k|$ nor divergence of $|v_k-u_k|$ is assumed in Theorem~\ref{thm:midpoint}, and no regularity or strict convexity of $\partial\B$ is imposed. For any $v\in\Z^2\setminus\{0\}$, write $[0,v]:=\{tv:0\le t\le1\}\subset\R^2$ for the Euclidean chord from $0$ to $v$, and $L_{0,v}:=\{tv:t\in\R\}\subset\R^2$ for the infinite Euclidean straight line through $0$ and $v$.
+
+\begin{corollary}[Sublinear straight-line intersection]\label{cor:line-intersection}
+\textup{[PROVED]}
+Assume~\textbf{A2}. As $|v|\to\infty$ in $\Z^2\setminus\{0\}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Ee\bigl|\G(0,v)\cap[0,v]\bigr|=o(|v|)$;
+\item for every fixed $M<\infty$, $\Ee\bigl|\G(0,v)\cap L_{0,v}\cap K_{M|v|}\bigr|=o(|v|)$, and if $\Pp(\omega_e\ge a_0)=1$ for some constant $a_0>0$, then $\Ee\bigl|\G(0,v)\cap L_{0,v}\bigr|=o(|v|)$;
+\item $|\G(0,v)\cap L_{0,v}|/|v|\to 0$ in $\Pp$-probability without any positive lower bound on $\omega_e$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Secondary results: all-ray classification and AH Section~2 under A2}\label{subsec:secondary}
+
+To carry out the proof of Theorem~\ref{thm:midpoint} from scratch and establish the exact A2 counterparts of the remaining statements of~\cite[Section~2]{AH}, we also prove completely the following classification theorems under displayed~\textbf{A2}.
+
+\begin{familytheorem}[Environmental coalescing families]\label{thm:families}
+\textup{[PROVED]}
+Under~\textbf{A2} there exists a deterministic compact, $D_4$-symmetric set $D\subset\Sdual$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The asymptotic slope map is a bijection from environmental coalescing families, modulo $\Pp$-almost-sure all-root equality, onto $D$. For each fixed $r\in D$, its canonical family $G_r$ satisfies $B_r(0,z)=r(z)+o(|z|)$ uniformly in $z\in\Z^2$, $\Dir(G_r(x))\subset S_r$, and finite ancestor sets at every vertex; its common direction set is a deterministic nonempty compact connected subarc of $S_r$.
+\item The set $D$ contains every tangent functional of $\partial\B$ and both endpoints of $I_p$ at every $p\in\partial\B$. Every connected component $J=(a,b)$ of $\Sdual\setminus D$ is an open subinterval of $\operatorname{int}I_{p_J}$ for a corner $p_J\in\partial\B$.
+\item Every prescribed countable collection of canonical families has the counterclockwise cyclic planar order of its supporting normals, simultaneously at all roots.
+\item For each prescribed deterministic monotone sequence $r_n\in D$ converging to $r$ in a circular chart, $r\in D$, and almost surely $G_{r_n}(x)\to G_r(x)$ in finite prefixes at every root $x\in\Z^2$, with $B_{r_n}(x,y)=B_r(x,y)$ eventually for each fixed pair $x,y\in\Z^2$.
+\end{enumerate}
+The full-probability events in~\textup{(i)} and~\textup{(iv)} are for the specified deterministic parameters or sequences; any prescribed countable family shares a single invariant full event.
+\end{familytheorem}
+
+\begin{maintheorem}[All-ray structure]\label{thm:main}
+\textup{[PROVED]}
+Under~\textbf{A2}, let $D\subset\Sdual$ be as in Theorem~\ref{thm:families}. On one translation-invariant event of $\Pp$-probability one, simultaneously at every root in $\Z^2$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every ray in $\Eret$ (outside all open intervals $\cO_J$) is Busemann-linear to its label $\ell(g)\in D$, uniformly over rays: for each fixed test root $x\in\Z^2$,
+\begin{equation}\label{eq:main-uniform}
+ \lim_{N\to\infty}\;\sup_{\substack{g\in\Eret\\ |z|\ge N}}\frac{|B_g(x,x+z)-\ell(g)(z)|}{|z|}=0\,,
+\end{equation}
+and every $r\in D$ is realized at every root by a ray in $\Eret$.
+\item Each complementary end interval $\cO_J$ ($J=(a,b)\subset\operatorname{int}I_{p_J}$) is either empty at all roots or infinite at every root. When nonempty, every ray in $\cO_J$ has genuine corner direction $p_J/|p_J|$; setting $\Delta_J:=b-a$, the affine interpolants of $B_g(0,z)/n$ at $z/n$ ($z\in\Z^2$) are locally uniformly precompact, and every subsequential local uniform limit has the form
+\begin{equation}\label{eq:main-profile}
+ q(z)=a(z)+f(\Delta_J(z)),\qquad f(0)=0,\quad f\text{ nondecreasing and $1$-Lipschitz on }\R\,.
+\end{equation}
+\end{enumerate}
+\end{maintheorem}
+
+\begin{slopetheorem}[Realized linear slopes]\label{thm:slopes}
+\textup{[PROVED]}
+Under~\textbf{A2} there exists a deterministic compact set $C\supset D$ in $\Sdual$ such that, on one invariant full-probability event, the set of slopes of Busemann-linear rays from $x$ equals $C$ at every $x\in\Z^2$. Each nonempty $\cO_J$ either contains no Busemann-linear ray or consists entirely of rays linear to a single deterministic slope $r_J\in(a,b)$; thus $C\setminus D$ has at most one point per component $J$, each isolated in $C$. Moreover, for each fixed deterministic $r\in D$, almost surely at every root $x\in\Z^2$, $G_r(x)$ is the unique ray from $x$ linear to $r$ \textup{(Theorem~\ref{thm:fixed})}.
+\end{slopetheorem}
+
+\begin{corollary}[Fixed differentiability directions; {\cite[Theorem~2.2]{AH}}]\label{cor:intro-fixed-dir}
+\textup{[PROVED]}
+Assume~\textbf{A2}, and fix a deterministic unit vector $u\in S^1$ such that $p=u/\mu(u)\in\partial\B$ has a unique supporting functional $r_u\in\Sdual$. Then on a full-probability event (which may depend on $u$), every ray from any lattice root having $u$ as an accumulation direction coalesces with $G_{r_u}$; in particular, no two disjoint infinite geodesics have $u$ as an accumulation direction, and no bigeodesic has an arm accumulating at $u$.
+\end{corollary}
+
+The proof of the midpoint theorem uses only rooted choices of interior rays. Their direction is supplied by Theorem~\ref{thm:main}; their finite prefixes approach the canonical boundaries. The shared merger vertices used in the counting argument always belong to canonical environmental families.
+
+\subsection{Proof organization and allowed inputs}
+Section~\ref{sec:prelim} establishes the metric shape estimates, stationary cocycle estimates, and planar order and wedge facts. Section~\ref{sec:families} proves Theorem~\ref{thm:families}. A finite comparison of canonical cocycles proves retained-ray linearity in Section~\ref{sec:retained}. Conditional resampling, one-sided transfer, ideal cuts, and a level-curve flux argument give the complementary-interval structure in Section~\ref{sec:gaps}. Section~\ref{sec:slopes} proves fixed-slope uniqueness and Theorem~\ref{thm:slopes}. Sector avoidance and the strip theorems are proved before the endpoint case analysis in Section~\ref{sec:midpoint-proof}.
+
+In the last two corner cases the choices are made in the order
+\begin{multline}\label{eq:param-chain}
+ (u_*,v_*,w,\xi_0)\ \longrightarrow\ \epsilon\ \longrightarrow\ m_0
+ \ \longrightarrow\ n_0\ \longrightarrow\ (\rho_0,c_0)\ \longrightarrow\ \ell\ \longrightarrow\ M\ \longrightarrow\ \tau\\
+ \longrightarrow\ m\ \longrightarrow\ n_2\ \longrightarrow\ R_{\mathrm{emp}}
+ \ \longrightarrow\ k\to\infty.
+\end{multline}
+For each of the finitely many endpoint wedge pairs with a main cone, the normal in the strip theorem is fixed after $n_2$. The finite endpoint offsets used inside that theorem are fixed before its scale limit. The expectation argument allows at most $6\times6=36$ indices with minor wedges at both endpoints and makes every remaining fixed wedge event negligible.
+
+We use only the following textbook facts, in their nonergodic forms unless ergodicity is explicitly verified:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item Kingman's theorem for an integrable nonnegative subadditive process under a measure-preserving map~\cite{Krengel}.
+\item Conditional and two-sided Birkhoff theorems, Poincar\'e recurrence, and the pointwise and $L^1$ ergodic theorem for dilates of fixed boxes under a $\Z^2$ action~\cite{Krengel}. Full-group ergodicity suffices for these square averages. Polygon averages used below follow by approximating their interiors and exteriors by finite unions of boxes; the observables there are bounded indicators. No individual lattice translation is assumed ergodic.
+\item Invariant mass transport on $\Z^2$. For a covariant nonnegative $F(\omega,x,y)$, Tonelli and stationarity give
+\[
+ \Ee\sum_y F(\omega,0,y)=\sum_y\Ee F(\omega,-y,0)
+ =\Ee\sum_x F(\omega,x,0).
+\]
+This calculation also applies to stationary extensions and to the group $\Z$.
+\item Tightness and subsequential weak convergence on Polish spaces, Skorokhod representation, and regular conditional distributions~\cite{Kallenberg}. Ergodic decomposition is not used.
+\item Universal measurability of analytic projections and completed measurable uniformization~\cite{Kechris}; compact-fiber selections below are constructed by first extendible finite words.
+\item Plane convexity, the Jordan separation theorem, finite branching compactness, H\"older and dominated convergence, L\'evy's upward martingale theorem, Arzel\`a--Ascoli, differentiation and change of variables for Lipschitz functions, and the perfect-set theorem for uncountable closed subsets of Polish spaces.
+\end{enumerate}
+Theorems A, B, C retain their source names; all other results use one shared section counter. Every proof below is an author assertion of \textbf{PROVED} under its displayed hypotheses. This assembled document awaits independent whole-document review; the earlier source checks do not constitute a review of the replacements. No conditional or heuristic premise supports a claimed theorem. Section~\ref{sec:comparison} specifies the conclusions not claimed here. The end tables give dependencies and exact source provenance.
+
+\section{Metric, Stationary Shape, Planar Order, and Wedge Geometry}\label{sec:prelim}
+
+We begin by proving the stationary $(2+\varepsilon)$-moment shape theorem and moving-root shape estimate directly from~\textbf{A2} and textbook ergodic theorems (Kingman and square averaging), without invoking external first-passage percolation literature.
+
+\begin{lemma}[Stationary and moving-root shape theorem]\label{lem:shape}
+ \textup{[PROVED]} Under~\textbf{A2}, there exists a deterministic lattice-symmetric norm $\mu:\R^2\to[0,\infty)$ and one translation-invariant full-probability event $\Omega_{\mathrm{metric}}\subset\Omega$ on which every edge weight is strictly positive, metric balls are finite, finite geodesics $\G(x,y)$ exist uniquely between all $x,y\in\Z^2$, and
+\begin{equation}\label{eq:moving}
+ \sup_{x,y\in K_{Rn}}|T(x,y)-\mu(y-x)|=o(n)\qquad\text{as }n\to\infty\quad(R<\infty)\,.
+\end{equation}
+Moreover, on $\Omega_{\mathrm{metric}}$, for every $\eta>0$ there exists $N_0(\omega,\eta)<\infty$ such that whenever $|x|\ge N_0(\omega,\eta)$,
+\begin{equation}\label{eq:root-shape}
+ |T(x,x+z)-\mu(z)|\le\eta\max(|x|,|z|)\qquad\text{for all }z\in\Z^2\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: Atomlessness and positive weights.} Fix $s\ge0$ and $N\ge1$, and take $N$ distinct translates $e_1,\dots,e_N$ of an edge $e$. Under~\textbf{A2}\textup{(iv)}, at most one $e_i$ can equal $s$ outside a $\Pp$-null set, since two distinct one-edge paths of weight $s$ would tie. By stationarity, $N\Pp(\omega_e=s)\le1$ for all $N\ge1$, whence $\Pp(\omega_e=s)=0$. Taking $s=0$ and unioning over the countable set $E$ gives $\omega_e>0$ for all $e\in E$ almost surely.
+
+\emph{Step 2: Directional limits and the norm $\mu$.} By~\textbf{A2}\textup{(ii)}, $p:=2+\varepsilon>2$ satisfies $\norm{\omega_e}_p<\infty$, so $T(0,q)\le\sum_{e\in\pi_{0,q}}\omega_e\in L^p(\Pp)\subset L^1(\Pp)$ for every $q\in\Z^2$. For each fixed $q\in\Z^2$, $T_{m,n}:=T(mq,nq)$ is subadditive under $\theta_q$, so Kingman's subadditive ergodic theorem~(T1) yields a $\theta_q$-invariant limit $\tilde\mu(q)(\omega)=\lim_{n\to\infty}T(0,nq)/n$ almost surely and in $L^1(\Pp)$, with $\Ee\tilde\mu(q)=\inf_{n\ge1}\Ee[T(0,nq)]/n=:\mu(q)$. For any $h\in\Z^2$, the triangle inequality gives
+\[
+ |T(0,nq)-T(h,h+nq)|\le T(0,h)+T(nq,h+nq)\,.
+\]
+As $n\to\infty$, $T(0,h)/n\to0$ almost surely and $T(nq,h+nq)/n\stackrel{d}{=}T(0,h)/n\to0$ in probability, while $T(h,h+nq)/n\to\tilde\mu(q)(\theta_h\omega)$ almost surely. Hence $\tilde\mu(q)\circ\theta_h=\tilde\mu(q)$ almost surely for every $h\in\Z^2$. By full-group $\Z^2$-ergodicity of $\Pp$, $\tilde\mu(q)=\mu(q)$ almost surely. Subadditivity and stationarity give $\mu(q_1+q_2)\le\mu(q_1)+\mu(q_2)$, $\mu(kq)=k\mu(q)$ ($k\ge0$), and $\mu(q)\le\norm q_1\Ee[\omega_e]$. Extending $\mu$ to $\mathbb Q^2$ by positive homogeneity and to $\R^2$ by Lipschitz continuity yields a lattice-symmetric seminorm $\mu$ with $|\mu(x)-\mu(y)|\le c_\mu|x-y|$. By~\textbf{A2}\textup{(iii)}, $\{x\in\R^2:\mu(x)\le1\}$ is bounded: if $\mu(x_0)=0$ for some $x_0\ne0$, then $\mu(tx_0)=0\le1$ for all $t>0$ (approximating $tx_0$ by rationals if needed), a contradiction. Thus $\mu(x)>0$ for all $x\ne0$, so $\mu$ is a norm on $\R^2$.
+
+\emph{Step 3: Finite path averages and fixed-root shape.} Put $p=2+\varepsilon$, $\alpha=1-2/p>0$, and $f_x=\sum_{e\ni x}\omega_e$. We first prove a deterministic estimate. For any translated lattice square $Q$ of side $L=2^j$, let $A_Q=\min_{v\in Q}|Q|^{-1}\sum_{z\in Q}T(v,z)$ and choose a minimizer $v_Q$. The horizontal-then-vertical paths between all ordered pairs in $Q$ use each edge at most $L^3$ times. Consequently, by finite H\"older,
+\begin{equation*}
+ A_Q\le L^{-1}\sum_{z\in Q} f_z
+ \le L^{1-2/p}\left(\sum_{z\in Q} f_z^p\right)^{1/p}\,.
+\end{equation*}
+If $Q'$ is a dyadic child of $Q$, averaging the triangle inequality through $z\in Q'$ gives
+\begin{equation*}
+ T(v_{Q'},v_Q)\le A_{Q'}+4A_Q\,.
+\end{equation*}
+For $x\in Q$, chain the dyadic squares from $\{x\}$ to $Q$. Every square has energy at most $\sum_Q f_z^p$, so the geometric series with ratio $2^{-\alpha}<1$ gives
+\begin{equation}\label{eq:square-diameter}
+ \max_{x,y\in Q}T(x,y)\le C_p L^\alpha
+       \left(\sum_{z\in Q}f_z^p\right)^{1/p},
+ \qquad C_p=\frac{10}{1-2^{-\alpha}}\,.
+\end{equation}
+This estimate uses neither independence nor stationarity.
+
+Now $f_0^p$ is integrable by A2(ii). The full-group square ergodic theorem gives $\sum_{z\in K_{2^k}}f_z^p\le C(\omega)2^{2k}$ for all sufficiently large $k$, with finite $C(\omega)$. Fix an integer $r\ge1$. Each $z\in[-2^k,2^k)^2\cap\Z^2$ belongs to a square $Q=2^{k-r}u+[0,2^{k-r})^2\cap\Z^2$, with $u\in[-2^r,2^r)^2\cap\Z^2$. Its corner $c_Q=2^{k-r}u$ satisfies, by~\eqref{eq:square-diameter},
+\begin{equation*}
+ T(z,c_Q)\le C'(\omega,p)2^{-r\alpha}2^k\,.
+\end{equation*}
+There are only $4^{r+1}$ possible $u$ at fixed $r$. Step 2 along those integer directions therefore gives $\max_u|T(0,2^{k-r}u)-\mu(2^{k-r}u)|=o(2^k)$. Also $|\mu(z)-\mu(c_Q)|\le c_\mu\sqrt2\,2^{k-r}$. Comparing through $c_Q$ on $2^{k-1}\le\norm z_\infty<2^k$ yields
+\begin{equation*}
+ \limsup_{|z|\to\infty}\frac{|T(0,z)-\mu(z)|}{|z|}
+ \le 2C'(\omega,p)2^{-r\alpha}+2\sqrt2c_\mu2^{-r}\,.
+\end{equation*}
+Intersect the countably many fixed-$r$ events and then let $r\to\infty$. This proves fixed-root shape without a maximal ergodic operator.
+
+\emph{Step 4: Properness, unique finite geodesics, and moving roots.} Intersecting the fixed-root shape event over all countable translates $\theta_x$ ($x\in\Z^2$) gives an invariant full event on which $\lim_{|z|\to\infty}|T(x,x+z)-\mu(z)|/|z|=0$ at every $x\in\Z^2$. Since $\mu$ is a norm, $\{z:T(x,z)\le C\}$ is finite for every $C<\infty$; loop erasure in positive weights reduces minimization between $x$ and $y$ to finitely many simple paths, and~\textbf{A2}\textup{(iv)} makes the minimizer $\G(x,y)$ unique.
+
+Finally, for $a>0$ put $R_a(x):=\sup_{z\in\Z^2}(|T(x,x+z)-\mu(z)|-a|z|)_+<\infty$. Given $b>0$, choose deterministic $M<\infty$ with $\Pp(R_a(0)>M)$ strictly smaller than $(b/4)^2$. By Krengel's multiparameter ergodic theorem~(T2) for square averages of $\mathbf 1_{\{R_a(\cdot)>M\}}$, on an invariant full event every sufficiently remote $x\in\Z^2$ has a vertex $p\in\Z^2$ with $|p-x|\le b|x|$ and $R_a(p)\le M$ (otherwise the ball of radius $b|x|$ around $x$ would exceed the total bad count in $K_{2|x|}$). Triangle inequalities through $p$ yield
+\[
+ |T(x,x+z)-\mu(z)|\le a|z|+(2a+2c_\mu)b|x|+2M\,.
+\]
+Choosing $a,b$ small along rational sequences and intersecting countably many events proves~\eqref{eq:root-shape}, and~\eqref{eq:root-shape} together with fixed-root shape on bounded roots gives~\eqref{eq:moving}.
+\end{proof}
+
+An additive cocycle $b:\Z^2\times\Z^2\to\R$ is \emph{dominated} if $|b(x,y)|\le T(x,y)$ for all $x,y\in\Z^2$, and \emph{recovering} if $\min_{y\sim x}(\omega_{\{x,y\}}-b(x,y))=0$ at every $x\in\Z^2$. On $\Omega_{\mathrm{metric}}$, for every ray $g=(g_0,g_1,\dots)$, the sequence $j\mapsto T(x,g_j)-T(g_0,g_j)$ is nonincreasing and bounded below by $-T(g_0,x)$, so $B_g$ in~\eqref{eq:busemann} exists, is additive, dominated, and recovering, and calibrates $g$ ($B_g(g_i,g_k)=T(g_i,g_k)$ for $i\le k$). Every ray escapes to infinity by properness and has a nonempty compact connected direction set $\Dir(g)\subset S^1$. Conversely, following tight successors of any dominated recovering cocycle produces geodesic rays, since positive edge weights preclude cycles and properness forces escape.
+
+For completeness, recovery of $B_g$ at $x$ follows by choosing one neighbor $y$ that is the first step of $\G(x,g_j)$ for infinitely many $j$, and taking the limit in $T(x,g_j)=\omega_{\{x,y\}}+T(y,g_j)$. Rooted ray spaces are compact: nearest-neighbor step words form a compact product; simplicity and minimization of every finite segment are closed conditions. They are nonempty by taking a prefix limit of $\G(x,z_j)$ for $|z_j|\to\infty$. A ray leaves every finite set because it is simple, and its direction cluster set is connected since the angular change of successive vertices tends to zero. These facts are pathwise on the one metric event.
+
+If an end $H$ has coalescing representatives from every root, their Busemann functions coincide, and finite uniqueness makes the representatives compatible. Its cocycle has a unique tight successor at every vertex: if $B_H(x,y)=\omega_{\{x,y\}}$ for $y\sim x$, choose $z$ on the common tail of $H(x)$ and $H(y)$. Then
+\[
+ \omega_{\{x,y\}}+T(y,z)=B_H(x,y)+B_H(y,z)=B_H(x,z)=T(x,z).
+\]
+The concatenation cannot repeat a vertex, since its cost equals the minimum and every edge is positive. Finite uniqueness therefore makes its first edge the first edge of $H(x)$. Conversely that first edge is tight by calibration. In particular this applies to every canonical family once it has been constructed.
+
+A \emph{compatible geodesic graph} assigns one outgoing nearest-neighbor arrow at every $x\in\Z^2$, generating rays $G(x)$ satisfying $G(y)=G(x)[y,\infty)$ whenever $y\in G(x)$. A \emph{stationary extension} is a probability law on $\Omega\times\mathcal M$ ($\mathcal M$ Polish) invariant under joint $\Z^2$-shifts whose $\Omega$-marginal is $\Pp$. A \emph{stationary cocycle} on this extension is jointly measurable and translation-covariant under these joint shifts: writing $\chi=(\omega,m)$, it satisfies $b_{\theta_z\chi}(x,y)=b_\chi(x+z,y+z)$ almost surely for all $x,y,z\in\Z^2$. For ray classes, \emph{tail closure} means that if $k$ from $y$ belongs to the class at $y$ and $u\in k$, then $k[u,\infty)$ belongs to the class at $u$; \emph{tail invariance} means invariance under finite prefix changes; and \emph{covariance} means invariance under joint translation of $(\omega,g)$.
+
+\begin{lemma}[Two stationarity identities]\label{lem:stationarity}
+\textup{[PROVED]} (i) If $S$ preserves a probability $Q$, $d\ge0$ is measurable, and $n^{-1}\sum_{j<n}d\circ S^j\to0$ almost surely, then $d=0$ almost surely.
+
+(ii) On a stationary extension of an ergodic physical law $\Pp$, a full-group-invariant standard Borel mark $U$ is independent of the environment. Almost every regular conditional law given $U=u$ is stationary and has physical marginal $\Pp$.
+\end{lemma}
+\begin{proof}
+For (i), stationarity and bounded convergence give
+\[
+ \Ee_Q(d\wedge1)=\Ee_Q\frac1n\sum_{j<n}(d\wedge1)\circ S^j
+ \le\Ee_Q\min\left(1,\frac1n\sum_{j<n}d\circ S^j\right)\longrightarrow0.
+\]
+No integrability of $d$ is needed. For (ii), for bounded Borel $h,g$, invariance of $U$, stationarity, and $L^1$ square ergodic averaging give
+\[
+ \Ee[h(U)g(\omega)]
+ =\Ee\left[h(U)\frac1{|K_n|}\sum_{z\in K_n}g(\theta_z\omega)\right]
+ \longrightarrow\Ee[h(U)]\Ee_{\Pp}g.
+\]
+This proves independence. If $\nu_u$ denotes a conditional law, invariance also gives
+$\int h(U)f\circ\theta_z\,d\nu=\int h(U)f\,d\nu$ for every bounded Borel $h$ and $f$. Conditional expectation therefore yields $\int f\circ\theta_z\,d\nu_u=\int f\,d\nu_u$ for almost every $u$. Apply this first to a countable determining class for the Polish marked space, and to the countable translation group. Remove their common null set; equality then holds for all Borel sets by the monotone class theorem. Independence gives the physical marginal on the same full set of marks. This also applies when $U$ includes the indicator of an invariant event, so conditioning first on that event preserves the physical law.
+\end{proof}
+
+\begin{lemma}[Finite ancestry by box counting]\label{lem:finite-ancestry}
+\textup{[PROVED]} Assume A2. Let $\mathbf Q$ be a $\Z^2$-stationary law
+with weight marginal $\Pp$, carrying a compatible geodesic graph with
+one ray from every vertex. Almost surely:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The vertices with infinitely many ancestors induce a disjoint
+union of directed bigeodesics, each with exactly one predecessor and
+one successor at every vertex.
+\item If all graph rays coalesce, every vertex has finitely many ancestors.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $I$ be the set of vertices with infinitely many ancestors. A vertex
+belongs to $I$ if and only if it has a predecessor in $I$: one implication
+uses finite branching, the other inclusion of ancestor sets. Its successor
+also belongs to $I$. Send unit mass from each $x\in I$ to its successor.
+Stationarity and Tonelli give
+\begin{equation*}
+ \mathbb E_{\mathbf Q}\#\{x\in I:x\longrightarrow0\}
+ =\mathbf Q(0\in I)\,.
+\end{equation*}
+The count on the left is at least $1_I(0)$, and is zero outside $I$.
+It therefore equals $1_I(0)$ almost surely. Countably many translates show
+that every vertex of $I$ has precisely one predecessor and one successor
+in $I$. There are no directed cycles, since the forward paths are rays.
+Thus $I$ is a disjoint union of directed bigeodesics, proving~\textup{(i)}.
+For~\textup{(ii)}, assume all graph rays coalesce. There is at most one:
+two such lines would have forward rays that coalesce, contradicting the
+uniqueness of their predecessors in $I$.
+
+Let $E_n$ be the box-length event in A2\textup{(vi)}. If this one
+bigeodesic meets $K_n$, take its first and last visits to $K_n$. Their
+connecting segment is a finite geodesic between points in $K_n$, so has
+at most $Ln$ edges on $E_n$. Hence $|I\cap K_n|\le Ln+1$ on $E_n$.
+Since the weight marginal is $\Pp$, stationarity gives
+\begin{equation*}
+ \mathbf Q(0\in I)
+ =\frac{\mathbb E_{\mathbf Q}|I\cap K_n|}{(2n+1)^2}
+ \le\frac{Ln+1}{(2n+1)^2}+\Pp(E_n^c)
+ \longrightarrow0\,.
+\end{equation*}
+A countable union over vertices proves $I=\varnothing$ almost surely.
+No expectation of the total ancestor count is used.
+\end{proof}
+
+\begin{lemma}[Stationary cocycles]\label{lem:cocycle}
+ \textup{[PROVED]} On any stationary extension with physical marginal $\Pp$, every dominated additive cocycle $b$ that is stationary in the preceding jointly measurable, translation-covariant sense has a $\Z^2$-invariant random linear functional $R$ such that $b(0,z)=R(z)+o(|z|)$ almost surely uniformly as $|z|\to\infty$, with $\Ee R(z)=\Ee b(0,z)$. If $b$ is an environmental factor, $R$ is deterministic. If $b$ is recovering, $R\in\Sdual$ almost surely and every ray calibrated by $b$ has $\Dir(g)\subset S_R$.
+\end{lemma}
+\begin{proof}
+For each $q\in\Z^2$, Birkhoff's ergodic theorem~(T2) gives $L_q:=\lim_{n\to\infty}b(0,nq)/n$ almost surely and in $L^1$. For any $h\in\Z^2$, $|b(0,nq)-b(h,h+nq)|\le T(0,h)+T(nq,nq+h)$, which divided by $n$ tends to $0$ almost surely by~\eqref{eq:root-shape}. Hence $L_q$ is invariant under the full $\Z^2$ action. Conditioning on the $\Z^2$-invariant $\sigma$-field $\mathcal I$ identifies $L_q=\Ee[b(0,q)\mid\mathcal I]$, which is additive in $q$ and extends to an $\mathcal I$-measurable linear functional $R$ with $\Ee R(z)=\Ee b(0,z)$. A finite rational net on $S^1$, together with $|b(z,z')|\le T(z,z')$ and~\eqref{eq:moving}, gives $b(0,z)=R(z)+o(|z|)$ uniformly in $z\in\Z^2$. For an environmental factor, full-group $\Z^2$-ergodicity of $\Pp$ makes $\mathcal I$ trivial, so $R$ is deterministic. Domination gives $R\le\mu$; if $b$ recovers, following tight successors from $0$ gives a calibrated ray $g$, along which $T(0,g_j)=b(0,g_j)$ implies $\mu(u)=R(u)$ for every $u\in\Dir(g)$, so $R\in\Sdual$ and $\Dir(g)\subset S_R$.
+\end{proof}
+
+Recall that every primal contact face $F_r=\{p\in\B:r(p)=1\}$ ($r\in\Sdual$) has angular contact sector $S_r=\{u\in S^1:r(u)=\mu(u)\}$ of angular width at most $\pi/2$: in orthonormal coordinates where the supporting line is $x_1=h>0$, quarter-turn symmetry of $\B$ forces $|s|\le h$ for every $(h,s)\in F_r$.
+
+\begin{lemma}[Planar circular order and $4T$ Busemann variation]\label{lem:variation}
+ \textup{[PROVED]} On $\Omega_{\mathrm{metric}}$, global ends have a canonical counterclockwise planar circular order compatible with rooted geodesic trees. For any finite cyclically ordered list of distinct ends $g_1,\dots,g_k$ ($g_{k+1}:=g_1$) and any $x,y\in\Z^2$,
+\begin{equation}\label{eq:variation}
+ \sum_{i=1}^k\bigl|B_{g_{i+1}}(x,y)-B_{g_i}(x,y)\bigr|\le 4\,T(x,y)\,.
+\end{equation}
+In particular, four cyclically ordered ends cannot have Busemann values strictly alternating across a threshold.
+\end{lemma}
+\begin{proof}
+On $\Omega_{\mathrm{metric}}$, any two rays have connected intersection by finite geodesic uniqueness, so representatives of finitely many distinct ends intersect only inside a finite connected core $K$; their remaining disjoint proper tails exit $\partial K$ in a cyclic counterclockwise order preserved under enlarging $K$ by planar separation.
+
+Fix $x,y\in\Z^2$ and put $V(z):=T(x,z)-T(y,z)\in[-T(x,y),T(x,y)]$. Every vertex $z$ in a strict sublevel $\{V<s\}$ stays in $\{V<s\}$ along $\G(z,x)$ (since $T(x,w)-T(y,w)\le T(x,z)-T(z,w)-(T(y,z)-T(z,w))=V(z)$ for $w\in\G(x,z)$), so $\{V<s\}$ is connected through $x$; symmetrically $\{V>s\}$ is connected through $y$. If four cyclically ordered ends strictly alternated across $s$, their late tails would alternate between $\{V<s\}$ and $\{V>s\}$. Connecting the two low tails through $x$ inside $\{V<s\}$ and loop-erasing produces a proper simple bi-infinite curve in $\{V<s\}$ separating the two high tails, preventing them from connecting in the disjoint set $\{V>s\}$. Thus the step function on the circle taking values $B_{g_i}(x,y)$ crosses each threshold $s\in(-T(x,y),T(x,y))$ at most twice; integrating the crossing count over $s$ yields~\eqref{eq:variation}.
+\end{proof}
+
+Throughout the paper, rooted linear orderings of rays at $x\in\Z^2$ use an exterior reference end as order cut: prefix cylinders avoiding the cut ray's path are intervals in this linear order, and before invoking one-sided isolation we take prefix depth past the fork with the cut and sector boundary rays.
+
+\begin{lemma}[Two-sided compactness and closedness of bigeodesic arms]\label{lem:compactness}
+ \textup{[PROVED]} Fix $\omega\in\Omega_{\mathrm{metric}}$ and $x\in\Z^2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\mathcal B_x(\omega)$ denote the set of geodesic rays from $x$ that occur as the forward arm $L[x,\infty)$ of some bigeodesic $L$ through $x$. Then $\mathcal B_x(\omega)$ is a closed subset of the compact rooted ray space at $x$.
+\item If $H$ is an end having coalescent representatives $\{H(z):z\in\Z^2\}$ from all lattice vertices whose cocycle $B_H$ has a unique tight successor at every vertex, then $H(x)\in\mathcal B_x(\omega)$ if and only if $x$ has infinitely many $H$-ancestors. In particular, for any environmental coalescing family $G_r$ with finite ancestor sets, $G_r(x)\notin\mathcal B_x(\omega)$.
+\item If $g\notin\mathcal B_x(\omega)$ is a ray from $x$, there exist an integer $m_0\ge1$ and a radius $R_0<\infty$ such that no finite geodesic $\G(u,v)$ containing $x$ with $\min(\norm{u-x}_\infty,\norm{v-x}_\infty)\ge R_0$ has $\G(x,v)$ starting with the $m_0$-edge prefix $g[0,m_0]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(i)} If $g^{(j)}\in\mathcal B_x(\omega)$ converge in finite prefixes to $g$, let $h^{(j)}$ be backward rays from $x$ such that $(h^{(j)})^{-1}\Vert g^{(j)}$ is a bigeodesic. By finite branching at $x$, pass to a subsequence so $h^{(j)}\to h$ in finite prefixes. Every finite segment of $h^{-1}\Vert g$ equals the corresponding minimizing segment of $(h^{(j)})^{-1}\Vert g^{(j)}$ for large $j$, hence minimizes; positive edge weights rule out repeated vertices, so $g\in\mathcal B_x(\omega)$.
+
+\textup{(ii)} If $x$ has infinitely many $H$-ancestors, compactness of the finitely branching ancestor tree at $x$ yields an infinite backward path of $H$-rays ending at $x$, whose concatenation with $H(x)$ is a bigeodesic because every finite segment lies on an $H$-ray. Conversely, if $L=h^{-1}\Vert H(x)$ is a bigeodesic through $x$, every vertex $z\in h$ satisfies $T(z,w)=T(z,x)+T(x,w)$ for all $w\in H(x)$, so taking $w\to\infty$ along $H(x)$ gives $B_H(z,x)=T(z,x)$. Hence every edge of $h$ toward $x$ is tight for $B_H$; unique tight successors identify $h[z,x]$ with the prefix of $H(z)$, making every $z\in h$ an $H$-ancestor of $x$.
+
+\textup{(iii)} Since $\mathcal B_x(\omega)$ is closed and $g\notin\mathcal B_x(\omega)$, some prefix cylinder $\{g':g'[0,m_0]=g[0,m_0]\}$ is disjoint from $\mathcal B_x(\omega)$. For a fixed finite prefix, the event that its cylinder meets $\mathcal B_x(\omega)$ is the projection, along the compact two-arm step-word factor, of the closed relation expressing a simple bigeodesic through $x$ with that forward prefix. Thus this event is closed, and for a measurably chosen $g$ the least admissible depth $m_0$ is measurable; once it is chosen, the least admissible integer radius $R_0$ is measurable by the countably many finite-geodesic tests in the conclusion. If pairs $(u_j,v_j)$ with $\min(\norm{u_j-x}_\infty,\norm{v_j-x}_\infty)\to\infty$ had $x\in\G(u_j,v_j)$ and $\G(x,v_j)[0,m_0]=g[0,m_0]$, diagonal compactness of $\G(x,v_j)$ and $\G(x,u_j)$ would yield a bigeodesic through $x$ whose forward arm starts with $g[0,m_0]$, contradicting disjointness from $\mathcal B_x(\omega)$.
+\end{proof}
+
+We conclude Section~\ref{sec:prelim} by recording the exact planar properties of rooted geodesic wedges needed in Sections~\ref{sec:strips} and~\ref{sec:midpoint-proof}. Fix $\omega\in\Omega_{\mathrm{metric}}$ and a root $x\in\Z^2$. Given two rays $R^-(x),R^+(x)$ starting at $x$:
+\begin{itemize}
+\item If $R^-(x)=R^+(x)$, define the degenerate wedge $W_x(R^-(x),R^+(x)):=V(R^-(x))$ (the vertex set of $R^-(x)$).
+\item If $R^-(x)$ and $R^+(x)$ have distinct global ends, fix an exterior reference ray $E(x)$ from $x$ whose global end is distinct from both $R^-(x)$ and $R^+(x)$ and lies strictly outside the intended counterclockwise end interval $[R^-(x),R^+(x)]$. By finite geodesic uniqueness, $R^-(x)\cap R^+(x)=R^-(x)[x,z_{\mathrm{fork}}]$ is a finite stem, after which the embedded polygonal rays $R^-(x)[z_{\mathrm{fork}},\infty)$ and $R^+(x)[z_{\mathrm{fork}},\infty)$ form a proper simple bi-infinite curve $\Upsilon\subset\R^2$. Let $U_{\mathrm{ext}}$ be the open component of $\R^2\setminus\Upsilon$ containing the distant tail of $E(x)$, let $U_{\mathrm{int}}$ be the complementary open component of $\R^2\setminus\Upsilon$, and define
+\begin{equation}\label{eq:wedge-def}
+ W_x\bigl(R^-(x),R^+(x)\bigr):=\bigl(\overline{U}_{\mathrm{int}}\cup R^-(x)[x,z_{\mathrm{fork}}]\bigr)\cap\Z^2\,.
+\end{equation}
+\end{itemize}
+
+\begin{lemma}[Planar wedge convexity, additivity, cones, and prefix squeezing]\label{lem:wedge}
+ \textup{[PROVED]} Fix $\omega\in\Omega_{\mathrm{metric}}$ and $x\in\Z^2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Geodesic convexity)} For every $y\in W_x(R^-(x),R^+(x))$, the entire finite geodesic $\G(x,y)$ lies in $W_x(R^-(x),R^+(x))$.
+\item \textup{(Exact rooted-tree additivity and cyclic partition)} If $R_0(x)\le R_1(x)\le\dots\le R_m(x)$ are rays from $x$ whose global ends are ordered counterclockwise away from a common exterior reference end $E$, then as subsets of $\Z^2$,
+\begin{equation}\label{eq:wedge-partition}
+ W_x\bigl(R_0(x),R_m(x)\bigr)=\bigcup_{j=1}^m W_x\bigl(R_{j-1}(x),R_j(x)\bigr)\,.
+\end{equation}
+Moreover, if $R_0(x)<R_1(x)<\dots<R_{m-1}(x)$ ($m\ge3$, $R_m:=R_0$) have distinct global ends in counterclockwise cyclic order (using any ray outside $[R_{j-1},R_j]$ as exterior reference for $W_x(R_{j-1},R_j)$), then $\bigcup_{j=1}^m W_x(R_{j-1}(x),R_j(x))=\Z^2$.
+\item \textup{(Directional cones)} Suppose $\Dir(R^-(x))\subset\mathcal A^-$ and $\Dir(R^+(x))\subset\mathcal A^+$ for compact arcs $\mathcal A^-,\mathcal A^+\subset S^1$ whose counterclockwise hull $\widehat{\mathcal A}\subset S^1$ has angular length strictly less than $2\pi$. For every open arc $\mathcal N\supset\widehat{\mathcal A}$ in $S^1$ with $\overline{\mathcal N}\ne S^1$ such that either $\Dir(E(x))\setminus\overline{\mathcal N}\ne\varnothing$ or $\mathcal A^-\cap\mathcal A^+=\varnothing$ (ordered counterclockwise inside $\mathcal N$), there exists a finite radius $R_*(\omega,x)<\infty$ (measurable when the rays are measurable) such that every $z\in W_x(R^-(x),R^+(x))$ with $|z-x|>R_*(\omega,x)$ has $(z-x)/|z-x|\in\mathcal N$. Conversely, if $\widehat{\mathcal A}\cap\Dir(E(x))=\varnothing$, then for every compact subarc $\mathcal K\subset S^1$ lying strictly counterclockwise between $\max\mathcal A^-$ and $\min\mathcal A^+$ inside $\widehat{\mathcal A}$, there exists $R_{**}(\omega,x)<\infty$ such that every $z\in\Z^2$ with $|z-x|>R_{**}(\omega,x)$ and $(z-x)/|z-x|\in\mathcal K$ belongs to $W_x(R^-(x),R^+(x))$.
+\item \textup{(Deterministic stem prefix squeezing)} Let $m\ge1$. If $R^-(x)[0,m]=R^+(x)[0,m]$ and $E(x)[0,m]\ne R^-(x)[0,m]$, then for \emph{every} $y\in W_x(R^-(x),R^+(x))$ with $\norm{y-x}_\infty\ge m$, $\G(x,y)$ starts with the $m$-edge prefix $R^-(x)[0,m]$.
+\item \textup{(Empty-gap prefix squeezing)} If $R^-(x)$ and $R^+(x)$ have distinct global ends and no infinite geodesic ray from $x$ has global end strictly in $(R^-(x),R^+(x))$, then for every $m\ge1$ there exists a finite radius $K_0(\omega,x,m)<\infty$ such that every $y\in W_x(R^-(x),R^+(x))$ with $\norm{y-x}_\infty\ge K_0(\omega,x,m)$ has $\G(x,y)$ starting with either $R^-(x)[0,m]$ or $R^+(x)[0,m]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(i)} If $R^-(x)=R^+(x)$, finite uniqueness gives $\G(x,y)=R^-(x)[x,y]\subset W_x$. Otherwise suppose $z\in\G(x,y)\setminus W_x$, so $z\in U_{\mathrm{ext}}$, and let $z_2$ be the first vertex of $\G(x,y)$ after $z$ in $W_x$. Since the straight unit edges of $\Z^2$ are planar-embedded, $z_2\in\partial U_{\mathrm{ext}}\cup R^-[x,z_{\mathrm{fork}}]=R^-(x)\cup R^+(x)$. Finite uniqueness forces $\G(x,z_2)$ to equal the prefix of $R^-(x)$ or $R^+(x)$ to $z_2$, which lies entirely in $W_x$, contradicting $z\in\G(x,z_2)\setminus W_x$.
+
+\textup{(ii)} Note first that $W_x(R_a,R_b)$ depends only on the component of $\R^2\setminus\Upsilon$ containing the distant tail of $E$, hence is independent of which exterior end $E\notin[R_a,R_b]$ is chosen. By induction it suffices to treat $m=2$ with distinct ends $R_0<R_1<R_2$. On the two-sphere $\R^2\cup\{\infty\}$, orient $\gamma(R_a,R_b)$ from $\infty$ backward along $R_a[z_{ab},\infty)$ to the fork $z_{ab}$ of $R_a(x)\cap R_b(x)$ and forward along $R_b[z_{ab},\infty)$ to $\infty$. Because $R_0(x)\cup R_1(x)\cup R_2(x)$ is a rooted tree at $x$ (any two rays from $x$ have connected intersection starting at $x$), two of the three forks $z_{01},z_{12},z_{02}$ coincide and lie at or toward $x$ from the third. Canceling the paired ray segments along the shared stem shows that $\gamma(R_0,R_1)+\gamma(R_1,R_2)=\gamma(R_0,R_2)$ identically as oriented $1$-chains. For any $p\in\R^2\setminus(R_0\cup R_1\cup R_2)$, winding numbers normalized to $0$ on the distant tail of $E(x)$ satisfy $\mathbf 1_{U_{\mathrm{int}}(R_0,R_2)}(p)=\mathbf 1_{U_{\mathrm{int}}(R_0,R_1)}(p)+\mathbf 1_{U_{\mathrm{int}}(R_1,R_2)}(p)$, and every vertex on $R_0\cup R_1\cup R_2$ already lies in $W_x(R_0,R_1)\cup W_x(R_1,R_2)$. Similarly, for three distinct ends $R_0<R_1<R_2$, $\gamma(R_0,R_1)+\gamma(R_1,R_2)+\gamma(R_2,R_0)\equiv 0$ gives $W_x(R_0,R_1)\cup W_x(R_1,R_2)\cup W_x(R_2,R_0)=\Z^2$, and~\eqref{eq:wedge-partition} extends this to any $m\ge3$.
+
+\textup{(iii)} Choose closed subarcs $\mathcal N'\subset\mathcal N$ around $\widehat{\mathcal A}$ and pick $\rho>0$ so that $R^-[x,z_{\mathrm{fork}}]$ and $E\cap(R^-\cup R^+)$ lie inside $\mathbb D_\rho(x)$ and every point of $\Upsilon$ outside $\mathbb D_\rho(x)$ has direction in $\mathcal N'$. Then $\Sigma_{\mathrm{out}}:=\{p\in\R^2:|p-x|\ge\rho,\,(p-x)/|p-x|\in S^1\setminus\mathcal N\}$ is nonempty, connected, and disjoint from $\Upsilon$. If $\Dir(E(x))\setminus\overline{\mathcal N}\ne\varnothing$, the post-intersection tail of $E(x)$ in $U_{\mathrm{ext}}$ visits $\Sigma_{\mathrm{out}}$, forcing $\Sigma_{\mathrm{out}}\subset U_{\mathrm{ext}}$. If instead $\mathcal A^-\cap\mathcal A^+=\varnothing$, rotate around $x$ so a direction in $S^1\setminus\overline{\mathcal N}$ is $(1,0)$ and $0<\theta_1\le\min\mathcal A^-\le\max\mathcal A^-<\min\mathcal A^+\le\max\mathcal A^+\le 2\pi-\theta_1$ (enlarging $\rho$ so $R^-,R^+$ stay within $\frac14\min(\theta_1,\min\mathcal A^+-\max\mathcal A^-)$ of $\mathcal A^-,\mathcal A^+$ outside $\mathbb D_\rho(x)$), and pick $\varphi_{\mathrm{in}}\in(\max\mathcal A^-,\min\mathcal A^+)$; setting $p_+:=x+(\rho+1)(1,0)\in\Sigma_{\mathrm{out}}$ and $p_-:=x+(\rho+1)(\cos\varphi_{\mathrm{in}},\sin\varphi_{\mathrm{in}})$, the continuous branches $\arg_{[0,2\pi)}(z-p_+)$ and $\arg_{[\varphi_{\mathrm{in}}-2\pi,\varphi_{\mathrm{in}})}(z-p_-)$ on $\Upsilon$ have difference tending to $0$ along $R^-$ and $+2\pi$ along $R^+$, so $\frac{1}{2\pi}\int_{\gamma(R^-,R^+)}d\arg\frac{z-p_+}{z-p_-}=+1$, which equals $+1$ precisely when $p_+\in U_{\mathrm{ext}}$ (the left side of $\gamma(R^-,R^+)$ at $z_{\mathrm{fork}}$) and $p_-\in U_{\mathrm{int}}$, again giving $\Sigma_{\mathrm{out}}\subset U_{\mathrm{ext}}$. For the inner bound when $\widehat{\mathcal A}\cap\Dir(E(x))=\varnothing$, choosing disjoint cones around $\mathcal A^-$, $\mathcal A^+$, and $\Dir(E(x))$ outside $\mathcal K$ separates $\mathcal K\times(\rho,\infty)$ from the $E$-cone by $\Upsilon$, placing $\mathcal K\times(\rho,\infty)\subset U_{\mathrm{int}}$. Measurability of least integer cutoffs follows by countable vertex tests.
+
+\textup{(iv)} Since $R^-(x)[0,m]=R^+(x)[0,m]$, the fork $z_{\mathrm{fork}}$ occurs at step $\ge m$. Because $E(x)[0,m]\ne R^-(x)[0,m]$ and intersections of rays from $x$ are connected prefixes, the last common vertex $z_E$ of $E(x)$ with $R^-(x)\cup R^+(x)$ lies on $R^-(x)[x,z_{\mathrm{fork}})$ at depth $<m$. Thus the connected set $R^-(x)[x,z_{\mathrm{fork}})\cup E(x)[z_E,\infty)$ is completely disjoint from $\Upsilon=\partial U_{\mathrm{int}}$ and contains the distant tail of $E(x)$, so it lies entirely in $U_{\mathrm{ext}}$; in particular $x\in U_{\mathrm{ext}}$. Now take $y\in W_x(R^-(x),R^+(x))$ with $\norm{y-x}_\infty\ge m$, so $y\notin R^-(x)[0,m-1]$. If $y\in R^-(x)[m,z_{\mathrm{fork}}]$, then $\G(x,y)=R^-(x)[x,y]$ starts with $R^-(x)[0,m]$. Otherwise $y\in\overline{U}_{\mathrm{int}}$, so $\G(x,y)$ runs from $x\in U_{\mathrm{ext}}$ to $y\in\overline{U}_{\mathrm{int}}$ and must meet $\partial U_{\mathrm{int}}=\Upsilon=R^-(x)[z_{\mathrm{fork}},\infty)\cup R^+(x)[z_{\mathrm{fork}},\infty)$ at some vertex $z_*$; finite uniqueness identifies $\G(x,z_*)$ with $R^-(x)[x,z_*]$ or $R^+(x)[x,z_*]$, both of which begin with $R^-(x)[0,m]$.
+
+\textup{(v)} If false, there exist $y_j\in W_x(R^-(x),R^+(x))$ with $\norm{y_j-x}_\infty\to\infty$ such that $\G(x,y_j)$ starts with neither $R^-(x)[0,m]$ nor $R^+(x)[0,m]$. By compactness at $x$, pass to a prefix-convergent subsequence $\G(x,y_j)\to g$. By~\textup{(i)}, every vertex of $g$ lies in $W_x(R^-(x),R^+(x))$; since $g[0,m]$ equals neither $R^-(x)[0,m]$ nor $R^+(x)[0,m]$, $g$ has a global end distinct from $R^-$ and $R^+$ whose late tail lies in $U_{\mathrm{int}}$, hence strictly in $(R^-(x),R^+(x))$, contradicting emptiness.
+\end{proof}
+
+\section{Environmental Coalescing Families}\label{sec:families}
+
+We now construct environmental coalescing families at all one-sided supports and establish Theorem~\ref{thm:families}.
+
+\begin{lemma}[Transverse comparison and cyclic order]\label{lem:compare}
+ \textup{[PROVED]} Two stationary coalescing families having the same deterministic supporting slope agree at all roots almost surely on any stationary joining. Moreover, for every prescribed countable collection of distinct environmental coalescing families, their counterclockwise planar circular order agrees almost surely at all roots with the counterclockwise order of their supporting normals in $\Sdual$.
+\end{lemma}
+\begin{proof}
+Suppose first that on a stationary joining with positive probability, a coalescing family $A$ lies strictly counterclockwise of $H$ inside a common strict forward cone with integer normal $n\in\Z^2\setminus\{0\}$ (counterclockwise relative to $-n$, toward $\Rot n$). Choose deterministic $R<\infty$ so that good roots $x$, where $A(x)$ and $H(x)$ stay in $B(x,R)\cup\{x+w:w\text{ in the cone}\}$ and $A(x)\cap H(x)\subset B(x,R)$, have positive probability. For two good roots $x$ and $y=x+k\Rot n$ ($k>2R$), appending the backward ray $\{y-tn:t\ge0\}$ to $H(y)$ separates $x$ below from the distant tail of $A(x)$ above, forcing $A(x)$ to cross $H(y)$ at some vertex $z$. Choosing $v$ on the common tail of $A(x),A(y)$ beyond $z$ and $w$ on the common tail of $H(x),H(y)$ beyond $z$ yields
+\begin{equation}\label{eq:strict-compare}
+ (B_A-B_H)(x,y)=\bigl(T(y,z)+T(z,v)-T(y,v)\bigr)+\bigl(T(x,z)+T(z,w)-T(x,w)\bigr)>0\,,
+\end{equation}
+since both grouped excesses are nonnegative and simultaneous vanishing would put $z\in(A(x)\cap A(y))\cap(H(x)\cap H(y))\subset B(x,R)\cap B(y,R)=\varnothing$. Here is the quantitative recurrence argument for growth along the transverse line. Set $v_\perp:=\Rot n$ and $F(j):=(B_A-B_H)(0,jv_\perp)$. Choose an integer $K>2R$, so~\eqref{eq:strict-compare} gives a positive increment between any two good indices at distance at least $K$. On the positive-probability event that $0$ is good, Poincar\'e recurrence under $\theta_{v_\perp}$ gives a finite first good index $j_*\ge K$. Its increment $F(j_*)$ is strictly positive. Therefore some deterministic $K'\ge K$ and $\delta>0$ give a positive-probability event
+\begin{equation*}
+ \mathcal E=\{0\text{ is good},\ j_*\le K',\ F(j_*)>\delta\}.
+\end{equation*}
+Conditional Birkhoff gives its occurrence density $\pi=\Ee[1_{\mathcal E}\mid\mathcal I_{v_\perp}]$, which is positive on a positive-probability event; no ergodicity of $\theta_{v_\perp}$ is assumed. Greedily retain occurrence indices $i_1<i_2<\cdots$ with spacing at least $K'+K$. At most $K'+K$ occurrences are discarded or retained at each selection, so the retained indices have lower density at least $\pi/(K'+K)$. Put $j_r=i_r+j_*(\theta_{i_rv_\perp}\chi)$ on the stationary joining. Then $j_r\le i_r+K'$, both $j_r$ and $i_{r+1}$ are good, and $i_{r+1}-j_r\ge K$. Additivity gives $F(j_r)-F(i_r)>\delta$ and $F(i_{r+1})-F(j_r)>0$, so $F(j_r)\ge F(i_1)+r\delta$. The bounded difference $j_r-i_r\le K'$ consequently yields
+\begin{equation*}
+ \liminf_{N\to\infty}\frac1N\max_{0\le j\le N}F(j)
+ \ge\frac{\delta\pi}{K'+K}>0
+\end{equation*}
+on that positive-probability event. By Lemma~\ref{lem:cocycle}, this forces $(r_A-r_H)(\Rot n)>0$. Thus $r_A=r_H$ precludes either strict order inside a common forward cone (recall every contact sector $S_r$ lies in a strict forward cone of an axial or diagonal integer normal).
+
+For cyclic order of three distinct environmental families $G_1,G_2,G_3$, each $G_i$ has a translation-invariant, hence deterministic, compact connected direction arc $K_i\subset S_{r_i}$. Since $|S_{r_i}|\le\pi/2$, $K_1\cup K_2\cup K_3$ has total angular measure at most $3\pi/2$; pick an exterior unit direction $\varphi\notin K_1\cup K_2\cup K_3$ and read angles counterclockwise from $\varphi$. Convexity of $\B$ weakly orders $K_1,K_2,K_3$ in the order of $r_1,r_2,r_3\in\Sdual$, overlapping at most at shared corners. If $K_1,K_2$ are weakly ordered and not the same singleton, either $K_1$ contains a direction $u$ strictly preceding $\min K_2$ or $K_2$ contains one strictly following $\max K_1$. In the former case, take open angular neighborhoods $N_i\supset K_i$ with $\varphi\notin\overline{N}_i$ and $u<\inf N_2$, and choose $\rho(\omega)<\infty$ so that after their last exits from $\mathbb D_\rho$, the tails of $G_1(x),G_2(x),G_3(x)$ are pairwise disjoint and stay in $N_1,N_2,N_3$. In the simply connected slit exterior $\mathbb C\setminus(\mathbb D_\rho\cup\{t\varphi:t\ge\rho\})$, the proper arc of $G_2$ separates the lower sector $\{\varphi<\arg z<\inf N_2\}$ from the upper side; since $G_1$ visits angles near $u$ at arbitrarily large radii, its connected tail lies wholly in the lower component, preceding $G_2$ in the circular port order of Lemma~\ref{lem:variation} (include $\{t\varphi:\rho\le t\le\rho'\}$ in the finite core). The second case follows by chart reversal. Finally, if $K_1=K_2=\{p/|p|\}$ is a common corner singleton and $r_2$ follows $r_1$ counterclockwise in $I_p$, then $r_2-r_1=c\,\Rot p$ ($c>0$); taking $n\in\Z^2$ with $n\cdot p>0$ gives $(r_2-r_1)(\Rot n)=c(n\cdot p)>0$, and~\eqref{eq:strict-compare} excludes the reverse order. Countably many triples and roots complete the proof.
+\end{proof}
+
+\begin{proposition}[Canonical families at one-sided supports]\label{prop:references}
+ \textup{[PROVED]} Every endpoint $r$ of $I_p$ ($p\in\partial\B$), including the singleton case $I_p=\{r\}$, is the asymptotic slope of a unique environmental coalescing family $G_r$. Each $G_r$ has finite ancestor sets at every vertex almost surely.
+\end{proposition}
+\begin{proof}
+Fix $p\in\partial\B$ and an endpoint $r$ of $I_p$. For $s\in\R$ put $H_s:=\{z\in\Z^2:r(z)\ge s\}$, $h_s(x):=T(x,H_s)$, and $b_s(x,y):=h_s(x)-h_s(y)$, marking at each $x\notin H_s$ the first outgoing edge of the unique minimizer to $H_s$ (and a sink in $H_s$), together with all finite geodesics $\G(x,y)$ as discrete marks. Averaging the laws over $s\in[0,N]$ produces tight measures whose subsequential weak limit $\mathbf Q$~(T4) as $N\to\infty$ is $\Z^2$-stationary (a shift $\theta_z$ shifts $s$ by $r(z)$, altering the $[0,N]$ average by at most $2|r(z)|/N\to0$) with weight marginal $\Pp$. Sinks vanish, and additivity, domination, recovery, arrow compatibility, calibration, and finite-geodesic marks pass to the limit on finite cylinders; positivity rules out cycles, yielding a stationary compatible geodesic graph on $\mathbf Q$.
+
+By Lemma~\ref{lem:shape}, $h_s(0)/s\to1$ almost surely as $s\to\infty$, and coordinate paths toward $q\in\Z^2$ with $\mu(q)/r(q)$ near $1$ dominate $h_s(0)/s$ in $L^{2+\varepsilon}(\Pp)$ by~\textbf{A2}\textup{(ii)} and Minkowski's inequality. Thus $f(s):=\Ee h_s(0)$ satisfies $f(s)/s\to1$. Since $\Ee b_s(0,z)=f(s)-f(s-r(z))$, averaging $s\in[0,N]$ telescopes to $\Ee_{\mathbf Q}b(0,z)=r(z)$. By Lemma~\ref{lem:cocycle}, $b$ has a $\Z^2$-invariant random slope $R\le\mu$ with $\Ee_{\mathbf Q}R=r$. Since $r(p)=1$ and $R(p)\le\mu(p)=1$, we have $R(p)=1$ $\mathbf Q$-almost surely, so $R\in I_p$; because $r$ is an extreme point of the segment $I_p$, $\Ee_{\mathbf Q}R=r$ forces $R=r$ $\mathbf Q$-almost surely, and all graph rays have directions in $S_r$.
+
+\emph{Upward finite-edge modification.} Let $F\subset E$ be a deterministic finite edge set and fix $\lambda>0$ with $\Pp(\omega_e>\lambda)>0$. For a single edge $e$, let $p_\eta$ be the regular conditional law of $\omega_e$ given $\eta=(\omega_f)_{f\ne e}$~\textup{(T4)}; by~\textbf{A2}\textup{(v)}, $q(\eta):=p_\eta((\lambda,\infty))>0$ $\Pp$-almost surely. Given $\epsilon_e>0$, restrict to $\{q(\eta)\ge\epsilon_e\}$, draw $s$ conditionally from $p_\eta(\cdot\cap(\lambda,\infty))/q(\eta)$, and output $\max(\omega_e,s)$ (killing mass on $\{q(\eta)<\epsilon_e\}$). Since $\max(\omega_e,s)\in\{\omega_e,s\}$, the unnormalized conditional output measure is bounded by $(1+\epsilon_e^{-1})p_\eta$. Iterating over $e\in F$ with small cutoffs $\epsilon_e>0$ retains more than half the mass of any prescribed positive-probability input event while keeping the recomputed finite-target physical/level subprobability bounded by $C_{F,\epsilon}$ times the original law; passing to a subsequential joint limit as $N\to\infty$ bounds the output subprobability on weights and limiting graph marks by $C_{F,\epsilon}\mathbf Q$. Moreover, by Skorokhod representation~\textup{(T4)} along a finite-target subsequence $s_k\to\infty$, all finite-geodesic marks stabilize; hence if a limiting graph ray avoids $F$, its entire $H_{s_k}$-minimizing path eventually avoids $F$ (any visit to an endpoint of $F$ would lie inside a stabilized finite geodesic prefix), so raising $F$ above $\lambda$ preserves those entire target paths and keeps them minimizing.
+
+\emph{Coalescence via polygon barrier and least-ancestor transport.} Suppose $\mathbf Q$ has noncoalescent paths. Since $|S_r|\le\pi/2$, $S_r$ lies in a strict forward cone of an axial normal $n\in\{\pm e_1,\pm e_2\}$ (with cuts $\{z:n\cdot z=m\}$ and transverse period $w=\Rot n$) or diagonal normal $n\in\{(\pm1,\pm1)\}$ (with periodic staircase cuts, e.g.\ $(j,m-j)\to(j+1,m-j)\to(j+1,m-j-1)$ and $w=(1,-1)$ when $n=(1,1)$, so every cut interval has edge count equal to endpoint $\ell^1$-distance). Last-visit refinement, conditional Poincaré recurrence~\textup{(T2)} under $\theta_w$, and countable selection give three fixed ordered roots $o<u<v$ on cut $0$ whose graph rays $A=G(o),B=G(u),A^+=G(v)$ are pairwise disjoint and stay strictly forward after cut $0$ (two separated recurrent disjoint pairs yield at least three forward classes, since two coalescing outer forward rays trap any intervening forward ray). Let $a_m,c_m$ be the first hits of cut $m$ by $A,A^+$. Then $\liminf_{m\to\infty}|a_m-c_m|_1/m=0$ almost surely on this event: otherwise $|a_m-c_m|_1\ge bm$ eventually on a positive subevent, and conditional recurrence under $\theta_w$ supplies arbitrarily many $k$ disjoint translated intervals $[o,v]+j_iw$ whose first-hit intervals on cut $m$ have disjoint interiors by planar noncrossing, whereas the strict forward cone confines all $k$ intervals to span at most $c_{\mathrm{cone}}m$ eventually, impossible for $k>c_{\mathrm{cone}}/b$.
+
+If $M:=\operatorname{ess\,sup}\omega_e<\infty$, nonconstancy of $\omega_e$ (from~\textbf{A2}\textup{(iv)} or~\textup{(vii)}) gives $\Ee\omega_e<M$; choose $\Ee\omega_e<c<\lambda<M$ and note $\mu(z)\le(\Ee\omega_e)|z|_1$. On a positive subevent, select a large deterministic far cut $m$ where the base $[o,v]$ and top $[a_m,c_m]$ each have length at most $\eta H$ with $H:=|(a_m+c_m)/2-o|_1$ and $T(o,a_m)\le c|a_m-o|_1$. The prefixes of $A,A^+$ to $a_m,c_m$ together with $[o,v]$ and $[a_m,c_m]$ bound a finite polygon $V$. Let $x_*$ be the last visit of $B$ to cut $m$, so $G(x_*)$ stays strictly forward thereafter. The strip region $W$ between the full outer rays $A,A^+$ above $[o,v]$ has finite intersection with the half-plane below cut $m+1$ (as $A,A^+$ visit that half-plane finitely often and far transverse points connect to the exterior). Refine the positive subevent to fix a deterministic finite set $K_0$ containing that intersection, $x_*$, and $V$, and to fix the finite code of $V$, $x_*$, and $F:=E(V)\setminus E([o,v]\cup[a_m,c_m]\cup A\cup A^+)$. All three rays $A,A^+,G(x_*)$ avoid $F$. Raise $F$ above $\lambda$: any interior crossing of $V$ from $[o,v]$ to $[a_m,c_m]$ avoiding $A\cup A^+$ and using no base or top edge has length at least $(1-2\eta)H$ and uses only edges of $F$, hence costs at least $\lambda(1-2\eta)H$. Meanwhile, following $[o,v]$ to $o$, $A$ to $a_m$, and $[a_m,c_m]$ costs at most $[c+(c+2M)\eta]H$ since $|a_m-o|_1\le H+|a_m-c_m|_1/2$; for small $\eta>0$ this is strictly below $\lambda(1-2\eta)H$. When $M=\infty$, bound the boundary detour on $[o,v]\cup A[o,a_m]\cup[a_m,c_m]$ by a deterministic $K<\infty$ on a positive subevent and choose $\lambda>K+1$: since the interior crossing uses at least one edge of $F$, its cost exceeds $\lambda>K$. Applying the upward modification on $F$ to this positive event preserves the entire target paths of $A,A^+,G(x_*)$ and forbids any output ray starting outside $K_0$ below cut $m+1$ from joining $G(x_*)$ (compatibility prevents crossing $A\cup A^+$ and leaving it, while entering $W$ through $[o,v]$ and reaching cut $m$ produces a forbidden interior crossing of $V$).
+
+Order $\Z^2$ lexicographically by $(n\cdot z,w\cdot z)$. In any $\Z^2$-stationary compatible graph, transporting mass $1$ from each vertex to its $(n\cdot z,w\cdot z)$-least ancestor (when one exists) gives expected incoming mass at most $1$ by~\textup{(T3)}, so incoming mass is finite everywhere almost surely---hence also on the dominated output subprobability. Yet along $G(x_*)$, every ancestor below cut $m+1$ lies in the finite set $K_0$ and includes $x_*$, so the nondecreasing finite ancestor subsets in $K_0$ stabilize along $G(x_*)$ and their least element receives infinite mass, a contradiction. Thus $\mathbf Q$ coalesces almost surely, and calibration at common downstream vertices identifies $b$ with the Busemann function of the graph.
+
+Taking two conditionally independent copies of the graph over $\Omega$ yields a stationary joining on which Lemma~\ref{lem:compare} forces equality almost surely; for any finite prefix cylinder of conditional probability $q(\omega)$, disagreement has expectation $2\Ee[q(1-q)]=0$, so $q(\omega)\in\{0,1\}$ almost surely, making the graph a measurable environmental family $G_r$, unique by Lemma~\ref{lem:compare}.
+
+Finally, Lemma~\ref{lem:finite-ancestry}\textup{(ii)} applies to the stationary compatible coalescing graph just constructed and proves finite ancestor sets simultaneously at every vertex.
+\end{proof}
+
+\begin{lemma}[Graphs in one contact sector]\label{lem:contact}
+ \textup{[PROVED]} Every stationary compatible geodesic graph on a stationary extension $\mathbf Q$ of $\Pp$ whose rays have directions in a single deterministic contact arc $S_r$ ($r\in\Sdual$) coalesces almost surely.
+\end{lemma}
+\begin{proof}
+Suppose first that $\mathbf Q$ fails to coalesce. Last-visit refinement gives fixed ordered roots $o_1<o_2$ on cut $0$ and an event $E$ with $\mathbf Q(E)>0$ on which their rays are disjoint and stay forward. Choose $\ell\ge1$ with $o_1+\ell w\ge o_2$, adjoin i.i.d.\ $\mathrm{Unif}(0,1)$ priorities $(\xi_i)_{i\in\Z}$ at $o_1+iw$, and retain $i\in\Z$ when $\theta_{iw}^{-1}E$ holds and $\xi_i=\min_{|j-i|<\ell}\xi_j$. Retained indices have positive density $\theta=\mathbf Q(E)/(2\ell-1)>0$ and spacing at least $\ell$, so their lower rays from $o_1+iw$ are pairwise disjoint (the upper ray of an earlier pair together with the backward cut separates a later lower root from the earlier lower ray, and crossing the upper ray would merge with it). Transporting unit mass along $\Z$ from each retained index to the staircase/axial cell of its lower ray's first hit on cut $m$ gives mean incoming mass $\theta$ per cell by $\theta_w$-stationarity and Tonelli's theorem. Since each cell has at most $2$ vertices and arrivals are distinct with at least $m-2$ ancestral steps, $\Z^2$-stationarity gives $\theta\le 2\mathbf Q(0\in C_{m-2})$, where $C_k$ is the event of having an ancestor $k$ steps back. By finite branching, $\bigcap_{k\ge1}C_k=\{0\text{ has infinite ancestry}\}$ has probability at least $\theta/2>0$.
+
+Choose a reference canonical family $A=G_s$ from Proposition~\ref{prop:references} whose slope $s$ norms the entire face $F_r$ ($s=r$ if $F_r$ is a nondegenerate flat segment, or either endpoint of $I_p$ if $F_r=\{p\}$); $A$ has finite ancestor sets almost surely. By Lemma~\ref{lem:finite-ancestry}\textup{(i)}, the infinite-ancestry set $I$ of the tested graph has out-degree $1$ and in-degree $1$ everywhere on $I$, so the successor map $\mathrm{succ}(\omega',G'):=(\theta_{X_1}\omega',\theta_{X_1}G')$ preserves the finite measure $\mathbf Q(\cdot\cap\{0\in I\})$ ($\Ee_{\mathbf Q}[1_{\{0\in I\}}f\circ\mathrm{succ}]=\Ee_{\mathbf Q}[f\cdot\#\{I\text{-predecessors of }0\}]=\Ee_{\mathbf Q}[1_{\{0\in I\}}f]$). On $\{0\in I\}$, the step defect $d:=\omega_{\{0,X_1\}}-B_A(0,X_1)\ge0$ satisfies $d\le 2\sum_{e\ni 0}\omega_e\in L^1(\mathbf Q)$, and by Lemmas~\ref{lem:shape} and~\ref{lem:cocycle} (the uniform asymptote of $B_A$), Proposition~\ref{prop:references} for $A$, and $\Dir(X)\subset S_r\subset S_s$,
+\[
+ \sum_{j=0}^{n-1}d\circ\mathrm{succ}^j=T(0,X_n)-B_A(0,X_n)=\mu(X_n)-s(X_n)+o(|X_n|)=o(n)\,.
+\]
+Lemma~\ref{lem:stationarity}\textup{(i)} on the $\mathrm{succ}$-invariant probability $\mathbf Q(\cdot\mid0\in I)$ gives $d=0$ almost surely there. Every $B_A$-tight edge $x\to y$ is the unique $A$-successor of $x$ (appending $A(y)$ up to a common downstream vertex $z\in A(x)\cap A(y)$ gives equality in triangle/calibration, forcing $y\in A(x)$ by finite geodesic uniqueness). Hence every bigeodesic in $I$ lies entirely in $A$, contradicting finite ancestry of $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:families}]
+Let $D\subset\Sdual$ be the set of asymptotic slopes of environmental coalescing families. Lemmas~\ref{lem:cocycle} and~\ref{lem:compare} give well-defined slopes and uniqueness at each $r\in D$, and Lemma~\ref{lem:finite-ancestry}\textup{(ii)} gives finite ancestor sets at all vertices. Proposition~\ref{prop:references} places every endpoint of $I_p$ ($p\in\partial\B$) in $D$. In local convex-graph charts of $\partial\B$, monotonicity of one-sided derivatives shows that the open boundary arcs outside the closure of exposed dual points are precisely interiors of nondegenerate dual segments $I_p$ at corners $p\in\partial\B$ (of which there are at most countably many, each derivative jump containing a distinct rational). Lattice symmetries preserve $\Pp$ and hence $D$. Coalescence makes $\Dir(G_r(x))$ independent of $x$ and $\Z^2$-invariant, hence deterministic, nonempty, compact, and connected inside $S_r$.
+
+For a strictly monotone sequence $r_n\to r$ in $D$, Lemma~\ref{lem:compare} orders the rays $G_{r_n}(x)$ monotonically at every root $x\in\Z^2$ (cut at a distant canonical reference), so finite branching stabilizes every finite prefix to a limiting compatible environmental geodesic graph $H$. By~\eqref{eq:variation}, $B_{r_n}(x,y)$ has bounded variation at most $4T(x,y)$ along $n$, hence converges to a dominated additive cocycle $b(x,y)$ calibrating $H$. Dominated convergence ($|B_{r_n}(0,e_i)|\le T(0,e_i)\in L^1(\Pp)$) gives $\Ee b(0,e_i)=\lim_n r_n(e_i)=r(e_i)$, so Lemma~\ref{lem:cocycle} assigns $b$ deterministic slope $r$ and confines $H$ to $S_r$. Lemma~\ref{lem:contact} makes $H$ coalesce almost surely, so $r\in D$, $H=G_r$, and $b=B_r$. Every convergent sequence in $\Sdual$ has a constant or strictly monotone subsequence, so $D$ is closed (hence compact), and every component of $\Sdual\setminus D$ lies in $\operatorname{int}I_{p_J}$ for a corner $p_J$. Finally, for fixed $x,y\in\Z^2$ and $z\in G_r(x)\cap G_r(y)$, once $G_{r_n}(x)$ and $G_{r_n}(y)$ match $G_r(x)$ and $G_r(y)$ through $z$, coalescence of $G_{r_n}$ yields $B_{r_n}(x,y)=T(x,z)-T(y,z)=B_r(x,y)$ eventually. All statements in~\textup{(i)}--\textup{(iv)} use only countably many slopes and roots on one common full event.
+\end{proof}
+
+
+
+\section{Uniform Busemann Linearity Outside Complementary Intervals}\label{sec:retained}
+
+Fix the countable dense skeleton $Q\subset D$ containing all complementary endpoints and four rotated reference slopes, on their common invariant full event. Use an exterior canonical reference end as a linear order cut, with its slope in $Q$ placed at both endpoints of the chart. An empty lower or upper $Q$-cut is assigned that endpoint value. For a retained end the lower and upper $Q$-cuts have the same value in $D$: otherwise the open arc between them would contain no $Q$ and therefore no $D$, would be a component $J=(a,b)$ with $a,b\in Q$, and would put the end strictly in $(G_a,G_b)$. At a canonical $Q$-end assign its own slope. Thus every retained ray has a unique label $\ell(g)\in D$. In a chart crossing the original cut choose another one of the four reference ends as exterior cut; the local comparisons and label agree on overlapping charts. Tail equivalence and planar order are Borel on rooted step words, so the retained condition and its cut label require no measurable quotient of global ends.
+
+\begin{lemma}[Uniqueness at a fixed retained label]\label{lem:local}
+\textup{[PROVED]} For each fixed deterministic $r\in D$, almost surely at every root every retained ray $g\in\Eret$ with $\ell(g)=r$ equals $G_r$ at its root.
+\end{lemma}
+\begin{proof}
+Choose deterministic monotone sequences in $Q$ approaching $r$ from each side where $D$ accumulates. Theorem~\ref{thm:families}\textup{(iv)} gives their prefix convergence to $G_r$ simultaneously at every root. A retained ray of label $r$ is squeezed between these barriers on accumulating sides. On an isolated side, $r\in Q$ is a complementary endpoint, and the retained-ray condition bounds it by $G_r$ itself: going past $G_r$ on that side would put its end strictly in the removed interval. Hence at every depth its prefix equals the prefix of $G_r$; the rays are equal. Only the fixed $r$ and countably many barriers and roots are used.
+\end{proof}
+
+\begin{lemma}[Finite comparison]\label{lem:finite-envelope}
+\textup{[PROVED]} Let $S\subset Q$ be a finite set containing at least four slopes, and let $a,b$ be consecutive in its circular order. Set
+\begin{equation*}
+ U_S(x,y)=\max_{s\in S}B_s(x,y),\qquad L_S(x,y)=\min_{s\in S}B_s(x,y)\,.
+\end{equation*}
+For every end $g$ strictly between $G_a,G_b$, at every pair $x,y$,
+\begin{align}\label{eq:finite-envelope}
+ \min(B_a,B_b)(x,y)-(T+L_S)(x,y)
+ &\le B_g(x,y)\notag\\
+ &\le\max(B_a,B_b)(x,y)+(T-U_S)(x,y)\,.
+\end{align}
+The same inequalities hold if $g$ is either endpoint.
+\end{lemma}
+\begin{proof}
+Write $M=\max(B_a(x,y),B_b(x,y))$. If $B_g(x,y)\le M$, the upper bound follows from $U_S\le T$. Otherwise, for any $s\in S\setminus\{a,b\}$, a value $B_s(x,y)>M$ would give strict alternation along $G_a,g,G_b,G_s$ at a level between $M$ and $\min(B_g(x,y),B_s(x,y))$. Lemma~\ref{lem:variation} rules this out. Hence $U_S(x,y)=M$ and domination gives $B_g(x,y)\le T(x,y)=M+T(x,y)-U_S(x,y)$. Apply the upper bound to $(y,x)$, using antisymmetry of every Busemann function, to obtain the lower bound. At an endpoint both bounds follow directly from $T-U_S,T+L_S\ge0$.
+\end{proof}
+
+\begin{proposition}[Uniform linearity on retained rays]\label{prop:retained}
+\textup{[PROVED]} On one invariant full-probability event, every $r\in D$ is realized at every root by a retained ray linear to $r$, and~\eqref{eq:main-uniform} holds at every fixed test root.
+\end{proposition}
+\begin{proof}
+We first construct finite subsets that respect large complementary intervals. Parametrize the dual circle by Euclidean arclength, of total length $L$. Fix $0<\epsilon<L/8$. Choose a finite $(\epsilon/8)$-net for $D$ in circular arclength with centers in $Q$, include the four reference slopes, and include both endpoints of every complementary component of length at least $\epsilon/4$. There are finitely many such components, since their disjoint lengths sum to at most $L$. Denote the resulting finite set by $S_\epsilon\subset Q$.
+
+Every consecutive arc $(a,b)$ of $S_\epsilon$ either is a component of the complement of $D$ or has length less than $\epsilon$. Indeed, if its length is at least $\epsilon$, its open middle part, obtained by deleting length $\epsilon/8$ at either end, contains no point of $D$: such a point would have a net center in $(a,b)$. This middle part lies in a single complementary component of length at least $3\epsilon/4$. Its two endpoints were included in $S_\epsilon$ and lie in $[a,b]$. Consecutiveness forces them to be $a,b$, as required. This argument also covers finite $D$ and isolated slopes.
+
+For every unit primal vector $u$, some support in $D$ attains $\mu(u)$, because $D$ contains the endpoints of $I_{u/\mu(u)}$. The net therefore gives, for all $z\in\R^2$,
+\begin{equation}\label{eq:finite-supports}
+ 0\le\mu(z)-\max_{s\in S_\epsilon}s(z)\le\epsilon|z|,
+ \qquad 0\le\mu(z)+\min_{s\in S_\epsilon}s(z)\le\epsilon|z|\,.
+\end{equation}
+Here Euclidean arclength bounds the Euclidean operator norm difference of two functionals; the second estimate applies the first to $-z$.
+
+Take $\epsilon$ in a fixed positive sequence decreasing to zero. At a fixed test root $x$, intersect the shape event and the finitely many canonical asymptotes for every $S_\epsilon$. On this countable intersection,
+\begin{equation*}
+ e_{\epsilon,x}(N):=\sup_{|z|\ge N}\frac{|T(x,x+z)-\mu(z)|+
+ \max_{s\in S_\epsilon}|B_s(x,x+z)-s(z)|}{|z|}\ \longrightarrow\ 0\,.
+\end{equation*}
+This supremum is only over the countable lattice and a finite set of canonical families. Equations~\eqref{eq:finite-supports} imply $T-U_{S_\epsilon},T+L_{S_\epsilon}\le(\epsilon+e_{\epsilon,x}(N))|z|$ for $|z|\ge N$.
+
+Let $g$ be any retained ray and $r=\ell(g)$. If its end is a canonical end in $S_\epsilon$, its error is bounded by $e_{\epsilon,x}(N)|z|$. Otherwise choose the consecutive pair $G_a,G_b$ that brackets it in the linear order cut at the exterior reference. To make this precise, subdivide the circle by its four reference ends, all in $S_\epsilon$. If $g$ is not a reference, it lies in exactly one open reference interval; cut at a different reference, outside that interval. Then $G_a<g<G_b$ is a linear bracket inside this chart, including when the original global cut lay between $a$ and $b$. The cut label is computed in this chart by the same lower and upper $Q$-cuts; changing an exterior cut does not change the resulting point of $D$. The corresponding slope arc cannot be a complementary component: that would put $g$ in its removed open end interval. Its arclength is therefore less than $\epsilon$, and the cut definition gives $r\in[a,b]$. Thus $|a(z)-r(z)|,|b(z)-r(z)|\le\epsilon|z|$. Lemma~\ref{lem:finite-envelope} now gives, for every such $g$ and every $|z|\ge N$,
+\begin{equation*}
+ |B_g(x,x+z)-r(z)|\le\bigl(2\epsilon+2e_{\epsilon,x}(N)\bigr)|z|\,.
+\end{equation*}
+Take the supremum over rays only after this pathwise inequality has been proved. Let $N\to\infty$, then $\epsilon\to0$. Intersect over the countably many test roots $x$. This proves~\eqref{eq:main-uniform} without a random pseudometric, a subadditive theorem for variation, or a measurable supremum over rays.
+
+For simultaneous realization, at each $r\in D\setminus Q$ and each root take a monotone prefix limit of $G_q$ as $q\in Q$ approaches $r$. Since all complementary endpoints are in $Q$, both sides of such an $r$ accumulate in $D$. Finite branching and the circular rooted order give a ray whose lower and upper $Q$-cuts both equal $r$. To retain strict comparison with a fixed $q<r$, first choose $q'\in Q$ with $q<q'<r$: the limit is weakly above $G_{q'}$ and hence strictly above $G_q$. Use an intermediate $q'$ in $(r,q)$ for the other side. It is retained, and the estimate just proved makes it linear to $r$. For $r\in Q$ use $G_r$ itself. These are pathwise constructions for every $r$, requiring no intersection of uncountably many probability-one events. Calibration and shape also place each realized ray's directions in $S_r$.
+\end{proof}
+
+\section{Complementary Intervals, Resampling Count, and Corner Direction}\label{sec:gaps}
+
+To classify rays inside a complementary end interval $\cO_J$ ($J=(a,b)\subset\operatorname{int}I_{p_J}$), we use a conditional single-edge lowering count (from~\textbf{A2}\textup{(vi)--(vii)}) to establish one-sided root transfer, late witnesses on reference boundaries, environmental ideal cuts, and a level-curve coarea flow identifying the common direction set $K_J$ with $\{p_J/|p_J|\}$.
+
+\subsection{Conditional resampling count and one-sided root transfer}
+
+\begin{lemma}[Conditional single-edge resampling count]\label{lem:count}
+ \textup{[PROVED]} Let $\mathcal F_n:=\sigma(\omega_e:e\in E(K_n))$, and fix deterministic constants $a,b,p>0$ and $N_0\in\N$. Suppose a measurable failure event $A\in\mathcal F$ and one measurable input selection produce, on $A\cap C_n$ where $\Pp(C_n)=1-o(1)$, at least $an$ eligible edges outside $E(K_n)$ such that conditionally redrawing any single eligible edge $e$ given $(\omega_f)_{f\ne e}$ lands with conditional probability at least $p$ in a set of output environments lying in $A^c$ where $e$ belongs to the union of at most $N_0$ fixed measurable output path selections of total edge count at most $bn$ (as an output-only property). Then $\Pp(A)=0$.
+\end{lemma}
+\begin{proof}
+For each edge $e\notin E(K_n)$, couple $\omega$ and $\omega^{(e)}$ by drawing $\omega_e$ and $\omega'_e$ conditionally independently from the regular conditional distribution of $\omega_e$ given $(\omega_f)_{f\ne e}$~\textup{(T4)}; both $\omega$ and $\omega^{(e)}$ have law $\Pp$ conditionally on $\mathcal F_n$. Letting $R_e$ denote the output event in $A^c$ where the output length bound holds and $e$ lies on the fixed output selection, we have $p\,\Pp(A\cap C_n\cap\{e\text{ eligible}\}\mid\mathcal F_n)\le\Pp(R_e\mid\mathcal F_n)$ for each $e\notin E(K_n)$ and $\sum_{e\notin E(K_n)}1_{R_e}\le bn\,1_{A^c}$ pointwise. Summing over $e\notin E(K_n)$ and dividing by $anp$ yields
+\[
+ \Pp(A\mid\mathcal F_n)\le\Pp(C_n^c\mid\mathcal F_n)+\frac{b}{ap}\Pp(A^c\mid\mathcal F_n)\,.
+\]
+Since $\Ee[\Pp(C_n^c\mid\mathcal F_n)]=\Pp(C_n^c)\to0$, passing along an almost-surely convergent subsequence via Lévy's upward martingale convergence theorem gives $1_A\le(b/(ap))1_{A^c}$ almost surely, forcing $\Pp(A)=0$.
+\end{proof}
+
+\begin{lemma}[One-sided root transfer]\label{lem:transfer}
+ \textup{[PROVED]} On one translation-invariant full-probability event, simultaneously for all roots $v,x\in\Z^2$, all closed canonical reference sectors cut at an exterior canonical end, and all refined prefix cylinders $P$ at $v$ avoiding that cut and both sector boundaries: if $h$ is the counterclockwise minimum ray in $P$, every subsequential prefix limit of $\G(x,h_j)$ as $j\to\infty$ lies at or below $h$ in global end order; if $h$ is the maximum ray in $P$, every subsequential prefix limit lies at or above $h$.
+\end{lemma}
+\begin{proof}
+Treat the minimum case (reversing orientation gives the maximum). Any subsequential limit of $\G(x,h_j)$ that meets $h$ shares the tail of $h$ by finite geodesic uniqueness. Suppose a bad limit $k>h$ disjoint from $h$ occurs; countably encode $x$, $v$, the cylinder prefix $P$ (lengthened to avoid the exterior cut and sector boundaries), a bad prefix $P_{\mathrm{bad}}$ of $k$ at $x$ strictly above $h$, and the finite diverging reference prefixes, letting $A$ be the event that this encoded failure occurs. On $A$, the excess of continuing $\G(x,h_j)$ along $h$ decreases to $0$; fix $y\in h$ where $\G(x,y)$ starts with $P_{\mathrm{bad}}$ and has continuing excess $<\delta/2$, and fix $\G(v,x)$. Call a heavy edge $e=\{e^-,e^+\}$ ($\omega_e>t$) along $h$ beyond $y$ eligible if $T(v,e^-)>\max_{z\in\G(v,x)\cup\G(x,y)}T(v,z)$. Lowering $\omega_e$ below $t-\delta$ (conditional probability $>\delta$ by~\textbf{A2}\textup{(vii)(a)}) preserves $h$ in full, and every late new path $\G'(x,h_j)$ traverses $e$ forward (gaining $>\delta$ against excess $<\delta/2$, while avoiding competitors do not improve and reverse traversal would contradict $h$'s minimizing prefix), stabilizing to a ray $q$ from $x$ through $e$ with the tail of $h$.
+
+In the lowered environment, the intrinsic minimum $a$ of cylinder $P$ at $v$ satisfies $a\le h$ and uses $e$ forward (an avoiding $a$ would be an old ray in $P$, forcing $a=h$ by old/new minimality and contradicting avoidance). If the fixed reference prefixes fail in the output, $A^c$ holds; otherwise, if $a=h$, $\G'(x,a_j)\to q$ kills the bad limit. If $a<h$ with last common vertex $w$ beyond $e$, then for $a_j$ past $w$, $\G'(x,a_j)$ cannot cross $q$ after splitting from $q$ and targets the clockwise side of $q$, so every limit $k'$ of $\G'(x,a_j)$ satisfies $k'\le q\equiv h$. Any surviving bad limit $k'>a$ starting with $P_{\mathrm{bad}}$ would satisfy $a<k'<h$ (as meeting $a$ or $q$ forces traversal of $e$ and meets $a$), whereas the proper curve formed by the tails of $a$ and $h$ after $w$ avoids $\G(v,x)$ (since $T'(v,\cdot)\ge T'(v,e^-)=T(v,e^-)$ on those tails while $T'(v,\cdot)\le T(v,\cdot)$ on $\G(v,x)$) and separates $x$ from the end of $k'$, forcing $k'$ to meet $a$ or $h$ after $w$, a contradiction. Thus every successful lowering lands in $A^c$ and charges $e$ to the single recomputed $P$-minimum ray $a$ at $v$.
+
+Between the last visit of $h$ to $K_n$ and first hit of $\partial K_{2n}$, $h$ has $\ge n$ edges and, with probability $1-o(1)$ by~\textbf{A2}\textup{(vii)(b)}, at least $\gamma n$ heavy edges (all eventually past the fixed finite cutoffs). Under~\textbf{A2}\textup{(vi)} at scale $2n$, old geodesics between $K_{2n}$ vertices have length $\le 2Ln$, so in the lowered environment any ray from $v\in K_{2n}$ up to its last visit to $K_{2n}$ (either old minimizing or two old minimizing pieces joined across $e$) has length at most $4Ln+1$. Defining this $(4Ln+1)$ bound on the single output selection $a$ as an output-only good event, Lemma~\ref{lem:count} yields $\Pp(A)=0$. Intersecting over countably many codes completes the proof.
+\end{proof}
+
+\subsection{Late witnesses, covariant ideal cuts, and common corner direction}
+
+\begin{lemma}[Late witnesses along rotated canonical references]\label{lem:late}
+ \textup{[PROVED]} Fix consecutive $\Rot$-rotated canonical references $L<U$ (from the four symmetric references in $Q$) and a measurable translation-covariant tail-closed class $\mathcal C$ of rays in their closed sector $[L,U]$. If a measurable covariant tail-invariant property $\mathcal P$ holds with positive probability for some ray in $\mathcal C$ from $0$, then $\Pp$-almost surely, at every root $x\in\Z^2$ and for every finite box $B_0$, there exist vertices arbitrarily far along $L(x)$ and along $U(x)$ from which rays in $\mathcal C$ with property $\mathcal P$ start, remain in $[L(x),U(x)]$, and avoid $B_0$.
+\end{lemma}
+\begin{proof}
+Work at root $x=0$ (countably many translations give all $x\in\Z^2$). Since $U$ is the $\Rot$-image of $L$, their deterministic direction arcs are $90^\circ$ rotations of one arc of width at most $\pi/2$.
+
+\emph{Case 1: Direction-arc width $<\pi/2$.} Choose orthonormal real coordinates $(r,s)\in\R^2$ so $\Dir(L)$ and $\Dir(U)$ lie strictly inside the cone $V=\{r\ge c|s|\}$ ($c>0$) on opposite sides of the $r$-axis, and let $\Gamma_v:=\{v-te_1:t\ge0\}$ be the geometric westward half-line from $v$ in $(r,s)$-coordinates (used solely for planar separation). Fix $m$ large so that on a positive-probability subevent $E_0$, $0$ starts a $\mathcal C$-ray with $\mathcal P$ and $L(0),U(0)$ have at most $m$ vertices outside $V$, confining $[L(0),U(0)]$ to the $(m+1)$-neighborhood of $V$. Fix $0<d_1<d_2<c$. By $\Z^2$-ergodicity~(T2) applied to positive-area polygons scaled by $n$, for all large $n$ there exist $\theta_v$-good vertices $v$ in $\{d_1 n\le v_1\le d_2 n,\;-2n\le v_2\le -n\}$. For such $v$, $[L(v),U(v)]$ misses $B_0$ and $P:=\{-te_1:t\ge0\}$, while $\Gamma_v$ stays at distance $\ge(c-d_2)n/\sqrt{1+c^2}$ outside $V$, hence misses the embedded paths of $L(0)$ and $U(0)$ for all large $n$.
+
+\emph{Case 2: Direction-arc width $=\pi/2$ ($\ell^1$-diamond geometry).} If $|\Dir(L)|=\pi/2$, its supporting line $r_1=h$ contains $(h,\pm h)$, so $D_4$ symmetry and convexity identify $\B$ in suitable orthonormal $(r,s)$-coordinates with $\{|r|+|s|\le h\}$, i.e.\ $\mu(r,s)=q_\diamond(|r|+|s|)$ ($q_\diamond>0$), with $\Dir(L)$ and $\Dir(U)$ the full southeast and northeast quadrants. Choose $0<c\le\sqrt2-1$ and $0<\epsilon<10^{-3}$, and define in $(r,s)$-coordinates $W:=\{r\ge c|s|\}$, $V:=\{r\ge -c|s|\}$, $Z_n:=ne_1+[-\epsilon n,\epsilon n]^2$, and $\mathcal A_n:=(W^c+\epsilon ne_1)\cap(K_{n/2}^{\mathrm{geom}}\setminus K_{10\epsilon n}^{\mathrm{geom}})$. Elementary $\ell^1$ arithmetic gives $\mu(z-y)-\mu(z)\ge q_\diamond\min(7-10c,8)\epsilon n$ and $\mu(z-y)-\mu(y)\ge q_\diamond(1-c-4\epsilon)n$ for all $z\in Z_n$ and $y\in\mathcal A_n$, so~\eqref{eq:moving} forces $T(z,y)>\max(T(0,z),T(0,y))$ for all large $n$; hence no geodesic from $0$ visiting $Z_n$ can visit $\mathcal A_n$ in either order. Since $e_1\in\Dir(L)$, $L(0)$ visits $Z_n$ at arbitrarily large integer scales $n$. Along such scales $n$, $\Z^2$-ergodic averages supply good sources $v$ ($V$-excursion cutoff $m$) in $\{-3n/10\le v_2\le -n/5,\;\epsilon n/3\le v_1-c|v_2|\le 2\epsilon n/3\}$. Their sectors $[L(v),U(v)]$ stay in the $(m+1)$-neighborhood of $v+V$, avoiding $B_0$ and $P$ ($\dist(-te_1,v+V)\ge(\epsilon n/3+t)/\sqrt{1+c^2}$). On $\Gamma_v\cap K_{n/2}^{\mathrm{geom}}$, endpoints of lattice edges crossing $\Gamma_v$ lie in $\mathcal A_n$ and are excluded from $L(0)$ by the $\mu$-gap above; outside $K_{n/2}^{\mathrm{geom}}$, crossing edges have $r\le -n/2+2$ and $|s|\le 3n/10+1$, whose angle from the southeast quadrant exceeds $\pi/8$ and is excluded once $n$ exceeds twice the finite $\pi/8$-cone radius of $L(0)$. Thus $\Gamma_v\cap L(0)=\varnothing$ at arbitrarily large scales $n$.
+
+\emph{Contact extraction in both cases.} Enlarge $B_0$ to contain $L(0)\cap U(0)$ and all contacts of $L(0),U(0)$ with $P$, let $p_*=-\rho_* e_1$ be the last contact of $L(0)$ with $P$, and form the proper curve $\Sigma:=\{-te_1:t\ge\rho_*\}\cup L(0)[p_*,\infty)$. Since $\Gamma_v$ has $v_2<0$ and misses $\Sigma$, connecting $(r,v_2)$ to $(r,-1/2)$ at a far negative $r$ shows $v$ lies on the south side of $\Sigma$, whereas $[L(0),U(0)]$ lies on the north side. If the witness ray $g$ from $v$ shares the end of $L(0)$, their common tail beyond $B_0$ already gives the desired late suffix on $L(0)$; otherwise $g$ must cross $\Sigma$, cannot hit $P$ (as $[L(v),U(v)]\cap P=\varnothing$), and therefore meets $L(0)$ beyond $B_0$ at a last contact $w_*$. We retain only the witness suffix $g[w_*,\infty)$, a ray from $w_*\in L(0)$; no class membership or geodesicity is claimed for its concatenation $L(0)[0,w_*]\cup g[w_*,\infty)$ with the reference prefix, and none is needed, since the lemma and its applications use only witness rays starting at late reference vertices. This suffix stays inside $[L(0),U(0)]$ (any south excursion cannot return and would violate end order, while two hits of $U(0)$ force equality with $U(0)$ between them by finite uniqueness) and retains $\mathcal C$ and $\mathcal P$ by tail closure and tail invariance. Reflecting $s\mapsto -s$ and swapping $L,U$ gives late witnesses along $U(0)$.
+\end{proof}
+
+\begin{lemma}[Covariant ideal cuts]\label{lem:ideal}
+ \textup{[PROVED]} Every prescribed measurable translation-covariant upper ideal $\mathcal U$ of global ends in $[L,U]$ excluding $L$ and containing $U$ has an environmental coalescing cut: on one full event for $\mathcal U$, its rooted infima $G(x)$ form a canonical family $G_r$ ($r\in D$).
+\end{lemma}
+\begin{proof}
+Successive first extendible refined depth-$m$ cylinders meeting $\mathcal U$ define the rooted infimum $G(x)$ measurably and covariantly at every $x\in\Z^2$. For $z\in G(x)$, suffixes of $\mathcal U$-rays approaching $G(x)$ lie in $\mathcal U$ at $z$, giving $G(z)\le G(x)[z,\infty)$. If $G(z)<G(x)[z,\infty)$, take a $\mathcal U$-ray at $z$ strictly below $G(x)[z,\infty)$ and let $h$ be the maximum ray in a refined prefix cylinder around it avoiding $G(x)[z,\infty)$, the exterior cut, and sector boundaries; then $h\in\mathcal U$ and $h<G(x)[z,\infty)$. If $\G(x,h_j)$ hits $z$ infinitely often, $G(x)[x,z]\cup h$ is a $\mathcal U$-ray strictly below $G(x)$, impossible; otherwise all late $\G(x,h_j)$ avoid $z$ and stay trapped at or below $G(x)$, so any prefix limit $k$ satisfies $k<G(x)$, whereas Lemma~\ref{lem:transfer} (maximum case) gives $k\ge h\in\mathcal U$, putting $k\in\mathcal U$ below $G(x)$, a contradiction. Hence $G(z)=G(x)[z,\infty)$, so $G$ is compatible!
+
+Applying Lemma~\ref{lem:late} to the compatible class of $G$-rays and the indicator $1_{\mathcal U}(G(\cdot))$ forces $1_{\mathcal U}(G(x))\equiv\beta\in\{0,1\}$ deterministically across all $x\in\Z^2$ (lower late witnesses with $1_{\mathcal U}=1$ lie $\le G(x)$ by compatibility, forcing $1_{\mathcal U}(G(x))=1$; upper late witnesses with $1_{\mathcal U}=0$ force $0$), making $G(x)$ the minimum of $\{1_{\mathcal U}=1\}$ if $\beta=1$ or maximum of $\{1_{\mathcal U}=0\}$ if $\beta=0$. Likewise, applying Lemma~\ref{lem:late} to hitting a countable basis of open direction arcs (whose closures miss an exterior reference, where angular hitting is order-convex) yields one deterministic nonempty compact connected direction set $K_G=\Dir(G(x))$ at all $x\in\Z^2$. Moreover, bracketing $G(y)$ outside any finite source box by late $G$-witnesses on $L$ and $U$ of bit $\beta$ shows every point-to-$G(y)$ limit from $x$ has bit $\beta$; hence it equals $G(x)$ whenever $G(y)\le G(x)$ ($\beta=1$) or $G(y)\ge G(x)$ ($\beta=0$).
+
+Finally, partition $\Z^2$ into $(2n+1)\times(2n+1)$ cells with independent uniform random offset in $\{0,\dots,2n\}^2$, and call a root $x$ \emph{favorable} if it compares favorably with the center $c$ of its cell ($G(c)\le G(x)$ if $\beta=1$, $G(c)\ge G(x)$ if $\beta=0$). Favorable comparison holds in probability, not samplewise: no majority of favorable roots in a cell is claimed or needed. In the case $\beta=1$, put $p_d:=\Pp(G(d)\le G(0))$ for $d\in K_n$. Covariance and stationarity give $p_{-d}=\Pp(G(-d)\le G(0))=\Pp(G(0)\le G(d))$, and total order of global ends gives $p_d+p_{-d}\ge1$. The independent uniform offset makes the displacement $d$ from the origin to the center of its cell uniform on the symmetric set $K_n$ and independent of $\omega$, hence
+\[
+ \Pp(\text{the origin is favorable})=|K_n|^{-1}\sum_{d\in K_n}p_d\ge\tfrac12\,;
+\]
+for $\beta=0$ reverse the inequalities. In each cell choose a far target on $G(c)$ such that cell passage differences approximate $B_{G(c)}$ within $1/n$ and the target geodesics from the favorable roots of the cell have their first $n$ edges equal to those of $G$, and take a subsequential weak limit as $n\to\infty$ retaining $\omega$, $G$ (with its fixed joint marginal), and finite geodesics; this produces a stationary calibrated arrow graph. For each fixed prefix length $j$, the origin lies within distance $j$ of a cell boundary with probability $O(j/n)$; otherwise, at a favorable origin, the target's matching $n$-prefix gives the same first $j$ arrows as $G(0)$. Hence in the limit the arrow ray from $0$ agrees with $G(0)$ in its first $j$ steps with probability at least $1/2$ for every $j$, and intersecting these decreasing events shows that it equals $G(0)$ with probability $\ge1/2$. Because the $G$-marks are retained with a fixed joint marginal, this uses no continuity of the environmental selector in the weights. By Lemma~\ref{lem:cocycle}, its invariant random slope $R$ satisfies $K_G\subset S_R$ on that $\ge 1/2$ event; since $K_G$ is deterministic, some deterministic $r\in\Sdual$ satisfies $K_G\subset S_r$, putting all rays of the environmental compatible graph $G$ inside $S_r$. Lemma~\ref{lem:contact} then makes $G$ coalesce almost surely, so $G=G_r$ with $r\in D$.
+\end{proof}
+
+\begin{proposition}[Common direction set and inward cofinality]\label{prop:gapset}
+ \textup{[PROVED]} For each component $J=(a,b)$ of $\Sdual\setminus D$, almost surely either $\cO_J$ is empty at every root or $\cO_J$ is infinite at every root, all rays in $\cO_J$ have one deterministic nonempty compact connected direction set $K_J$, interior rays approach $G_a(x)$ and $G_b(x)$ in prefixes at every root $x\in\Z^2$ and cofinally in global end order, and every prescribed measurable covariant tail-invariant order-convex subclass $V\subset\cO_J$ of positive global probability equals $\cO_J$ almost surely.
+\end{proposition}
+\begin{proof}
+Each $J=(a,b)\subset\operatorname{int}I_{p_J}$ has angular normal span $\le\pi/2$ and lies inside one consecutive rotated reference sector $[L,U]$. For any covariant order-convex $V\subset\cO_J$ of positive (hence unit, by $\Z^2$-ergodicity) global probability, apply Lemma~\ref{lem:ideal} to the upper and lower ideals generated by $V$ (extended constantly outside $[G_a,G_b]$). Their cuts lie in $[G_a,G_b]$ with slopes in $D\cap[a,b]=\{a,b\}$, and nonemptiness of $V$ separates the lower cut from $G_b$ and upper cut from $G_a$, forcing them to equal $G_a$ and $G_b$; order convexity then forces $V=\cO_J$ at all roots. Taking $V=\cO_J$ gives all-root nonemptiness; taking angular hitting classes gives the deterministic compact connected set $K_J$; applying Lemma~\ref{lem:ideal} to $\{g>G_a\}$ rules out an immediate successor above $G_a$, giving inward prefix density at $G_a(x)$ and similarly at $G_b(x)$. If $h_n\downarrow G_a(x)$ in prefixes at $x$ while some $g\in\cO_J$ satisfied $g<h_n$ for all $n$, the maximum $k$ of a refined cylinder around $G_a$ at $g$'s root avoiding $g$ and $G_b$ would satisfy $G_a<k<g$, trapping all point-to-$k$ limits from $x$ inside $\bigcap_n[G_a(x),h_n]=\{G_a(x)\}$ against Lemma~\ref{lem:transfer} ($\ge k$). Thus any local prefix approach to $G_a(x)$ or $G_b(x)$ is cofinal in global end order, and inward prefix density supplies infinitely many interior rays with pairwise disjoint tails at every root.
+\end{proof}
+
+\begin{lemma}[Uniform endpoint cocycle envelope]\label{lem:envelope}
+ \textup{[PROVED]} For every component $J=(a,b)$ of $\Sdual\setminus D$ and every $R<\infty$, almost surely
+\begin{equation}\label{eq:segment}
+ \sup_{\substack{g\in\cO_J\\ x,y\in K_{Rn}}}\dist\bigl(B_g(x,y),[a(y-x),b(y-x)]_{\mathrm{unor}}\bigr)=o(n)\qquad(n\to\infty)\,,
+\end{equation}
+where $[s,t]_{\mathrm{unor}}:=[\min(s,t),\max(s,t)]$. Consequently $K_J\subset S_a\cup S_b$.
+\end{lemma}
+\begin{proof}
+For each integer $m\ge1$, choose a finite $S_m\subset Q$ containing $a,b$, whose slope evaluations approximate both $\mu$ and $-\mu$ on $S^1$ within $1/m$. This is possible because $D$ contains a support for every primal direction, and $Q$ is dense in $D$. There is no $S_m$ slope in $(a,b)$. Put $U_m=\max_{s\in S_m}B_s$ and $L_m=\min_{s\in S_m}B_s$. Additivity and the finitely many canonical asymptotes imply, uniformly for $x,y\in K_{Rn}$,
+\begin{equation*}
+ 0\le T(x,y)-U_m(x,y)\le2\sqrt2Rn/m+o_m(n),\qquad
+ 0\le T(x,y)+L_m(x,y)\le2\sqrt2Rn/m+o_m(n)\,.
+\end{equation*}
+Apply Lemma~\ref{lem:finite-envelope} between $G_a,G_b$. The endpoint cocycles differ from $a(y-x),b(y-x)$ by $o(n)$ uniformly on these boxes. First take the upper limit after division by $n$, then send $m\to\infty$ on a countable common event. This proves~\eqref{eq:segment} uniformly over all interior rays, with no measurable supremum over them. For $u\in\Dir(g)$, calibration and shape imply $\mu(u)\le\max(a(u),b(u))$. Since $a,b\le\mu$, this says $u\in S_a\cup S_b$.
+\end{proof}
+
+\begin{proposition}[Genuine corner direction of interior rays]\label{prop:corner}
+ \textup{[PROVED]} Whenever $\cO_J$ ($J=(a,b)\subset\operatorname{int}I_{p_J}$) is nonempty, $K_J=\{p_J/|p_J|\}$.
+\end{proposition}
+\begin{proof}
+Write~$\mathcal{C}=G_a$, $\mathcal{H}=G_b$. At every root and prefix cylinder choose the extrema of its compact intersection with~$[\mathcal{C},\mathcal{H}]$, retaining the interior ends and the two boundaries. Use the cut-avoiding refinements before taking inward extrema. This is a countable covariant set~$\mathcal T$ of ends, with cofinal approaches to both boundaries by Proposition~\ref{prop:gapset}. Each coordinate~$B_g(x,y)$ has one-sided endpoint limits equal to~$B_{\mathcal{C}},B_{\mathcal{H}}$. Indeed a local approach to~$\mathcal{C}$ is globally cofinal and eventually calibrates each fixed~$\mathcal{C}$-edge. Bounded variation makes the coordinate limit independent of the cofinal approach. Repeating at all roots calibrates every~$\mathcal{C}$-arrow, and a common downstream vertex identifies the limit with~$B_{\mathcal{C}}$.
+
+The variation on shrinking endpoint intervals also tends to zero. Choose a finite chain within~$\epsilon$ of the total variation of a coordinate~$f$. If~$g_n\downarrow \mathcal{C}$ is cofinal, eventually it lies below the chain's first non-$\mathcal{C}$ member. Insert an almost maximizing chain on~$[\mathcal{C},g_n]$; the triangle inequality gives
+\begin{equation*}
+ \Var_{[\mathcal{C},g_n]} f\le\epsilon+|f(g_n)-f(\mathcal{C})|\,.
+\end{equation*}
+Let~$n\to\infty$ and~$\epsilon\downarrow0$; the other endpoint is identical.
+
+For positively oriented lattice edges~$e=(x,x+e_i)$ put~$c_e=2^{-|x|_1}$ and
+\begin{equation}\label{eq:var-param}
+ V(g)=\sum_e c_e\Var_{\mathcal T\cap[\mathcal{C},g]}B_\cdot(e),\quad
+ \mathfrak{L}=V(\mathcal{H}),\quad K=\overline{V(\mathcal T)}\,.
+\end{equation}
+We have~$\Ee \mathfrak{L}\le4\sum_e c_e\Ee T(e)<\infty$. Every coordinate factors through~$V$, is~$c_e^{-1}$-Lipschitz on~$K$, and extends affinely across the complementary intervals. Denote the additive dominated extensions by~$b_t$, $0\le t\le \mathfrak{L}$. Their endpoints are~$B_{\mathcal{C}},B_{\mathcal{H}}$. No selected interior end has an endpoint cocycle: the unique tight successor of a canonical cocycle would make its ray canonical. Hence~$0<V(g)<\mathfrak{L}$ for interior~$g\in\mathcal T$. Endpoint continuity and the summable bound imply that no complementary interpolation interval touches~$0$ or~$\mathfrak{L}$.
+
+All coordinate variation, including isolated values and both sides of jumps, is retained in the identity
+\begin{equation}\label{eq:var-measure}
+ dt=\sum_e c_e|db_\cdot(e)|\,.
+\end{equation}
+To verify it, between selected parameters use additivity of variation in~\eqref{eq:var-param} and finite-chain approximation. Approximate arbitrary endpoints in~$K$. Across a complementary interval~$(l,r)$ there is no selected parameter, so its coordinate variation is~$|b_r(e)-b_l(e)|$ and~$r-l=\sum_e c_e|b_r(e)-b_l(e)|$. Summable domination justifies passing limits and sums. Equality on all intervals proves~\eqref{eq:var-measure}. The parameter~$V$ is defined here only on~$\mathcal T$; no parametrization of all ends is assumed.
+
+A coordinate limit of interior cocycles whose ends stay between two fixed interior ends has an interior tight ray from every root. Choose rooted interior barriers strictly outside those ends using Proposition~\ref{prop:gapset}; point-to-tail limits are calibrated and trapped between them, and a further prefix limit retains that compact interior interval. Its direction set is~$K_J$, by membership, not by continuity of directions. This applies to~$b_t$ at each~$t\in K\cap(0,\mathfrak{L})$, using selected parameters on both sides.
+
+At almost every~$t$ all vertex profiles are differentiable; put~$a_t(x)=\partial_t b_t(0,x)$. A tight edge at~$t\in K$ maximizes its dominated coordinate, so its derivative is zero. Thus~$a_t$ is constant along a~$b_t$-tight ray. On a complementary interval~$(l,r)$ it equals~$(b_r(0,x)-b_l(0,x))/(r-l)$, which is nondecreasing on~$b_r$-tight rays and nonincreasing on~$b_l$-tight rays. For almost every~$t$ and every level~$s$ outside the countably many vertex values, both strict phases~$\{a_t>s\}$ and~$\{a_t<s\}$ therefore contain a ray with direction set~$K_J$ from each of their vertices. Also
+\begin{align}\label{eq:derivative-integrals}
+ \int_0^{\mathfrak{L}}|a_t(y)-a_t(x)|\,dt&\le4T(x,y),\notag\\
+ \int_0^{\mathfrak{L}}(a_t(y)-a_t(x))\,dt&=(B_{\mathcal{H}}-B_{\mathcal{C}})(x,y)\,.
+\end{align}
+
+Translation by~$z$ changes the weights used in~\eqref{eq:var-param}. Put
+\begin{equation*}
+ m_z(t)=\sum_e c_{e-z}|\partial_t b_t(e)|,\qquad
+ r_z(t)=\int_0^t m_z(v)\,dv\,.
+\end{equation*}
+Equation~\eqref{eq:var-measure} gives~$2^{-|z|_1}\le m_z\le2^{|z|_1}$ almost everywhere. At selected ends the translated parameter is exactly~$r_z(t)$; continuity on~$K$ and affine filling give the identity everywhere. Differentiation yields
+\begin{equation*}
+ a'_{r_z(t)}(x)=\frac{a_t(x+z)-a_t(z)}{m_z(t)},\qquad
+ s'=\frac{s-a_t(z)}{m_z(t)}\,.
+\end{equation*}
+Hence~$dt'=m_z(t)dt$, $ds'=ds/m_z(t)$, and
+\begin{equation*}
+ d\Lambda=\Pp(d\omega)1_{0<t<\mathfrak{L}(\omega)}\,dt\,ds
+\end{equation*}
+is invariant under this marked action. Its mass on~$|s|\le N$ is~$2N\Ee \mathfrak{L}<\infty$. These maps are measurable from countable variation chains and difference quotients. This is a change-of-variables argument; no derivative of~$t\mapsto a_t(z)$ is needed.
+
+Interpolate~$a_t$ affinely on a fixed translation-invariant triangulation. For a regular level~$s$, its curves are simple loops or proper double curves. Orient them with the higher phase on the right. Record each primal-edge crossing as a directed dual-edge occurrence; pair the crossings inside each square according to its triangle segments. Keep both strands when there are four crossings. Each occurrence has a unique predecessor and successor, and its embedded curve stays a bounded distance from its dual centres.
+
+Let~$M$ be~$\Lambda$ integrated against occurrences leaving~$q_0=(1/2,1/2)$. The crossing levels of an edge have length~$|a_t(y)-a_t(x)|$, so~\eqref{eq:derivative-integrals} gives~$\lambda=M(1)<\infty$ and an environmental projection absolutely continuous with respect to~$\Pp$. Follow an occurrence and translate its new tail to~$q_0$. Grouping by the finitely many displacements and using~$\Lambda$-invariance changes the outgoing sum to the incoming sum. The predecessor pairing identifies them. Thus this successor is invertible and measure preserving on~$M$. Signed coarea gives for its displacement~$d$
+\begin{equation}\label{eq:flux}
+ \int d\,dM=\Rot(b-a)\ne0\,.
+\end{equation}
+Indeed east minus west is minus the integrated primal~$e_2$ increment, and north minus south is the integrated~$e_1$ increment;~\eqref{eq:derivative-integrals} and the canonical mean slopes give the stated vector. Two-sided conditional Birkhoff under~$M/\lambda$ yields~$X_n/n\to v$, $X_{-n}/n\to-v$, and~$\int v\,dM=\Rot(b-a)$.
+
+Nonzero flux gives positive mass of~$v\ne0$. Its proper double curve has genuine directions~$\theta=v/|v|$ and~$-\theta$. The endpoints of a crossed primal edge lie in opposite strict phases and opposite components of this curve: that edge crosses it exactly once. Each endpoint starts a~$K_J$-ray staying in its phase, and a same-phase edge cannot cross the curve. Far cones in the two open semicircles between~$\theta,-\theta$ belong to opposite components, by planar separation of the asymptotic tails. Both rays have the same direction set, so~$K_J\subset\{\theta,-\theta\}$. Nonempty connectedness makes it a singleton~$\{u\}$. It is deterministic. The same reasoning at every nonzero-velocity occurrence makes all velocities parallel to~$u$. Integrating~\eqref{eq:flux} gives~$(b-a)(u)=0$. Its kernel is the line through~$p_J$. Lemma~\ref{lem:envelope} excludes the negative direction, since~$a(-p_J)=b(-p_J)=-1$. Thus~$u=p_J/|p_J|$.
+\end{proof}
+
+\begin{corollary}[Scaling profiles in complementary intervals]\label{cor:profiles}
+ \textup{[PROVED]} On the common invariant full event, affine interpolants of $B_g(0,z)/n$ on $n^{-1}\Z^2$ for $g\in\cO_J$ ($J=(a,b)$) are locally uniformly precompact, and every subsequential limit has the form~\eqref{eq:main-profile}.
+\end{corollary}
+\begin{proof}
+Domination $|B_g(x,y)|\le T(x,y)$ and~\eqref{eq:moving} give uniform boundedness and equicontinuity on compact subsets of $\R^2$, so Arzelà--Ascoli yields precompactness. By~\eqref{eq:segment}, every limit $q$ satisfies $\min(a(v-w),b(v-w))\le q(v)-q(w)\le\max(a(v-w),b(v-w))$, making $h:=q-a$ constant along $\ker(b-a)$ and $f(t):=h(te)$ (where $(b-a)(e)=1$) nondecreasing and $1$-Lipschitz with $f(0)=0$, giving~\eqref{eq:main-profile}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:families} constructs $D$, Proposition~\ref{prop:retained} establishes~\textup{(i)}, and Propositions~\ref{prop:gapset} and~\ref{prop:corner} together with Corollary~\ref{cor:profiles} establish~\textup{(ii)} on one common translation-invariant full event.
+\end{proof}
+
+\begin{lemma}[Rooted gap approximations]\label{lem:rooted-gap}
+\textup{[PROVED]} On one invariant full event, for every nonempty complementary end interval $\cO_J$, $J=(a,b)$, there are Borel choices of root-zero rays $h_n^{J,-},h_n^{J,+}$, $n\ge1$, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All chosen rays are in $\cO_J$, have genuine direction $p_J/|p_J|$, and satisfy
+\begin{equation}\label{eq:rooted-gap-order}
+ G_a(0)<h_{n+1}^{J,-}<h_n^{J,-}<h_n^{J,+}<h_{n+1}^{J,+}<G_b(0)\,;
+\end{equation}
+\item $h_n^{J,-}\to G_a(0)$ and $h_n^{J,+}\to G_b(0)$ in finite prefixes.
+\end{enumerate}
+In particular $h_n^{J,-}<h_n^{J,+}$ for every $n$, also when $J$ is the entire open support interval $(r_w^-,r_w^+)$. These are choices of individual rays at root zero. No compatibility, coalescence at other roots, or translation covariance is asserted.
+\end{lemma}
+\begin{proof}
+Take Borel versions of the countably many canonical boundary rays and define all choices arbitrarily off their common full event. Fix a deterministic ordering of the countable set of finite nearest-neighbor words. In the compact rooted ray space, the nonemptiness of a prefix cylinder is Borel in the environment: for every larger depth there must exist a geodesic finite path with that prefix. These are countably many finite tests, and finite branching proves their sufficiency. A ray in a nonempty cylinder is selected by successively choosing the first extendible child. Each coordinate of this choice is Borel.
+
+Strict inequalities between rooted rays away from the exterior cut can be certified by their finite prefixes beyond their forks. Consequently a prefix cylinder contained wholly in an open ray interval has a Borel finite certificate relative to its two Borel boundary rays. A nonempty open interval contains such a nonempty compact cylinder: choose a ray strictly inside, and take its prefix beyond its forks with both boundaries and the cut. The Borel procedure just described therefore selects a ray inside any such interval by the first admissible cylinder.
+
+Proposition~\ref{prop:gapset} supplies infinitely many rays in $\cO_J$ at zero. Select the first pair of nonempty cylinders wholly inside $\cO_J$ with disjoint ordered ray intervals, and their selected rays $h_1^{J,-}<h_1^{J,+}$. Given $h_n^{J,-}$, inward prefix density and cofinality at $G_a(0)$ give an interior ray strictly below $h_n^{J,-}$ sharing the first $n+1$ edges of $G_a(0)$. Select a cylinder around it contained in $(G_a(0),h_n^{J,-})$ and retaining those edges, then select $h_{n+1}^{J,-}$ in it. Make the symmetric choice above $h_n^{J,+}$ with $G_b(0)$. This gives the strict order and the two prefix limits. Proposition~\ref{prop:corner} supplies the genuine direction of every chosen ray. All procedures use countable word tests. There are only countably many deterministic components $J$, so the common full event suffices for all of them.
+\end{proof}
+
+\section{Fixed-Slope Uniqueness, Realized Slopes, and Differentiability Directions}\label{sec:slopes}
+
+\begin{theorem}[Fixed-slope uniqueness]\label{thm:fixed}
+ \textup{[PROVED]} For each fixed deterministic $r\in D$, $\Pp$-almost surely every ray $g$ from every root $v\in\Z^2$ satisfying $B_g(0,z)=r(z)+o(|z|)$ uniformly as $|z|\to\infty$ equals $G_r(v)$. Any prescribed countable subset of $D$ shares one invariant full event.
+\end{theorem}
+\begin{proof}
+Write~$G=G_r$. Choose an axial or diagonal integer normal strictly positive on~$S_r$, and all translates of the corresponding forward half-plane~$H$. Up to lattice symmetry these are~$\{x_1\ge0\}$ with comparison sites~$p_j=(0,j)$, or~$\{x_1+x_2\ge0\}$ with peaks~$p_j=(j,1-j)$ of the staircase boundary. Put~$\tau=p_{j+1}-p_j$. Compactness of~$S_r$ gives
+\begin{equation}\label{eq:transverse-gap}
+ \mu(s\tau)-r(s\tau)\ge\kappa|s|\qquad(s\in\R)
+\end{equation}
+for~$\kappa>0$. The restricted metric~$T_H$ is proper, connected and has unique finite minimizers. For~$W_j=T_H(p_j,p_{j+1})$, a one- or two-edge boundary path gives integrability. Conditional Birkhoff for its two-sided sums gives
+\begin{equation*}
+ S_j=mj+o(|j|),\qquad m=\Ee[W_0\mid\mathcal I_\tau]<\infty\,.
+\end{equation*}
+In particular~$|S_k-S_j|=o(|j|)$ when~$|k-j|=o(|j|)$.
+
+A boundary index is good if~$G(p_j)$ stays in~$H$. There is always one: take the last comparison-line visit of a canonical ray. Stationarity on the boundary makes the good indices unbounded in both directions, since a nonempty set bounded on one side would select a least or greatest integer of translation-invariant distribution. Choose good~$i<a<j$. Their finite canonical connecting path, together with the boundary arc, encloses the finite component incident to~$p_a$. Every path to a sufficiently late common-tail target meets that connecting path and then follows the canonical suffix through its merger, by finite uniqueness. Thus restricted target paths stabilize to a ray~$R_a$ coalescing with~$G$. For good~$a$, $R_a=G(p_a)$. Their common-tail restricted cocycle is~$B_G^H$.
+
+A candidate~$g$ has directions in~$S_r$ and eventually lies in~$H$. Delete its earlier portion. The decreasing finite-target potentials
+\begin{equation*}
+ q_n(x)=T(x,g_n)-T(g_0,g_n),\qquad
+ q_n^H(x)=T_H(x,g_n)-T(g_0,g_n)
+\end{equation*}
+have limits~$q,q_H$, with~$q_H\ge q$ and~$q(x)=-r(x)+o(|x|)$. For fixed~$j$ choose~$N(j)$ with~$q_n(p_j)\le q(p_j)+1$ for~$n\ge N(j)$. If the full geodesic visits~$p_k$, calibration gives~$T(p_j,p_k)\le q(p_j)+1-q(p_k)$. Equations~\eqref{eq:root-shape} and~\eqref{eq:transverse-gap} imply, for each~$\eta>0$,
+\begin{equation*}
+ \kappa|k-j|\le c_1 \eta(|j|+|k-j|)+c_{g,\eta}+1\,.
+\end{equation*}
+Absorbing the~$|k-j|$ term proves~$|k-j|=o(|j|)$ uniformly over these targets. After the last comparison-line visit the path stays in~$H$. Joining~$p_j$ to that~$p_k$ along the boundary therefore gives
+\begin{equation*}
+ 0\le T_H(p_j,g_n)-T(p_j,g_n)\le|S_k-S_j|=o(|j|)\,.
+\end{equation*}
+Take the target limit separately at each~$j$. It follows, simultaneously for every candidate, that
+\begin{equation}\label{eq:restricted-drift}
+ B_g^H(p_0,p_j)=r(j\tau)+o(|j|)\qquad(j\to\pm\infty)\,.
+\end{equation}
+The same holds for~$G$.
+
+Order forward ends so increasing boundary indices and increasing end order give the crossing convention. If~$g<h$, then
+\begin{equation}\label{eq:Horder}
+ B_g^H(p_i,p_j)\le B_h^H(p_i,p_j)\qquad(i<j)\,.
+\end{equation}
+To justify it, write~$d=T_H$, $a=p_i,b=p_j$, and~$Q_l=d(a,h_l)-d(h_0,h_l)\downarrow Q_\infty$. For fixed~$l$, take~$k$ so late that the~$g$-tail after~$g_k$ misses the finite path~$a\to h_l$. Append tails to the finite paths~$a\to h_l$ and~$b\to g_k$ and erase loops. Reversed boundary/end orders force an intersection. If the finite paths meet, exchange suffixes to get~$d(a,g_k)-d(b,g_k)\le d(a,h_l)-d(b,h_l)$. Otherwise the~$b$-path meets~$h$ at some~$h_t$, $t\ge l$; the competitor through~$h_l,h_t$ gives the same bound at~$h_t$ with error~$Q_l-Q_t$. The other path-to-tail intersection was excluded by the choice of~$k$. First let~$k\to\infty$, then~$l\to\infty$; both errors vanish. Coalescent tails give equality.
+
+For candidates above~$G$, put~$\mathfrak d_g(k)=B_g^H(p_k,p_{k+1})-B_G^H(p_k,p_{k+1})$. These fields are nonnegative, ordered in~$g$, and have symmetric averages tending to zero by~\eqref{eq:restricted-drift}. Let~$A$ be the event that some~$\mathfrak d_g(0)>\epsilon$, and choose a measurable witness~$h_0$ there. Existence is an analytic projection of the Borel rooted-ray, tail-in-$H$, full/restricted-limit and full-linearity conditions; completed measurable uniformization~\cite{Kechris} supplies the witness. Let~$A_k,h_k$ be its translates. On~$A_0$,
+\begin{equation*}
+ 1_{A_k}1_{\{h_k\le h_0\}}\le \mathfrak d_{h_0}(k)/\epsilon\,.
+\end{equation*}
+Symmetric averages of the left side tend to zero; bounded convergence does the same for their expectations~$a_k$. Stationarity and total order give~$a_k+a_{-k}\ge\Pp(A_0\cap A_k)$. Conditional Birkhoff, with~$p=\Ee[1_A\mid\mathcal I_\tau]$, gives a lower limit at least~$\Ee p^2/2\ge\Pp(A)^2/2$, a contradiction unless~$\Pp(A)=0$. Rational~$\epsilon$ and all boundary translates imply~$\mathfrak d_g\equiv0$ for all candidates. Reverse order and sign below~$G$. Thus
+\begin{equation}\label{eq:H-equality}
+ B_g^H(p_i,p_j)=B_G^H(p_i,p_j)
+\end{equation}
+simultaneously for all candidates and all translated half-planes.
+
+Suppose~$g$ does not coalesce with~$G$ and is above it. Fix a prefix~$P$ of~$R_a$. Finite canonical ancestry lets us choose a good~$b>a$ whose~$R_b=G(p_b)$ misses~$P$. Separation forces late restricted~$p_a$-to-$g_n$ paths to meet~$R_b$; its tail and the~$g$-tail are disjoint. Let~$w$ be the first merger of~$R_a,R_b$. At every~$z$ in the finite segment~$R_b[p_b,w)$,
+\begin{equation*}
+ T_H(p_a,z)-T_H(p_b,z)-B_G^H(p_a,p_b)
+ =T_H(p_a,z)+T_H(z,w)-T_H(p_a,w)>0\,.
+\end{equation*}
+If a target path meets~$R_b$ at~$z_n$, its minimizing prefix and a competitor from~$p_b$ give
+\begin{equation*}
+ T_H(p_a,g_n)-T_H(p_b,g_n)\ge T_H(p_a,z_n)-T_H(p_b,z_n)\,.
+\end{equation*}
+The left side tends to~\eqref{eq:H-equality}. The finite strict excesses exclude intersections before~$w$ eventually. Its prefix therefore contains~$P$. Every restricted target sequence converges to~$R_a$; below~$G$ choose good~$b<a$ instead.
+
+Finally translate~$H$ so~$g$ has a last comparison-line visit~$x$ and its remaining tail stays in~$H$. Good sites on either side of~$x$ form a finite canonical arch with the boundary. The escaping tail meets that arch, unless it starts there. At a meeting~$z\in R_a$, the prefix convergence just proved makes late restricted target paths from~$p_a$ pass through~$z$. Their suffixes are the unique~$g$-segments. Hence~$R_a$ has that same tail, a contradiction. At a common root, coalescence and finite uniqueness identify the entire rays. Every exceptional event was for the fixed~$r$, countably many half-planes and boundary tests, not for individual candidate rays.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slopes}]
+In a nonempty~$J=(a,b)$ choose~$w\in\Z^2$ with~$d=(b-a)(w)>0$, and put~$\alpha=a(w)$, $\beta=b(w)$. For every interior end define
+\begin{equation*}
+ p_n^+(g)=B_g(0,nw)/n,\qquad p_n^-(g)=B_g(0,-nw)/(-n)\,.
+\end{equation*}
+The endpoint bound gives an error~$\eta_n\downarrow0$ with both quotients in~$[\alpha-\eta_n,\beta+\eta_n]$, uniformly over interior ends. Enlarge $\eta_n$, taking a decreasing tail majorant if necessary, to include the four canonical errors from Theorem~\ref{thm:families}\textup{(i)}, so that
+\begin{equation*}
+ |p_n^\sigma(G_a)-\alpha|\le\eta_n,\qquad
+ |p_n^\sigma(G_b)-\beta|\le\eta_n
+ \qquad(\sigma\in\{+,-\}).
+\end{equation*}
+If~$g<h$, then~$p_n^\sigma(g)\le p_n^\sigma(h)+4\eta_n$. Otherwise a threshold between~$\max(p_n^\sigma(G_a),p_n^\sigma(h))$ and~$\min(p_n^\sigma(g),p_n^\sigma(G_b))$ would alternate along~$G_a,g,h,G_b$. For the minus sign use the pair~$(-nw,0)$.
+
+Each of the four liminf/limsup functions is therefore nondecreasing in global end order. It is tail invariant and invariant under joint translation: moving a test root by fixed~$z$ changes its quotient by at most~$[T(0,z)+T(nw,nw+z)]/n=o(1)$, with the analogous negative bound. For each rational threshold its strict sublevel class is a covariant order ideal. Its nonemptiness event is an analytic projection and is invariant. Proposition~\ref{prop:gapset}'s convex-class argument makes that class empty everywhere or the whole complementary interval. Intersect the four countable collections of threshold events over all complementary intervals. Each of the four limits is now one deterministic number, common to all complementary interval ends and all roots.
+
+If the four constants coincide at~$c$, then for each individual~$g$,
+\begin{equation*}
+ B_g(0,kw)=ck+o(|k|)\quad(k\to\pm\infty),\qquad
+ r_J=a+\frac{c-\alpha}{d}(b-a)\,.
+\end{equation*}
+For~$k(z)=\lfloor(b-a)(z)/d\rfloor$, the displacement~$z-k(z)w$ has transverse coordinate in~$[0,d)$. Equation~\eqref{eq:segment} gives, uniformly for~$z\in K_n$,
+\begin{equation*}
+ |B_g(0,z)-a(z)-B_g(0,k(z)w)+a(k(z)w)|\le d+o(n)\,.
+\end{equation*}
+The two line limits imply the uniform spatial asymptote~$r_J$ for each~$g$. Conversely any Busemann-linear ray makes all four constants equal. Thus either no interior ray is linear, or every one is linear to this deterministic~$r_J\in[a,b]$. Theorem~\ref{thm:fixed}, intersected over the countably many deterministic complementary interval endpoints, excludes~$a,b$ for an interior ray.
+
+Define~$C=D\cup\{r_J:\cO_J\text{ is nonempty and linear}\}$. Proposition~\ref{prop:retained} and the preceding alternative identify this set with the slopes realized at every root. Every linear slope is supporting by domination and calibration along an escaping ray. Distinct complementary arcs of the compact supporting circle have summable lengths. Along any sequence of distinct extra slopes their distances to endpoints in~$D$ tend to zero; every cluster point is in compact~$D$. Thus~$C$ is closed. Each extra slope is strictly inside its own complementary interval, where there is no other point of~$C$, so it is isolated. Symmetry follows from symmetry of the physical law and determinism of the slope set. Multiplicity and disjoint tails follow from Proposition~\ref{prop:gapset} and finite uniqueness. No common convergence rate over all rays in a linear complementary interval was used.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:intro-fixed-dir}]
+Fix $u$ and its unique support $r_u$. Theorem~\ref{thm:families} gives $r_u\in D$. Work on the simultaneous event of Theorem~\ref{thm:main}, intersected with the fixed-$r_u$ event of Lemma~\ref{lem:local}. Every interior ray has a genuine corner direction $p_J/|p_J|$ by Proposition~\ref{prop:corner}. This cannot equal $u$: otherwise $p_J=u/\mu(u)$ would be both a corner and a differentiability point. Thus no interior ray accumulates at $u$. A retained ray $g$ accumulating at $u$ is linear to its label $\ell(g)$, and calibration and shape give $\ell(g)(u)=\mu(u)$. Uniqueness of the support at $u/\mu(u)$ implies $\ell(g)=r_u$. Lemma~\ref{lem:local} now identifies $g$ with $G_{r_u}$ at its root. These canonical rays coalesce. If a bigeodesic had such a forward arm, every preceding vertex would calibrate $B_{r_u}$ toward that arm. A canonical cocycle has a unique tight successor, so all those vertices would be ancestors of an arm vertex, contradicting Theorem~\ref{thm:families}\textup{(i)}. This is an event for the fixed direction $u$; prescribed countably many directions may be intersected.
+\end{proof}
+
+\section{Sector Avoidance}\label{sec:avoidance-fusion}
+
+The following argument uses only canonical cocycles and does not require linearity of intervening rays.
+
+\begin{proposition}[Sector avoidance without all-ray linearity]\label{prop:sector}
+ \textup{[PROVED]} Fix deterministic $r,s\in D$ whose counterclockwise normal angle separation lies in $(0,\pi)$, and at each $x\in\Z^2$ let $W_x:=W_x(G_r(x),G_s(x))$ be the closed planar sector from $G_r(x)$ to $G_s(x)$ (with exterior reference $G_{-r}(x)$, cf.\ Lemma~\ref{lem:wedge}). On one invariant full-probability event for $(r,s)$, simultaneously at every $x\in\Z^2$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There exist a measurable vertex $z_x\in\Z^2$ and a finite measurable radius $R_x<\infty$ such that $T(z_x,v)<T(x,v)$ for all $v\in W_x$ with $|v-x|\ge R_x$; consequently $x\notin\G(u,v)$ whenever $u,v\in W_x$ and $|u-x|,|v-x|\ge R_x$.
+\item For every finite $K\subset\Z^2$ there exists a finite measurable radius $R(K)<\infty$ such that $u,v\in W_0$ and $|u|,|v|\ge R(K)$ imply $\G(u,v)\cap K=\varnothing$; in particular,
+\begin{equation}\label{eq:sector-probability}
+ \lim_{N\to\infty}\;\sup_{|u|,|v|\ge N}\Pp\bigl(\G(u,v)\cap K\ne\varnothing,\;u,v\in W_0\bigr)=0\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Work on the common all-root event of Theorem~\ref{thm:families} for $G_r,G_s,G_{-r}$ ($-r\in D$ by symmetry, and $G_{-r}(x)$ lies outside the closed ray interval $I_x:=[G_r(x),G_s(x)]$). By Lemma~\ref{lem:wedge}\textup{(i)} and finite branching, $I_x$ is compact and every sequence $v_j\in W_x$ with $|v_j-x|\to\infty$ has $\G(x,v_j)$ staying in $W_x$ with all prefix limits in $I_x$. For $z\in\Z^2$, put $f_z(v):=T(x,v)-T(z,v)$; the triangle inequality gives $f_z(v)\ge f_z(p)$ whenever $p\in\G(x,v)$, and $x\in\G(u,v)\implies f_z(u)+f_z(v)\le0$. Moreover, $\{v:f_z(v)>\lambda\}$ is connected via $\G(z,v)$ whenever nonempty, so four rays $(G_r(x),g,G_s(x),G_{-r}(x))$ in cyclic order cannot alternate across $\lambda$ (as the proper curve formed by the tails of $g$ and $G_{-r}(x)$ where $f_z\le\lambda$ would separate the late tails of $G_r(x)$ and $G_s(x)$ where $f_z>\lambda$).
+
+Since the normal angle from $r$ to $s$ lies in $(0,\pi)$, there exists $w\in\Z^2$ with $r(w)>0$ and $s(w)>0$ (while $(-r)(w)<0$). By Theorem~\ref{thm:families}\textup{(i)}, $B_t(x,x+nw)=nt(w)+o_x(n)$ for $t\in\{r,s,-r\}$, so choosing the least integer $N_x\ge1$ where $B_r(x,x+N_xw)>0$, $B_s(x,x+N_xw)>0$, and $B_{-r}(x,x+N_xw)<0$, and setting $z_x:=x+N_xw$, four-ray nonalternation gives $B_g(x,z_x)\ge\min(B_r(x,z_x),B_s(x,z_x))>0$ for \emph{every} $g\in I_x$! Monotone convergence $f_{z_x}(g_j)\uparrow B_g(x,z_x)$ supplies on each $g\in I_x$ a vertex $p_g$ with $f_{z_x}(p_g)>0$; compactness of $I_x$ extracts finitely many good prefixes $p_1,\dots,p_m$ one of which must begin $\G(x,v)$ for every $v\in W_x$ outside a finite radius $R_x$, giving $f_{z_x}(v)\ge f_{z_x}(p_i)>0$ and proving~\textup{(i)}. Finally, coalescence of $G_r(x),G_r(0)$ and $G_s(x),G_s(0)$ makes the symmetric difference $W_x\triangle W_0$ bounded (inside a radius $S_x<\infty$), so $R(K):=\max_{x\in K}\max(S_x+1,R_x+|x|)$ satisfies~\textup{(ii)}, and $\sup_{|u|,|v|\ge N}\Pp(\G(u,v)\cap K\ne\varnothing,\;u,v\in W_0)\le\Pp(R(K)\ge N)\to0$.
+\end{proof}
+
+\section{General-Normal Ordered-Strip Exclusion under A2}\label{sec:strips}
+
+In this section we develop the ordered-strip exclusion method under~\textbf{A2} for strips bounded by hyperplanes normal to an \emph{arbitrary} primitive integer vector $\xi\in\Z^2\setminus\{0\}$, replacing external cocycle inputs by the environmental canonical families of Theorem~\ref{thm:families}.
+
+\subsection{Mass transport, stationary bigeodesic exclusion, ray packing, and branch removal}
+
+\begin{lemma}[Coordinatewise stability of finite geodesics]\label{lem:stability}
+ \textup{[PROVED]} Suppose $\omega^{(j)}\to\omega$ coordinatewise in $\Omega$, where $\omega^{(j)},\omega$ have positive edge weights and unique finite geodesics and $\omega$ has finite metric balls. Then for every fixed pair $x,y\in\Z^2$, $\G_{\omega^{(j)}}(x,y)=\G_\omega(x,y)$ for all sufficiently large $j$.
+\end{lemma}
+\begin{proof}
+Fix $C>T_\omega(x,y)$ and choose a finite box $K_R\ni x,y$ such that every path from $x$ to $\partial K_R$ has $\omega$-weight $>C$. Continuity on the finitely many simple paths inside $K_R$ keeps exit costs $>C$ and $\G_\omega(x,y)$-cost $<C$ for large $j$, confining $\G_{\omega^{(j)}}(x,y)$ to $K_R$ where the strict finite minimum is open in the edge weights.
+\end{proof}
+
+
+
+
+
+\begin{theorem}[No $\Z^2$-stationary disjoint bigeodesics]\label{thm:stationarylines}
+ \textup{[PROVED]} Under~\textbf{A2}, no $\Z^2$-stationary joint probability law $\nu$ on $(\omega,\mathcal L)$ with $\omega$-marginal $\Pp$ can carry a collection $\mathcal L$ of pairwise vertex-disjoint oriented bigeodesics with $\nu(\mathcal L\ne\varnothing)>0$.
+\end{theorem}
+\begin{proof}
+Suppose $\nu(\mathcal L\ne\varnothing)>0$, so $q:=\nu(0\in\mathcal L)>0$ by $\Z^2$-stationarity. On $\{0\in\mathcal L\}$, let $s(0),p(0)$ be the successor and predecessor of $0$ on its bigeodesic, and set $S\chi:=\tau_{s(0)}\chi$ (recentering the marked configuration at $s(0)$). Unique predecessors make $S$ invertible and measure-preserving on $Q:=\nu(\cdot\mid 0\in\mathcal L)$:
+\[
+ \Ee_\nu\bigl[1_{\{0\in\mathcal L\}}f(S\chi)\bigr]=\sum_{|e|_1=1}\Ee_\nu\bigl[1_{\{-e\in\mathcal L,\,s(-e)=0\}}f(\chi)\bigr]=\Ee_\nu\bigl[1_{\{0\in\mathcal L\}}f(\chi)\bigr]\,.
+\]
+Writing $X_n:=s^n(0)$ and $X_{-n}:=p^n(0)$, two-sided Birkhoff averaging~\textup{(T2)} under $Q$ gives $X_n/n\to V$ and $X_{-n}/(-n)\to V$ $Q$-almost surely. Applying Birkhoff to $h:=\min(\omega_{\{0,s(0)\}},1)>0$ gives $\lim_{n\to\infty}n^{-1}\sum_{j=0}^{n-1}h\circ S^j=H>0$ $Q$-a.s.; since $T(0,X_n)\ge\sum_{j=0}^{n-1}h\circ S^j$, Lemma~\ref{lem:shape} rules out $V=0$, so $V\ne0$ $Q$-almost surely. Applying this at every lattice vertex via countably many translates and stationarity gives one $\nu$-full event on which every line of $\mathcal L$ has genuine opposite directions $\pm V/|V|$ (with the velocity read at any vertex of that line). Under $x\mapsto x/(1+|x|)$, each bigeodesic embeds as a disk crosscut between $\pm V/|V|$; two disjoint bigeodesics cannot have alternating boundary endpoints on $S^1$ by Jordan separation, so all lines in $\mathcal L$ share one common unoriented axis, covariantly orientable so the first nonzero coordinate of $V$ is positive.
+
+First condition on the invariant event $\{\mathcal L\ne\varnothing\}$, and orient every line by the common axis with first nonzero coordinate positive. Apply Lemma~\ref{lem:stationarity}\textup{(ii)} to this event and the common direction $U$. For almost every $u$, the conditional law given $U=u$ is stationary, has physical marginal $\Pp$, and has nonempty $\mathcal L$ almost surely. Fix one such conditional law, again denoted $\nu$. Its occupation probability is positive by countability and stationarity. Redefine $Q=\nu(\cdot\mid0\in\mathcal L)$ and the successor $S$ for the chosen orientation; the displayed invariance calculation and the velocity argument apply again. Thus $V=cu$ with $c>0$. By Theorem~\ref{thm:families}\textup{(ii)}, choose a deterministic canonical slope $r_u\in D\cap I_{u/\mu(u)}$ ($r_u(u)=\mu(u)$); $G_{r_u}$ and $B_{r_u}$ are already measurable functions of $\omega$, so $S$ preserves $Q$ with $G_{r_u},B_{r_u}$ included. On $\{0\in\mathcal L\}$, $\Delta:=\omega_{\{0,s(0)\}}-B_{r_u}(0,s(0))\ge0$ satisfies
+\[
+ \frac1n\sum_{j=0}^{n-1}\Delta\circ S^j=\frac{T(0,X_n)-B_{r_u}(0,X_n)}{n}\longrightarrow\mu(cu)-r_u(cu)=0\qquad Q\text{-a.s.}
+\]
+by Lemma~\ref{lem:shape} and Theorem~\ref{thm:families}\textup{(i)}. Lemma~\ref{lem:stationarity}\textup{(i)} gives $\Delta=0$ $Q$-almost surely. At every $B_{r_u}$-tight edge $x\to y$, concatenating $x\to y$ with $G_{r_u}(y)$ to a common downstream vertex $z\in G_{r_u}(x)\cap G_{r_u}(y)$ gives a minimizing path (it cannot revisit $x$ since $B_{r_u}(y,x)=-\omega_{\{x,y\}}<0<T(y,x)$), forcing $y\in G_{r_u}(x)$ by finite uniqueness. Thus every bigeodesic in $\mathcal L$ lies in $G_{r_u}$, contradicting finite ancestry of $G_{r_u}$ (Theorem~\ref{thm:families}\textup{(i)}).
+\end{proof}
+
+\begin{lemma}[Disjoint-ray packing]\label{lem:packing}
+\textup{[PROVED]} Let $K_n^{\mathrm{ray}}(\omega)$ be the maximum number of pairwise vertex-disjoint geodesic rays with roots in $K_n$. Then $K_n^{\mathrm{ray}}$ is measurable and $\Ee K_n^{\mathrm{ray}}=o(n)$.
+\end{lemma}
+\begin{proof}
+An infinite simple path starting in $K_n$ has a first visit to $\partial K_n$, taking its root if the root is already on that boundary. Disjoint rays have distinct such vertices. Thus $K_n^{\mathrm{ray}}\le |\partial K_n|=8n$ for integer $n\ge1$.
+
+For each fixed integer $j\le8n$, code $j$ rays by their roots in the finite set $K_n$ and their nearest-neighbor step words. This coding space is compact. Simplicity and pairwise disjointness are closed conditions. Geodesicity is also closed jointly with the weights: for every finite ray segment and every competing finite path the inequality between their two finite edge sums is closed. Projection along the compact coding factor therefore makes $\{K_n^{\mathrm{ray}}\ge j\}$ closed. Successive first extendible cylinders choose a measurable maximizing tuple. Orient its rays forward and let $F_n$ be their union. Its occupied vertices have one outgoing edge and at most one incoming edge; exactly the chosen roots have no incoming edge.
+
+Every chosen ray contributes at least $n$ distinct occupied vertices to $K_{2n}$ before its first exit. Consequently
+\begin{equation}\label{eq:packing-occupation}
+ |V(F_n)\cap K_{2n}|\ge n K_n^{\mathrm{ray}}\,.
+\end{equation}
+Average the joint law of $(\omega,F_n)$ over all translations in $K_{2n}$. The weight marginal stays exactly $\Pp$. The directed-edge record space is compact, so these laws are tight. Every subsequential weak limit $\nu$ is $\Z^2$-stationary: translating the averaging square by a fixed vector changes only a boundary fraction tending to zero. Absence of finite directed cycles, finite directed-path geodesicity, and the degree bounds pass through closed finite-coordinate tests. The probability that the recentered origin is a chosen root is at most $8n/(4n+1)^2\to0$. Hence every occupied vertex in the limit has exactly one predecessor and one successor. Its components are vertex-disjoint bigeodesics, since cycles have been excluded.
+
+Occupation of the origin is a clopen directed-edge event. Along any subsequence with $\Ee K_n^{\mathrm{ray}}/n\ge c>0$, equation~\eqref{eq:packing-occupation} gives
+\begin{equation*}
+ \nu(0\text{ is occupied})\ge \liminf_{n\to\infty}\frac{n\Ee K_n^{\mathrm{ray}}}{(4n+1)^2}\ge c/16>0\,.
+\end{equation*}
+This contradicts Theorem~\ref{thm:stationarylines}. Thus no such subsequence exists, proving $\Ee K_n^{\mathrm{ray}}=o(n)$.
+\end{proof}
+
+\begin{lemma}[Branch removal under single-vector stationarity]\label{lem:branches}
+ \textup{[PROVED]} In any undirected locally finite forest $H$ on $\Z^2$ in which every edge incident to $x\in V(H)$ initiates a geodesic ray in $H$, any subset $S\subset K_n$ of vertices of $H$-degree $\ge3$ satisfies $|S|\le 2K_n^{\mathrm{ray}}$. Consequently, for any $\eta\in\Z^2\setminus\{0\}$, any $\theta_\eta$-stationary joint law $\nu$ on $(\omega,H)$ with $\omega$-marginal $\Pp$ in which $H$ is a forest and a union of bigeodesics has no vertex of $H$-degree $\ge3$ $\nu$-almost surely.
+\end{lemma}
+\begin{proof}
+On each connected component of $H$ meeting $S$, form the minimal finite subtree $F$ spanning its $S$-vertices and attach an artificial leaf to each $H$-edge exiting $F$ to obtain a finite tree $F'$. Along each incident edge at $s\in S$, stop its chosen geodesic ray in $H$ at its first artificial leaf in $F'$; because $H$ is a forest, kept segments that are vertex-disjoint in $F'$ have pairwise disjoint infinite ray continuations in $H$, so the maximum number $m$ of pairwise disjoint kept segments (summed over components) satisfies $m\le K_n^{\mathrm{ray}}$. In any finite rooted tree, iteratively picking the subtree with deepest top vertex $v$ and deleting all subtrees containing $v$ equates the maximum size $m$ of a disjoint subfamily to the minimum size $m$ of a vertex transversal $C$ hitting every kept segment. Every $s\in S\setminus C$ has points of $C$ in at least three components of $F'\setminus\{s\}$, making $s$ a branch vertex of the minimal subtree spanning $C$ (which has $\le m$ leaves, hence $\le\max(m-2,0)$ branch vertices). Thus $|S|\le|S\cap C|+|S\setminus C|\le 2m\le 2K_n^{\mathrm{ray}}$.
+
+For any fixed $x_0\in\Z^2$ and $n\ge 2\norm{x_0}_\infty$, the $2\lfloor n/(2\norm\eta_\infty)\rfloor+1$ translates $x_0+j\eta$ ($|j|\le\lfloor n/(2\norm\eta_\infty)\rfloor$) lie in $K_n$; $\theta_\eta$-stationarity gives $(2\lfloor n/(2\norm\eta_\infty)\rfloor+1)\,\nu(\deg_H(x_0)\ge3)\le 2\Ee K_n^{\mathrm{ray}}=o(n)$, forcing $\nu(\deg_H(x_0)\ge3)=0$ for all $x_0\in\Z^2$.
+\end{proof}
+
+\subsection{Palm exclusion of single \texorpdfstring{$\theta_\eta$}{theta-eta}-stationary bigeodesics and general-normal strips}
+
+\begin{theorem}[No $\theta_\eta$-stationary single bigeodesic]\label{thm:rowline-xi}
+ \textup{[PROVED]} Assume~\textbf{A2}. Fix any primitive integer vector $\xi=(\xi_1,\xi_2)\in\Z^2\setminus\{0\}$ and set $\eta:=\Rot\xi=(-\xi_2,\xi_1)\in\Z^2\setminus\{0\}$. Let $\nu$ be a $\theta_\eta$-invariant probability law on $(\omega,\mathcal L)$ whose $\omega$-marginal $\Pp_\nu$ is absolutely continuous with respect to $\Pp$. If $\nu$-almost surely $\mathcal L$ is either empty or a single bigeodesic, then $\nu(\mathcal L\ne\varnothing)=0$.
+\end{theorem}
+\begin{proof}
+Since $\gcd(\xi_1,\xi_2)=1$, Bézout's identity supplies $\zeta_0\in\Z^2$ with $\xi\cdot\zeta_0=1$. Because $\det(\zeta_0,\eta)=\xi\cdot\zeta_0=1$, $(\zeta_0,\eta)$ is a $\Z$-basis of $\Z^2$: every $z\in\Z^2$ decomposes uniquely as $z=(\xi\cdot z)\zeta_0+j(z)\eta$ ($j(z)\in\Z$), and $\mathcal T_0:=\{a\zeta_0:a\in\Z\}$ is a transversal to $\eta\Z$. Put $c_1:=\max(\norm{\zeta_0}_\infty,\norm\eta_\infty)\ge1$. Under $\Pp_\nu\ll\Pp$, the box-length event $E_{2c_1 N}$ of~\textbf{A2}\textup{(vi)} still satisfies $\nu(E_{2c_1 N}^c)\to0$ as $N\to\infty$. For fixed $M\ge1$ and $N\ge M$, all $(2M+1)(2N+1)$ distinct lattice vertices $\{a\zeta_0+j\eta:|a|\le M,\,|j|\le N\}$ lie in $K_{2c_1 N}$, where a single bigeodesic $\mathcal L$ has at most $2c_1 LN+1$ vertices on $E_{2c_1 N}$. By $\theta_\eta$-invariance of $\nu$,
+\begin{align*}
+ \Ee_\nu\bigl|\mathcal L\cap\{a\zeta_0:|a|\le M\}\bigr|
+ &=\frac{1}{2N+1}\Ee_\nu\bigl|\mathcal L\cap\{a\zeta_0+j\eta:|a|\le M,\,|j|\le N\}\bigr|\\
+ &\le\frac{2c_1 LN+1}{2N+1}+(2M+1)\nu(E_{2c_1 N}^c)\,.
+\end{align*}
+Letting $N\to\infty$ and then $M\to\infty$ gives $m:=\Ee_\nu|\mathcal L\cap\mathcal T_0|\le c_1 L<\infty$, while $\nu(\mathcal L\ne\varnothing)>0$ and $\Z^2=\bigsqcup_{j\in\Z}(\mathcal T_0+j\eta)$ give $m>0$.
+
+Orient $\mathcal L$ independently with probability $1/2$ each way if unoriented, preserving $\theta_\eta$-invariance. By Theorem~\ref{thm:families}\textup{(ii)}, choose deterministic canonical slopes $r_\pm\in D\cap I_{\pm\eta/\mu(\eta)}$ ($r_\pm(\pm\eta)=\mu(\eta)$); $G_{r_\pm}$ and $B_{r_\pm}$ are measurable functions of $\omega$. Define the Palm probability measure $Q$ on pairs $(\tilde\chi,a)$ (with $\tilde\chi$ rooted at $0\in\mathcal L$ and $a\in\Z$) by
+\[
+ Qf:=\frac1m\Ee_\nu\sum_{a\in\Z}1_{\{a\zeta_0\in\mathcal L\}}f(\tau_{a\zeta_0}\chi,a)\,.
+\]
+For the root successor step $d=s(0)\in\{\pm e_1,\pm e_2\}$, write $d=(\xi\cdot d)\zeta_0+j(d)\eta$, so $a\zeta_0+d=(a+\xi\cdot d)\zeta_0+j(d)\eta$, and set $S(\tilde\chi,a):=(\tau_{s(0)}\tilde\chi,a+\xi\cdot s(0))$. Reindexing $b=a+\xi\cdot d$, shifting by $\theta_{-j(d)\eta}$ under $\theta_\eta$-invariance of $\nu$, and summing over unique predecessors shows $S$ is invertible and preserves $Q$:
+\begin{align*}
+ mQ(f\circ S)&=\sum_{a\in\Z}\sum_{|d|_1=1}\Ee_\nu\bigl[1_{\{a\zeta_0\to a\zeta_0+d\text{ in }\mathcal L\}}f(\tau_{a\zeta_0+d}\chi,a+\xi\cdot d)\bigr]\\
+ &=\sum_{b\in\Z}\sum_{|d|_1=1}\Ee_\nu\bigl[1_{\{b\zeta_0-d\to b\zeta_0\text{ in }\mathcal L\}}f(\tau_{b\zeta_0}\chi,b)\bigr]=mQf\,.
+\end{align*}
+Moreover, for any $\Pp$-null Borel set $N_0\subset\Omega$, full $\Z^2$-stationarity of $\Pp$ gives $\Pp(\theta_{a\zeta_0}^{-1}N_0)=0$ and hence $\Pp_\nu(\theta_{a\zeta_0}^{-1}N_0)=0$ for every $a\in\Z$, so the $\omega$-marginal of $Q$ is absolutely continuous with respect to $\Pp$. Thus Lemma~\ref{lem:shape} and Theorem~\ref{thm:families}\textup{(i)} for $G_{r_\pm}$ (uniform linearity and finite ancestry) hold $Q$-almost surely.
+
+Under $Q$, let $X_n$ be the vertex after $n$ successor steps ($X_0=0$) and $A_n$ the integer mark after $n$ steps. Two-sided conditional Birkhoff for the bounded successor displacement gives $X_n/n\to V$ and $X_{-n}/(-n)\to V$ almost surely. Apply it also to the positive bounded function $h=\min(\omega_{\{0,s(0)\}},1)$. Its conditional mean $H$ is strictly positive almost surely: on an invariant set where that mean were zero, the integral of the strictly positive $h$ would be zero. If $V=0$, geodesicity and $T(0,X_n)\ge\sum_{j<n}h\circ S^j$ would give a positive lower limit for $T(0,X_n)/n$, whereas the shape estimate and $|X_n|\le n$ give $T(0,X_n)/n\to0$. Thus $V\ne0$ almost surely. Since $\xi\cdot X_n=A_n-A_0$ and $A_n\stackrel{d}{=}A_0$ under $S$-invariance of $Q$, $(A_n-A_0)/n\to0$ in $Q$-probability, forcing $\xi\cdot V=0$ $Q$-a.s. Hence $V=c\eta$ with $c\ne0$ $Q$-a.s. Selecting $r:=r_+$ on the $S$-invariant event $\{c>0\}$ and $r:=r_-$ on $\{c<0\}$ gives $r(V)=\mu(V)$, so $\Delta:=\omega_{\{0,s(0)\}}-B_r(0,s(0))\ge0$ satisfies $n^{-1}\sum_{j=0}^{n-1}\Delta\circ S^j=(T(0,X_n)-B_r(0,X_n))/n\to0$ $Q$-a.s., whence Lemma~\ref{lem:stationarity}\textup{(i)} gives $\Delta=0$ and every edge of $\mathcal L$ lies in $G_{r_+}$ or $G_{r_-}$, contradicting finite ancestry of $G_{r_\pm}$.
+\end{proof}
+
+\begin{lemma}[Order and forest acyclicity in a general-normal strip]\label{lem:striporder-xi}
+ \textup{[PROVED]} Fix a primitive vector $\xi\in\Z^2\setminus\{0\}$ and $\eta=\Rot\xi$. Given $u,v\in\Z^2$ with $A:=\xi\cdot u<\xi\cdot v=:C$, put $D^\xi:=\{z\in\Z^2:A\le\xi\cdot z\le C\}$, and for an index subset $I\subset\Z$ suppose $P_i=\G(u+i\eta,v+i\eta)$ ($i\in I$) are unique finite geodesics satisfying $P_i\subseteq D^\xi$. Then
+\begin{equation}\label{eq:strip-interval}
+ i<j<\ell\text{ in }I\quad\Longrightarrow\quad P_i\cap P_\ell\subseteq P_j\,,
+\end{equation}
+and the undirected union $\bigcup_{i\in F}P_i$ of any finite subfamily $F\subset I$ is a forest.
+\end{lemma}
+\begin{proof}
+Since $x\mapsto\xi\cdot x$ is affine, the embedded polygonal path $P_i$ lies in the closed Euclidean strip $\mathcal S^\xi:=\{x\in\R^2:A\le\xi\cdot x\le C\}$, with $s_i:=u+i\eta$ on $\{\xi\cdot x=A\}$ and $t_i:=v+i\eta$ on $\{\xi\cdot x=C\}$ strictly increasing in the $\eta$-direction as $i$ increases. Extend each $P_i$ by outward Euclidean normal segments $\sigma_i^-:=\{s_i-t\xi:0\le t\le1\}$ and $\sigma_i^+:=\{t_i+t\xi:0\le t\le1\}$ to a simple crosscut $\widetilde P_i:=\sigma_i^-\cup P_i\cup\sigma_i^+$ of the wider strip $\widetilde{\mathcal S}^\xi:=\{x\in\R^2:A-|\xi|^2\le\xi\cdot x\le C+|\xi|^2\}$. Because $\widetilde P_j$ meets $\partial\widetilde{\mathcal S}^\xi$ only at $s_j-\xi$ and $t_j+\xi$, it separates $\widetilde{\mathcal S}^\xi\setminus\widetilde P_j$ into a lower component $U_j^-$ containing $(\sigma_i^-\setminus\{s_i\})\cup(\sigma_i^+\setminus\{t_i\})$ ($i<j$) and an upper component $U_j^+$ containing $(\sigma_\ell^-\setminus\{s_\ell\})\cup(\sigma_\ell^+\setminus\{t_\ell\})$ ($\ell>j$). If some vertex $w\in(P_i\cap P_\ell)\setminus P_j$ existed, then $w\notin\widetilde P_j$; if $w\in U_j^+$, both subarcs of $\widetilde P_i$ from $w$ to $s_i-\xi\in U_j^-$ and to $t_i+\xi\in U_j^-$ must intersect $\widetilde P_j$ inside $\mathcal S^\xi$, hence at lattice vertices of $P_i\cap P_j$ strictly before and strictly after $w\in P_i\setminus P_j$, contradicting connected intersection $P_i\cap P_j$ under finite uniqueness (and symmetrically via $P_\ell$ if $w\in U_j^-$). This proves~\eqref{eq:strip-interval}. For $i_1<\dots<i_r$,~\eqref{eq:strip-interval} makes the intersections $P_{i_r}\cap P_{i_q}$ ($q<r$) nested connected subpaths of $P_{i_r}$, so their union is empty or a single subpath, and inductively adjoining $P_{i_r}$ cannot create a cycle.
+\end{proof}
+
+\begin{theorem}[Midpoint decay for paths confined to a general-normal strip]\label{thm:strip-xi}
+ \textup{[PROVED]} Assume~\textbf{A2}. Fix a primitive vector $\xi\in\Z^2\setminus\{0\}$, and let $(u_k)_{k\ge1},(v_k)_{k\ge1}$ be deterministic sequences in $\Z^2$ with $\xi\cdot u_k\to-\infty$ and $\xi\cdot v_k\to+\infty$. Setting $D_k^\xi(u_k,v_k):=\{z\in\Z^2:\xi\cdot u_k\le\xi\cdot z\le\xi\cdot v_k\}$, we have
+\begin{equation}\label{eq:stripdecay-xi}
+ \lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k),\;\G(u_k,v_k)\subseteq D_k^\xi(u_k,v_k)\bigr)=0\,.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose the probability is at least $p>0$ along a subsequence. Set $\eta:=\Rot\xi$ ($\xi\cdot\eta=0$) and $z_i:=i\eta$ ($i\in\Z$). Since $\xi\cdot(u_k+z_i)=\xi\cdot u_k$ and $\xi\cdot(v_k+z_i)=\xi\cdot v_k$, all translates $P_i^k:=\G(u_k+z_i,v_k+z_i)$ share the exact same strip $D_k^\xi:=D_k^\xi(u_k,v_k)$. On $A_i^k:=\{z_i\in P_i^k,\;P_i^k\subseteq D_k^\xi\}$, record the two step-word arms of $P_i^k$ from $z_i$ (padded by an end symbol, or a cemetery mark on $(A_i^k)^c$) together with $\omega$. The joint laws are $\theta_\eta$-stationary with $\omega$-marginal $\Pp$ on the Polish product of $\Omega$ with the compact space of padded step-word records; they are tight because the record factor is compact and the $\omega$-marginal $\Pp$ is fixed. Pass to a subsequential weak limit $\nu$ and Skorokhod coupling~\textup{(T4)} with coordinatewise a.s.\ convergence. Indicators $1_{A_i^k}\to 1_{A_i}$ stabilize with $\nu(A_0)\ge p>0$, and on $A_i$ both arms have diverging lengths (as $\xi\cdot u_k\to-\infty$, $\xi\cdot v_k\to+\infty$), stabilizing to an ambient bigeodesic $\Gamma_i$ through $z_i$.
+
+The undirected union $H:=\bigcup_{i\in A}\Gamma_i$ ($A:=\{i\in\Z:A_i\}$) is $\theta_\eta$-stationary with $\omega$-marginal $\Pp$, and is a forest (any finite cycle would appear in finitely many $P_i^k$ for large $k$, contradicting Lemma~\ref{lem:striporder-xi}). Lemma~\ref{lem:branches} eliminates all vertices of $H$-degree $\ge3$, so the components of $H$ are pairwise vertex-disjoint bigeodesics, and meeting $\Gamma_i\cap\Gamma_\ell\ne\varnothing$ implies $\Gamma_i=\Gamma_\ell$. Moreover, if $i<j<\ell$ lie in $A$ with $\Gamma_i=\Gamma_\ell$ and $v\in\Gamma_i$, then $v\in P_i^k\cap P_\ell^k\subseteq P_j^k$ for all large $k$ by~\eqref{eq:strip-interval}, and $P_j^k[z_j,v]=\G_{\omega^{(k)}}(z_j,v)=\G_\omega(z_j,v)$ eventually by Lemma~\ref{lem:stability}. If $v=z_j$ its membership in $\Gamma_j$ is immediate. Otherwise the first step of this fixed geodesic identifies which recorded arm carries $v$; the two arm first steps converge to distinct limits, so the same arm carries $v$ for all sufficiently large $k$. Its fixed finite prefix then appears in $\Gamma_j$, giving $v\in\Gamma_j$ and hence $\Gamma_j=\Gamma_i$. Thus components of $H$ partition $A\subset\Z$ into order-convex intervals!
+
+By $\theta_\eta$-stationarity, a nonempty subset $A\subset\Z$ is unbounded above and below $\nu$-a.s. Mark $i\in A$ when the next element $i'\in A$ above $i$ has $\Gamma_{i'}\ne\Gamma_i$. Order convexity gives at most one marked index per component of $H$, so marked indices $i$ with $|i|\le\lfloor n/\norm\eta_\infty\rfloor$ yield pairwise disjoint bigeodesic rays rooted in $K_n$. By $\theta_\eta$-stationarity and Lemma~\ref{lem:packing}, $(2\lfloor n/\norm\eta_\infty\rfloor+1)\nu(0\text{ marked})\le\Ee K_n^{\mathrm{ray}}=o(n)$, forcing $\nu(0\text{ marked})=0$ and hence zero marks everywhere $\nu$-a.s. Thus all $\Gamma_i$ ($i\in A$) coincide with a single bigeodesic $\mathcal L=H$, with $\nu(\mathcal L\ne\varnothing)\ge\nu(A_0)\ge p>0$, contradicting Theorem~\ref{thm:rowline-xi}.
+\end{proof}
+
+\begin{proposition}[Borel root-$0$ shifted wedge-bracket confinement]\label{prop:brackets-xi}
+ \textup{[PROVED]} Assume~\textbf{A2}. Fix a primitive vector $\xi\in\Z^2\setminus\{0\}$, and suppose $(R_1^-(0),R_1^+(0))$ and $(R_2^-(0),R_2^+(0))$ are two Borel-measurable pairs of root-$0$ geodesic rays (with exterior reference rays $E_1(0),E_2(0)$), and that there are \emph{deterministic} compact arcs $\widehat{\mathcal A}_1\subset\{z\in S^1:\xi\cdot z>0\}$ and $\widehat{\mathcal A}_2\subset\{z\in S^1:\xi\cdot z<0\}$ such that $\Pp$-almost surely:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\widehat{\mathcal A}_1$ contains $\Dir(R_1^-(0))\cup\Dir(R_1^+(0))$ and the counterclockwise closed arc between them (avoiding $\Dir(E_1(0))$), and $\Dir(E_1(0))\cap\widehat{\mathcal A}_1=\varnothing$;
+\item $\widehat{\mathcal A}_2$ contains $\Dir(R_2^-(0))\cup\Dir(R_2^+(0))$ and the counterclockwise closed arc between them (avoiding $\Dir(E_2(0))$), and $\Dir(E_2(0))\cap\widehat{\mathcal A}_2=\varnothing$.
+\end{enumerate}
+For $x\in\Z^2$, define the shifted wedges $W^{(1)}(x):=x+W_0(R_1^-(0),R_1^+(0))(\theta_x\omega)$ and $W^{(2)}(x):=x+W_0(R_2^-(0),R_2^+(0))(\theta_x\omega)$. Then for \emph{every} pair of deterministic sequences $(u_k)_{k\ge1},(v_k)_{k\ge1}$ in $\Z^2$ with $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$,
+\begin{equation}\label{eq:brackets-xi}
+ \lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k),\;v_k\in W^{(1)}(u_k),\;u_k\in W^{(2)}(v_k)\bigr)=0\,.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppose the event $F_k:=\{0\in\G(u_k,v_k),\;v_k\in W^{(1)}(u_k),\;u_k\in W^{(2)}(v_k)\}$ satisfies $\Pp(F_k)\ge p_0>0$ along a subsequence. Compactness of the fixed arcs $\widehat{\mathcal A}_1$ and $\widehat{\mathcal A}_2$ gives a deterministic constant $c:=\frac12\min\bigl(\min_{z\in\widehat{\mathcal A}_1}\xi\cdot z,\;\min_{z\in\widehat{\mathcal A}_2}(-\xi\cdot z)\bigr)>0$, and with $\varepsilon_0:=c/|\xi|$ the open $\varepsilon_0$-neighborhoods of $\widehat{\mathcal A}_1$ and $\widehat{\mathcal A}_2$ in $S^1$ lie in $\{\xi\cdot z>c\}$ and $\{\xi\cdot z<-c\}$, respectively. For $i=1,2$, let $\mathcal N_i$ be the open neighborhood of $\widehat{\mathcal A}_i$ of radius $\min\bigl(\varepsilon_0,\frac12\dist(\Dir(E_i(0)),\widehat{\mathcal A}_i)\bigr)$, which is positive almost surely because the compact set $\Dir(E_i(0))$ misses $\widehat{\mathcal A}_i$; then $\Dir(E_i(0))\cap\overline{\mathcal N_i}=\varnothing$. Lemma~\ref{lem:wedge}\textup{(iii)} at root~$0$, applied with $\mathcal A^\pm:=\Dir(R_i^\pm(0))$ and $\mathcal N:=\mathcal N_i$, gives $\Pp$-a.s.\ finite measurable radii $\rho_1(\omega),\rho_2(\omega)<\infty$ such that $z\in W^{(1)}(u_k)$ with $|z-u_k|>\rho_1(\theta_{u_k}\omega)$ implies $\xi\cdot(z-u_k)\ge c|z-u_k|$, and $z\in W^{(2)}(v_k)$ with $|z-v_k|>\rho_2(\theta_{v_k}\omega)$ implies $\xi\cdot(z-v_k)\le -c|z-v_k|$. By $\Z^2$-stationarity of $\Pp$, $\rho_1(\theta_{u_k}\omega)\stackrel{d}{=}\rho_1(\omega)$ and $\rho_2(\theta_{v_k}\omega)\stackrel{d}{=}\rho_2(\omega)$ are tight.
+
+On $F_k$, geodesic convexity (Lemma~\ref{lem:wedge}\textup{(i)}) gives $\G(u_k,v_k)\subseteq W^{(1)}(u_k)\cap W^{(2)}(v_k)$, so $0\in W^{(1)}(u_k)\cap W^{(2)}(v_k)$. Since $|0-u_k|=|u_k|\to\infty$ and $|0-v_k|=|v_k|\to\infty$ while $\Pp(\rho_1(\theta_{u_k}\omega)\ge|u_k|)+\Pp(\rho_2(\theta_{v_k}\omega)\ge|v_k|)\to0$, evaluating at $z=0$ on $F_k$ forces the deterministic limits $-\xi\cdot u_k\ge c|u_k|\to+\infty$ and $\xi\cdot v_k\ge c|v_k|\to+\infty$, i.e.\ $\xi\cdot u_k\to-\infty$ and $\xi\cdot v_k\to+\infty$.
+
+Let $s_k$ be the first vertex along $\G(u_k,v_k)$ minimizing $\xi\cdot z$, and $t_k$ the last vertex along $\G(u_k,v_k)$ maximizing $\xi\cdot z$. On $F_k$, $\xi\cdot(s_k-u_k)\le0$ forces $|s_k-u_k|\le\rho_1(\theta_{u_k}\omega)$, and $\xi\cdot(t_k-v_k)\ge0$ forces $|t_k-v_k|\le\rho_2(\theta_{v_k}\omega)$, so $s_k-u_k$ and $t_k-v_k$ are tight on $F_k$. Moreover, for any fixed $M'<\infty$, if $s_k-u_k\in K_{M'}$ and $s_k$ occurred after $0$ along $\G(u_k,v_k)$, then $0\in\G(u_k,s_k)$, giving $T(0,u_k)\le T(u_k,s_k)\le\max_{a\in K_{M'}}T(u_k,u_k+a)\stackrel{d}{=}\max_{a\in K_{M'}}T(0,a)$ (tight), whereas $T(0,u_k)\to\infty$ a.s.\ by Lemma~\ref{lem:shape}; the analogous estimate holds for $t_k$ before $0$. Choosing $M'<\infty$ large enough that $\Pp\bigl(F_k,\;s_k-u_k\in K_{M'},\;t_k-v_k\in K_{M'},\;0\in\G(s_k,t_k)\bigr)\ge p_0/2$ for all large $k$ along the subsequence, finite pigeonholing over $(a,b)\in K_{M'}\times K_{M'}$ yields fixed offsets $a,b\in K_{M'}$ and a further subsequence on which
+\[
+ \Pp\bigl(0\in\G(u_k+a,v_k+b),\;\G(u_k+a,v_k+b)\subseteq D_k^\xi(u_k+a,v_k+b)\bigr)\ge\frac{p_0}{2|K_{M'}|^2}>0\,,
+\]
+since $s_k=u_k+a$ and $t_k=v_k+b$ achieve the global extrema of $\xi\cdot z$ on $\G(u_k,v_k)\supseteq\G(s_k,t_k)$. Because $\xi\cdot(u_k+a)\to-\infty$ and $\xi\cdot(v_k+b)\to+\infty$, Theorem~\ref{thm:strip-xi} yields a contradiction.
+\end{proof}
+
+
+\section{Unconditional Proof of Theorem~\ref{thm:midpoint} and Corollary~\ref{cor:line-intersection}}\label{sec:midpoint-proof}
+
+We now assemble the tools of Sections~\ref{sec:prelim}--\ref{sec:strips} to prove Theorem~\ref{thm:midpoint} and Corollary~\ref{cor:line-intersection} unconditionally under~\textbf{A2} across all limit-shape geometries.
+
+\subsection{Root-\texorpdfstring{$0$}{0} barrier systems, exterior exclusion, and the universal \texorpdfstring{$D_4$}{D4} minor-gap lemma}
+
+Fix any boundary point $p=w/\mu(w)\in\partial\B$ ($w\in S^1$) with supporting arc $I_p=[r_w^-,r_w^+]\subset\Sdual$ ($r_w^-=r_w^+$ when $p$ is a differentiability point). First construct Borelian root-$0$ \emph{outer barrier rays} $(L_{w,n}^-(0))_{n\ge1}$ clockwise of $G_{r_w^-}(0)$ and $(L_{w,n}^+(0))_{n\ge1}$ counterclockwise of $G_{r_w^+}(0)$ according to the local topology of $D$:
+\begin{itemize}
+\item \textbf{(C1) Accumulating $D$ outside $I_p$:} If $r_w^-$ is a clockwise cluster point of $D\setminus I_p$, fix a strictly increasing sequence $s_n^-\in D$ clockwise of $r_w^-$ with $s_n^-\uparrow r_w^-$ (chosen close enough to $r_w^-$ that $S_{s_1^-}$ lies within angle $\pi/6$ of the clockwise endpoint $u_0^-$ of $S_{r_w^-}$, since $S_{s_n^-}$ lies clockwise of $u_0^-$ and $r\mapsto S_r$ is upper semicontinuous, and also, as a normal, within normal angle $\pi/6$ of $r_w^-$, which is possible since $s_n^-\uparrow r_w^-$), and set $L_{w,n}^-(0):=G_{s_n^-}(0)$.
+\item \textbf{(C2a) Nonempty adjacent gap:} If $D$ does not accumulate clockwise at $r_w^-$, then $r_w^-$ is the counterclockwise endpoint of a component $J^-=(a_w^-,r_w^-)\subset\operatorname{int}I_{p'}$ of $\Sdual\setminus D$ for the corner $p'\ne p$ adjacent to $p$ along the flat face $F_{r_w^-}$. If $\cO_{J^-}\ne\varnothing$, set $L_{w,n}^-(0):=h_n^{J^-,+}$ (Lemma~\ref{lem:rooted-gap}).
+\item \textbf{(C2b) Empty adjacent gap:} If $J^-=(a_w^-,r_w^-)$ has $\cO_{J^-}=\varnothing$, set $L_{w,n}^-(0):=G_{a_w^-}(0)$ for all $n\ge1$.
+\end{itemize}
+Define $L_{w,n}^+(0)$ counterclockwise of $G_{r_w^+}(0)$ symmetrically via~\textbf{(C1)}, \textbf{(C2a)}, or~\textbf{(C2b)}. Observe that in all three cases $+w\notin\Dir(L_{w,n}^-(0))\cup\Dir(L_{w,n}^+(0))$: in~\textbf{(C1)} and~\textbf{(C2b)}, $s_n^-,a_w^-\notin I_p$ do not norm $p$, while in~\textbf{(C2a)}, $\Dir(h_n^{J^-,+})=\{p'/|p'|\}\ne\{+w\}$ by Lemma~\ref{lem:rooted-gap}\textup{(i)}. Moreover, in cases~\textbf{(C2a)} and~\textbf{(C2b)}, $-r_w^-\notin[a_w^-,r_w^-]$ and $-r_w^+\notin[r_w^+,b_w^+]$ (every component $J^\pm$ lies inside a single corner subdifferential of normal angle $<\pi$), and in case~\textbf{(C1)}, $-r_w^-\notin[s_1^-,r_w^-]$ and $-r_w^+\notin[r_w^+,s_1^+]$ because $s_1^\pm$ lies within normal angle $\pi/6$ of $r_w^\pm$; so $L_{w,n}^-(0)<G_{r_w^-}(0)\le G_{r_w^+}(0)<L_{w,n}^+(0)$ are distinct rays, with $G_{-r_w^-}(0)$ strictly outside $[L_{w,n}^-(0),G_{r_w^-}(0)]$, $G_{-r_w^+}(0)$ strictly outside $[G_{r_w^+}(0),L_{w,n}^+(0)]$, and $G_{r_w^-}(0)$ strictly outside the back sector $W_0(L_{w,n}^+(0),L_{w,n}^-(0))$.
+
+\begin{definition}[Sparse and active corners]\label{def:active-corner}
+A corner $p=w/\mu(w)\in\partial\B$ ($r_w^-<r_w^+$) is \emph{sparse} if $D\cap\operatorname{int}I_p$ is finite and $\cO_J=\varnothing$ for every component $J$ of $I_p\setminus D$, and \emph{active} otherwise (i.e.\ $|D\cap\operatorname{int}I_p|=\infty$ or $\cO_J\ne\varnothing$ for some component $J\subset\operatorname{int}I_p$). By $180^\circ$ lattice symmetry of $\Pp$, $p$ is active if and only if $-p$ is active.
+\end{definition}
+
+\begin{lemma}[Root-$0$ exterior and non-active exclusion]\label{lem:exterior-exclusion}
+ \textup{[PROVED]} Let $(u_k)_{k\ge1},(v_k)_{k\ge1}$ in $\Z^2$ satisfy $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$ and $v_k/|v_k|\to w\in S^1$, with $p=w/\mu(w)\in\partial\B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $p$ is either a differentiability point ($I_p=\{r_w\}$) or a sparse corner, then $\lim_{k\to\infty}\Pp(0\in\G(u_k,v_k))=0$.
+\item If $p$ is an active corner, then $\lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k),\;v_k\notin W_0(G_{r_w^-}(0),G_{r_w^+}(0))\bigr)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$. By Theorem~\ref{thm:families}\textup{(i)} and Lemma~\ref{lem:compactness}, for any finite subset $S\subset D$ (taking $S=\{r_w^-,r_w^+\}$, or $S=D\cap I_p$ when $p$ is a sparse corner, together with $a_w^-,b_w^+$ in case~\textbf{(C2b)}), there exists a deterministic integer $m_0\ge1$ such that with $\Pp$-probability $\ge 1-\epsilon$, no geodesic $\G(u_k,v_k)$ through $0$ (for large $k$) shares the $m_0$-step prefix of $G_s(0)$ for any $s\in S$, and $G_s(0)[0,m_0]\ne G_{-s}(0)[0,m_0]$ for all $s\in S$. Next choose deterministic $n_0\ge1$ so that in cases~\textbf{(C1)} and~\textbf{(C2a)}, $L_{w,n_0}^-(0)[0,m_0]=G_{r_w^-}(0)[0,m_0]$ and $L_{w,n_0}^+(0)[0,m_0]=G_{r_w^+}(0)[0,m_0]$ with $\Pp$-probability $\ge 1-\epsilon$ (Theorem~\ref{thm:families}\textup{(iv)} and Lemma~\ref{lem:rooted-gap}\textup{(ii)}).
+
+Now partition $\Z^2$ at root~$0$ into the back wedge $W_{\mathrm{back}}:=W_0(L_{w,n_0}^+(0),L_{w,n_0}^-(0))$ (with exterior reference $G_{r_w^-}(0)$), the two flank wedges $W_{\mathrm{fl}}^-:=W_0(L_{w,n_0}^-(0),G_{r_w^-}(0))$ (exterior ref $G_{-r_w^-}(0)$) and $W_{\mathrm{fl}}^+:=W_0(G_{r_w^+}(0),L_{w,n_0}^+(0))$ (exterior ref $G_{-r_w^+}(0)$), and---when $r_w^-<r_w^+$---the corner wedge $W_0(G_{r_w^-}(0),G_{r_w^+}(0))$ (exterior ref $G_{-r_w^-}(0)$; Lemma~\ref{lem:wedge}\textup{(ii)}).
+\begin{itemize}
+\item On $W_{\mathrm{back}}$, in coordinates with $+w=(1,0)$ we have $\mathcal A^-:=\Dir(L_{w,n_0}^+(0))\subset[\theta_1,\pi]$ and $\mathcal A^+:=\Dir(L_{w,n_0}^-(0))\subset[-\pi,-\theta_1]$ for some $\theta_1>0$ (since $|S_r|\le\pi/2$ for all $r\in\Sdual$). Either $\mathcal A^-\cap\mathcal A^+=\varnothing$, or $\mathcal A^-\cap\mathcal A^+=\{-w\}$. The latter occurs only in~\textbf{(C2b)}, when $\B$ is an $\ell^1$ diamond and $w$ is an axial corner direction, or when $\B$ is an axis-parallel square and $w$ is a diagonal corner direction. In either geometry the lattice reflection across the normal line of the face $F_{r_w^-}$ (a diagonal reflection for the diamond, an axial reflection for the square; \textbf{A2}\textup{(i)}) fixes $r_w^-$, maps $S_{r_w^-}$ onto itself, and preserves the deterministic connected direction set of $G_{r_w^-}$, which therefore contains the face-normal direction, the midpoint of $S_{r_w^-}$; thus that midpoint lies in $\Dir(G_{r_w^-}(0))\setminus[\pi/2,3\pi/2]$. In both cases Lemma~\ref{lem:wedge}\textup{(iii)} excludes an open angular neighborhood of $+w$ from $W_{\mathrm{back}}$ outside a tight radius, so $\Pp(v_k\in W_{\mathrm{back}})\to0$ as $v_k/|v_k|\to w$.
+\item On $W_{\mathrm{fl}}^-$ (and symmetrically $W_{\mathrm{fl}}^+$), in cases~\textbf{(C1)} and~\textbf{(C2a)}, Lemma~\ref{lem:wedge}\textup{(iv)} squeezes $\G(0,v_k)$ onto $G_{r_w^-}(0)[0,m_0]$, while in case~\textbf{(C2b)} ($\cO_{(a_w^-,r_w^-)}=\varnothing$), Lemma~\ref{lem:wedge}\textup{(v)} squeezes $\G(0,v_k)$ for large $|v_k|$ onto $G_{a_w^-}(0)[0,m_0]$ or $G_{r_w^-}(0)[0,m_0]$; both prefixes are excluded from $\G(u_k,v_k)$ when $0\in\G(u_k,v_k)$ outside probability $2\epsilon+o(1)$.
+\end{itemize}
+Sending $\epsilon\downarrow0$ proves~\textup{(ii)}, and proves~\textup{(i)} when $r_w^-=r_w^+$. Finally, when $p$ is a sparse corner with $D\cap I_p=\{s_0,\dots,s_q\}$ ($r_w^-=s_0<\dots<s_q=r_w^+$), Lemma~\ref{lem:wedge}\textup{(ii)} partitions $W_0(G_{r_w^-}(0),G_{r_w^+}(0))=\bigcup_{j=1}^q W_0(G_{s_{j-1}}(0),G_{s_j}(0))$, where each $\cO_{(s_{j-1},s_j)}=\varnothing$, so Lemma~\ref{lem:wedge}\textup{(v)} squeezes $\G(0,v_k)$ onto $G_{s_j}(0)[0,m_0]$ for some $0\le j\le q$, again excluded outside probability $2\epsilon+o(1)$. This completes~\textup{(i)}.
+\end{proof}
+
+Now let $p=w/\mu(w)\in\partial\B$ be an \textbf{active corner} ($r_w^-<r_w^+$). Define Borelian root-$0$ \emph{inner barrier rays} $(K_{w,n}^-(0))_{n\ge1}$ and $(K_{w,n}^+(0))_{n\ge1}$ inside $(G_{r_w^-}(0),G_{r_w^+}(0))$ as follows:
+\begin{itemize}
+\item \textbf{(I1) Nonempty boundary gap:} If $J^-=(r_w^-,b_w^-)$ is a component of $I_p\setminus D$ with $\cO_{J^-}\ne\varnothing$, set $K_{w,n}^-(0):=h_n^{J^-, -}$ (Lemma~\ref{lem:rooted-gap}).
+\item \textbf{(I2a) Accumulating $D$ inside $I_p$:} If $r_w^-$ is a cluster point of $D\cap\operatorname{int}I_p$, fix $s_n^{I,-}\in D\cap\operatorname{int}I_p$ decreasing strictly to $r_w^-$ and set $K_{w,n}^-(0):=G_{s_n^{I,-}}(0)$.
+\item \textbf{(I2b) Empty boundary gap inside an active corner:} If $J^-=(r_w^-,b_w^-)$ is a component of $I_p\setminus D$ with $\cO_{J^-}=\varnothing$, activity of $p$ forces $b_w^-\in D\cap\operatorname{int}I_p$; set $K_{w,n}^-(0):=G_{b_w^-}(0)$ for all $n\ge1$.
+\end{itemize}
+Define $K_{w,n}^+(0)$ symmetrically at $r_w^+$ (choosing the initial terms in~\textbf{(I2a)} so $K_{w,1}^-(0)<K_{w,1}^+(0)$; note that in~\textbf{(I2b)} on both sides, $b_w^-=a_w^+$ would make $D\cap I_p=\{r_w^-,b_w^-,r_w^+\}$ with both gaps empty, contradicting activity of $p$, while~\eqref{eq:rooted-gap-order} gives $h_n^{J,-}<h_n^{J,+}$ when $J=(r_w^-,r_w^+)$). In the mixed \textbf{(I2a)/(I2b)} cases choose $s_1^{I,-}<a_w^+$, or $b_w^-<s_1^{I,+}$ in the reversed case; monotonicity preserves this strict order for all $n$. If the lower boundary uses \textbf{(I1)} with gap $J^-=(r_w^-,b_w^-)$, then $D\cap J^-=\varnothing$ puts the opposite canonical inner slope, or the start of a different opposite gap, at or beyond $b_w^-$. Its upper barrier therefore lies strictly above the lower interior ray. The symmetric argument treats an upper \textbf{(I1)} gap. This covers \textbf{(I1)/(I2a)}, \textbf{(I1)/(I2b)}, and distinct-gap \textbf{(I1)/(I1)}; the same-gap case is covered by~\eqref{eq:rooted-gap-order}. Every $s\in\operatorname{int}I_p$ uniquely supports $\B$ at $p$ ($S_s=\{+w\}$), so by Theorem~\ref{thm:families}\textup{(i)} and Lemma~\ref{lem:rooted-gap}\textup{(i)},
+\begin{equation}\label{eq:inner-singleton}
+ \Dir\bigl(K_{w,n}^-(0)\bigr)=\Dir\bigl(K_{w,n}^+(0)\bigr)=\{+w\}\qquad\text{almost surely for all }n\ge1\,.
+\end{equation}
+Since $-p$ is also active, $E_w(0):=K_{-w,1}^-(0)$ has $\Dir(E_w(0))=\{-w\}$ and lies strictly inside $(G_{-r_w^-}(0),G_{-r_w^+}(0))$ (the point reflection $r\mapsto-r$ preserves counterclockwise order, so $I_{-p}=[-r_w^-,-r_w^+]$), yielding seven strictly ordered root-$0$ rays
+\[
+ L_{w,n}^-(0)<G_{r_w^-}(0)<K_{w,n}^-(0)<K_{w,n}^+(0)<G_{r_w^+}(0)<L_{w,n}^+(0)<E_w(0)\,.
+\]
+Using $E_w(0)$ as exterior reference for $\alpha\in\{0,1,2,3,4\}$ and $K_{w,1}^-(0)$ as exterior reference for $\alpha=5$, Lemma~\ref{lem:wedge}\textup{(ii)} partitions $\Z^2=\bigcup_{\alpha=0}^5\mathcal M_{w,n,\alpha}(0)$ into six closed root-$0$ wedges:
+\begin{align}
+ \mathcal M_{w,n,0}(0)&:=W_0\bigl(K_{w,n}^-(0),K_{w,n}^+(0)\bigr)\quad\text{(main cone, direction $\{+w\}$)},\notag\\
+ \mathcal M_{w,n,1}(0)&:=W_0\bigl(L_{w,n}^-(0),G_{r_w^-}(0)\bigr),\qquad
+ \mathcal M_{w,n,2}(0):=W_0\bigl(G_{r_w^-}(0),K_{w,n}^-(0)\bigr),\label{eq:six-sectors}\\
+ \mathcal M_{w,n,3}(0)&:=W_0\bigl(K_{w,n}^+(0),G_{r_w^+}(0)\bigr),\qquad
+ \mathcal M_{w,n,4}(0):=W_0\bigl(G_{r_w^+}(0),L_{w,n}^+(0)\bigr),\notag\\
+ \mathcal M_{w,n,5}(0)&:=W_0\bigl(L_{w,n}^+(0),L_{w,n}^-(0)\bigr)\quad\text{(exterior back wedge)}\,.\notag
+\end{align}
+For any vertex $z\in\Z^2$, define the shifted wedges $\widetilde{\mathcal M}_{w,n,\alpha}(z;\omega):=z+\mathcal M_{w,n,\alpha}(0;\theta_z\omega)$ ($0\le\alpha\le5$), which likewise partition $\Z^2$ at $z$ and have laws independent of $z$.
+
+\begin{lemma}[Universal $D_4$ active minor-gap half-plane lemma]\label{lem:minor-gap}
+ \textup{[PROVED]} Let $p=w/\mu(w)\in\partial\B$ be an active corner and fix $n\ge1$. For every $\alpha\in\{0,1,2,3,4\}$, there exists a deterministic compact connected direction arc $\widehat{\mathcal A}_{w,\alpha}\subset S^1$ of angular length strictly less than $\pi$ such that $+w\in\widehat{\mathcal A}_{w,\alpha}$ and $\Pp$-almost surely both boundary direction sets of $\mathcal M_{w,n,\alpha}(0)$ and the counterclockwise closed arc between them (avoiding $-w$) are contained in $\widehat{\mathcal A}_{w,\alpha}$. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any $\alpha\in\{0,1,2,3,4\}$, there exists a primitive integer vector $\xi\in\Z^2\setminus\{0\}$ such that $\xi\cdot z>0$ for all $z\in\widehat{\mathcal A}_{w,\alpha}$ and $\xi\cdot(-w)<0$ \textup{(i.e.\ $\widehat{\mathcal A}_{-w,0}=\{-w\}\subset\{\xi\cdot z<0\}$)}.
+\item Symmetrically, for any $\beta\in\{0,1,2,3,4\}$, there exists a primitive integer vector $\xi\in\Z^2\setminus\{0\}$ such that $\xi\cdot z<0$ for all $z\in\widehat{\mathcal A}_{-w,\beta}$ and $\xi\cdot(+w)>0$ \textup{(i.e.\ $\widehat{\mathcal A}_{w,0}=\{+w\}\subset\{\xi\cdot z>0\}$)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\alpha=0$, $\widehat{\mathcal A}_{w,0}:=\{+w\}$ has angular length $0<\pi$ by~\eqref{eq:inner-singleton}. For $\alpha=2$ and $\alpha=3$, take $\widehat{\mathcal A}_{w,2}:=S_{r_w^-}$ and $\widehat{\mathcal A}_{w,3}:=S_{r_w^+}$, each containing $+w$ with angular length $\le\pi/2<\pi$. For $\alpha=1$ (and symmetrically $\alpha=4$): in case~\textbf{(C1)}, $\widehat{\mathcal A}_{w,1}:=[u_0^--\pi/6,+w]$ contains $S_{s_n^-}\cup S_{r_w^-}$ and has length $\le\pi/6+\pi/2=2\pi/3<\pi$; in case~\textbf{(C2a)}, $\Dir(L_{w,n}^-(0))=\{p'/|p'|\}\subset S_{r_w^-}$, so $\widehat{\mathcal A}_{w,1}:=S_{r_w^-}$ has length $\le\pi/2<\pi$; in case~\textbf{(C2b)}, $p'/|p'|\in S_{a_w^-}\cap S_{r_w^-}$ connects $\widehat{\mathcal A}_{w,1}:=S_{a_w^-}\cup S_{r_w^-}$, which contains $+w$ and has length $|S_{a_w^-}|+|S_{r_w^-}|\le\pi/2+\pi/2=\pi$. Suppose for contradiction that $|S_{a_w^-}|=|S_{r_w^-}|=\pi/2$ in case~\textbf{(C2b)}. Then $F_{a_w^-}$ and $F_{r_w^-}$ are flat boundary segments each subtending angle $\pi/2$ at $0$; together with $-F_{a_w^-}$ and $-F_{r_w^-}$ they cover $S^1$, making $\B$ a $D_4$-symmetric quadrilateral whose four corners $\{p,\Rot p,-p,-\Rot p\}$ form a single orbit under $\Rot$, with $p'=-\Rot p$. Moreover, $|S_{a_w^-}|=\pi/2>0$ prevents $a_w^-$ from lying in $\operatorname{int}I_{p'}$, forcing $a_w^-=r_{p'}^-$ and $r_w^-=r_{p'}^+$, i.e.\ $J^-=\operatorname{int}I_{p'}$ with $D\cap\operatorname{int}I_{p'}=\varnothing$ and $\cO_{J^-}=\varnothing$. Thus $p'=-\Rot p$ is sparse, so $\Rot$-invariance of $\Pp$ (\textbf{A2}\textup{(i)}) makes $p=\Rot p'$ sparse as well, contradicting that $p$ is an active corner! Hence $|\widehat{\mathcal A}_{w,\alpha}|<\pi$ in every case. Density of rational slopes on $S^1$ supplies primitive $\xi\in\Z^2\setminus\{0\}$ strictly positive on $\widehat{\mathcal A}_{w,\alpha}$; since $+w\in\widehat{\mathcal A}_{w,\alpha}$, $\xi\cdot(+w)>0$ gives $\xi\cdot(-w)<0$, proving~\textup{(i)}, and~\textup{(ii)} is identical at $-w$.
+\end{proof}
+
+\subsection{Exhaustive endpoint reduction to active opposite-corner and shared-face cases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:midpoint}: the sequence form]
+Let $(u_k)_{k\ge1}$ and $(v_k)_{k\ge1}$ be deterministic sequences in $\Z^2$ with $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$. To prove $\Pp(0\in\G(u_k,v_k))\to0$, suppose for contradiction that along a subsequence $\Pp(0\in\G(u_k,v_k))\ge\delta_0>0$. First note that if $\liminf_{k\to\infty}\norm{v_k-u_k}_\infty<\infty$, passing to a subsequence with $v_k-u_k=h$ constant gives $0\in\G(u_k,u_k+h)\implies T(0,u_k)\le T(u_k,u_k+h)\stackrel{d}{=}T(0,h)$ (tight), contradicting $T(0,u_k)\to\infty$ a.s.\ (Lemma~\ref{lem:shape}). Thus $\norm{v_k-u_k}_\infty\to\infty$. By compactness of $S^1$ and $[0,1]$, pass to a further subsequence along which
+\begin{equation}\label{eq:subseq-limits}
+ \frac{u_k}{|u_k|}\longrightarrow u_*\in S^1,\qquad
+ \frac{v_k}{|v_k|}\longrightarrow v_*\in S^1,\qquad
+ \frac{|u_k|}{|u_k|+|v_k|}\longrightarrow\lambda\in[0,1],\qquad
+ \frac{v_k-u_k}{|v_k-u_k|}\longrightarrow w\in S^1\,,
+\end{equation}
+and put $p_u:=u_*/\mu(u_*)\in\partial\B$, $p_v:=v_*/\mu(v_*)\in\partial\B$.
+
+\begin{itemize}
+\item \textbf{Case 1 (Non-corner or sparse corner at $p_u$ or $p_v$):} If either $p_v$ or $p_u$ is a differentiability point or a sparse corner (Definition~\ref{def:active-corner}), Lemma~\ref{lem:exterior-exclusion}\textup{(i)} (applied to $(u_k,v_k)$ or $(v_k,u_k)$) yields $\Pp(0\in\G(u_k,v_k))\to0$, contradicting $\delta_0>0$.
+\end{itemize}
+Henceforth both $p_u$ and $p_v$ (and $-p_u,-p_v$) are \textbf{active corners} of $\partial\B$.
+
+\begin{itemize}
+\item \textbf{Case 2.1 (Active corners with $I_{p_u}\cap(-I_{p_v})=\varnothing$):} Write $I_{p_u}=[r_{u_*}^-,r_{u_*}^+]$ and $I_{p_v}=[r_{v_*}^-,r_{v_*}^+]$. Since $I_{p_u}$ and $-I_{p_v}$ are disjoint compact subarcs of $\Sdual$ (and neither $I_{p_u}$ nor $I_{p_v}$ spans normal angle $\ge\pi$), the union of $I_{p_u}$ and $I_{p_v}$ lies inside an open semicircle of $\Sdual$. Indeed, $I_{p_u}$ misses its antipodal arc $-I_{p_u}$, and the connected arc $I_{p_v}$ misses $-I_{p_u}$ because $I_{p_u}\cap(-I_{p_v})=\varnothing$; hence both lie in the open arc $\Sigma_u:=\Sdual\setminus(-I_{p_u})$, which runs counterclockwise from $-r_{u_*}^+$ to $-r_{u_*}^-$. Ordering $\Sigma_u$ counterclockwise, let $r_1:=\min(r_{u_*}^-,r_{v_*}^-)$ and $r_2:=\max(r_{u_*}^+,r_{v_*}^+)$ be the outer endpoints, so that $I_{p_u}\cup I_{p_v}\subseteq[r_1,r_2]\subset\Sigma_u$. The arc $[r_1,r_2]$ spans normal angle strictly less than $\pi$: either it equals $I_{p_v}$, or one of its endpoints is $r_{u_*}^-$ or $r_{u_*}^+$, and an arc spanning normal angle $\ge\pi$ with endpoint $r_{u_*}^\pm$ would contain the antipodal point $-r_{u_*}^\pm\in-I_{p_u}$, which does not lie in $\Sigma_u$ (the hypothesis $I_{p_u}\cap(-I_{p_v})=\varnothing$ enters through $I_{p_v}\subset\Sigma_u$). Moreover $r_1,r_2\in D$ by Theorem~\ref{thm:families}\textup{(ii)} and $W_0(G_{r_{u_*}^-}(0),G_{r_{u_*}^+}(0))\cup W_0(G_{r_{v_*}^-}(0),G_{r_{v_*}^+}(0))\subseteq W_0(G_{r_1}(0),G_{r_2}(0))$. By Lemma~\ref{lem:exterior-exclusion}\textup{(ii)} applied at $p_u$ and at $p_v$, $\Pp\bigl(0\in\G(u_k,v_k),\;\{u_k,v_k\}\not\subset W_0(G_{r_1}(0),G_{r_2}(0))\bigr)\to0$, while Proposition~\ref{prop:sector}\textup{(ii)} applied to $(r_1,r_2)$ with $K=\{0\}$ gives $\Pp\bigl(0\in\G(u_k,v_k),\;u_k,v_k\in W_0(G_{r_1}(0),G_{r_2}(0))\bigr)\to0$, a contradiction!
+\end{itemize}
+
+There remains only $I_{p_u}\cap(-I_{p_v})\ne\varnothing$. Two distinct corners $q_1\ne q_2$ of $\partial\B$ share at most one supporting functional (the normal to the flat face $[q_1,q_2]$), so either $p_u=-p_v$ ($u_*=-v_*$, hence $w=v_*=-u_*$)---\textbf{Subcase 2.2A}---or $u_*\ne -v_*$ and $I_{p_u}\cap(-I_{p_v})=\{r_0\}$ for a single flat-face normal $-r_0\in(-I_{p_u})\cap I_{p_v}$ ($F_{-r_0}=[-p_u,p_v]$)---\textbf{Subcase 2.2B}.
+
+\begin{itemize}
+\item \textbf{Subcase 2.2B(i) ($u_*\ne -v_*$ and $\lambda\in(0,1)$):} Here $w=(-\lambda u_*+(1-\lambda)v_*)/|-\lambda u_*+(1-\lambda)v_*|$ lies in the \emph{open} interior of the flat-face arc $S_{-r_0}$ strictly between $-u_*$ and $+v_*$ (say $-u_*$ is clockwise of $+v_*$ along $S_{-r_0}$, which has angular width $\le\pi/2<\pi$). Since $-p_u$ and $+p_v$ are active corners, $(R_1^-(0),R_1^+(0)):=(K_{-u_*,1}^-(0),K_{v_*,1}^+(0))$ (with exterior reference $K_{u_*,1}^-(0)$) have singleton directions $\{-u_*\}$ and $\{+v_*\}$ whose intervening arc $S_{-r_0}$ has width $\le\pi/2<\pi$ and contains $w$ in its open interior; symmetrically $(R_2^-(0),R_2^+(0)):=(K_{u_*,1}^-(0),K_{-v_*,1}^+(0))$ at $v_k$ (with exterior reference $K_{-u_*,1}^-(0)$) have singleton directions $\{+u_*\}$ and $\{-v_*\}$ whose intervening arc $S_{r_0}=-S_{-r_0}$ contains $-w$ in its open interior. Choose primitive $\xi\in\Z^2\setminus\{0\}$ strictly positive on $S_{-r_0}$ (hence strictly negative on $S_{r_0}$). The hypotheses of Proposition~\ref{prop:brackets-xi} then hold with the fixed arcs $\widehat{\mathcal A}_1:=S_{-r_0}$ and $\widehat{\mathcal A}_2:=S_{r_0}$, which miss the exterior directions $\{u_*\}$ and $\{-u_*\}$ because $(-r_0)(u_*)=-\mu(u_*)<\mu(u_*)$. Lemma~\ref{lem:wedge}\textup{(iii)} gives $\Pp(v_k\in W^{(1)}(u_k),\;u_k\in W^{(2)}(v_k))\to1$ as $k\to\infty$, so Proposition~\ref{prop:brackets-xi} gives $\Pp(0\in\G(u_k,v_k))\to0$, a contradiction!
+\end{itemize}
+
+Finally, if $u_*\ne -v_*$ and $\lambda\in\{0,1\}$, swapping $u_k\leftrightarrow v_k$ if $\lambda=1$ reduces to $\lambda=0$ ($|u_k|/|v_k|\to0$, so $w=v_*$)---\textbf{Subcase 2.2B(ii)}.
+
+\subsection{The remaining corner cases: an expectation bound}\label{subsec:expectation}
+The preceding reductions leave either $u_*=-v_*$, or the shared-face case with $|u_k|/|v_k|\to0$. In both cases the displacement direction is $w=v_*$, both endpoint-limit corners are active, and there is a primitive integer vector $\xi_0$ with $\xi_0\cdot u_*<0<\xi_0\cdot v_*$. In the shared-face case the signs follow from $(-r_0)(u_*)=-\mu(u_*)$ and $(-r_0)(v_*)=\mu(v_*)$. Put $\eta_0=\Rot\xi_0$.
+
+Write $A_k=\{0\in\G(u_k,v_k)\}$. We prove that $\limsup_k\Pp(A_k)=0$ directly. Fix $\epsilon\in(0,1)$. All choices below are deterministic, and are made in the order in which they appear.
+
+\emph{Midpoint wedges and spacing.} Lemma~\ref{lem:exterior-exclusion}\textup{(ii)} first reduces each endpoint to its root-$0$ corner wedge with an $o(1)$ probability error. The inner minor wedges, with indices $2,3$, squeeze onto canonical prefixes. In cases~\textbf{(I1)/(I2a)} this follows from convergence of the inner barriers to the endpoint canonical ray and Lemma~\ref{lem:wedge}\textup{(iv)}. In case~\textbf{(I2b)}, use empty-gap squeezing, Lemma~\ref{lem:wedge}\textup{(v)}, at the two canonical endpoints. There are only finitely many canonical slopes involved, including the extra~\textbf{(I2b)} endpoints. Choose a deterministic depth $m_0$ so that, except on probability $\epsilon/2+o(1)$, Lemma~\ref{lem:compactness} excludes all those canonical prefixes from $A_k$ and each prefix differs from its corresponding exterior reference prefix. This joint choice is possible because the finite canonical list has finite ancestry and every relevant exterior end is distinct. Then choose the deterministic inner barrier index $n_0$ to match the canonical prefixes, with total additional probability error at most $\epsilon/2$. Empty-gap cutoffs are almost surely finite; their failure for the remote endpoints contributes $o(1)$. Thus, writing $C_q=\mathcal M_{q,n_0,0}(0)$ for $q\in\{u_*,v_*\}$,
+\begin{equation}\label{eq:central-error}
+ \Pp\bigl(A_k,\ u_k\notin C_{u_*}\text{ or }v_k\notin C_{v_*}\bigr)\le\epsilon+o(1)\,.
+\end{equation}
+Both boundary rays of $C_q$ have the singleton direction $q$. Lemma~\ref{lem:wedge}\textup{(iii)}, with exterior direction $-q$, gives a measurable finite $\rho_0$ and deterministic $c_0>0$ such that
+\begin{equation}\label{eq:midpoint-cone-bound}
+ z\in C_{u_*}\cup C_{v_*},\quad |z|\ge\rho_0
+ \quad\Longrightarrow\quad |\xi_0\cdot z|\ge c_0|z|>0\,.
+\end{equation}
+Choose an integer $\ell\ge1$ with $\Pp(\rho_0>\ell)\le\epsilon$. Now choose an integer $M>36/\epsilon$, and put $x_i=i\ell\eta_0$ for $0\le i<M$. Let $I_{k,i}$ indicate that $x_i\in\G(u_k+x_i,v_k+x_i)$, that both endpoints belong to the translated midpoint wedges $x_i+C_{u_*}(\theta_{x_i}\omega)$ and $x_i+C_{v_*}(\theta_{x_i}\omega)$ respectively, and that $\rho_0(\theta_{x_i}\omega)\le\ell$. Stationarity and~\eqref{eq:central-error} give, for $S_k=\sum_{i=0}^{M-1}I_{k,i}$,
+\begin{equation}\label{eq:count-lower}
+ \Ee S_k\ge M\bigl(\Pp(A_k)-2\epsilon-o(1)\bigr)\,.
+\end{equation}
+If $I_{k,i}=1$, no $x_j$, $j\ne i$, lies on that translated finite geodesic. Indeed its two arms stay in the midpoint wedges by geodesic convexity. But $|x_j-x_i|\ge\ell$ and $\xi_0\cdot(x_j-x_i)=0$, contradicting~\eqref{eq:midpoint-cone-bound} if the path visited $x_j$.
+
+\emph{Endpoint mergers after the midpoint set is fixed.} At $+w$, list the two canonical corner endpoints, the at most two extra outer endpoints of~\textbf{(C2b)}, and the at most two extra inner endpoints of~\textbf{(I2b)}. Denote this deterministic list by $S^+$; its size is at most six. Define $S^-$ at $-w$ in the same way. Set $\tau=\epsilon/(8M)$. Coalescence of the canonical families permits a deterministic depth $m$ such that, with probability at least $1-\tau$, for every $s\in S^+\cup S^-$ all the rays $G_s(x_i)$ meet at a common vertex $z_s$ within their first $m$ steps. Increase $m$ so that, with probability at least $1-\tau$, every relevant canonical prefix at root $0$ differs from its own wedge's exterior reference prefix. No separation from the opposite wedge's reference is requested.
+
+Next choose a deterministic endpoint barrier index $n_2$ so that the outer and inner approximants in~\textbf{(C1)/(C2a)/(I1)/(I2a)} match their canonical $m$-prefixes with probability at least $1-\tau$, jointly for the finite list at $\pm w$. Choose a deterministic empty-gap cutoff $R_{\mathrm{emp}}\ge m$ giving the $m$-prefix alternative in all~\textbf{(C2b)/(I2b)} minor wedges with probability at least $1-\tau$. At the finitely many endpoint shifts $u_k+x_i,v_k+x_i$, the back wedges are excluded with probability $1-o(1)$. Indeed, for $q=\pm w$ the cyclic partition of Lemma~\ref{lem:wedge}\textup{(ii)} uses $K_{q,1}^-(0)$ as the exterior ray of $\mathcal M_{q,n_2,5}(0)$. Reading angles from $q$, its two boundary direction sets lie in $[\theta_1,\pi]$ and $[-\pi,-\theta_1]$ for some $\theta_1>0$, whereas that exterior ray has direction $\{q\}$. The first alternative of Lemma~\ref{lem:wedge}\textup{(iii)} therefore excludes a neighborhood of $q$ from this back wedge beyond an almost-surely finite measurable radius. The radius has the same law at every shifted root; the displacement directions tend to $w,-w$ and their lengths diverge. A union bound over the fixed $2M$ shifts proves the assertion, with no square or diamond exception. Union bounds over the two merger events, $2M$ prefix-separation events, $2M$ approximation events and $2M$ empty-gap events produce an event $E_k$ such that
+\begin{equation}\label{eq:endpoint-error}
+ \Pp(E_k^c)\le(6M+2)\tau+o(1)\le\epsilon+o(1)\,.
+\end{equation}
+For large $k$ all endpoint distances and the endpoint displacement exceed $R_{\mathrm{emp}}+2m$. On $E_k$ each endpoint belongs to one of the five wedges indexed $0,\ldots,4$ at the opposite endpoint. If both selected wedges are minor, prefix squeezing makes that path pass within its first $m$ steps through one common merger $u_k+z_s(\theta_{u_k}\omega)$, $s\in S^+$, and within its last $m$ steps through $v_k+z_t(\theta_{v_k}\omega)$, $t\in S^-$. The common mergers here belong to the canonical families. Independently shifted anchored approximants are used only through their matching prefixes.
+
+Among the indices with $I_{k,i}=1$, at most $|S^+||S^-|\le36$ can have minor wedges at both endpoints on $E_k$. If two such indices had the same merger pair, uniqueness would make their paths share the geodesic between the two mergers. Each marked midpoint lies between its mergers because their depths are at most $m$ and the distances from that midpoint to both endpoints tend to infinity. Thus one path would visit the other's marked midpoint, contradicting the preceding no-visit property. To remove ambiguity on shared wedge boundaries, choose the least available wedge index, then the least available canonical prefix; these are choices from finite lists.
+
+\emph{Taking expectations.} For $\alpha,\beta\in\{0,\ldots,4\}$ put
+\begin{equation*}
+ F_{k,i}^{\alpha,\beta}=\left\{\begin{aligned}
+ &x_i\in\G(u_k+x_i,v_k+x_i),\\
+ &v_k+x_i\in\widetilde{\mathcal M}_{w,n_2,\alpha}(u_k+x_i),\\
+ &u_k+x_i\in\widetilde{\mathcal M}_{-w,n_2,\beta}(v_k+x_i)
+ \end{aligned}\right\}\,.
+\end{equation*}
+Let $F_{k,i}$ be the union of these events over the nine pairs with $\alpha=0$ or $\beta=0$. The preceding deterministic count gives
+\begin{equation}\label{eq:count-upper-pathwise}
+ S_k\le36+M1_{E_k^c}+\sum_{i=0}^{M-1}1_{F_{k,i}}\,.
+\end{equation}
+For each of the nine fixed wedge pairs, Lemma~\ref{lem:minor-gap} supplies a primitive normal strictly positive on its forward arc and strictly negative on its backward arc. The arcs are deterministic; their exterior singleton directions have the opposite signs. Proposition~\ref{prop:brackets-xi} therefore makes the corresponding root-$0$ midpoint probability tend to zero. Stationarity identifies every translated event with that root-$0$ event, so
+\begin{equation*}
+ \Pp(F_{k,i})=\Pp(F_{k,0})=o(1)\qquad(0\le i<M)\,.
+\end{equation*}
+Taking expectations in~\eqref{eq:count-upper-pathwise}, and combining~\eqref{eq:count-lower} and~\eqref{eq:endpoint-error}, yields
+\begin{equation*}
+ \limsup_k\Pp(A_k)\le3\epsilon+\frac{36}{M}<4\epsilon\,.
+\end{equation*}
+The parameters are fixed before $k\to\infty$. Since $\epsilon>0$ was arbitrary, the midpoint probabilities tend to zero. This closes both remaining corner cases and proves~\eqref{eq:midpoint-seq}.
+\end{proof}
+
+\subsection{Uniform formulation and sublinear straight-line intersection}
+
+\begin{proof}[Completion of Theorem~\ref{thm:midpoint} and Proof of Corollary~\ref{cor:line-intersection}]
+If~\eqref{eq:midpoint-uniform} failed, there would exist $\epsilon_0>0$ and deterministic pairs $(u_k,v_k)\in\Z^2\times\Z^2$ with $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\ge k$ and $\Pp(0\in\G(u_k,v_k))\ge\epsilon_0$ for all $k\ge1$, directly contradicting~\eqref{eq:midpoint-seq}.
+
+For Corollary~\ref{cor:line-intersection}, let $|v|\to\infty$ in $\Z^2\setminus\{0\}$ and fix $\eta\in(0,1/2)$ and $M\ge1$. Along $L_{0,v}\cap K_{M|v|}$ (which contains $[0,v]$ when $M=1$), moving by unit $\ell^\infty$-steps shows $|\Z^2\cap L_{0,v}\cap K_{M|v|}|\le 2\sqrt2 M|v|+1$, and at most $4\eta|v|+4$ vertices $z\in\Z^2\cap L_{0,v}\cap K_{M|v|}$ satisfy $\min(\norm z_\infty,\norm{v-z}_\infty)<\lfloor(\eta/\sqrt2)|v|\rfloor=:R(v)$. Every remaining $z$ satisfies $\Pp(z\in\G(0,v))=\Pp(0\in\G(-z,v-z))\le\sup_{\min(\norm{u'}_\infty,\norm{v'}_\infty)\ge R(v)}\Pp(0\in\G(u',v'))=o(1)$ by~\eqref{eq:midpoint-uniform}. Summing expectations over $z$, dividing by $|v|$, and letting $|v|\to\infty$ then $\eta\downarrow0$ proves~(a) ($M=1$) and the first half of~(b). If $\Pp(\omega_e\ge a_0)=1$ ($a_0>0$), then $|\G(0,v)|\le a_0^{-1}T(0,v)$, so $\G(0,v)$ exits $K_{M|v|}$ only when $T(0,v)\ge a_0 M|v|$; since $\sup_{v\ne0}\norm{T(0,v)/|v|}_{2+\varepsilon}\le\sqrt2\norm{\omega_e}_{2+\varepsilon}<\infty$ by~\textbf{A2}\textup{(ii)}, uniform integrability of $\{T(0,v)/|v|\}_{v\ne0}$ makes $\sup_{v\ne0}\Ee[(a_0^{-1}T(0,v)/|v|+1)1_{\{T(0,v)\ge a_0 M|v|\}}]\to0$ as $M\to\infty$, giving $\Ee|\G(0,v)\cap L_{0,v}|=o(|v|)$. Finally, without any positive lower bound on $\omega_e$, choosing $M_0>3\max_{|u|=1}\mu(u)/\min_{|u|=1}\mu(u)$ makes $\Pp(\G(0,v)\not\subseteq K_{M_0|v|})\to0$ by Lemma~\ref{lem:shape}, and Markov's inequality on $\{\G(0,v)\subseteq K_{M_0|v|}\}$ using~(b) gives $|\G(0,v)\cap L_{0,v}|/|v|\to0$ in $\Pp$-probability, proving~(c).
+\end{proof}
+
+
+\section{Exact Scope of the AH Conclusions}\label{sec:comparison}
+
+\begin{corollary}[Cardinality in the two determined regimes]\label{cor:cardinality}
+\textup{[PROVED]}
+If $D$ is uncountable, almost surely every root has $2^{\aleph_0}$ rays. If $D$ is countable and all $\cO_J$ are empty, almost surely every root has exactly $|D|$ rays.
+\end{corollary}
+\begin{proof}
+An uncountable compact subset of a circle has cardinality $2^{\aleph_0}$ by the perfect-set theorem. Theorem~\ref{thm:main}\textup{(i)} realizes every $r\in D$ at every root on one event. Distinct slopes require distinct rays: subtracting two alleged linear asymptotes on integer multiples of $e_1,e_2$ makes their coordinate values equal. Thus the ray cardinality is at least $|D|$, and at most $2^{\aleph_0}$ because rays are nearest-neighbor step sequences. This proves the first case. In the second case every ray is retained. Intersecting the events of Lemma~\ref{lem:local} over the countable set $D$ identifies all rays of each label $r$ with $G_r$; Theorem~\ref{thm:main} realizes every label. Labels are therefore a bijection with $D$ at every root.
+\end{proof}
+
+Theorem~\ref{thm:midpoint} proves the complete sequence and uniform forms of the AH midpoint statement under displayed A2. Corollary~\ref{cor:line-intersection} proves the chord and fixed-window expectation conclusions, the whole-line expectation under its stated positive lower edge bound, and whole-line convergence in probability without that bound. The whole-line expectation without that bound is not claimed.
+
+Corollary~\ref{cor:intro-fixed-dir} proves AH 2.2 for each fixed deterministic differentiability direction; its full event may depend on that direction. Corollary~\ref{cor:cardinality} gives cardinality constancy in its two displayed regimes. When $D$ is countable and some complementary end interval is nonempty, this document does not determine the ray cardinality or prove its constancy.
+
+For the AH all-ray assertion, Theorem~\ref{thm:main} proves uniform linearity of every retained ray, genuine corner direction of every interior ray, and the necessary form of all subsequential profiles. It does not prove that complementary intervals are empty, or that their Busemann functions are linear. The joint approximation of arbitrary interior rays by all-root coalescent ends and the all-root boundary approximation theorem are proved in the source manuscript; they are auxiliary results excluded from the present route, and are neither asserted nor used here. Lemma~\ref{lem:rooted-gap} is the narrower rooted statement proved and used here.
+
+Theorem~\ref{thm:slopes} proves the deterministic compact realized slope set. Theorem~\ref{thm:fixed} proves uniqueness for each fixed deterministic slope in $D$. If a point $r_J\in C\setminus D$ exists, every ray in its nonempty interval is linear to it and there are infinitely many such rays at every root, by Proposition~\ref{prop:gapset}. Thus uniqueness for every fixed deterministic slope in $C$ holds exactly when $C=D$; that equality is not proved here. None of these excluded extensions is an input to any proof above.
+
+\appendix
+\section{Dependencies and Provenance}\label{sec:tables}
+
+The dependency table lists direct numbered inputs, including the facts used in separate proofs of the introductory statements. Definitions and textbook facts are also available throughout; an empty entry means that no other numbered result is needed. The sparse-corner definition is included for completeness. In particular the midpoint, AH~2.2, and cardinality proofs do not use fixed-slope uniqueness.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{.19\textwidth}p{.77\textwidth}@{}}
+\caption{Direct dependencies.}\\
+\toprule Result & Numbered inputs \\\midrule
+\endfirsthead
+\toprule Result & Numbered inputs \\\midrule
+\endhead
+\bottomrule\endfoot
+\ref{thm:midpoint} & \ref{lem:shape}, \ref{lem:compactness}, \ref{lem:wedge}, \ref{thm:families}, \ref{lem:rooted-gap}, \ref{prop:sector}, \ref{prop:brackets-xi}, \ref{def:active-corner}, \ref{lem:exterior-exclusion}, \ref{lem:minor-gap} \\ 
+\ref{cor:line-intersection} & \ref{thm:midpoint}, \ref{lem:shape} \\ 
+\ref{thm:families} & \ref{lem:shape}, \ref{lem:cocycle}, \ref{lem:variation}, \ref{lem:compare}, \ref{prop:references}, \ref{lem:finite-ancestry}, \ref{lem:contact} \\ 
+\ref{thm:main} & \ref{thm:families}, \ref{prop:retained}, \ref{prop:gapset}, \ref{prop:corner}, \ref{cor:profiles} \\ 
+\ref{thm:slopes} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{prop:retained}, \ref{prop:gapset}, \ref{lem:envelope}, \ref{thm:fixed} \\ 
+\ref{cor:intro-fixed-dir} & \ref{lem:shape}, \ref{thm:families}, \ref{thm:main}, \ref{lem:local}, \ref{prop:corner} \\ 
+\ref{lem:shape} & None \\ 
+\ref{lem:stationarity} & None \\ 
+\ref{lem:finite-ancestry} & \ref{lem:shape} \\ 
+\ref{lem:cocycle} & \ref{lem:shape} \\ 
+\ref{lem:variation} & \ref{lem:shape} \\ 
+\ref{lem:compactness} & \ref{lem:shape} \\ 
+\ref{lem:wedge} & \ref{lem:shape}, \ref{lem:variation} \\ 
+\ref{lem:compare} & \ref{lem:shape}, \ref{lem:cocycle}, \ref{lem:variation} \\ 
+\ref{prop:references} & \ref{lem:shape}, \ref{lem:finite-ancestry}, \ref{lem:cocycle}, \ref{lem:variation}, \ref{lem:compare} \\ 
+\ref{lem:contact} & \ref{lem:shape}, \ref{lem:cocycle}, \ref{lem:finite-ancestry}, \ref{lem:stationarity}, \ref{prop:references} \\ 
+\ref{lem:local} & \ref{thm:families} \\ 
+\ref{lem:finite-envelope} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation} \\ 
+\ref{prop:retained} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{lem:finite-envelope} \\ 
+\ref{lem:count} & None \\ 
+\ref{lem:transfer} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{lem:wedge}, \ref{lem:count} \\ 
+\ref{lem:late} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{lem:wedge} \\ 
+\ref{lem:ideal} & \ref{lem:shape}, \ref{lem:cocycle}, \ref{lem:variation}, \ref{thm:families}, \ref{lem:contact}, \ref{lem:transfer}, \ref{lem:late} \\ 
+\ref{prop:gapset} & \ref{thm:families}, \ref{lem:variation}, \ref{lem:transfer}, \ref{lem:ideal} \\ 
+\ref{lem:envelope} & \ref{lem:shape}, \ref{thm:families}, \ref{prop:gapset}, \ref{lem:finite-envelope} \\ 
+\ref{prop:corner} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{prop:gapset}, \ref{lem:envelope} \\ 
+\ref{cor:profiles} & \ref{lem:shape}, \ref{lem:envelope} \\ 
+\ref{lem:rooted-gap} & \ref{thm:families}, \ref{lem:variation}, \ref{prop:gapset}, \ref{prop:corner} \\ 
+\ref{thm:fixed} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation} \\ 
+\ref{prop:sector} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:variation}, \ref{lem:wedge} \\ 
+\ref{lem:stability} & None \\ 
+\ref{thm:stationarylines} & \ref{lem:shape}, \ref{lem:stationarity}, \ref{thm:families} \\ 
+\ref{lem:packing} & \ref{thm:stationarylines} \\ 
+\ref{lem:branches} & \ref{lem:packing} \\ 
+\ref{thm:rowline-xi} & \ref{lem:shape}, \ref{lem:stationarity}, \ref{thm:families} \\ 
+\ref{lem:striporder-xi} & None \\ 
+\ref{thm:strip-xi} & \ref{lem:shape}, \ref{lem:stability}, \ref{lem:packing}, \ref{lem:branches}, \ref{thm:rowline-xi}, \ref{lem:striporder-xi} \\ 
+\ref{prop:brackets-xi} & \ref{lem:shape}, \ref{lem:wedge}, \ref{thm:strip-xi} \\ 
+\ref{def:active-corner} & \ref{thm:families}, \ref{prop:gapset} \\ 
+\ref{lem:exterior-exclusion} & \ref{lem:shape}, \ref{thm:families}, \ref{lem:compactness}, \ref{lem:wedge}, \ref{lem:rooted-gap}, \ref{def:active-corner} \\ 
+\ref{lem:minor-gap} & \ref{thm:families}, \ref{lem:rooted-gap}, \ref{def:active-corner} \\ 
+\ref{cor:cardinality} & \ref{thm:families}, \ref{thm:main}, \ref{lem:local} \\ 
+\end{longtable}}
+
+In the provenance table, \emph{src} means
+\nolinkurl{team/t345/gemini-carbon-a2-2026-11-15/work/proof.tex},
+SHA-256 \texttt{9fffbf23d90edda1fb453d15253a9ee20787830217b2a6c5dafce27871452c96}.
+Its original four referee reports and the repair recheck are in
+\nolinkurl{checks/scott-next-2026-11-12/a2-carbon-referee/}.
+\emph{paper} means
+\nolinkurl{checks/scott-next-2026-11-12/a2-paper/paper.tex},
+SHA-256 \texttt{a4b8114622817d56ff0d69a2df1d530a769ebe16a39e8d86fb2d7bb2bf4bcda4}.
+The proposal names mean their \texttt{simplified.tex} files under
+\nolinkurl{checks/scott-next-2026-11-12/a2-simplify/}.
+All line numbers refer to those files, not this assembly.
+``New'' marks a new argument or a changed proof variant relative to src; it does not claim a new principal theorem or an independent referee check. ``Inherited'' includes expanded reproduction of the same argument. All required proofs appear in this document.
+
+For historical registry provenance only, the stationary-line and strip methods correspond to R67 and R88--R93 in
+\nolinkurl{team/t21/rounds/round-1/proof.tex}, respectively
+\texttt{thm:stationarylines}, \texttt{lem:packing}, \texttt{lem:branches},
+\texttt{thm:rowline}, \texttt{lem:striporder}, \texttt{thm:strip}, and \texttt{prop:brackets},
+checked in \nolinkurl{checks/t21-round-1.md}. Their recorded scopes do not by themselves give the arbitrary-normal extension or unrestricted midpoint theorem; those arguments are reproduced here. No unchecked registry result or AH theorem is a proof input.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{.12\textwidth}p{.72\textwidth}p{.11\textwidth}@{}}
+\caption{Source of each numbered result and proof.}\\
+\toprule Result & Source lines & Variant \\\midrule
+\endfirsthead
+\toprule Result & Source lines & Variant \\\midrule
+\endhead
+\bottomrule\endfoot
+\ref{thm:midpoint} & src 133--142, 840--938; sol-1 887--937 & new \\ 
+\ref{cor:line-intersection} & src 146--153, 980--985 & inherited \\ 
+\ref{thm:families} & src 159--168, 439--443; sol-2 291--334 & new \\ 
+\ref{thm:main} & src 170--183, 678--680; replacements at \ref{prop:retained}, \ref{lem:envelope}, \ref{prop:corner} & new \\ 
+\ref{thm:slopes} & src 185--187; sol-3 686--706 (also src 610--615) & inherited \\ 
+\ref{cor:intro-fixed-dir} & src 189--191; sol-1 564--566 & new \\ 
+\ref{lem:shape} & src 252--270, 300--307; astra-2 224--250 & new \\ 
+\ref{lem:stationarity} & astra-1 213--228; conditional-law details expanded here & new \\ 
+\ref{lem:finite-ancestry} & sol-2 291--334 & new \\ 
+\ref{lem:cocycle} & src 313--318 & inherited \\ 
+\ref{lem:variation} & src 322--333 & inherited \\ 
+\ref{lem:compactness} & src 337--351 & inherited \\ 
+\ref{lem:wedge} & src 362--386 & inherited \\ 
+\ref{lem:compare} & src 392--403 & inherited \\ 
+\ref{prop:references} & src 405--424; sol-2 291--334 & new \\ 
+\ref{lem:contact} & src 426--437; astra-1 213--218; sol-2 291--334 & new \\ 
+\ref{lem:local} & src 456--460 (first assertion only) & inherited \\ 
+\ref{lem:finite-envelope} & sol-3 400--415 & new \\ 
+\ref{prop:retained} & sol-3 417--446; linear-cut bracket expanded here & new \\ 
+\ref{lem:count} & src 497--506 & inherited \\ 
+\ref{lem:transfer} & src 508--517 & inherited \\ 
+\ref{lem:late} & src 521--532 & inherited \\ 
+\ref{lem:ideal} & src 534--547 & inherited \\ 
+\ref{prop:gapset} & src 549--554 & inherited \\ 
+\ref{lem:envelope} & src 556--565; sol-3 513--527 & new \\ 
+\ref{prop:corner} & src 567--584; paper 493--551; sol-3 529--584 & inherited \\ 
+\ref{cor:profiles} & src 586--591 & inherited \\ 
+\ref{lem:rooted-gap} & sol-3 596--613; same-gap order made explicit & new \\ 
+\ref{thm:fixed} & src 595--608; paper 568--631; astra-1 602--662 & inherited \\ 
+\ref{prop:sector} & src 642--656 & inherited \\ 
+\ref{lem:stability} & src 709--714 & inherited \\ 
+\ref{thm:stationarylines} & src 729--744; astra-1 219--228, 779 & new \\ 
+\ref{lem:packing} & sol-1 680--699 & new \\ 
+\ref{lem:branches} & src 753--760 & inherited \\ 
+\ref{thm:rowline-xi} & src 764--788 & inherited \\ 
+\ref{lem:striporder-xi} & src 790--799 & inherited \\ 
+\ref{thm:strip-xi} & src 801--813 & inherited \\ 
+\ref{prop:brackets-xi} & src 815--836 & inherited \\ 
+\ref{def:active-corner} & src 853--855 & inherited \\ 
+\ref{lem:exterior-exclusion} & src 857--873 & inherited \\ 
+\ref{lem:minor-gap} & src 900--909 & inherited \\ 
+\ref{cor:cardinality} & sol-1 951--956; src 1067--1073 & new \\ 
+\end{longtable}}
+
+\begin{thebibliography}{99}
+
+\bibitem{AH}
+D.~Ahlberg and C.~Hoffman,
+\emph{Random coalescing geodesics in first-passage percolation},
+arXiv:1609.02447v2, 2019.
+
+\bibitem{Kallenberg}
+O.~Kallenberg,
+\emph{Foundations of Modern Probability}, second edition,
+Springer, New York, 2002.
+
+\bibitem{Kechris}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics, vol.~156, Springer, New York, 1995.
+
+\bibitem{Krengel}
+U.~Krengel,
+\emph{Ergodic Theorems},
+De Gruyter Studies in Mathematics, vol.~6, Walter de Gruyter, Berlin, 1985.
+
+\end{thebibliography}
+
+\end{document}

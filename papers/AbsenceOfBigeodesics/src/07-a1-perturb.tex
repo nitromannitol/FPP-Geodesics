@@ -1,0 +1,147 @@
+% Source: A1 proof.tex lines 1443-1588 (f32030f7)
+\section{Shared-sample widening perturbations and union-metric label separation}\label{a1:sec:perturb}
+%======================================================================
+
+Fix a chart $J$ with slope $s_J>0$, partitions $\Pi_j$, and an integer $H_0\ge 1$, and let $B(0)\in\mathcal F_0$ be the Borel event (by Lemma~\ref{a1:lem:closed-chart}(d) and Lemma~\ref{lem:konig}(b)) that $\omega\in\Omega_0$ and there exists an oriented bigeodesic through $0$ with arms in $Q^\pm(0,H_0)$ and upper label in $J\setminus D_J$; for $k=(k_1,0)$ put $B(k)=\theta_{-k}B(0)=\theta_k^{-1}B(0)=\{\omega:\theta_k\omega\in B(0)\}$ (the image of $B(0)$ under $\theta_{-k}$). By Lemma~\ref{a1:lem:selector}(a) below, $B(k)$ is the event that $\omega\in\Omega_0$ and there exists an oriented bigeodesic through $k$ with arms in $Q^\pm(k,H_0)$ and upper label in $J\setminus D_J$, and $\Pp(B(k))=\Pp(B(0))$. Suppose $p:=\Pp(B(0))>0$.
+
+Using $a_0<b_0$, $p_a=\nu([0,a_0])>0$, $p_b=\nu([b_0,\infty))>0$, and $g:=b_0-a_0>0$ from Lemma~\ref{a1:lem:usable-edges}, construct on a product Borel probability space $(\widetilde{\Omega}_{\mathrm{pert}},\widetilde{\mathcal F},\widetilde{\Pp})$ triples $(X_e,U_e,Z_e)_{e\in\mathcal{E}}$, independent across edges $e\in\mathcal{E}$, each with independent components $X_e\sim\nu$, $U_e\sim\mathrm{Unif}[0,1]$, and $Z_e\sim\nu(\,\cdot\mid[b_0,\infty))$ (that is, each triple has the product of its three marginal laws). For $e=\{w,w'\}\in\mathcal{E}$, set
+\[
+h(e)=\max(|w_2|,|w'_2|)\,,\qquad \delta_h=\frac{\eta}{(h+2)\log(h+2)}\quad (h\ge 0)\,,
+\]
+where $\eta>0$ satisfies $\delta_0\le p_a/2$ and will be fixed below independently of $M$. Define
+\begin{equation}\label{a1:eq:hatX}
+\xi_e=\1\{X_e\le a_0,\,U_e\le\delta_{h(e)}/p_a\}\,,\qquad \widehat{X}_e=\begin{cases}Z_e,&\xi_e=1,\\ X_e,&\xi_e=0,\end{cases}
+\end{equation}
+so $\widehat{X}_e\ge X_e$ and $\widehat{X}_e-X_e\ge g$ whenever $\xi_e=1$. For $k=(k_1,0)$ and integer $R\ge 1$, define the finite widening-cone edge set
+\begin{equation}\label{a1:eq:AkR}
+A_k(R)=\Bigl\{e\in\mathcal{E}:h(e)\le R\text{ and }\max_{w\in e}|w_1-k_1|\le 1+\frac{h(e)+H_0}{s_J}\Bigr\}\,,
+\end{equation}
+and define individual and union environments $Y^{k,R}$ (with metric $T^{k,R}$) and $Y^{k,y,R}$ (with metric $T^{k,y,R}$) by setting $Y^{k,R}_e=\widehat{X}_e$ on $A_k(R)$ and $X_e$ off $A_k(R)$, and $Y^{k,y,R}_e=\widehat{X}_e$ on $A_k(R)\cup A_y(R)$ and $X_e$ off $A_k(R)\cup A_y(R)$ (using the same single sample $\widehat{X}_e$ on overlaps). Any bigeodesic through $k$ with arms in $Q^\pm(k,H_0)$ satisfies $s_J|w_1-k_1|\le |w_2|+H_0$ on both arms, so every edge of it with $h(e)\le R$---in particular its first $R$ upper-arm edges---belongs to $A_k(R)$.
+
+\begin{lemma}[Uniform change of law]\label{a1:lem:unif-tv}
+Every $Y^{k,R}$ and $Y^{k,y,R}$ has law absolutely continuous with respect to $\Pp$, and there is $C_{\mathrm{TV}}<\infty$ depending only on $s_J,H_0,p_a,p_b$ such that $L_{k,R}=\dd\mathcal{L}(Y^{k,R})/\dd\Pp$ satisfies, uniformly in $k$ and $R$,
+\begin{equation}\label{a1:eq:tv-bound}
+\E_\Pp[L_{k,R}^2]\le\exp(C_{\mathrm{TV}}\eta^2)\,,\qquad \bigl\|\mathcal{L}(Y^{k,R})-\Pp\bigr\|_{\mathrm{TV}}\le\frac{1}{2}\sqrt{\exp(C_{\mathrm{TV}}\eta^2)-1}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $h(e)=h$, $\widehat{X}_e$ has density $\lambda_h(t)=1-(\delta_h/p_a)\1_{[0,a_0]}(t)+(\delta_h/p_b)\1_{[b_0,\infty)}(t)$ with respect to $\nu$, satisfying $\int\lambda_h^2\,\dd\nu=1+(p_a^{-1}+p_b^{-1})\delta_h^2$. For any finite edge set $F\subset\mathcal{E}$, replacing $X_e$ by $\widehat{X}_e$ on $F$ keeps coordinates independent and equal to $X_e\sim\nu$ off $F$, so its law has Radon--Nikodym derivative $\prod_{e\in F}\lambda_{h(e)}(\omega_e)$ with respect to $\Pp$; taking $F=A_k(R)$ and $F=A_k(R)\cup A_y(R)$ gives absolute continuity of $Y^{k,R}$ and $Y^{k,y,R}$. At height $h$, every endpoint of an edge in $A_k(R)$ has $|w_1-k_1|\le L_h:=\lfloor 1+(h+H_0)/s_J\rfloor$, giving at most $4L_h$ horizontal edges and $2(2L_h+1)$ vertical edges, so $A_k(R)$ contains at most $N_h\le 8L_h+2\le(12+8/s_J)(h+H_0+1)$ edges at height $h$ and
+\[
+\E_\Pp[L_{k,R}^2]=\prod_{e\in A_k(R)}\bigl(1+(p_a^{-1}+p_b^{-1})\delta_{h(e)}^2\bigr)\le\exp\Bigl((12+\nf{8}{s_J})(p_a^{-1}+p_b^{-1})\eta^2\sum_{h=0}^\infty\frac{h+H_0+1}{(h+2)^2\log^2(h+2)}\Bigr)\,,
+\]
+where the series converges ($\sim\sum(h\log^2 h)^{-1}<\infty$). Cauchy--Schwarz gives $\|\mathcal{L}(Y^{k,R})-\Pp\|_{\mathrm{TV}}=\frac{1}{2}\E_\Pp|L_{k,R}-1|\le\frac{1}{2}\sqrt{\E_\Pp[L_{k,R}^2]-1}$.
+\end{proof}
+
+Fix $\eta>0$ once and for all (depending only on $s_J,H_0,p_a,p_b,p$) so that $\delta_0\le p_a/2$ and $\|\mathcal{L}(Y^{k,R})-\Pp\|_{\mathrm{TV}}\le p/8$ for all $k,R$.
+
+\begin{lemma}[Conditional Bernoulli posterior]\label{a1:lem:posterior}
+Fix $k,R$. Conditionally on the entire environment $Y^{k,R}$, the variables $(\xi_e:e\in A_k(R))$ are independent Bernoulli variables with success probabilities
+\begin{equation}\label{a1:eq:post-prob}
+\varphi_e(Y^{k,R}_e)=\1_{[b_0,\infty)}(Y^{k,R}_e)\frac{\delta_{h(e)}}{p_b+\delta_{h(e)}}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $e\in A_k(R)$ with $h=h(e)$, $\widetilde{\Pp}(\xi_e=1,Y^{k,R}_e\in\dd t)=(\delta_h/p_b)\1_{[b_0,\infty)}(t)\nu(\dd t)$ and $\widetilde{\Pp}(\xi_e=0,Y^{k,R}_e\in\dd t)=(1-(\delta_h/p_a)\1_{[0,a_0]}(t))\nu(\dd t)$; dividing by $\lambda_h(t)\nu(\dd t)$ gives~\eqref{a1:eq:post-prob}. Independence of $(X_e,U_e,Z_e)$ across $e\in\mathcal{E}$ factors the joint conditional kernel across $e\in A_k(R)$ and makes it independent of $(Y^{k,R}_e)_{e\notin A_k(R)}=(X_e)_{e\notin A_k(R)}$.
+\end{proof}
+
+By Lemma~\ref{a1:lem:usable-edges}, fix $n_0\ge 1$ so that $U_{n_0}(k)=\{\text{every simple path from }k\text{ of length }d\ge n_0\text{ has }\ge d/2\text{ weight-usable edges}\}$ satisfies $\Pp(U_{n_0}(k)^c)\le p/8$, and put $E_{k,R}=\{Y^{k,R}\in B(k)\cap U_{n_0}(k)\}$; then $\widetilde{\Pp}(E_{k,R})\ge p-p/8-p/8>p/2$ for all $k,R$. By Lemma~\ref{a1:lem:closed-chart}(d) and Lemma~\ref{lem:konig}(c), let $\mathsf{p}_0:\Omega\to(\Z^2)^\Z$ be the $\mathcal F_0$-measurable lexicographically least bigeodesic selector on $B(0)$ (set equal to $(ne_1)_{n\in\Z}$ off $B(0)$), with $\mathcal F_0$-measurable upper label $\boldsymbol{\rho}_0(\omega)\in J$ determined on $B(0)$ by $\boldsymbol{\rho}_0(\omega)(e_i)=\lim_{n\to\infty}n^{-1}\lim_{m\to\infty}[T_\omega(0,\mathsf{p}_{0,m}(\omega))-T_\omega(ne_i,\mathsf{p}_{0,m}(\omega))]$ ($i=1,2$, and $\rho_\ell$ off $B(0)$). Translate covariantly by
+\begin{equation}\label{a1:eq:selector-shift}
+\mathsf{p}_k(\omega)=k+\mathsf{p}_0(\theta_k\omega)\,,\qquad\boldsymbol{\rho}_k(\omega)=\boldsymbol{\rho}_0(\theta_k\omega)\qquad(\omega\in\Omega,\ k=(k_1,0))\,,
+\end{equation}
+which are $\mathcal F_0$-measurable because $\theta_k$ is, and write $(p_k,\rho_k)=(\mathsf{p}_k(Y^{k,R}),\boldsymbol{\rho}_k(Y^{k,R}))$. The argument of $\mathsf{p}_0$ must be $\theta_k\omega$. By~\eqref{eq:shift-metric}, $\theta_k\omega$ places the weights of $\omega$ near $k$ at the origin, so $k+\mathsf{p}_0(\theta_k\omega)$ is a bigeodesic of $\omega$ through $k$ on $B(k)$. With $\theta_{-k}\omega$, the weights near $-k$ would be used instead, and the translated path need not be a geodesic of $\omega$ at all.
+
+\begin{lemma}[The selected bigeodesic: geodesicity, cone, usable edges, label, covariance]\label{a1:lem:selector}
+Let $k=(k_1,0)$ and $R\ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $B(k)$ is the set of $\omega\in\Omega_0$ having an oriented bigeodesic through $p_0=k$ with arms in $Q^\pm(k,H_0)$ and upper label in $J\setminus D_J$, and $\Pp(B(k))=p$. For $\omega\in B(k)$, $\mathsf{p}_k(\omega)$ is the lexicographically least such bigeodesic of $\omega$, in the step encoding of Lemma~\ref{a1:lem:closed-chart}, and $\boldsymbol{\rho}_k(\omega)$ is its upper label.
+\item On $E_{k,R}$, $p_k$ is a bigeodesic of the environment $Y^{k,R}$ through $k$, with arms $p_k^\pm\subset Q^\pm(k,H_0)$ and upper label $\rho_k\in J\setminus D_J$. Every edge $e$ of $p_k$ with $h(e)\le R$ lies in $A_k(R)$. The first $R$ upper-arm edges $f_1,\dots,f_R$ of $p_k$ are distinct and satisfy $h(f_j)\le j$, so they lie in $A_k(R)$. For every $d$ with $n_0\le d\le R$, at least $d/2$ indices $j\le d$ satisfy $Y^{k,R}_{f_j}\ge b_0$.
+\item We take $\widetilde{\Omega}_{\mathrm{pert}}$ to be the canonical product space of the triples. For $v=(v_1,0)$, let $\tau_v$ be its shift $(X_e,U_e,Z_e)\circ\tau_v=(X_{e+v},U_{e+v},Z_{e+v})$ ($e\in\mathcal{E}$). Then $\tau_v$ preserves $\widetilde{\Pp}$, and for all horizontal sites $k,y$, all $R\ge 1$, and all $e\in\mathcal{E}$,
+\begin{gather*}
+\xi_e\circ\tau_v=\xi_{e+v}\,,\quad X\circ\tau_v=\theta_vX\,,\quad Y^{k,R}\circ\tau_v=\theta_vY^{k+v,R}\,,\quad Y^{k,y,R}\circ\tau_v=\theta_vY^{k+v,y+v,R}\,,\\
+\tau_v^{-1}E_{k,R}=E_{k+v,R}\,,\qquad p_k\circ\tau_v=p_{k+v}-v\,,\qquad\rho_k\circ\tau_v=\rho_{k+v}\,.
+\end{gather*}
+Consequently, if $\{0,1\}$-valued marks $\mathsf{m}(k)$ ($k\in\Lambda'$) on a horizontal grid $\Lambda'$ satisfy $\mathsf{m}(k)\circ\tau_v=\mathsf{m}(k+v)$ almost surely for all $k,v\in\Lambda'$, then $\widetilde{\Pp}(\mathsf{m}(k)=1)$ does not depend on $k\in\Lambda'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $z\in\Z^2$ and $\omega\in\Omega_0$, let $\mathcal{F}_z(\omega)$ be the set of oriented bigeodesics of $\omega$ through $p_0=z$ with arms in $Q^\pm(z,H_0)$ and upper label in $J\setminus D_J$. Let $\omega\in\Omega_0$; since $\Omega_0$ is shift-invariant, also $\theta_k\omega\in\Omega_0$. Let $\pi$ be a doubly infinite path through $\pi_0=0$. By~\eqref{eq:shift-metric}, $\pi$ is a bigeodesic of $\theta_k\omega$ if and only if $k+\pi$ is a bigeodesic of $\omega$; moreover $Q^\pm(0,H_0)+k=Q^\pm(k,H_0)$. The Busemann functions satisfy $B^{\theta_k\omega}_{\pi^+}(a,b)=B^{\omega}_{k+\pi^+}(a+k,b+k)$ (since $T_{\theta_k\omega}(a,\pi_m)-T_{\theta_k\omega}(b,\pi_m)=T_\omega(a+k,k+\pi_m)-T_\omega(b+k,k+\pi_m)$ for all $m\ge 0$ by~\eqref{eq:shift-metric}), so $B^{\omega}_{k+\pi^+}(0,z)=B^{\omega}_{k+\pi^+}(0,k)+B^{\theta_k\omega}_{\pi^+}(0,z-k)$, and the two are linear to the same functional; the upper labels agree. Hence $\pi\in\mathcal{F}_0(\theta_k\omega)$ if and only if $k+\pi\in\mathcal{F}_k(\omega)$, and $B(k)=\{\omega:\theta_k\omega\in B(0)\}=\{\omega\in\Omega_0:\mathcal{F}_k(\omega)\ne\varnothing\}$; $\Pp(B(k))=\Pp(B(0))$ because $\theta_k$ preserves $\Pp$. Translation by $k$ preserves step sequences and hence the lexicographic order, so the least element of $\mathcal{F}_k(\omega)$ is $k+\mathsf{p}_0(\theta_k\omega)=\mathsf{p}_k(\omega)$. Finally, by~\eqref{eq:shift-metric},
+\[
+\boldsymbol{\rho}_0(\theta_k\omega)(e_i)=\lim_{n\to\infty}\frac{1}{n}\lim_{m\to\infty}\bigl[T_\omega(k,\mathsf{p}_{k,m}(\omega))-T_\omega(k+ne_i,\mathsf{p}_{k,m}(\omega))\bigr]=\lim_{n\to\infty}\frac{1}{n}B^{\omega}_{\mathsf{p}_k(\omega)^+}(k,k+ne_i)\,,
+\]
+which is the value at $e_i$ of the upper label of $\mathsf{p}_k(\omega)$ by Theorem~\ref{a1:thm:inputs}(i).
+
+(b) On $E_{k,R}$ we have $Y^{k,R}\in B(k)$, so (a) with $\omega=Y^{k,R}$ shows that $p_k=\mathsf{p}_k(Y^{k,R})$ is a bigeodesic of the very environment $Y^{k,R}$, through $k$, with arms in $Q^\pm(k,H_0)$ and upper label $\rho_k=\boldsymbol{\rho}_k(Y^{k,R})\in J\setminus D_J$. Every vertex $w$ of $p_k$ lies in $Q^+(k,H_0)\cup Q^-(k,H_0)$, so $s_J|w_1-k_1|\le|w_2|+H_0$ because $k_2=0$. Hence an edge $e$ of $p_k$ with $h(e)\le R$ satisfies $\max_{w\in e}|w_1-k_1|\le(h(e)+H_0)/s_J$ and belongs to $A_k(R)$. The upper arm is simple, so $f_1,\dots,f_R$ are distinct; since a step changes the second coordinate by at most one, the $i$th vertex $w$ of $p_k^+$ has $|w_2|\le i$, whence $h(f_j)\le j\le R$ and $f_j\in A_k(R)$. Finally $Y^{k,R}\in U_{n_0}(k)$, and $p_k^+[0,d]$ is a simple path from $k$ of length $d$, so for $d\ge n_0$ at least $d/2$ of $f_1,\dots,f_d$ are weight-usable in $Y^{k,R}$.
+
+(c) The shift $\tau_v$ permutes i.i.d.\ coordinates and so preserves $\widetilde{\Pp}$. Because $v_2=0$, $h(e+v)=h(e)$ and $A_k(R)+v=A_{k+v}(R)$. Hence $\xi_e\circ\tau_v=\1\{X_{e+v}\le a_0,\,U_{e+v}\le\delta_{h(e+v)}/p_a\}=\xi_{e+v}$ and $\widehat{X}_e\circ\tau_v=\widehat{X}_{e+v}$. So $(Y^{k,R}\circ\tau_v)_e$ equals $\widehat{X}_{e+v}$ if $e+v\in A_{k+v}(R)$ and $X_{e+v}$ otherwise, that is, $(Y^{k,R}\circ\tau_v)_e=Y^{k+v,R}_{e+v}=(\theta_vY^{k+v,R})_e$. The same computation gives $X\circ\tau_v=\theta_vX$ and the identity for union environments. Next, $\theta_v\omega\in B(k)$ if and only if $\theta_{k+v}\omega=\theta_k\theta_v\omega\in B(0)$, that is, $\omega\in B(k+v)$. Also $\theta_v\omega\in U_{n_0}(k)$ if and only if $\omega\in U_{n_0}(k+v)$, since $\theta_v\omega$ gives edge $e$ the weight of $e+v$ in $\omega$. Therefore $\tau_v^{-1}E_{k,R}=\{\theta_vY^{k+v,R}\in B(k)\cap U_{n_0}(k)\}=E_{k+v,R}$. Using $\theta_k\theta_v=\theta_{k+v}$ in~\eqref{a1:eq:selector-shift}, $p_k\circ\tau_v=\mathsf{p}_k(\theta_vY^{k+v,R})=k+\mathsf{p}_0(\theta_{k+v}Y^{k+v,R})=p_{k+v}-v$ and $\rho_k\circ\tau_v=\boldsymbol{\rho}_0(\theta_{k+v}Y^{k+v,R})=\rho_{k+v}$. Finally, $\widetilde{\Pp}(\mathsf{m}(k+v)=1)=\widetilde{\Pp}(\tau_v^{-1}\{\mathsf{m}(k)=1\})=\widetilde{\Pp}(\mathsf{m}(k)=1)$.
+\end{proof}
+
+\begin{lemma}[Divergent posterior gain and near raise]\label{a1:lem:div-gain}
+There exists a deterministic integer $R_0\ge n_0$ (independent of $M$) such that for every integer $M\ge 1$, there exists $R(M)\ge R_0$ for which, on $E_{k,R(M)}$ conditionally on $Y^{k,R(M)}$, with probability at least $\nf{3}{4}$ the selected upper arm $p_k^+$ has both $\xi_e=1$ on at least one of its first $R_0$ edges and $\sum_{j=1}^{R(M)}(Y^{k,R(M)}_{f_j}-X_{f_j})\ge M$ along its first $R(M)$ edges $f_1,\dots,f_{R(M)}$.
+\end{lemma}
+
+\begin{proof}
+On $E_{k,R}$, by Lemma~\ref{a1:lem:selector}(b), $f_1,\dots,f_R\in A_k(R)$ are distinct edges with $h(f_j)\le j$, fixed given $Y^{k,R}$ since $p_k$ is a function of $Y^{k,R}$, and $A_d:=\sum_{j=1}^d a_j\ge d/2$ for $n_0\le d\le R$, where $a_j=\1\{Y^{k,R}_{f_j}\ge b_0\}$. With $c_j=((j+2)\log(j+2))^{-1}$ decreasing and $\gamma_0=\eta/(p_b+\delta_0)>0$, Lemma~\ref{a1:lem:posterior} and summation by parts give for $n_0\le d\le R$,
+\begin{align*}
+\zeta_d:=\widetilde{\E}\Bigl[\sum_{j=1}^d\xi_{f_j}\Bigm|Y^{k,R}\Bigr]\ge\gamma_0\sum_{j=1}^d a_j c_j&=\gamma_0\Bigl(A_d c_d+\sum_{j=1}^{d-1}A_j(c_j-c_{j+1})\Bigr)\\
+&\ge\frac{\gamma_0}{2}\Bigl(n_0 c_{n_0}+\sum_{j=n_0+1}^d c_j\Bigr)=:m_d\,,
+\end{align*}
+with $m_d\uparrow+\infty$ deterministically (as $\sum_{j=n_0+1}^d c_j\ge\int_{n_0+3}^{d+3}(x\log x)^{-1}\,\dd x=\log\log(d+3)-\log\log(n_0+3)\to+\infty$), and $\operatorname{Var}(\sum_{j=1}^d\xi_{f_j}\mid Y^{k,R})\le \zeta_d$. Choose $R_0\ge n_0$ with $m_{R_0}\ge 8$, so Chebyshev's inequality gives $\widetilde{\Pp}(\sum_{j=1}^{R_0}\xi_{f_j}=0\mid Y^{k,R})\le \zeta_{R_0}^{-1}\le\nf{1}{8}$. Given $M\ge 1$, set $K_M=\lceil M/g\rceil$ and pick $R=R(M)\ge R_0$ with $m_R\ge\max(2K_M,32)$; Chebyshev gives $\widetilde{\Pp}(\sum_{j=1}^R\xi_{f_j}<K_M\mid Y^{k,R})\le \zeta_R/(\zeta_R-K_M)^2\le 4/\zeta_R\le\nf{1}{8}$, and $\sum_{j=1}^R\xi_{f_j}\ge K_M$ implies gain at least $gK_M\ge M$.
+\end{proof}
+
+Fix $R_0$ from Lemma~\ref{a1:lem:div-gain} and fix once and for all an integer grid spacing $l\ge 1$, independent of $M$, satisfying
+\begin{equation}\label{a1:eq:grid-l}
+l>R_0+1+\frac{R_0+H_0}{s_J}\,,\qquad \Lambda:=\{(ml,0):m\in\Z\}\,.
+\end{equation}
+For each $M\ge 1$ and $k\in\Lambda$, set $J_M(k)=1$ on $E_{k,R(M)}$ when both gain conditions of Lemma~\ref{a1:lem:div-gain} hold (so $\widetilde{\Pp}(J_M(k)=1)\ge\frac{p}{2}\cdot\frac{3}{4}=\frac{3p}{8}\ge\frac{p}{4}$, and $A_k(R(M))\subset\{z:\|z-k\|_\infty\le D_{R(M)}\}$ where $D_R=R+1+(R+H_0)/s_J$). These marks have equal marginals across $k\in\Lambda$ by Lemma~\ref{a1:lem:selector}(c). The gain conditions at $k$ read $\xi_e$ and $Y^{k,R(M)}_e-X_e$ along the first edges $e$ of $p_k^+$, and composing with $\tau_v$ ($v\in\Lambda$) turns them, through the identities there, into the same conditions along the first edges of $p_{k+v}^+$; also $\tau_v^{-1}E_{k,R(M)}=E_{k+v,R(M)}$. Hence $J_M(k)\circ\tau_v=J_M(k+v)$. By Lemma~\ref{a1:lem:unif-tv}, on a single Borel event $\widetilde{\Omega}_*\in\widetilde{\mathcal F}$ of $\widetilde{\Pp}$-probability~$1$, the base environment $X$ and all countably many individual and union environments $Y^{k,R}$, $Y^{k,y,R}$ ($k,y\in\Lambda$, $R\in\N$) belong to $\Omega_{\mathrm{nofork}}\subset\Omega_0$ (Section~\ref{a1:sec:budget}).
+
+\begin{lemma}[Preservation in the union metric]\label{a1:lem:union-pres}
+On $\widetilde{\Omega}_*$, fix $M\ge 1$, $R=R(M)$, and distinct $k,y\in\Lambda$ with $J_M(k)=J_M(y)=1$. In $T^*=T^{k,y,R}$, both $p_k$ and $p_y$ remain bigeodesics with unchanged edge weights from $T^{k,R}$ and $T^{y,R}$ respectively and unchanged labels $\rho_k,\rho_y$. Moreover, any raised edge $e$ ($\xi_e=1$) among the first $R_0$ upper-arm edges of $p_y$ satisfies $e\notin A_k(R)$ and hence $Y^{k,y,R}_e-Y^{k,R}_e=\widehat{X}_e-X_e\ge g>0$.
+\end{lemma}
+
+\begin{proof}
+Since $J_M(k)=1$ forces $E_{k,R}$, Lemma~\ref{a1:lem:selector}(b) shows that $p_k$ is a bigeodesic of $Y^{k,R}$ with arms in $Q^\pm(k,H_0)$, and that every edge of $p_k$ with $h(e)\le R$ already lies in $A_k(R)$ with weight $\widehat{X}_e$, while edges with $h(e)>R$ lie outside $A_k(R)\cup A_y(R)$ with weight $X_e$; all other weights weakly increase from $Y^{k,R}$ to $Y^{k,y,R}$, so Lemma~\ref{a1:lem:finite-mod}(b) preserves $p_k$ and $\rho_k$ (and symmetrically $p_y$ and $\rho_y$). Any edge $e=\{w,w'\}$ among the first $R_0$ steps of $p_y^+$ has $h(e)\le R_0$ and $\max(|w_1-y_1|,|w'_1-y_1|)\le R_0$, so by~\eqref{a1:eq:grid-l}, $|w_1-k_1|\ge |y_1-k_1|-R_0\ge l-R_0>1+(R_0+H_0)/s_J\ge 1+(h(e)+H_0)/s_J$, whence $e\notin A_k(R)$ (Figure~\ref{a1:fig:union-cones}).
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.72cm,font=\small]
+ \fill[figurefill] (-2.9,3.2)--(-1.1,0.3)--(-2.9,-2.6)--(1.3,-2.6)--(-0.5,0.3)--(1.3,3.2)--cycle;
+ \fill[figurefill] (-0.1,3.2)--(1.7,0.3)--(-0.1,-2.6)--(4.1,-2.6)--(2.3,0.3)--(4.1,3.2)--cycle;
+ \draw[conebound] (-2.9,3.2)--(-1.1,0.3)--(-2.9,-2.6)--(1.3,-2.6)--(-0.5,0.3)--(1.3,3.2)--cycle;
+ \draw[conebound] (-0.1,3.2)--(1.7,0.3)--(-0.1,-2.6)--(4.1,-2.6)--(2.3,0.3)--(4.1,3.2)--cycle;
+ \draw[guide] (-3.5,0.3)--(4.7,0.3) node[right] {$w_2=0$};
+ \draw[guide] (-3.5,3.2)--(4.7,3.2) node[right] {$h=R$};
+ \draw[guide] (-3.5,-2.6)--(4.7,-2.6) node[right] {$h=R$};
+ \draw[boundary,->] (-1.3,-2.9)--(-0.9,-1.2)--(-0.8,0.3)--(-0.6,1.8)--(-0.2,3.6) node[above] {$p_k$};
+ \draw[boundary,->] (1.6,-2.9)--(1.9,-1.1)--(2.0,0.3)--(2.15,1.0)--(2.5,2.3)--(2.8,3.6) node[above] {$p_y$};
+ \draw[paperlink,line width=1.6pt] (2.0,0.3)--(2.15,1.0);
+ \fill (-0.8,0.3) circle (1.5pt) node[below left] {$k$};
+ \fill (2.0,0.3) circle (1.5pt) node[below right] {$y$};
+ \node[right,text=paperlink] at (2.15,0.75) {$e\notin A_k(R)$};
+ \node at (-1.8,2.5) {$A_k(R)$};
+ \node at (3.25,2.5) {$A_y(R)$};
+\end{tikzpicture}
+\caption{Truncated widening-cone regions $A_k(R)$ and $A_y(R)$ in Lemma~\ref{a1:lem:union-pres}. Overlaps use the same raised sample $\widehat{X}_e$ without double raising, preserving both $p_k$ and $p_y$ in $Y^{k,y,R}$. Fixed grid spacing $l>R_0+1+(R_0+H_0)/s_J$ keeps the strictly raised edge $e$ within the first $R_0$ upper-arm steps of $p_y$ outside $A_k(R)$ for every $R=R(M)\ge R_0$.}
+\label{a1:fig:union-cones}
+\end{figure}
+
+\begin{proposition}[Distinct labels at distinct marked sites]\label{a1:prop:distinct-labels}
+On $\widetilde{\Omega}_*$, for every integer $M\ge 1$ and all distinct $k,y\in\Lambda$ with $J_M(k)=J_M(y)=1$, we have $\rho_k\ne\rho_y$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\rho_k=\rho_y$ for $k\ne y$ in $\Lambda$ with $J_M(k)=J_M(y)=1$. By Lemma~\ref{a1:lem:union-pres} and Corollary~\ref{a1:cor:common-busemann} (since $Y^{k,y,R(M)}\in\Omega_{\mathrm{nofork}}$), $p_k$ and $p_y$ share the same upper and lower Busemann functions $B^+,B^-$ in $T^*=T^{k,y,R(M)}$. Applying~\eqref{a1:eq:bigeo-sum} first at $k\in p_k$ and then at any $u\in p_y$ (using basepoint invariance along $p_y$ in Lemma~\ref{a1:lem:opp-func}) gives $B^+(k,u)+B^-(k,u)\le 0$ and $B^+(u,k)+B^-(u,k)\le 0$, hence by antisymmetry (Lemma~\ref{a1:lem:finite-mod}(a))
+\[
+B^+(k,u)+B^-(k,u)=0\qquad (u\in p_y)\,.
+\]
+Pick a raised edge $e=\{u,v\}$ ($\xi_e=1$, oriented forward from $u$ to $v$) among the first $R_0$ upper-arm edges of $p_y$, with $t^*_e=Y^{k,y,R(M)}_e$; since $p_y^+$ is tight for $B^+=B_{p_y^+}$ (Lemma~\ref{a1:lem:finite-mod}(a)), $B^+(u,v)=T^*(u,v)=t^*_e$. For $x^-_N=p_{k,-N}$ and $x^+_N=p_{k,N}$ ($N\ge 1$), put $L^*_N=T^*(x^-_N,u)+t^*_e+T^*(v,x^+_N)$ and $D^*_N=T^*(x^-_N,x^+_N)=T^*(x^-_N,k)+T^*(k,x^+_N)$. As $N\to\infty$, the definitions of $B^-=B_{p_k^-}$ and $B^+=B_{p_k^+}$ along $p_k^-$ and $p_k^+$ and antisymmetry (Lemma~\ref{a1:lem:finite-mod}(a)) give $T^*(x^-_N,u)-T^*(x^-_N,k)\to B^-(u,k)=-B^-(k,u)$ and $T^*(v,x^+_N)-T^*(k,x^+_N)\to B^+(v,k)=-B^+(k,v)$, so
+\[
+L^*_N-D^*_N\longrightarrow -B^-(k,u)-B^+(k,v)+t^*_e=-\bigl(B^-(k,u)+B^+(k,u)\bigr)-B^+(u,v)+t^*_e=0\,.
+\]
+Let $W_N$ be the walk joining $\Geo_{T^*}(x^-_N,u)$, the edge $u\to v$, and $\Geo_{T^*}(v,x^+_N)$, of $T^*$-cost $L^*_N$. Returning from $T^*$ to $T^{k,R(M)}$, Lemma~\ref{a1:lem:union-pres} lowers $e$ by $\Delta:=t^*_e-X_e\ge g>0$, weakly lowers every other edge, and keeps $t^{k,R(M)}(p_k[-N,N])=D^*_N$. Choosing $N$ with $L^*_N-D^*_N<\Delta$ gives $t^{k,R(M)}(W_N)\le L^*_N-\Delta<D^*_N=t^{k,R(M)}(p_k[-N,N])$, contradicting geodesicity of $p_k$ in $T^{k,R(M)}$ (Lemma~\ref{a1:lem:selector}(b)).
+\end{proof}
+
+%======================================================================

@@ -1,0 +1,114 @@
+\section{Straight crossings and the characteristic scale}\label{s:scales}
+
+This section defines the crossing events $E(s,n)$ and the characteristic scale at which they become unlikely.
+
+\begin{definition}\label{d:crossing}
+Let $K=100(1+|a_-|+|a_+|)$. For positive integers $s,n$ let
+\begin{equation*}
+\Str(s,n)=\{y\in\Z^2:-n\le x(y)\le2n,\ |r(y)|\le8s\}\,,
+\end{equation*}
+and let $E(s,n)$ be the event that some path from column $0$ to column $n$ lying in $\Str(s,n)$ has passage time less than $\mu(u)n+Ks$.
+\end{definition}
+
+\subsection{Short crossings}\label{ss:short}
+
+\begin{lemma}\label{l:shortcross}
+For every $C\ge1$,
+\begin{equation*}
+\lim_{s\to\infty}\ \min_{1\le n\le Cs}\P\bigl(E(s,n)\bigr)=1\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $\epsilon_1>0$ and put $\delta=\min(\nf12,\nf1C)$. By Lemma~\ref{l:tube} at scale $n$ (with $D=2$, $\eta=\nf K{2C}$), there is $n_1$ such that for $n\ge n_1$, with probability at least $1-\epsilon_1$, some path from $0$ to $(n,\lfloor bn\rfloor)$ has passage time at most $\mu((n,\lfloor bn\rfloor))+\nf{Kn}{2C}\le\mu(u)n+\beta+\nf{Ks}2$ and lies within distance $\delta n$ of the segment between its endpoints. Such a path lies in $-\nf n2\le x\le\nf{3n}2$ and $|r|\le1+2\delta n\le1+2s$, hence in $\Str(s,n)$, and its passage time is below $\mu(u)n+Ks$ once $s$ is large. For $n<n_1$ the horizontal path from $0$ to $ne_1$ lies in $\Str(s,n)$ when $8s\ge n_1$, and its passage time is at most $Y=\sum_{i<n_1}t_{\{ie_1,(i+1)e_1\}}$, a finite random variable; $\P(Y\ge Ks)\le\epsilon_1$ for large $s$.
+\end{proof}
+
+\subsection{Random lowering}\label{ss:lowering}
+
+We first choose the weight levels used for lowering.
+
+\begin{lemma}\label{l:thresholds}
+There are $a_0\le a_{\rm lo}<b_{\rm hi}$ with
+\begin{equation*}
+p_L:=\nu([0,a_{\rm lo}])>0\,,\qquad \nu([0,b_{\rm hi}])<\nf12\,,\qquad p_H:=\nu((b_{\rm hi},\infty))>0\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Since $\nu([0,a_0))=0$, continuity from above gives $\nu([0,t])\downarrow\nu(\{a_0\})<\nf12$ as $t\downarrow a_0$, so some $b_{\rm hi}>a_0$ has $\nu([0,b_{\rm hi}])<\nf12$, and then $p_H>\nf12$. Take $a_{\rm lo}=a_0$ if $\nu(\{a_0\})>0$, and any $a_{\rm lo}\in(a_0,b_{\rm hi})$ otherwise; in both cases $p_L>0$ by the definition of the essential infimum.
+\end{proof}
+
+Since $\nu([0,b_{\rm hi}])<\nf12$, the Bernoulli weights $\1[t_e>b_{\rm hi}]$ have a positive time-constant norm.
+
+\begin{lemma}\label{l:highedges}
+There are $\theta>0$ and $D_1\ge1$ with the following property. Let $\mathrm{High}(s,n)$ be the event that every path from a vertex $y$ with $x(y)=0$ and $|r(y)|\le8s$ to column $n$ traverses edges of weight larger than $b_{\rm hi}$ at least $\theta n$ times. Then $\inf_{n\ge D_1s}\P(\mathrm{High}(s,n))\to1$ as $s\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The weights $\xi_e=\1[t_e>b_{\rm hi}]$ are independent, bounded, and $\P(\xi_e=0)=\nu([0,b_{\rm hi}])<\nf12$. Theorem~\ref{t:shape} applies to them, giving a norm $\mu_\xi\ge\alpha_\xi|\cdot|$ for their passage times $T_\xi$. Put $\theta=\nf{\alpha_\xi}2$ and $D_1=1+\nf{32}{\alpha_\xi}$, and work on the event of Lemma~\ref{l:uniformshape} for these weights with $\eta=\nf{\alpha_\xi}4$ and $v=0$. For $q$ on column $n$, $T_\xi(0,q)\ge\nf{3\alpha_\xi|q|}4-\nf{\alpha_\xi s}4\ge\nf{3\alpha_\xi n}4-\nf{\alpha_\xi s}4$. For $y=(0,y_2)$ with $|y_2|=|r(y)|\le8s$, the vertical path gives $T_\xi(0,y)\le8s$. So a path from $y$ to $q$ traverses edges with $\xi_e=1$ at least $T_\xi(y,q)\ge T_\xi(0,q)-T_\xi(0,y)\ge\nf{\alpha_\xi n}2$ times when $n\ge D_1s$.
+\end{proof}
+
+Now let $\epsilon\in(0,1]$ and let $T_0$ be a finite set of edges. Independently of the weights, let $(\beta_e)_{e\in T_0}$ be independent Bernoulli variables with parameter $\epsilon$, and $(w_e)_{e\in T_0}$ independent with law $\nu(\,\cdot\mid[0,a_{\rm lo}])$. The \emph{lowered} weights are
+\begin{equation*}
+\tilde t_e=\begin{cases}w_e&\text{if }e\in T_0,\ \beta_e=1\text{ and }t_e>b_{\rm hi},\\ t_e&\text{otherwise}.\end{cases}
+\end{equation*}
+Thus $\tilde t_e\le t_e$, and a lowered edge drops from above $b_{\rm hi}$ to at most $a_{\rm lo}$.
+
+\begin{lemma}\label{l:changemeasure}
+Let $\kappa=p_H+\nf{p_H^2}{p_L}$. For every event $A$ determined by the weights of the edges in $T_0$,
+\begin{equation*}
+\P\bigl((\tilde t_e)_{e\in T_0}\in A\bigr)\le\P(A)^{\nf12}\exp\bigl(\nf{\epsilon^2\kappa|T_0|}2\bigr)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The variables $\tilde t_e$, $e\in T_0$, are independent, and for a Borel set $B$
+\begin{equation*}
+\P(\tilde t_e\in B)=\nu(B)-\epsilon\,\nu\bigl(B\cap(b_{\rm hi},\infty)\bigr)+\epsilon\,\frac{p_H}{p_L}\,\nu\bigl(B\cap[0,a_{\rm lo}]\bigr)=\int_BL_\epsilon\,\dd\nu\,,
+\end{equation*}
+with $L_\epsilon=1-\epsilon\1_{(b_{\rm hi},\infty)}+\epsilon\nf{p_H}{p_L}\1_{[0,a_{\rm lo}]}$; the two sets are disjoint since $a_{\rm lo}<b_{\rm hi}$. A direct computation gives $\int L_\epsilon^2\,\dd\nu=1+\epsilon^2\kappa\le e^{\epsilon^2\kappa}$. The law of $(\tilde t_e)_{e\in T_0}$ has density $\prod_{e\in T_0}L_\epsilon(t_e)$ with respect to that of $(t_e)_{e\in T_0}$, and the Cauchy--Schwarz inequality gives the claim.
+\end{proof}
+
+\begin{lemma}\label{l:lowering}
+$\P\bigl(E(2^k,2^{3k})\bigr)\to0$ as $k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $s=2^k$ and $n=s^3$. A crossing in $E(s,n)$ is only slightly cheaper than $\mu(u)n$, while a crossing with $\Def_+<-s$ is rare by Lemma~\ref{l:fast}. Lowering about $s$ of the many edges of weight above $b_{\rm hi}$ of a cheap crossing converts the first into the second, and changes the law of the weights by a bounded amount in the sense of Lemma~\ref{l:changemeasure}.
+
+Fix $H_0$ with $(b_{\rm hi}-a_{\rm lo})\nf{\theta H_0}2\ge K+16|a_+|+1$, let $T_0$ be the set of edges with both endpoints in $\Str(s,n)$, so that $|T_0|\le100ns$ for large $s$, and lower with $\epsilon=\nf{H_0s}n=\nf{H_0}{s^2}$.
+
+On $E(s,n)\cap\mathrm{High}(s,n)$ choose, as a function of the weights, a simple path $\pi$ in $\Str(s,n)$ from column $0$ to column $n$ with $t(\pi)<\mu(u)n+Ks$ (erase loops). It has at least $\theta n$ distinct edges in $T_0$ of weight larger than $b_{\rm hi}$. Given the weights, the number $Z$ of these edges that are lowered is binomial with mean at least $\epsilon\theta n=\theta H_0s$, and the exponential Markov inequality gives
+\begin{equation*}
+\P\bigl(Z<\nf{\theta H_0s}2\bigm|(t_e)\bigr)\le e^{\nf{\theta H_0s}2}\,\E\bigl[e^{-Z}\bigm|(t_e)\bigr]\le\exp\bigl(\theta H_0s(\nf12-1+e^{-1})\bigr)\le e^{-\nf{\theta H_0s}8}\,.
+\end{equation*}
+If $Z\ge\nf{\theta H_0s}2$, the lowered passage time satisfies $\tilde t(\pi)\le t(\pi)-(b_{\rm hi}-a_{\rm lo})Z<\mu(u)n-(16|a_+|+1)s$, while $f_+(\Delta\pi)=\mu(u)n+a_+r(\Delta\pi)\ge\mu(u)n-16|a_+|s$. So $\tilde t(\pi)-f_+(\Delta\pi)<-s$, and the lowered weights lie in the event $F_+(s,n;1,8,1)$ of Section~\ref{s:fast}, whose region~\eqref{e:fastregion} is exactly $\Str(s,n)$; it is determined by the weights in $T_0$. By Lemma~\ref{l:changemeasure},
+\begin{equation*}
+\P\bigl(E(s,n)\bigr)\le\P\bigl(\mathrm{High}(s,n)^c\bigr)+e^{-\nf{\theta H_0s}8}+\P\bigl(F_+(s,n;1,8,1)\bigr)^{\nf12}e^{50\kappa H_0^2}\,,
+\end{equation*}
+since $\epsilon^2|T_0|\le100H_0^2$. The first term tends to $0$ by Lemma~\ref{l:highedges}, since $n=s^3\ge D_1s$ for large $s$; the second because $\theta H_0s\to\infty$; and the third by Lemma~\ref{l:fast} with $C_0=3$.
+\end{proof}
+
+\subsection{The characteristic scale}\label{ss:charscale}
+
+Fix $q_0\in(0,1)$. By Lemma~\ref{l:lowering} there is $k_1$ such that for $k\ge k_1$
+\begin{equation*}
+m_k=\min\bigl\{m\ge0:\P\bigl(E(2^k,2^m)\bigr)\le q_0\bigr\}
+\end{equation*}
+exists and $m_k\le3k$. The \emph{characteristic scale} at $s=2^k$ is $L_k=2^{m_k}$. Call $k\ge k_1$ a \emph{record} if $m_k-4k<m_{k'}-4k'$ for every $k_1\le k'<k$. For $m\ge1$ let $j_*(m)=\lceil\nf{(m-1)}4\rceil$, and for $1\le j\le j_*(m)$ put
+\begin{equation}\label{e:levels}
+w_j=2^{k-j}\,,\qquad l_j=2^{\max(0,\,m-4j-1)}\,.
+\end{equation}
+
+\begin{lemma}\label{l:records}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $m_k-k\to\infty$ as $k\to\infty$, and there are infinitely many records.
+\item For every large record $k$, with $m=m_k$, $\P(E(w_j,l_j))>q_0$ for $1\le j\le j_*(m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Fix any integer $H\ge0$. By Lemma~\ref{l:shortcross} with $C=2^H$, for all sufficiently large $k$ we have $\P(E(2^k,2^m))>q_0$ for every $0\le m\le k+H$. Thus $m_k>k+H$. Since $H$ was arbitrary, $m_k-k\to\infty$. Also $m_k-4k\le-k\to-\infty$, so there are infinitely many strict running minima.
+
+(ii) Let $k$ be a record and $1\le j\le j_*(m)\le\nf{(m+2)}4$, so $k-j\ge\nf k4-\nf12$, which is at least $k_1$ and large for large $k$. The record property gives $m_{k-j}>m_k-4j$. If $m-4j-1\ge0$, then $m-4j-1<m_{k-j}$ and the minimality in the definition of $m_{k-j}$ gives $\P(E(2^{k-j},2^{m-4j-1}))>q_0$. Otherwise $l_j=1$, and $m_{k-j}\ge1$ by~(i) when $k-j$ is large, which gives $\P(E(2^{k-j},1))>q_0$.
+\end{proof}

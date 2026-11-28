@@ -1,0 +1,199 @@
+\section{Introduction}\label{sec:intro}
+
+In first-passage percolation on $\Z^2$, each nearest-neighbour edge carries a random nonnegative weight, and the passage time between two vertices is the least total weight of a lattice path joining them. Under mild assumptions the passage time grows linearly, with a deterministic norm $\mu$ as its asymptotic rate, and the minimizing paths, the geodesics, exist and are unique. A ray is a one-sided infinite path every finite segment of which is a geodesic. Rays are studied through their Busemann functions, the limits of differences of passage times to the distant vertices of a ray, and through the limit shape, the unit ball of $\mu$.
+
+Ahlberg and Hoffman (2019)~\cite{AH} stated five theorems that describe all rays, under two assumptions: independent, identically distributed weights (A1), and a class of stationary ergodic weights (A2). In words, the geodesic between two distant deterministic vertices passes through the origin with probability tending to zero; in each fixed direction at which the limit shape has a unique supporting line, almost surely no two disjoint rays and no bigeodesic have that direction; almost surely every vertex has the same deterministic number of rays; almost surely the Busemann function of every ray is asymptotically linear, with a slope that supports the limit shape in the asymptotic directions of the ray; and the realized slopes form a deterministic closed set, and for each fixed slope in it, almost surely exactly one ray from each vertex has that slope. Their printed proofs contain errors (Section~\ref{subsec:AH}). We prove the five theorems under both assumptions.
+
+The two assumptions require different arguments. Under A1 the limit shape is differentiable, by the companion paper~\cite[Theorem~A]{Companion}, and we show that for each fixed supporting line, almost surely the rays in the directions where it touches the limit shape form one coalescing family; a countable dense set of these families controls all rays. Under A2 the limit shape may have corners. The rays are organized by coalescing families, one for each slope in a deterministic closed set of supporting functionals, and at a corner two consecutive slopes of this set may enclose an arc of supporting functionals that no family realizes. The main new step, Theorem~\ref{thm:families}\textup{(v)}, shows that no ray lies strictly between two such consecutive families; Busemann linearity of all rays, the realized slopes and the number of rays under A2 follow from it.
+
+\subsection{The model and the two assumptions}\label{subsec:model}
+
+Let $E$ be the set of unoriented nearest-neighbour edges of $\Z^2$, and let $\Omega=[0,\infty)^E$ with its product Borel $\sigma$-algebra, completed under $\Pp$ when needed. A configuration $\omega=(\omega_e)_{e\in E}\in\Omega$ assigns a weight to every edge. For $z\in\Z^2$ the lattice shift $\theta_z\colon\Omega\to\Omega$ is
+\begin{equation}\label{eq:shift}
+ (\theta_z\omega)_e:=\omega_{e+z}\qquad(e\in E)\,.
+\end{equation}
+For a finite nearest-neighbour path $\pi=(v_0,v_1,\dots,v_m)$ in $\Z^2$ with edges $e_i=\{v_{i-1},v_i\}$, its passage time is $T_\omega(\pi):=\sum_{i=1}^m\omega_{e_i}$, edges traversed repeatedly being counted with multiplicity, and the passage time between $x,y\in\Z^2$ is
+\begin{equation*}
+ T(x,y)=T_\omega(x,y):=\inf\bigl\{T_\omega(\pi):\pi\text{ is a finite nearest-neighbour path from }x\text{ to }y\bigr\}\,.
+\end{equation*}
+Then $T_{\theta_z\omega}(x,y)=T_\omega(x+z,y+z)$. Whenever a unique simple minimizing path from $x$ to $y$ exists, we denote it by $\Geo(x,y)=\Geo_\omega(x,y)$; then $\Geo_{\theta_z\omega}(x,y)=\Geo_\omega(x+z,y+z)-z$. We write $|x|$ for the Euclidean norm of $x\in\R^2$, and $\norm x_1:=|x_1|+|x_2|$ and $\norm x_\infty:=\max(|x_1|,|x_2|)$. For $R\geq0$ let $K_R:=[-R,R]^2\cap\Z^2$ and $\partial K_R:=\{x\in\Z^2:\norm x_\infty=R\}$, and let $\Rot(x_1,x_2):=(-x_2,x_1)$ be the counterclockwise quarter-turn.
+
+The first assumption is that the weights are independent with a common law:
+\begin{equation}\tag{A1}\label{eq:A1}
+ (\omega_e)_{e\in E}\text{ are i.i.d. with an atomless law }\nu,
+ \qquad \E\min(t_1,t_2,t_3,t_4)^2<\infty\,,
+\end{equation}
+where the four variables $t_1,\dots,t_4$ are independent with law $\nu$. No edge mean is assumed. The shape theorem of Cox and Durrett (1981)~\cite{CoxDurrett} and Kesten (1986)~\cite{Kesten} gives a deterministic norm $\mu$, nondegenerate because $\nu(\{0\})=0<\tfrac12$, the bond percolation threshold, such that $T(0,z)=\mu(z)+o(|z|)$ almost surely.
+
+Under the second assumption, $\Pp$ is a translation-invariant probability measure on $\Omega$ that satisfies the displayed assumption~\textbf{A2} of~\cite[Section~3]{AH}:
+\begin{quote}
+\textbf{Assumption A2.} $\Pp$ is invariant and ergodic with respect to the full translation group $\{\theta_z:z\in\Z^2\}$ of $\Z^2$, and satisfies:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pp$ is invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn rotations);
+\item $\Ee[\omega_e^{2+\varepsilon}]<\infty$ for some $\varepsilon>0$;
+\item the asymptotic limit shape $\B=\{x\in\R^2:\mu(x)\leq 1\}$ is bounded;
+\item for any two finite paths $\pi$ and $\pi'$ whose edge sets differ in at least one edge, $\Pp(T(\pi)=T(\pi'))=0$;
+\item \textup{(upward finite energy)} for every $e\in E$ and every $s>0$ with $\Pp(\omega_e>s)>0$, almost surely
+\begin{equation*}
+ \Pp\bigl(\omega_e>s\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>0\,;
+\end{equation*}
+\item there exists $L<\infty$ such that as $n\to\infty$,
+\begin{equation*}
+ \Pp\bigl(|\G(x,y)|\leq Ln\text{ for all }x,y\in K_n\bigr)=1-o(1)\,,
+\end{equation*}
+where $|\pi|$ denotes the number of edges of $\pi$;
+\item there exist common constants $t,\delta,\gamma>0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $e\in E$, almost surely
+\begin{equation*}
+ \Pp\bigl(\omega_e<t-\delta\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>\delta\,;
+\end{equation*}
+\item with probability $1-o(1)$ as $n\to\infty$, for every $x\in\partial K_n$ and every $y\in\partial K_{2n}$,
+\begin{equation*}
+ \bigl|\bigl\{e\in\G(x,y):\omega_e>t\bigr\}\bigr|>\gamma\,|\G(x,y)|\,.
+\end{equation*}
+\end{enumerate}
+\end{enumerate}
+\end{quote}
+Ergodicity in~\textbf{A2} is for the full two-dimensional group $\Z^2$ only; individual shifts $\theta_z$ with $z\ne 0$ are not assumed ergodic. Conditional probabilities in~\textup{(v)} and~\textup{(vii)(a)} are regular conditional distributions on the Polish space $\Omega$; conditional densities are not assumed, and no quantitative rate is assumed in the $1-o(1)$ clauses of~\textup{(vi)} or~\textup{(vii)(b)}. No differentiability, curvature or strict convexity of the limit shape is assumed: corners and flat faces of $\partial\B$ are allowed. Under~\textbf{A2} we construct the norm $\mu$ and prove the shape theorem in Lemma~\ref{lem:shape}.
+
+Under either assumption, $\mu$ is a norm on $\R^2$, and $\B=\{x\in\R^2:\mu(x)\leq1\}$ is the \textbf{limit shape}.
+
+\subsection{Rays, Busemann functions and supporting functionals}\label{subsec:defs}
+
+A \textbf{geodesic ray}, or \textbf{ray}, $g=(g_0,g_1,\dots)$ is a one-sided infinite simple nearest-neighbour path in $\Z^2$ every finite segment of which minimizes passage time; a \textbf{bigeodesic} is a two-sided infinite simple path $(v_j)_{j\in\Z}$ every finite segment of which minimizes passage time. We write $\Tree_x=\Tree_x(\omega)$ for the set of rays from $x$. Two rays $g$ and $h$ \textbf{coalesce} when they have the same ordered tail: $g_{i+k}=h_{j+k}$ for some $i,j\geq0$ and all $k\geq0$. A \textbf{global end} is an equivalence class of rays under coalescence. A family $G(x)$ of rays is \textbf{coalescing} if all pairs coalesce. Disjointness of rays means vertex-disjointness. At a fixed root, convergence of rays, and local convergence of finite paths, means stabilization of every finite prefix.
+
+The \textbf{direction set} $\Dir(g)\subset S^1$ is the set of cluster points of $g_j/|g_j|$ as $j\to\infty$; for a bigeodesic it is the union of those of its two ends. A ray $g$ has \textbf{genuine direction} $u\in S^1$ if $\Dir(g)=\{u\}$. For a closed set $S\subset S^1$, a path is \textbf{directed in $S$} if it escapes finite sets and its normalized vertices have distance tending to zero from $S$. The \textbf{Busemann function} of a ray $g$ is
+\begin{equation}\label{eq:busemann}
+ B_g(x,y):=\lim_{j\to\infty}\bigl(T(x,g_j)-T(y,g_j)\bigr)\qquad(x,y\in\Z^2)\,;
+\end{equation}
+almost surely it exists for every ray, under~\eqref{eq:A1} by Lemma~\ref{a1:l:rayb} and under~\textbf{A2} by the discussion after the proof of Lemma~\ref{lem:shape}. It is \textbf{linear to} a linear functional $\rho\colon\R^2\to\R$, or \textbf{asymptotically linear} with slope $\rho$, if
+\begin{equation}\label{eq:linear}
+ B_g(0,z)=\rho(z)+o(|z|)\qquad(|z|\to\infty)\,.
+\end{equation}
+The error is uniform over spatial test points $z$, for each ray; a rate common to all rays is a separate assertion and is stated where it holds. A functional $\rho$ is \textbf{realized at $x$} if some ray from $x$ has Busemann function linear to $\rho$; we write $\Cset_x=\Cset_x(\omega)$ for the set of functionals realized at $x$.
+
+The normalized \textbf{supporting functionals} of $\B$ form the set $\Sdual$, and for $\rho\in\Sdual$ we define two sets $F_\rho$ and $S_\rho$:
+\begin{equation}\label{eq:supports}
+ \begin{aligned}
+ &\Sdual=\{\rho\text{ linear}:\rho\leq\mu,\ \max_{\B}\rho=1\}=\partial\{\rho\in(\R^2)^*:\rho\leq\mu\},\\
+ &F_\rho=\{p\in \B:\rho(p)=1\},\qquad
+ S_\rho=\{u\in S^1:\rho(u)=\mu(u)\}.
+ \end{aligned}
+\end{equation}
+The set $\Sdual$ is the boundary of the dual unit ball, a circle, ordered counterclockwise by outward normals. The \textbf{contact face} $F_\rho$ is a point or a segment; the \textbf{contact arc} $S_\rho$ is its radial image. For $p\in\partial\B$ let $I_p:=\{\rho\in\Sdual:\rho(p)=1\}$. A boundary point $p$ is a \textbf{differentiability point} if $I_p$ is a singleton, whose element is a \textbf{tangent functional}, and a \textbf{corner} if $I_p=[r_p^-,r_p^+]$ is a nondegenerate closed arc of $\Sdual$. \textbf{Differentiability} of $\partial\B$ means that every boundary point is a differentiability point; it permits flat faces.
+
+A family of rays $G_\omega(x)$ indexed by $x\in\Z^2$ is \textbf{covariant} if $G_{\theta_z\omega}(x)=G_\omega(x+z)-z$ for all $x,z\in\Z^2$.
+
+\subsection{Results under A1}\label{subsec:A1results}
+
+Under~\eqref{eq:A1} our only input about first-passage geodesics or the regularity of the limit shape, beyond the shape theorem, is the companion theorem~\cite[Theorem~A]{Companion}: under~\eqref{eq:A1}, every point of $\partial\B$ has a unique supporting line. That theorem assumes, more generally, a condition on the atom of the law at its essential infimum, which holds for every atomless law. We use this differentiability throughout Part~\ref{part:A1}, and we do not assume strict convexity.
+
+\begin{theorem}[Theorems 2.1, 2.2, 2.4, 2.5 and 2.6 of~\cite{AH} under A1]\label{thm:A1}
+Under \eqref{eq:A1} the following conclusions hold.
+\begin{enumerate}[label=(\roman*)]
+\item For any deterministic $u_k,v_k\in\Z^2$ with
+      $|u_k|,|v_k|\to\infty$,
+      $\Pp(0\in\Geo(u_k,v_k))\to0$.
+\item For each fixed deterministic $u\in S^1$, almost surely no two
+      disjoint rays, from any roots, and no bigeodesic have $u$ as a direction.
+\item Almost surely, simultaneously at every root $x$,
+      $|\rays_x|=2^{\aleph_0}$.
+\item On one probability-one event, every ray at every root has a
+      Busemann function linear to a supporting functional $\rho_g$,
+      and $\Dir(g)\subset S_{\rho_g}$.
+\item On that event, the realized functionals at every root are exactly
+      $\supps$, a deterministic closed set. For each fixed deterministic
+      $\rho\in\supps$, almost surely, at every root, at most one ray
+      has Busemann function linear to $\rho$.
+\end{enumerate}
+The null sets in (ii) and in the last sentence of (v) may depend on
+the fixed parameter.
+\end{theorem}
+
+Because the limit shape is differentiable, the conclusions of~\cite{AH} take sharper forms here: (ii) holds in every fixed direction, every vertex has continuum many rays, and every supporting functional is realized at every vertex. Theorem~\ref{thm:A1} is proved in Section~\ref{a1:s:deductions}.
+
+\subsection{Results under A2}\label{subsec:A2results}
+
+Under~\textbf{A2} the limit shape may have corners, and a single direction can then carry a whole arc of supporting functionals. An \textbf{environmental coalescing family} is a measurable map $\omega\mapsto(G_\omega(x))_{x\in\Z^2}$ of the weights alone, assigning a ray $G_\omega(x)$ from $x$ to every $x\in\Z^2$, covariant in the sense $G_{\theta_z\omega}(x)=G_\omega(x+z)-z$, such that $\Pp$-almost surely all rays $\{G_\omega(x):x\in\Z^2\}$ coalesce. An \textbf{ancestor} of $y$ in $G$ is a vertex $x\in\Z^2$ with $y\in G(x)$. The common Busemann function of the rays of such a family is almost surely linear to a deterministic supporting functional, its \textbf{asymptotic slope} (Lemma~\ref{lem:cocycle}). Let $D\subset\Sdual$ be the set of asymptotic slopes of environmental coalescing families. By Theorem~\ref{thm:families} below, $D$ is a deterministic compact set, and for each $r\in D$ there is, up to null events, one such family $G_r$, the \textbf{canonical family} of slope $r$; we write $B_r$ for the common Busemann function of its rays. Each connected component $J=(a,b)$ of $\Sdual\setminus D$ is an open subarc of $\operatorname{int}I_{p_J}$ for a corner $p_J\in\partial\B$, by Theorem~\ref{thm:families}\textup{(ii)}. Global ends carry a counterclockwise circular order, constructed in Lemma~\ref{lem:variation}. We write $\cO_J$ for the open interval of global ends strictly between those of $G_a$ and $G_b$ in counterclockwise order, the \textbf{corner end interval} of $J$, and $\cO_J(x)$ for the set of rays from $x$ whose ends lie in $\cO_J$.
+
+\begin{theorem}[Theorems 2.1, 2.2, 2.4, 2.5 and 2.6 of~\cite{AH} under A2]\label{thm:A2}
+Assume~\textbf{A2}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Midpoint decay)} For every pair of deterministic sequences $(u_k)_{k\geq1}$ and $(v_k)_{k\geq1}$ in $\Z^2$ satisfying $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$ as $k\to\infty$,
+\begin{equation}\label{eq:midpoint-seq}
+ \lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k)\bigr)=0\,.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:midpoint-uniform}
+ \lim_{R\to\infty}\;\sup_{\min(\norm u_\infty,\norm v_\infty)\geq R}\Pp\bigl(0\in\G(u,v)\bigr)=0\,.
+\end{equation}
+\item \textup{(Fixed directions of differentiability)} Fix a deterministic unit vector $u\in S^1$ such that $p=u/\mu(u)\in\partial\B$ has a unique supporting functional $r_u\in\Sdual$. Then on a full-probability event (which may depend on $u$), every ray from any lattice root having $u$ as an accumulation direction coalesces with $G_{r_u}$; in particular, no two disjoint infinite geodesics have $u$ as an accumulation direction, and no bigeodesic has an arm accumulating at $u$.
+\item \textup{(Number of rays)} There exists a deterministic cardinal $\kappa\in\{4m:m\in\N,\,m\geq1\}\cup\{\aleph_0,2^{\aleph_0}\}$, namely $\kappa=2^{\aleph_0}$ if $D$ is uncountable and $\kappa=|D|$ if $D$ is countable, such that $\Pp(|\Tree_x(\omega)|=\kappa\text{ for all }x\in\Z^2)=1$.
+\item \textup{(All rays are Busemann-linear)} There exists a translation-invariant Borel event $\Omega_{\mathrm{all}}\subseteq\Omega$ with $\Pp(\Omega_{\mathrm{all}})=1$ on which, simultaneously for every root $y\in\Z^2$ and every geodesic ray $g\in\Tree_y(\omega)$, there exists a unique supporting linear functional $\rho(g)\in D\subseteq\Sdual$ such that for every $x\in\Z^2$,
+\begin{equation}\label{eq:ah25-uniform}
+  \lim_{N\to\infty}\;\sup_{y\in\Z^2}\;\sup_{g\in\Tree_y(\omega)}\;\sup_{|z|\geq N}\frac{|B_g(x,x+z)-\rho(g)(z)|}{|z|}=0\,,
+\end{equation}
+and $\Dir(g)\subseteq S_{\rho(g)}=\{u\in S^1:\rho(g)(u)=\mu(u)\}$. In particular, $\Pp$-almost surely, for every $g\in\Tree_0$, $B_g$ is asymptotically linear to some supporting functional $\rho(g)\in\Sdual$, and $\rho(g)$ is supporting for $\B$ at $u/\mu(u)$ for every asymptotic direction $u\in\Dir(g)$.
+\item \textup{(Realized slopes)} The set $D$ is a deterministic compact $D_4$-symmetric subset of $\Sdual$ containing all tangent functionals of $\B$ and both extreme supporting functionals of $I_p$ at every $p\in\partial\B$, and $\Pp(\Cset_x(\omega)=D\text{ for all }x\in\Z^2)=1$. For every fixed $\rho\in D$, $\Pp$-almost surely $G_\rho(x)$ is the unique geodesic ray in $\Tree_x(\omega)$ whose Busemann function is asymptotically linear to $\rho$, simultaneously at all $x\in\Z^2$.
+\end{enumerate}
+\end{theorem}
+
+Neither comparability of $|u_k|$ and $|v_k|$ nor divergence of $|v_k-u_k|$ is assumed in~(i). The full-probability event in~(ii) may depend on $u$; those in~(iv) and in the first sentence of~(v) depend on no parameter. In~(ii), every such ray is in fact the ray of $G_{r_u}$ from its root (Remark~\ref{rem:fixed-direction-strong}). Theorem~\ref{thm:A2} is derived from the following description of the canonical families and of the rays between them, whose item~(v) is the main new step of this paper.
+
+\begin{theorem}[Coalescing families and the corner end intervals under A2]\label{thm:families}
+Under~\textbf{A2} there exists a deterministic compact, $D_4$-symmetric set $D\subset\Sdual$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The asymptotic slope map is a bijection from environmental coalescing families, modulo $\Pp$-almost-sure all-root equality, onto $D$. For each fixed $r\in D$, its canonical family $G_r$ satisfies $B_r(0,z)=r(z)+o(|z|)$ uniformly in $z\in\Z^2$, $\Dir(G_r(x))\subset S_r$, and finite ancestor sets at every vertex; its common direction set is a deterministic nonempty compact connected subarc of $S_r$.
+\item The set $D$ contains every tangent functional of $\partial\B$ and both endpoints of $I_p$ at every $p\in\partial\B$. Every connected component $J=(a,b)$ of $\Sdual\setminus D$ is an open subinterval of $\operatorname{int}I_{p_J}$ for a corner $p_J\in\partial\B$.
+\item Every prescribed countable collection of canonical families has the counterclockwise cyclic planar order of its supporting normals, simultaneously at all roots.
+\item For each prescribed deterministic monotone sequence $r_n\in D$ converging to $r$ in a circular chart, $r\in D$, and almost surely $G_{r_n}(x)\to G_r(x)$ in finite prefixes at every root $x\in\Z^2$, with $B_{r_n}(x,y)=B_r(x,y)$ eventually for each fixed pair $x,y\in\Z^2$.
+\item \textup{(Emptiness of the corner end intervals)} For every connected component $J=(a,b)$ of $\Sdual\setminus D$, $\Pp(\cO_J=\varnothing)=1$.
+\end{enumerate}
+The full-probability events in~\textup{(i)} and~\textup{(iv)} are for the specified deterministic parameters or sequences; any prescribed countable family shares a single invariant full event.
+\end{theorem}
+
+Since $\Sdual\setminus D$ has countably many components, (v) says that almost surely every corner end interval is empty at every root. Items (i)--(iv) are proved in Section~\ref{sec:families} and item~(v) in Section~\ref{sec:contours}.
+
+The uniform form~\eqref{eq:midpoint-uniform} of midpoint decay also bounds the number of vertices that a geodesic shares with a straight line. For $v\in\Z^2\setminus\{0\}$, let $[0,v]:=\{tv:0\leq t\leq1\}\subset\R^2$ be the Euclidean chord from $0$ to $v$, and $L_{0,v}:=\{tv:t\in\R\}\subset\R^2$ the straight line through $0$ and $v$.
+
+\begin{corollary}[Sublinear straight-line intersection]\label{cor:line-intersection}
+Assume~\textbf{A2}. As $|v|\to\infty$ in $\Z^2\setminus\{0\}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Ee\bigl|\G(0,v)\cap[0,v]\bigr|=o(|v|)$;
+\item for every fixed $M<\infty$, $\Ee\bigl|\G(0,v)\cap L_{0,v}\cap K_{M|v|}\bigr|=o(|v|)$, and if $\Pp(\omega_e\geq a_0)=1$ for some constant $a_0>0$, then $\Ee\bigl|\G(0,v)\cap L_{0,v}\bigr|=o(|v|)$;
+\item $|\G(0,v)\cap L_{0,v}|/|v|\to 0$ in $\Pp$-probability without any positive lower bound on $\omega_e$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Strategy of the proofs}\label{subsec:ideas}
+
+Section~\ref{sec:common} lists the textbook facts used in both parts. The two parts do not depend on each other. Part~\ref{part:A1} proves Theorem~\ref{thm:A1}; its central step identifies, for each fixed $\rho\in\Sdual$, one ray from each vertex with directions in the contact arc $S_\rho$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In Section~\ref{a1:s:metric}, we prove metric estimates that hold although the weights may have infinite mean. In Section~\ref{a1:s:existence}, we fix $\rho\in\Sdual$ and, following Damron and Hanson (2014)~\cite{DamronHanson14}, average passage times to the half-planes $\{z:\rho(z)\geq t\}$ over $t$; a weak limit gives, almost surely, a ray directed in $S_\rho$ from every vertex. The rays from a vertex $x$ directed in $S_\rho$ form a compact set with a least and a greatest element $G^-(x)$ and $G^+(x)$ in the planar order of ends.
+\item In Section~\ref{a1:s:coalescence}, we show that the rays $G^-(x)$ for $x\in\Z^2$ coalesce, and likewise the rays $G^+(x)$: otherwise, increasing finitely many weights would protect one ray from all roots behind a finite rectangle, as in the coalescence argument of Licea and Newman (1996)~\cite{LiceaNewman96}, and a mass transport to least ancestors would give a contradiction.
+\item In Section~\ref{a1:s:sector}, we take the central step. Coalescence makes the Busemann functions of $G^-$ and $G^+$ linear to deterministic supporting functionals, differentiability of the limit shape makes both equal to $\rho$, and two coalescing families with the same slope coincide (Lemma~\ref{a1:l:equal}), by the crossing argument of Proposition~4.4 of~\cite{AH} with its boundary step replaced by a recurrence argument. This gives one coalescing family $G_\rho$, with finite ancestor sets, such that every ray with a direction in $S_\rho$ is the ray of $G_\rho$ from its root (Theorem~\ref{a1:t:sector}).
+\item In Sections~\ref{a1:s:allrays} and~\ref{a1:s:deductions}, we intersect the events of Theorem~\ref{a1:t:sector} over a countable dense set of functionals only. Every other ray is trapped between two of these families with nearby functionals, and a pathwise comparison of Busemann functions makes it Busemann-linear, on one event for all rays at all roots (Theorem~\ref{a1:t:all}). Theorem~\ref{thm:A1} follows in Section~\ref{a1:s:deductions}.
+\end{enumerate}
+Part~\ref{part:A2} proves Theorems~\ref{thm:A2} and~\ref{thm:families} and Corollary~\ref{cor:line-intersection}, without independence and with ergodicity only for the full group of translations.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In Sections~\ref{sec:prelim} and~\ref{sec:families}, we prove the shape theorem (Lemma~\ref{lem:shape}) and Theorem~\ref{thm:families}\textup{(i)--(iv)}. For each endpoint $r$ of an arc $I_p$, averaging passage times to the half-planes $\{z:r(z)\geq s\}$ over $s$ gives a stationary graph of geodesics; a barrier of raised weights and a mass transport to least ancestors show that it coalesces, which gives the canonical family $G_r$ (Proposition~\ref{prop:references}).
+\item In Section~\ref{sec:retained}, we show that the rays outside the corner end intervals are Busemann-linear, uniformly over these rays (Theorem~\ref{thm:main}\textup{(i)}): we compare the Busemann function of each such ray with those of its two neighbours in a finite set of canonical families (Lemma~\ref{lem:finite-envelope}).
+\item In Sections~\ref{sec:gaps} and~\ref{sec:slopes}, we show that the rays in a nonempty corner end interval $\cO_J$ have the genuine direction $p_J/|p_J|$ (Proposition~\ref{prop:corner}), and that for each fixed $r\in D$, almost surely the ray of $G_r$ is the only ray from its root linear to $r$ (Theorem~\ref{thm:fixed}); Theorem~\ref{thm:A2}\textup{(ii)} follows. The tools include resampling of single edges conditionally on the other weights (Lemma~\ref{lem:count}), late witnesses along canonical rays, a repaired form of Proposition~7.2 of~\cite{AH} that concludes only for witness rays (Lemma~\ref{lem:late}), and covariant cuts of sets of ends (Lemma~\ref{lem:ideal}).
+\item In Sections~\ref{sec:avoidance-fusion}--\ref{sec:midpoint-proof}, we prove Theorem~\ref{thm:A2}\textup{(i)}, without Theorem~\ref{thm:families}\textup{(v)}, and deduce Corollary~\ref{cor:line-intersection}. Finite ancestry and compactness exclude visits to the origin unless, in the limiting directions of both endpoints, $\partial\B$ has corners $p$ such that $\operatorname{int}I_p$ contains infinitely many points of $D$ or a component $J$ of $\Sdual\setminus D$ with $\cO_J\ne\varnothing$. At these corners we combine three facts. Geodesics between distant vertices of the sector between two canonical rays avoid the origin (Section~\ref{sec:avoidance-fusion}). Geodesics confined to a strip with an arbitrary primitive integer normal pass through the origin with probability tending to zero, because no bigeodesic is stationary under the translations along the strip (Section~\ref{sec:strips}). An expectation bound for finitely many translates, a count of the kind in Claim~11.13 of~\cite{AH}, concludes the proof (Section~\ref{sec:midpoint-proof}).
+\item In Sections~\ref{sec:fusion} and~\ref{sec:contours}, we prove the main new step, Theorem~\ref{thm:families}\textup{(v)}. Suppose that, for a component $J=(a,b)$ of $\Sdual\setminus D$, the corner end interval $\cO_J$ is nonempty with positive probability. In Section~\ref{sec:fusion}, we show that almost surely, along every ray $g$ from a vertex $v$ other than $G_a(v)$, the excess $T(v,g_j)-B_a(v,g_j)$ tends to infinity. In Section~\ref{sec:contours}, we interpolate the Busemann functions of the rays between $G_a$ and $G_b$ by a family of cocycles parametrized by total variation. Following a level curve of their derivative in the parameter, an induced form of Atkinson's recurrence theorem (Lemma~\ref{lem:induced-atkinson}) produces a bigeodesic whose forward rays have an end in $\cO_J$ and along which this excess vanishes, a contradiction.
+\item In Section~\ref{sec:final-proofs}, we deduce Theorem~\ref{thm:A2}\textup{(iii)--(v)}: by Theorem~\ref{thm:families}\textup{(v)}, every ray lies outside the corner end intervals, so Section~\ref{sec:retained} applies to it.
+\end{enumerate}
+
+\subsection{Comparison with the printed proofs}\label{subsec:AH}
+
+Theorems~\ref{thm:A1} and~\ref{thm:A2} give the conclusions of Theorems 2.1, 2.2, 2.4, 2.5 and 2.6 of~\cite{AH}, in some respects in stronger forms: several events are common to all roots and all rays, the linearity in Theorem~\ref{thm:A2}\textup{(iv)} is uniform over rays, and midpoint decay holds for all deterministic endpoint sequences. The five theorems of~\cite{AH} are true, and they are proved here; their printed proofs contain errors. Two auxiliary statements are false as printed: the boundary expectation in Lemma~4.6 under~\eqref{eq:A1}, and Proposition~7.2. One step does not follow as written: the exchange of limits in Lemma~6.7, through which the printed proofs of all five theorems pass. Appendix~\ref{app:errata} describes these errors and the others that affect the five theorems. The file \texttt{docs/AH-ERRATA.md} of the repository given below explains them for a reader of~\cite{AH}, and its last section lists all 41 findings, down to the misprints. None of the arguments of this paper uses a lemma of~\cite{AH} or one of these steps; from~\cite{AH} we take only definitions, the statements of the five theorems and the displayed assumption~\textbf{A2}.
+
+\subsection*{Formalization}
+
+The main results of this paper are formalized in Lean~4 with the Mathlib library, in the repository \url{https://github.com/nitromannitol/FPP-Geodesics}: Theorems~\ref{thm:A1},~\ref{thm:A2} and~\ref{thm:families}, Corollary~\ref{cor:line-intersection}, the shape theorem and the differentiability of the limit shape used in Part~\ref{part:A1}, and several intermediate results. Three differences from the statements of the paper matter to a reader: the second sentence of Theorem~\ref{thm:A1}\textup{(v)} is stated at the root~$0$ only; Lemmas~\ref{a1:l:metric} and~\ref{lem:shape}, the metric estimates under~\eqref{eq:A1} and the shape theorem under~\textbf{A2}, are stated in part; and the almost sure statements do not assert that the exceptional events are Borel or translation invariant. The Lean kernel checks the formal proofs, which use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proofs do not follow the arguments of this paper step by step, so the kernel check concerns the formal statements, not the text. AI agents compared the formal statements with those of the paper; this comparison is a reading, not a machine check. Appendix~\ref{app:lean} lists the Lean theorems for each result, the release, and the encodings used in the formal statements, and the README of the repository describes the formalization and what it does not cover.
+
+\subsection*{Use of artificial intelligence}
+% BEGIN-DISCLOSURE
+The arguments of this paper, its text and the formal proofs were written by AI agents. The paper was refereed by AI models (GPT-6.1 Sol, in Codex), each reading an earlier, fixed version in a fresh context; their reports are in the folder \texttt{papers/CoalescingGeodesics/referees} of the repository. No person has checked the written proofs.
+% END-DISCLOSURE

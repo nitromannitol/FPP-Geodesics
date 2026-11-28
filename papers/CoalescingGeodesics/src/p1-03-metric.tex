@@ -1,0 +1,137 @@
+\section{Metric estimates and cocycles}\label{a1:s:metric}
+
+Two estimates will be used repeatedly. Distances between fixed
+vertices are integrable even when individual weights have infinite
+mean. Also, the shape estimate remains useful when the root moves.
+
+\begin{lemma}\label{a1:l:metric}
+Under A1, almost surely all weights are positive, finite geodesics
+exist and are unique, and metric balls are finite. For each fixed
+pair $x,y$, $T(x,y)$ has a square-integrable upper bound that is a
+continuous function of finitely many weights. For every $\eta>0$,
+almost surely for all sufficiently large $|x|$ and every $z\in\Z^2$,
+\begin{equation}\label{a1:e:moving}
+ |T(x,x+z)-\mu(z)|\le\eta\max(|x|,|z|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ordinary shape theorem applies under A1; see, for example,
+\cite{CoxDurrett,Kesten}. Atomlessness gives $\nu(\{0\})=0$, so
+its nondegeneracy condition holds. Take its probability-one event at every
+lattice root. Since $\mu$ is a norm, metric balls are finite. Every
+path with cost at most a fixed competitor remains in its finite
+metric ball, by its prefix costs. Positive loop erasure then leaves
+finitely many possible simple competitors, so a minimum exists.
+Atomlessness gives positivity. Conditioning on an edge in the
+symmetric difference of two finite simple paths excludes a tie.
+There are countably many such pairs, including paths with different
+endpoints.
+
+For adjacent vertices choose four edge-disjoint finite connecting
+paths: the edge, the two square detours, and a larger detour using
+the remaining incident edge at both endpoints. If their lengths are
+at most $L$, the minimum $M$ of their costs satisfies
+\[
+ \Pp(M>a)\le L^4\Pp(\omega_e>a/L)^4
+             =L^4\Pp(\min(t_1,t_2,t_3,t_4)>a/L).
+\]
+Thus $\E M^2<\infty$. The minimum is continuous in its finitely many
+coordinates. Concatenation gives the claimed bound for any fixed pair.
+
+We give the moving-root argument since its uniformity is essential.
+Fix $\varepsilon>0$ and write
+\[
+ R_\varepsilon(x)=\sup_z\bigl(|T(x,x+z)-\mu(z)|-\varepsilon|z|\bigr)_+.
+\]
+This is finite by the fixed-root shape theorem. Write
+$\mu(z)\le C_0|z|$. For $\delta>0$, choose deterministic $K_0$ with
+$\Pp(R_\varepsilon(0)>K_0)<c \delta^2$, where $c>0$ is sufficiently small. The square
+ergodic theorem \cite{Krengel} for the bad-site indicator implies that every large
+$x$ has a site $p$ within $\delta|x|$ with $R_\varepsilon(p)\le K_0$. Otherwise the
+ball of radius $\delta|x|$ about $x$, inside a fixed larger square about
+zero, would contain more bad sites than that square's asymptotic
+bad-site count. Integer radii give the assertion simultaneously for
+all $x$. The lattice action is ergodic: finite-coordinate
+approximations to an invariant event become independent after a
+sufficiently distant translation, forcing its probability to be its
+square.
+
+The triangle inequalities based at $p$, in both directions, give
+\[
+ |T(x,x+z)-\mu(z)|
+ \le \varepsilon|z|+(2\varepsilon+2C_0)|x-p|+2K_0.
+\]
+Choose $\varepsilon$, then $\delta$, small enough for \eqref{a1:e:moving}, and then
+$|x|$ large. Send $\eta\downarrow0$ countably.
+\end{proof}
+
+A cocycle is a function $\mathfrak b(x,y)$ with
+$\mathfrak b(x,z)=\mathfrak b(x,y)+\mathfrak b(y,z)$. It is covariant when translating the
+environment and its additional coordinates translates both its
+arguments. A stationary extension means a probability space with a
+measure-preserving lattice action whose environment marginal is the
+given law. Such an extension need not be ergodic.
+Additivity will turn its directional ergodic limits into one
+uniform spatial asymptote.
+
+\begin{lemma}\label{a1:l:cocycle}
+On a stationary extension, suppose $\mathfrak b$ is a measurable covariant
+cocycle and $|\mathfrak b(x,y)|\le T(x,y)$. There is a full-translation-invariant
+random linear functional $R$ such that
+\begin{equation}\label{a1:e:cocycle}
+ \mathfrak b(0,z)=R(z)+o(|z|),\qquad |R(z)|\le\mu(z),\qquad
+ \E R(q)=\E \mathfrak b(0,q).
+\end{equation}
+The error is uniform over escaping lattice points. If $\mathfrak b$ is a
+function of the ergodic environment, $R$ is deterministic.
+\end{lemma}
+\begin{proof}
+For nonzero lattice $q$, the one-parameter ergodic theorem and
+integrability give, almost surely and in $L^1$,
+\[
+ \mathfrak b(0,nq)/n\longrightarrow L_q=\E[\mathfrak b(0,q)\mid\cI_q],
+\]
+where $\cI_q$ is the invariant field of the $q$ translation. For each
+fixed $x$, additivity and \eqref{a1:e:moving} give
+\[
+ |\mathfrak b(x,x+nq)-\mathfrak b(0,nq)|\le T(0,x)+T(nq,nq+x)=o(n).
+\]
+Thus $L_q$ is invariant under every translation. If $\cI$ is the full
+invariant field, the tower property gives
+$L_q=\E[\mathfrak b(0,q)\mid\cI]$. Conditional additivity now yields
+$L_{p+q}=L_p+L_q$, since conditioning on $\cI$ is unchanged by a
+translation. Extend the coordinate values to $R$. Domination and
+shape give $|R(q)|\le\mu(q)$; continuity extends this to real
+vectors. Taking expectations proves the mean identity.
+
+Choose a finite rational directional net of mesh $\varepsilon$. For each sufficiently large
+$z$, a multiple $nq$ on that net satisfies $|z-nq|\le2\varepsilon|z|$. Then
+\[
+ |\mathfrak b(0,z)-R(z)|\le |\mathfrak b(0,nq)-R(nq)|+T(nq,z)+|R(z-nq)|.
+\]
+The first term is $o(|z|)$ uniformly on the finite net, and the other
+terms are $O(\varepsilon|z|)+o(|z|)$ by \eqref{a1:e:moving}. Let $\varepsilon\downarrow0$
+countably. Finally, an invariant function of an ergodic environment
+is constant. No individual translation was assumed ergodic.
+\end{proof}
+
+\begin{lemma}\label{a1:l:rayb}
+Simultaneously for every ray, \eqref{eq:busemann} exists, is additive,
+is dominated in absolute value by $T$, and is tight along forward ray segments: $B_g(g_i,g_j)=T(g_i,g_j)$ for $i<j$. If it is linear to
+$\rho$, then $\rho\in\supps$ and $\Dir(g)\subset S_\rho$.
+A measurable covariant coalescing family has one common Busemann
+function, linear to a deterministic supporting functional.
+\end{lemma}
+\begin{proof}
+For each $x$, the sequence $T(x,g_n)-T(g_0,g_n)$ decreases and is
+bounded below by $-T(x,g_0)$. Subtract two limits. Additivity, domination and tightness hold before taking limits. This is a
+deterministic argument in each proper metric and applies to all rays
+at once. Domination tested at $nq$ gives $|\rho(q)|\le\mu(q)$.
+Tightness and shape along any directional subsequence of $g$ give
+$\rho(u)=\mu(u)$. An accumulation direction exists by compactness,
+so $\rho$ is supporting. Compactness also shows that confinement of
+all accumulation directions to the closed $S_\rho$ is equivalent to
+directedness in it. Coalescing rays have identical Busemann limits;
+their common cocycle is covariant and environmental. Apply
+Lemma~\ref{a1:l:cocycle}.
+\end{proof}

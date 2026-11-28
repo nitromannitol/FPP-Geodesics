@@ -1,0 +1,345 @@
+\section{Passage-time estimates}\label{s:metric}
+
+Throughout this section, hypotheses~\textup{(H$_p$)} and~\textup{(H$_0$)} are in force, with $1<p\le 2$, and $\chi_1,\gamma_0,\chi$ are the exponents defined in~\eqref{eq:exponents}. Under~\textup{(H$_p$)} and~\textup{(H$_0$)} alone, we prove existence and linear length bounds for geodesics, single-pair lower and upper tail bounds for passage times, a power-law bound on the nonrandom fluctuation $g(z)-\mu(z)$, a sublinear bound on the expected maximum error over a box, and a simultaneous lower bound over all pairs of metric-graph points in a polynomial box. Positive constants $C,c$ may depend on $\nu$ (through $p$, $\E\tau_e^p$, $m_1$, and the constants of Section~\ref{s:percolation}) and may change from line to line; dependence on further parameters is indicated by subscripts.
+
+\subsection{Shape theorem and local costs}\label{ss:shape-inputs}
+
+\begin{lemma}\phantomsection\label{lem:shape-inputs}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\tau_1,\dots,\tau_4$ be independent copies of $\tau_e$. Then $\E\min(\tau_1,\dots,\tau_4)^2<\infty$ and $\nu(\{0\})<1/2$; hence Theorem~\ref{thm:shape} applies and yields a norm $\mu$ on $\R^2$, which denotes this time-constant norm from now on.
+\item For each $z\in\Z^2$, $T(0,kz)/k\to\mu(z)$ almost surely and in $L^1$ as $k\to\infty$.
+\item The mean passage time $g(z)=\E T(0,z)$ is subadditive on $\Z^2$ and satisfies $\mu(z)\le g(z)\le m_1|z|_1$ for all $z\in\Z^2$.
+\item \emph{Local costs.} For $u\in\Z^2$ and $i\in\{1,2\}$, let $\ell_i(u)$ be the least $\tau$-cost among the following four edge-disjoint paths from $u$ to $u+e_i$ (written for $i=1$, and obtained for $i=2$ by rotating about $u$ by $\pi/2$): the edge $\{u,u+e_1\}$ itself; the path $u,u+e_2,u+e_1+e_2,u+e_1$; the path $u,u-e_2,u+e_1-e_2,u+e_1$; and the nine-edge path
+\begin{equation*}
+u,\ u-e_1,\ u-e_1+e_2,\ u-e_1+2e_2,\ u+2e_2,\ u+e_1+2e_2,\ u+2e_1+2e_2,\ u+2e_1+e_2,\ u+2e_1,\ u+e_1.
+\end{equation*}
+Then $T(u,u+e_i)\le\ell_i(u)$, $\ell_i(u)$ depends only on edges with both endpoints within $\ell^\infty$-distance $2$ of $u$ (so $\ell_i(u)$ and $\ell_{i'}(u')$ are independent whenever $|u-u'|_\infty\ge 5$), and $\E\ell_i(u)^2<\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} For $t>0$, independence and Markov's inequality give
+\begin{equation*}
+\PP\bigl(\min(\tau_1,\dots,\tau_4)>t\bigr)=\PP(\tau_e>t)^4\le(\E\tau_e^p)^4 t^{-4p}.
+\end{equation*}
+Since $4p>2$, splitting the tail integral at $t=1$ gives
+\begin{equation*}
+\E\min(\tau_1,\dots,\tau_4)^2=\int_0^\infty 2t\,\PP\bigl(\min(\tau_1,\dots,\tau_4)>t\bigr)\,\dd t
+\le 1+(\E\tau_e^p)^4\int_1^\infty 2t^{1-4p}\,\dd t<\infty.
+\end{equation*}
+If $a_0=0$, hypothesis~\textup{(H$_0$)} reads $\nu(\{0\})<1/2$; if $a_0>0$, the definition of $a_0=\essinf\nu$ gives $\nu([0,a_0))=0$ and hence $\nu(\{0\})=0<1/2$. Theorem~\ref{thm:shape} therefore applies.
+
+\textup{(b)} For $z=0$ both sides vanish. For $z=(z_1,z_2)\in\Z^2\setminus\{0\}$, Theorem~\ref{thm:shape} implies that for every $\eps>0$, almost surely $|T(0,kz)-k\mu(z)|\le\eps k|z|_1$ for all sufficiently large $k$, whence $T(0,kz)/k\to\mu(z)$ almost surely. Let $\pi$ be the coordinate path from $0$ to $z$ that takes $|z_1|$ horizontal steps from $0$ to $(z_1,0)$ followed by $|z_2|$ vertical steps to $z$. Its translates $\pi+(j-1)z$ for $1\le j\le k$ are pairwise edge-disjoint and concatenate to a walk from $0$ to $kz$. Denoting the sum of their $\tau$-costs by $S_k$, we have $0\le T(0,kz)\le S_k$. Because $S_k/k$ is the empirical average of $k$ independent, identically distributed integrable variables (each of mean $m_1|z|_1$), the sequence $(S_k/k)_{k\ge 1}$ converges in $L^1$ and is uniformly integrable. Hence $(T(0,kz)/k)_{k\ge 1}$ is uniformly integrable, and almost-sure convergence upgrades to convergence in $L^1$.
+
+\textup{(c)} For $x,y\in\Z^2$, taking expectations in $T(0,x+y)\le T(0,x)+T(x,x+y)$ and using translation invariance $\E T(x,x+y)=g(y)$ yields $g(x+y)\le g(x)+g(y)$. Iterating gives $g(kz)\le kg(z)$ for $k\ge 1$, and dividing by $k$ and letting $k\to\infty$ via~\textup{(b)} gives $\mu(z)\le g(z)$. Comparing $T(0,z)$ with a coordinate path of $|z|_1$ edges gives $g(z)\le m_1|z|_1$.
+
+\textup{(d)} Denote the four listed paths from $u$ to $u+e_i$ by $\pi_1,\dots,\pi_4$. Direct inspection shows that they are pairwise edge-disjoint, each uses at most $9$ edges, and every vertex on them lies within $\ell^\infty$-distance $2$ of $u$. Thus $T(u,u+e_i)\le\ell_i(u)$, and when $|u-u'|_\infty\ge 5$ the $\ell^\infty$-balls of radius $2$ about $u$ and $u'$ are disjoint, so $\ell_i(u)$ and $\ell_{i'}(u')$ read disjoint sets of edges and are independent. For $t>0$, edge-disjointness and a union bound over the at most $9$ edges of each $\pi_k$ give
+\begin{equation*}
+\PP\bigl(\ell_i(u)>t\bigr)=\prod_{k=1}^4\PP\bigl(\tau(\pi_k)>t\bigr)\le\bigl(9\,\PP(\tau_e>t/9)\bigr)^4.
+\end{equation*}
+Changing variables $s=t/9$ yields
+\begin{equation*}
+\E\ell_i(u)^2=\int_0^\infty 2t\,\PP\bigl(\ell_i(u)>t\bigr)\,\dd t
+\le 9^4\int_0^\infty 2t\,\PP(\tau_e>t/9)^4\,\dd t
+=9^6\,\E\min(\tau_1,\dots,\tau_4)^2<\infty
+\end{equation*}
+by~\textup{(a)}.
+\end{proof}
+
+\subsection{Geodesics, mean length, and length tails}\label{ss:geodesics}
+
+Let $\eps_0>0$ and $M_0\ge 1$ be the constants supplied by Corollary~\ref{cor:cheap-paths}, and recall $\tau_e^{(M)}=\tau_e\wedge M$ for $M\in[M_0,\infty)$, with $\tau^{(\infty)}=\tau$. Fix once and for all a total order on finite sequences of nearest-neighbor steps in $\{\pm e_1,\pm e_2\}$. This orders all finite walks starting at a given vertex $x\in\Z^2$ by their step sequences relative to $x$, so that translation by any $u\in\Z^2$ preserves the order. For $M\in[M_0,\infty]$, let $T_M(x,y)$ be the $\tau^{(M)}$-passage time from $x$ to $y$ and $g_M(z)=\E T_M(0,z)$. Whenever a $\tau^{(M)}$-minimizer from $x$ to $y$ exists, let $\gamma_M(x,y)$ be the first self-avoiding $\tau^{(M)}$-minimizer from $x$ to $y$ in the fixed order (ties in cost are allowed and resolved by the order); write $\gamma(x,y)=\gamma_\infty(x,y)$. Let $\theta_u$ denote the lattice shift $(\theta_u\omega)_{\{v,w\}}=\omega_{\{v+u,w+u\}}$.
+
+\begin{lemma}\phantomsection\label{lem:geodesics}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For each $M\in[M_0,\infty]$, almost surely $\tau^{(M)}$-minimizers exist simultaneously for all $x,y\in\Z^2$; $\gamma_M(x,y)$ is measurable and satisfies $\gamma_M(x+u,y+u)(\omega)=u+\gamma_M(x,y)(\theta_u\omega)$.
+\item There is $C_\ell<\infty$ such that $\E|\gamma_M(0,z)|\le C_\ell(|z|_1+1)$ uniformly in $M\in[M_0,\infty]$ and $z\in\Z^2$.
+\item With $K_{\mathrm{geo}}=4m_1/\eps_0$, for every $z\in\Z^2\setminus\{0\}$, $R=|z|_1$, and $m\ge K_{\mathrm{geo}}R$,
+\begin{equation*}
+\PP\bigl(|\gamma(0,z)|\ge m\bigr)\le C R m^{-p}+Ce^{-cm}.
+\end{equation*}
+\item For each fixed $z\in\Z^2\setminus\{0\}$, almost surely $|\gamma(0,Nz)|\le\bigl(2\mu(z)/\eps_0\bigr)N$ for all sufficiently large $N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} Fix $M\in[M_0,\infty]$. By Corollary~\ref{cor:cheap-paths} applied to $V=\{x\}$ and the Borel--Cantelli lemma (summed over $m\ge 1$), for each $x\in\Z^2$ there is almost surely an integer $m_x(\omega)\ge 1$ such that every self-avoiding path from $x$ with $m'\ge m_x(\omega)$ edges has $\tau^{(M)}$-cost strictly greater than $\eps_0 m'$. Let $\Omega_M$ be the intersection of these full-measure events over the countable set $x\in\Z^2$; then $\PP(\Omega_M)=1$ and $\theta_u^{-1}\Omega_M=\Omega_M$ for all $u\in\Z^2$. Because $\tau_e^{(M)}\ge 0$, loop erasure maps every finite walk from $x$ to $y$ to a self-avoiding path from $x$ to $y$ of no larger $\tau^{(M)}$-cost. On $\Omega_M$, for every $t\ge 0$, any self-avoiding path from $x$ of $\tau^{(M)}$-cost at most $t$ has strictly fewer than $\max\{m_x(\omega),t/\eps_0\}$ edges. Taking $t$ equal to the $\tau^{(M)}$-cost of a coordinate path from $x$ to $y$, the self-avoiding paths from $x$ to $y$ of cost at most $t$ form a nonempty finite set, so a self-avoiding $\tau^{(M)}$-minimizer exists. Selecting the first such minimizer in the fixed step-sequence order (and choosing the first self-avoiding coordinate path from $x$ to $y$ on the invariant null set $\Omega_M^c$) depends on $\omega$ through countably many comparisons of finite edge sums and is therefore measurable. Since step sequences are taken relative to the starting vertex, $\gamma_M(x+u,y+u)(\omega)=u+\gamma_M(x,y)(\theta_u\omega)$ for all $x,y,u\in\Z^2$.
+
+\textup{(b)} Let $S_z$ be the $\tau$-cost of a fixed coordinate path from $0$ to $z$ of $R=|z|_1$ edges, so $T_M(0,z)\le S_z$. For every integer $m\ge 1$, if $|\gamma_M(0,z)|\ge m$, then either $T_M(0,z)>\eps_0 m$ (whence $S_z>\eps_0 m$) or there is a self-avoiding path from $0$ with $m'=|\gamma_M(0,z)|\ge m$ edges and $\tau^{(M)}$-cost at most $\eps_0 m\le\eps_0 m'$. By Corollary~\ref{cor:cheap-paths} with $V=\{0\}$,
+\begin{equation*}
+\PP\bigl(|\gamma_M(0,z)|\ge m\bigr)\le\PP(S_z>\eps_0 m)+Ce^{-cm}.
+\end{equation*}
+Summing over integers $m\ge 1$ gives
+\begin{equation*}
+\E|\gamma_M(0,z)|=\sum_{m=1}^\infty\PP\bigl(|\gamma_M(0,z)|\ge m\bigr)
+\le\frac{\E S_z}{\eps_0}+\sum_{m=1}^\infty Ce^{-cm}
+=\frac{m_1|z|_1}{\eps_0}+C'\le C_\ell(|z|_1+1),
+\end{equation*}
+with $C_\ell$ independent of $M$ and $z$.
+
+\textup{(c)} Let $z\ne 0$, $R=|z|_1\ge 1$, and $m\ge K_{\mathrm{geo}}R$. Since $|\gamma(0,z)|$ is an integer, $\{|\gamma(0,z)|\ge m\}=\{|\gamma(0,z)|\ge\lceil m\rceil\}$. As in~\textup{(b)}, applying Corollary~\ref{cor:cheap-paths} at $\lceil m\rceil\ge 1$ gives
+\begin{equation*}
+\PP\bigl(|\gamma(0,z)|\ge m\bigr)\le\PP(S_z>\eps_0 m)+Ce^{-c\lceil m\rceil}\le\PP(S_z>\eps_0 m)+Ce^{-cm}.
+\end{equation*}
+Put $t=\eps_0 m/2$; since $m\ge(4m_1/\eps_0)R$, we have $t\ge 2m_1 R=2\E S_z$. Write $S_z=\sum_{k=1}^R\tau_k$, where $\tau_1,\dots,\tau_R$ are the edge weights of the coordinate path and are independent with law $\nu$. If $S_z>2t$ and $\tau_k\le t$ for all $1\le k\le R$, then $\sum_{k=1}^R(\tau_k\wedge t)=S_z>2t$, while $\sum_{k=1}^R\E[\tau_k\wedge t]\le m_1 R\le t/2<t$, so $\sum_{k=1}^R(\tau_k\wedge t-\E[\tau_k\wedge t])>t$. By a union bound, Markov's inequality, and Chebyshev's inequality,
+\begin{align*}
+\PP(S_z>\eps_0 m)
+&\le R\,\PP(\tau_e>t)+\PP\Bigl(\sum_{k=1}^R\bigl(\tau_k\wedge t-\E[\tau_k\wedge t]\bigr)>t\Bigr)\\
+&\le R\frac{\E\tau_e^p}{t^p}+R\frac{\E[(\tau_e\wedge t)^2]}{t^2}
+\le 2R\,\E\tau_e^p\,t^{-p}\le C R m^{-p},
+\end{align*}
+where the penultimate inequality uses $(\tau_e\wedge t)^2\le t^{2-p}\tau_e^p$ for $1<p\le 2$.
+
+\textup{(d)} Fix $z\in\Z^2\setminus\{0\}$, so $\mu(z)>0$. By Lemma~\ref{lem:shape-inputs}\textup{(b)}, almost surely $T(0,Nz)\le 2\mu(z)N$ for all sufficiently large $N$. On $\Omega_\infty$, the proof of~\textup{(a)} at $x=0$ then gives $|\gamma(0,Nz)|<\max\{m_0(\omega),2\mu(z)N/\eps_0\}$, which is at most $(2\mu(z)/\eps_0)N$ once $2\mu(z)N/\eps_0\ge m_0(\omega)$.
+\end{proof}
+
+\subsection{Lifting a clipped geodesic}\label{ss:lifting}
+
+\begin{lemma}\label{lem:lifting}
+For $M\in[M_0,\infty)$ and $z\in\Z^2\setminus\{0\}$, put $Z_M=\sum_{e\in\gamma_M(0,z)}(\tau_e-M)_+$. Then
+\begin{equation}\label{eq:lifting}
+T_M(0,z)\le T(0,z)\le T_M(0,z)+Z_M,\qquad
+\E Z_M\le\E(\tau_e-M)_+\,\E|\gamma_M(0,z)|\le C|z|_1 M^{1-p},
+\end{equation}
+and in particular $0\le g(z)-g_M(z)\le C|z|_1 M^{1-p}$.
+\end{lemma}
+
+\begin{proof}
+Since $\tau_e^{(M)}\le\tau_e$ edgewise, $T_M(0,z)\le T(0,z)$. Because $\gamma_M(0,z)$ is a self-avoiding path from $0$ to $z$ and $\tau_e=(\tau_e\wedge M)+(\tau_e-M)_+$, its $\tau$-cost is $T_M(0,z)+Z_M$, giving $T(0,z)\le T_M(0,z)+Z_M$.
+
+Fix an edge $e\in E$ and set $\mathcal G_e=\sigma(\tau_f\wedge M:f\ne e)$. For $u\in[0,M]$, let $\tau^{(M,u)}$ be the weight configuration obtained from $\tau^{(M)}$ by replacing the weight at $e$ by $u$. Changing the weight of $e$ within $[0,M]$ alters the cost of every self-avoiding path by at most $M$. Consequently the event $\Phi_M$ that, for every $t\ge 0$, only finitely many self-avoiding paths from $0$ have $\tau^{(M)}$-cost at most $t$ is unchanged when $\tau^{(M)}$ is replaced by $\tau^{(M,0)}$; hence $\Phi_M$ is $\mathcal G_e$-measurable, and it contains the full-measure event $\Omega_M$ of Lemma~\ref{lem:geodesics}\textup{(a)}. Moreover, on $\Phi_M$, for every $u\in[0,M]$, all self-avoiding $\tau^{(M,u)}$-minimizers from $0$ to $z$ lie in the finite set of self-avoiding paths from $0$ of original $\tau^{(M)}$-cost at most $S_M+2M$, where $S_M$ is the $\tau^{(M)}$-cost of a fixed coordinate path from $0$ to $z$.
+
+On $\Phi_M$, let $\gamma_M(u)$ denote the selected self-avoiding $\tau^{(M,u)}$-minimizer from $0$ to $z$; thus $\gamma_M(M)$ is a function of $(\tau_f\wedge M)_{f\ne e}$, and $\gamma_M(0,z)=\gamma_M(\tau_e\wedge M)$ on $\Omega_M$. Among self-avoiding paths from $0$ to $z$, those passing through $e$ have minimal $\tau^{(M,u)}$-cost $u+\mathsf a$ (with $\mathsf a=+\infty$ if none exists) and those avoiding $e$ have minimal $\tau^{(M,u)}$-cost $\mathsf b$, where $\mathsf a$ and $\mathsf b$ are $\mathcal G_e$-measurable. If $u<\mathsf b-\mathsf a$, every minimizer uses $e$; if $u>\mathsf b-\mathsf a$, no minimizer uses $e$; if $u=\mathsf b-\mathsf a$, the fixed order decides whether $\gamma_M(\mathsf b-\mathsf a)$ uses $e$. Hence $u\mapsto\1\{e\in\gamma_M(u)\}$ is nonincreasing on $[0,M]$, so $\1\{e\in\gamma_M(M)\}\le\1\{e\in\gamma_M(u)\}$ for all $u\in[0,M]$.
+
+Since $(\tau_e-M)_+>0$ forces $\tau_e\wedge M=M$, the product $(\tau_e-M)_+\1\{e\in\gamma_M(0,z)\}$ equals $(\tau_e-M)_+\1\{e\in\gamma_M(M)\}$ on $\Omega_M$. Because $\1\{e\in\gamma_M(M)\}$ is $\mathcal G_e$-measurable and $\tau_e$ is independent of $\mathcal G_e$,
+\begin{equation*}
+\E\bigl[(\tau_e-M)_+\1\{e\in\gamma_M(0,z)\}\bigm|\mathcal G_e\bigr]
+=\E(\tau_e-M)_+\,\1\{e\in\gamma_M(M)\}
+\le\E(\tau_e-M)_+\,\PP\bigl(e\in\gamma_M(0,z)\bigm|\mathcal G_e\bigr).
+\end{equation*}
+Taking expectations and summing over $e\in E$ by Tonelli's theorem gives $\E Z_M\le\E(\tau_e-M)_+\,\E|\gamma_M(0,z)|$. Finally,
+\begin{equation*}
+\E(\tau_e-M)_+\le\E\bigl[\tau_e\1\{\tau_e>M\}\bigr]\le M^{1-p}\E\tau_e^p,
+\end{equation*}
+and Lemma~\ref{lem:geodesics}\textup{(b)} gives $\E|\gamma_M(0,z)|\le C_\ell(|z|_1+1)\le 2C_\ell|z|_1$ since $|z|_1\ge 1$. Taking expectations in the pointwise bounds gives $0\le g(z)-g_M(z)\le\E Z_M\le C|z|_1 M^{1-p}$.
+\end{proof}
+
+Conditioning on $\mathcal G_e$ rather than on the entire clipped field avoids conditioning on $\{\tau_e\ge M\}$, which may have probability zero.
+
+\subsection{Concentration}\label{ss:concentration}
+
+We use the entropy $\Ent$ of Section~\ref{ss:quoted}.
+
+\begin{lemma}[Entropy bound for bounded weights]\label{lem:entropy}
+Let $F$ be the minimum cost over a nonempty finite family of self-avoiding paths, each with at most $L$ edges, of independent weights taking values in $[0,M]$. Then for $t>0$,
+\begin{equation*}
+\PP(|F-\E F|>t)\le 2\exp\Bigl\{-\frac{t^2}{C_*(LM^2+Mt)}\Bigr\}
+\end{equation*}
+with a numerical constant $C_*$.
+\end{lemma}
+
+\begin{proof}
+If $L=0$ or $M=0$, then $F=0$ identically and the left-hand side is zero for $t>0$; assume $L\ge 1$ and $M>0$. Only the finitely many edges occurring in the path family affect $F$. Select a minimizing path $\pi^*$ from the family by a fixed order. For each edge $e$, let $F_e^{\max}$ be $F$ with the weight of $e$ replaced by $M$, and set $\Delta_e=F_e^{\max}-F$. Because each self-avoiding path uses $e$ at most once and $F$ is nondecreasing in each coordinate, $0\le\Delta_e\le M$. For $e\notin\pi^*$, replacing the weight of $e$ by $M$ leaves the cost of $\pi^*$ unchanged, so $\Delta_e=0$; hence $\sum_e\Delta_e^2\le LM^2$. Moreover, $F_e^{\max}$ does not depend on the weight of $e$.
+
+By tensorization of entropy for independent coordinates~\cite{BLM13}, $\Ent(Z)\le\E\sum_e\Ent_e(Z)$, where $\E_e$ and $\Ent_e$ integrate only the coordinate at $e$ conditionally on all other coordinates. By the variational formula of Section~\ref{ss:quoted}, applied conditionally on the other coordinates, $\Ent_e(Z)\le\E_e[Z\log(Z/c)-Z+c]$ for every $c>0$ independent of the weight at $e$. Applying these bounds with $Z=e^{\lambda F}$ and $c=e^{\lambda F_e^{\max}}$ ($\lambda\in\R$) yields
+\begin{equation*}
+\Ent(e^{\lambda F})\le\E\Bigl[e^{\lambda F}\sum_e\phi(\lambda\Delta_e)\Bigr],\qquad \phi(u)=e^u-u-1.
+\end{equation*}
+For $0<\lambda\le 1/M$, we have $0\le\lambda\Delta_e\le 1$ and hence $\phi(\lambda\Delta_e)\le\frac{e}{2}\lambda^2\Delta_e^2$; for $\lambda<0$, we have $\lambda\Delta_e\le 0$ and $\phi(\lambda\Delta_e)\le\frac{1}{2}\lambda^2\Delta_e^2$. Setting $H(\lambda)=\log\E e^{\lambda F}$, the identity $\Ent(e^{\lambda F})=(\lambda H'(\lambda)-H(\lambda))\E e^{\lambda F}$ gives, for $0<\lambda\le 1/M$,
+\begin{equation*}
+\lambda H'(\lambda)-H(\lambda)\le\frac{e}{2}LM^2\lambda^2,\qquad\text{that is,}\qquad
+\frac{\dd}{\dd\lambda}\Bigl(\frac{H(\lambda)}{\lambda}\Bigr)\le\frac{e}{2}LM^2.
+\end{equation*}
+Since $\lim_{\lambda\to 0}H(\lambda)/\lambda=H'(0)=\E F$, integrating from $0$ to $\lambda$ gives $H(\lambda)\le\lambda\E F+\frac{e}{2}LM^2\lambda^2$ for $0<\lambda\le 1/M$. Applying the same integration to $s\mapsto H(-s)/s$ gives $H(-s)\le -s\E F+\frac{1}{2}LM^2 s^2$ for all $s>0$.
+
+By Markov's inequality with $\lambda=\min\{t/(eLM^2),1/M\}$, if $t\le eLM$ then $\frac{e}{2}LM^2\lambda^2-\lambda t=-t^2/(2eLM^2)$, while if $t>eLM$ then $\lambda=1/M$ and $\frac{e}{2}LM^2\lambda^2-\lambda t=\frac{e}{2}L-t/M<-t/(2M)=-t^2/(2Mt)$; in either case $\PP(F-\E F>t)\le\exp\{-t^2/(2e(LM^2+Mt))\}$. Similarly, Markov's inequality for $e^{-sF}$ with $s=t/(LM^2)$ gives $\PP(F-\E F<-t)\le\exp\{-t^2/(2LM^2)\}$. Combining the two bounds proves the lemma with $C_*=2e$.
+\end{proof}
+
+\begin{lemma}[Asymmetric tails]\label{lem:asym-tails}
+For $z\in\Z^2\setminus\{0\}$ and $R=|z|_1$,
+\begin{equation}\label{eq:asym-tails}
+\PP\bigl(T(0,z)<g(z)-C R^{\chi_1}\bigr)\le Ce^{-cR^{1/4}},\qquad
+\PP\bigl(T(0,z)>g(z)+C R^{\chi_1}\bigr)\le C R^{-(p-1)/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $M=M_0+R^{1/4}$. Fix $R_0\ge 1$ large enough that $M\le 2R^{1/4}$ for $R\ge R_0$ (together with two further lower bounds on $R_0$ specified below); finitely many smaller values $1\le R<R_0$ will be absorbed at the end by enlarging the outer factor $C$. Fix an integer $K\ge 1$ satisfying $\eps_0 K\ge(e-1)m_1+1$, and let $F$ be the minimum of $\tau^{(M)}$-costs over all self-avoiding paths from $0$ to $z$ with at most $KR$ edges. Because $K\ge 1$, a fixed coordinate path from $0$ to $z$ belongs to this finite class; letting $S_M$ be its $\tau^{(M)}$-cost, we have $0\le T_M(0,z)\le F\le S_M\le MR$.
+
+\emph{Restriction.} If $F\ne T_M(0,z)$, then $\gamma_M(0,z)$ has strictly more than $KR$ edges and $\tau^{(M)}$-cost $T_M(0,z)\le S_M$, so either $S_M>\eps_0 KR$ or there is a self-avoiding path from $0$ with $m'\ge KR$ edges and $\tau^{(M)}$-cost at most $\eps_0 KR\le\eps_0 m'$. Since $e^x\le 1+(e-1)x\le e^{(e-1)x}$ for $x\in[0,1]$ and each edge of the coordinate path has $(\tau_e\wedge M)/M\in[0,1]$ with $\E[\tau_e\wedge M]\le m_1$, independence gives $\E e^{S_M/M}\le e^{(e-1)m_1 R/M}$. Markov's inequality and $\eps_0 K\ge(e-1)m_1+1$ then yield
+\begin{equation*}
+\PP(S_M>\eps_0 KR)\le e^{-\eps_0 KR/M}\E e^{S_M/M}\le e^{-R/M}.
+\end{equation*}
+Combining this with Corollary~\ref{cor:cheap-paths} (with $V=\{0\}$ and $m=KR$) and $M\le 2R^{1/4}$ gives
+\begin{equation*}
+\PP\bigl(F\ne T_M(0,z)\bigr)\le e^{-R/M}+Ce^{-cKR}\le C_1 e^{-c_1 R^{3/4}},
+\end{equation*}
+and therefore $0\le\E F-g_M(z)\le MR\,\PP(F\ne T_M(0,z))\le C_3$. Enlarge $R_0$ so that $C_3\le R^{\chi_1}$ for $R\ge R_0$.
+
+\emph{Concentration.} Apply Lemma~\ref{lem:entropy} to $F$ with $L=KR$ and $t=R^{\chi_1}$. For $R\ge R_0$, we have $LM^2\le 4KR^{3/2}$ and $Mt\le 2R^{1/4+\chi_1}\le 2R^{5/4}$. Since $2\chi_1-\frac{3}{2}=\frac{1}{2}-\frac{p-1}{4}\ge\frac{1}{4}$ for $p\le 2$, we obtain
+\begin{equation*}
+\PP(|F-\E F|>R^{\chi_1})\le 2\exp\{-c_2 R^{2\chi_1-3/2}\}\le 2e^{-c_2 R^{1/4}}.
+\end{equation*}
+
+\emph{Lifting.} Since $M\ge R^{1/4}$ and $1-p<0$, Lemma~\ref{lem:lifting} gives $0\le g(z)-g_M(z)\le C_4 R M^{1-p}\le C_4 R^{1-(p-1)/4}$. Because $1-\frac{p-1}{4}<1-\frac{p-1}{8}=\chi_1$, enlarging $R_0$ ensures $g(z)-g_M(z)\le R^{\chi_1}$ for all $R\ge R_0$.
+
+\emph{Lower tail.} Using $T(0,z)\ge T_M(0,z)$, $g(z)\le g_M(z)+R^{\chi_1}$, and $g_M(z)\le\E F$, we have for $R\ge R_0$
+\begin{equation*}
+\bigl\{T(0,z)<g(z)-3R^{\chi_1}\bigr\}\subset\bigl\{T_M(0,z)<g_M(z)-2R^{\chi_1}\bigr\}\subset\bigl\{F\ne T_M(0,z)\bigr\}\cup\bigl\{F<\E F-R^{\chi_1}\bigr\},
+\end{equation*}
+whose probability is at most $C_1 e^{-c_1 R^{3/4}}+2e^{-c_2 R^{1/4}}\le Ce^{-cR^{1/4}}$.
+
+\emph{Upper tail.} Using $T(0,z)\le T_M(0,z)+Z_M$, $g(z)\ge g_M(z)$, and $\E F-g_M(z)\le C_3\le R^{\chi_1}$, we have for $R\ge R_0$
+\begin{equation*}
+\bigl\{T(0,z)>g(z)+3R^{\chi_1}\bigr\}\subset\{Z_M>R^{\chi_1}\}\cup\bigl\{F\ne T_M(0,z)\bigr\}\cup\bigl\{F>\E F+R^{\chi_1}\bigr\}.
+\end{equation*}
+By Markov's inequality and Lemma~\ref{lem:lifting},
+\begin{equation*}
+\PP(Z_M>R^{\chi_1})\le R^{-\chi_1}\E Z_M\le C_4 R^{1-(p-1)/4-\chi_1}=C_4 R^{-(p-1)/8},
+\end{equation*}
+which dominates $C_1 e^{-c_1 R^{3/4}}+2e^{-c_2 R^{1/4}}$. Absorbing $1\le R<R_0$ into the outer constant $C$ completes the proof.
+\end{proof}
+
+\subsection{The nonrandom fluctuation}\label{ss:nonrandom}
+
+\begin{lemma}[BK inequality for strictly cheap paths]\label{lem:bk-cheap}
+Let $x_1,y_1,\dots,x_k,y_k\in\Z^2$ and $s_1,\dots,s_k\in\R$, and set $A_i=\{T(x_i,y_i)<s_i\}$ for $1\le i\le k$. Then the probability that there exist pairwise edge-disjoint paths $\pi_i$ from $x_i$ to $y_i$ ($1\le i\le k$) satisfying $\tau(\pi_i)<s_i$ for all $i$ is at most $\prod_{i=1}^k\PP(A_i)$.
+\end{lemma}
+
+\begin{proof}
+First restrict all paths to lie inside a finite box $\Lambda=[-N,N]^2\cap\Z^2$ containing $x_1,y_1,\dots,x_k,y_k$. Every finite tuple of paths lies in $\Lambda$ for large $N$, so the box-restricted events increase to the unrestricted event as $N\to\infty$, and monotone convergence reduces the claim to a fixed finite box $\Lambda$.
+
+Let $E(\Lambda)$ be the finite set of edges with both endpoints in $\Lambda$. Represent $(\tau_e)_{e\in E(\Lambda)}$ in law as $\tau_e=q(U_e)$, where $(U_e)_{e\in E(\Lambda)}$ are independent $\mathrm{Uniform}(0,1)$ random variables (built from independent fair binary digits) and $q(u)=\inf\{t\ge 0:\nu([0,t])\ge u\}$ for $u\in(0,1)$ is the left-continuous quantile function of $\nu$, with $q(1)=+\infty$. For $\ell\ge 1$, set $U_e^{(\ell)}=2^{-\ell}(\lfloor 2^\ell U_e\rfloor+1)$. Then $U_e^{(\ell)}$ is a nondecreasing function of the first $\ell$ binary digits of $U_e$, decreases in $\ell$, and converges to $U_e$ as $\ell\to\infty$. Since $q$ is nondecreasing, it has at most countably many discontinuities on $(0,1)$, and because $U_e<1$ almost surely we have $U_e^{(\ell)}<1$ for large $\ell$; hence almost surely $q(U_e^{(\ell)})\downarrow q(U_e)$ as $\ell\to\infty$ simultaneously for all $e\in E(\Lambda)$.
+
+Let $A_i^{(\ell)}$ be the event that some path in $\Lambda$ from $x_i$ to $y_i$ has $q(U^{(\ell)})$-cost strictly less than $s_i$. Each $A_i^{(\ell)}$ is a decreasing event of the finitely many independent fair bits $(\xi_{e,j})_{e\in E(\Lambda),\,1\le j\le\ell}$, and pairwise edge-disjoint witnessing paths $\pi_1,\dots,\pi_k$ in $\Lambda$ witness the $A_i^{(\ell)}$ on pairwise disjoint subsets of bits. Theorem~\ref{thm:bk} and $q(U_e^{(\ell)})\ge q(U_e)$ therefore give
+\begin{equation*}
+\PP(A_1^{(\ell)}\circ\dots\circ A_k^{(\ell)})\le\prod_{i=1}^k\PP(A_i^{(\ell)})\le\prod_{i=1}^k\PP(A_i).
+\end{equation*}
+On the full-measure event where $q(U_e^{(\ell)})\downarrow q(U_e)$ for all $e\in E(\Lambda)$, strict inequalities $\sum_{e\in\pi_i}q(U_e)<s_i$ along finitely many pairwise edge-disjoint paths $\pi_1,\dots,\pi_k$ in $\Lambda$ persist for $q(U^{(\ell)})$ for all sufficiently large $\ell$. Hence the existence of such paths is contained, up to a null set, in $\liminf_{\ell\to\infty}(A_1^{(\ell)}\circ\dots\circ A_k^{(\ell)})$, and Fatou's lemma concludes the proof.
+\end{proof}
+
+\begin{lemma}[Nonrandom fluctuation]\label{lem:nonrandom}
+For all $z\in\Z^2$,
+\begin{equation}\label{eq:nonrandom}
+0\le g(z)-\mu(z)\le C(1+|z|_1)^\chi,\qquad \chi=\frac{8}{7+p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix an integer $r\ge 2$. Every $y\in\Z^2$ with $|y|_\infty=r$ satisfies $r\le|y|_1\le 2r$, so Lemma~\ref{lem:asym-tails} gives constants $C_1,C_2,c>0$ such that, with $t_r=C_1(2r)^{\chi_1}$,
+\begin{equation*}
+p_r:=\sup_{|y|_\infty=r}\PP\bigl(T(0,y)<g(y)-t_r\bigr)\le C_2 e^{-cr^{1/4}}.
+\end{equation*}
+
+\emph{Skeletons.} Cut any self-avoiding path starting at $0$ at successive first exits from the open $\ell^\infty$-balls $\{w\in\Z^2:|w-x_{i-1}|_\infty<r\}$ centered at the previous cut $x_{i-1}$ (with $x_0=0$). Each completed (full) portion $i$ has displacement $y_i=x_i-x_{i-1}$ satisfying $|y_i|_\infty=r$ and uses at least $r$ edges. Call full portion $i$ \emph{bad} if its $\tau$-cost is strictly less than $g(y_i)-t_r$. For a fixed sequence $(y_1,\dots,y_m)$, the cut vertices $x_0,\dots,x_m$ are determined, there are $(8r)^m$ such displacement sequences, and because the path is self-avoiding, any bad portions along it are pairwise edge-disjoint paths from $x_{i-1}$ to $x_i$ of cost less than $g(y_i)-t_r$. Put $\delta_r=r^{-1/8}$. By translation invariance, Lemma~\ref{lem:bk-cheap}, and a union bound over the $(8r)^m$ sequences and the at most $2^m$ subsets of $\{1,\dots,m\}$ of cardinality $\lceil\delta_r m\rceil$, there is $r_0\ge 2$ such that for all $r\ge r_0$ and $m\ge 1$ (with $p_r\le C_2 e^{-cr^{1/4}}<1$),
+\begin{align*}
+&\PP\bigl(\exists\text{ self-avoiding path from $0$ whose first $m$ full portions contain }\ge\delta_r m\text{ bad ones}\bigr)\\
+&\qquad\le\bigl(16r\,C_2^{\delta_r}e^{-cr^{1/8}}\bigr)^m\le e^{-2m}.
+\end{align*}
+By Borel--Cantelli, for each fixed $r\ge r_0$, almost surely for all sufficiently large $m$ no self-avoiding path from $0$ has at least $\delta_r m$ bad portions among its first $m$ full portions.
+
+\emph{Geodesics to $Nz$.} Fix $z\in\Z^2\setminus\{0\}$ and $r\ge r_0$, and decompose $\gamma(0,Nz)$ into $m_N$ full portions with displacements $y_1,\dots,y_{m_N}$ plus a possibly incomplete final portion. Since each full portion uses at least $r$ edges, Lemma~\ref{lem:geodesics}\textup{(d)} and $\mu(z)\le m_1|z|_1$ (Lemma~\ref{lem:shape-inputs}\textup{(c)}) imply that almost surely for all large $N$,
+\begin{equation*}
+m_N\le\frac{|\gamma(0,Nz)|}{r}\le\frac{2\mu(z)}{\eps_0}\frac{N}{r}\le\frac{2m_1}{\eps_0}|z|_1\frac{N}{r},
+\end{equation*}
+while the incomplete final portion has displacement of $\ell^\infty$-norm strictly less than $r$, so $m_N>|Nz|_\infty/r-1\to\infty$ as $N\to\infty$. For each $|y|_\infty=r$, Lemma~\ref{lem:shape-inputs}\textup{(c)} gives $g(y)\le 2m_1 r$. On the full-measure event above, for all large $N$ fewer than $\delta_r m_N$ portions are bad; bounding $g(y_i)$ by $\text{cost}_i+t_r$ on good portions and by $\text{cost}_i+2m_1 r$ on bad portions (and dropping the nonnegative cost of the incomplete final portion) gives
+\begin{equation*}
+\sum_{i=1}^{m_N}g(y_i)\le T(0,Nz)+m_N(t_r+2m_1 r\delta_r)\le T(0,Nz)+C_3|z|_1 N r^{-\gamma_0},
+\end{equation*}
+with $C_3$ independent of $z$, $N$, and $r\ge r_0$, because $r^{\chi_1-1}=r^{-\gamma_0}$ and $r^{-1/8}\le r^{-\gamma_0}$ for $p\le 2$. Moreover, $\bigl|\sum_{i=1}^{m_N}y_i-Nz\bigr|_\infty<r$, and $g\ge\mu$ together with subadditivity of $\mu$ gives
+\begin{equation*}
+\sum_{i=1}^{m_N}g(y_i)\ge\mu\Bigl(\sum_{i=1}^{m_N}y_i\Bigr)\ge N\mu(z)-2m_1 r.
+\end{equation*}
+
+\emph{Polygon.} Since $g(y)\ge\mu(y)>0$ for $|y|_\infty=r$, the set
+\begin{equation*}
+K_r=\operatorname{conv}\bigl(\{0\}\cup\{y/g(y):y\in\Z^2,\ |y|_\infty=r\}\bigr)
+\end{equation*}
+is a compact convex polygon in $\R^2$, and $w_N:=\bigl(\sum_{i=1}^{m_N}y_i\bigr)/\bigl(\sum_{i=1}^{m_N}g(y_i)\bigr)$ is a convex combination of $\{y_i/g(y_i)\}$ and hence lies in $K_r$ for large $N$. Fixing an outcome on which $T(0,Nz)/N\to\mu(z)$ (Lemma~\ref{lem:shape-inputs}\textup{(b)}) and the bounds above hold, $N^{-1}\sum_{i=1}^{m_N}y_i\to z$, while along a subsequence $N^{-1}\sum_{i=1}^{m_N}g(y_i)\to s$ with $\mu(z)\le s\le\mu(z)+C_3|z|_1 r^{-\gamma_0}$. Closedness of $K_r$ gives $z/s\in K_r$, and since $0\in K_r$ and $K_r$ is convex, $z/(\mu(z)+C_3|z|_1 r^{-\gamma_0})\in K_r$.
+
+\emph{Rounding.} For $x\in\Z^2\setminus\{0\}$ and $r\ge r_0$, set $t=\mu(x)+C_3|x|_1 r^{-\gamma_0}$. By Carath\'eodory's theorem in $\R^2$, $x/t\in K_r$ is a convex combination of at most three defining points of $K_r$; omitting $0$ if present and multiplying by $t$ yields $x=\sum_{i=1}^k a_i y_i$ with $k\le 3$, $a_i\ge 0$, $|y_i|_\infty=r$, and $\sum_{i=1}^k a_i g(y_i)\le t$. The residual $x-\sum_{i=1}^k\lfloor a_i\rfloor y_i=\sum_{i=1}^k(a_i-\lfloor a_i\rfloor)y_i$ lies in $\Z^2$ and has $\ell^1$-norm at most $3\cdot 2r=6r$. Subadditivity and Lemma~\ref{lem:shape-inputs}\textup{(c)} therefore give
+\begin{equation*}
+g(x)\le\sum_{i=1}^k\lfloor a_i\rfloor g(y_i)+6m_1 r\le\mu(x)+C_3|x|_1 r^{-\gamma_0}+6m_1 r.
+\end{equation*}
+For $|x|_1\ge r_0^{1+\gamma_0}$, taking $r=\lfloor|x|_1^{1/(1+\gamma_0)}\rfloor\ge r_0$ (so $r\asymp|x|_1^\chi$) gives $g(x)-\mu(x)\le C|x|_1^\chi$. Smaller $|x|_1$ (including $x=0$) are covered by $g(x)-\mu(x)\le m_1|x|_1$ after enlarging $C$, and the lower bound $g(z)\ge\mu(z)$ is Lemma~\ref{lem:shape-inputs}\textup{(c)}.
+\end{proof}
+
+\subsection{Boundary mean, all-pairs lower bound, and summary}\label{ss:metric-summary}
+
+Identify each lattice edge $e=\{u,u+e_i\}\in E$ with the closed segment $[u,u+e_i]\subset\R^2$. A \emph{metric-graph point} is a vertex of $\Z^2$ or a point of an edge; for metric-graph points $x,y$, $T(x,y)$ denotes the infimum of costs over continuous paths along the metric graph from $x$ to $y$, where traversing a subsegment of length $\delta\in[0,1]$ of an edge $e$ is charged $\delta\tau_e$. Put $\mu_{\max}=\max\bigl(\mu(e_1),\mu(e_2)\bigr)$.
+
+\begin{lemma}[Boundary mean]\label{lem:boundary-mean}
+As $L\to\infty$,
+\begin{equation*}
+\E\max_{y\in\Z^2:\,|y|_\infty\le L}\bigl|T(0,y)-\mu(y)\bigr|=o(L).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Since the maximum over $|y|_\infty\le L$ equals the one over $|y|_\infty\le\lfloor L\rfloor$, it suffices to take integers $L\ge 1$. Put $X_L=L^{-1}\max_{y\in\Z^2:\,|y|_\infty\le L}|T(0,y)-\mu(y)|$. By Theorem~\ref{thm:shape}, for each rational $\eps>0$, almost surely $|T(0,y)-\mu(y)|\le\eps|y|_1\le 2\eps L$ for all $|y|_\infty\le L$ outside a random finite subset of $\Z^2$, whence $\limsup_{L\to\infty}X_L\le 2\eps$; intersecting over rational $\eps>0$ gives $X_L\to 0$ almost surely.
+
+To check uniform integrability, bound $T(0,y)$ for $y=(y_1,y_2)$ with $|y|_\infty\le L$ along the coordinate path from $(0,0)$ to $(y_1,0)$ and then to $(y_1,y_2)$. Because edges are undirected, the passage time across $\{u,u+e_i\}$ in either direction is at most the local cost $\ell_i(u)$ of Lemma~\ref{lem:shape-inputs}\textup{(d)}, so
+\begin{equation*}
+\max_{|y|_\infty\le L}T(0,y)\le H_L+V_L,\qquad
+H_L=\sum_{i=-L}^{L-1}\ell_1\bigl((i,0)\bigr),\qquad
+V_L=\max_{|i|\le L}\Sigma_i,\quad \Sigma_i=\sum_{j=-L}^{L-1}\ell_2\bigl((i,j)\bigr).
+\end{equation*}
+By Lemma~\ref{lem:shape-inputs}\textup{(d)} and Minkowski's inequality, $\|H_L\|_2\le 2L\|\ell_1(0)\|_2\le CL$. For each $|i|\le L$, $\E\Sigma_i=2L\E\ell_2(0)\le CL$, and since $\ell_2((i,j))$ and $\ell_2((i,j'))$ are independent whenever $|j-j'|\ge 5$ (Lemma~\ref{lem:shape-inputs}\textup{(d)}),
+\begin{equation*}
+\Var\Sigma_i=\sum_{j,j'=-L}^{L-1}\operatorname{Cov}\bigl(\ell_2((i,j)),\ell_2((i,j'))\bigr)\le 18L\,\Var\ell_2(0)\le CL.
+\end{equation*}
+Consequently $\E\max_{|i|\le L}(\Sigma_i-\E\Sigma_i)^2\le\sum_{|i|\le L}\Var\Sigma_i\le C'L^2$, and Minkowski's inequality gives $\|V_L\|_2\le CL$. Since $\mu(y)\le\mu_{\max}|y|_1\le 2\mu_{\max}L$, we have $0\le X_L\le(H_L+V_L)/L+2\mu_{\max}$, which is bounded in $L^2$ uniformly in $L\ge 1$. Thus $(X_L)_{L\ge 1}$ is uniformly integrable, and $\E X_L\to 0$.
+\end{proof}
+
+\begin{proposition}[All-pairs lower bound]\label{prop:all-pairs}
+Let $b\ge 1$, $C_0\ge 1$, and $\alpha\in(\chi,1)$. With probability at least $1-C_{C_0,\alpha}\,n^{4b+4}e^{-cn^{\alpha/8}}$, every pair of metric-graph points $x,y\in[-n^b,n^b]^2$ with $|y-x|_1\le C_0 n$ satisfies
+\begin{equation}\label{eq:all-pairs}
+T(x,y)\ge\mu(y-x)-n^\alpha-2\mu_{\max}.
+\end{equation}
+Consequently, over the same pairs, $\E\sup_{x,y}\bigl(\mu(y-x)-T(x,y)\bigr)_+\le 2n^\alpha+2\mu_{\max}$ for $n\ge n_0(b,C_0,\alpha)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Vertices.} Consider first lattice vertices $u,w\in[-(n^b+1),n^b+1]^2\cap\Z^2$ with $R:=|w-u|_1\le(C_0+2)n$. If $R\le n^{\alpha/2}$, then $\mu(w-u)\le\mu_{\max}n^{\alpha/2}<n^\alpha$ for large $n$, and $T(u,w)\ge 0>\mu(w-u)-n^\alpha$ holds automatically. If $n^{\alpha/2}<R\le(C_0+2)n$, put $\alpha'=(\chi+\alpha)/2\in(\chi,\alpha)$. For large $n$, we have $R^{\alpha'}\le((C_0+2)n)^{\alpha'}\le n^\alpha$, and since $\alpha'>\chi\ge\chi_1$ we also have $R^{\alpha'}\ge C_1 R^{\chi_1}$, where $C_1$ is the deviation constant of Lemma~\ref{lem:asym-tails}. Because $g\ge\mu$ (Lemma~\ref{lem:shape-inputs}\textup{(c)}), translation invariance and Lemma~\ref{lem:asym-tails} give
+\begin{equation*}
+\PP\bigl(T(u,w)<\mu(w-u)-n^\alpha\bigr)
+\le\PP\bigl(T(0,w-u)<g(w-u)-R^{\alpha'}\bigr)
+\le C_2 e^{-cR^{1/4}}\le C_2 e^{-cn^{\alpha/8}}.
+\end{equation*}
+A union bound over the at most $(2n^b+3)^4\le 5^4 n^{4b}$ ordered pairs $(u,w)$ gives $T(u,w)\ge\mu(w-u)-n^\alpha$ simultaneously for all such vertex pairs outside an event of probability at most $C n^{4b+4}e^{-cn^{\alpha/8}}$ (with smaller $n$, below a threshold depending on $C_0$ and $\alpha$, absorbed into $C_{C_0,\alpha}$).
+
+\emph{Metric-graph points.} Let $x,y\in[-n^b,n^b]^2$ be metric-graph points with $|y-x|_1\le C_0 n$. If $x$ and $y$ lie on a single common edge, then $|y-x|_1\le 1$ along that edge, so $\mu(y-x)\le\mu_{\max}$ and $T(x,y)\ge 0\ge\mu(y-x)-\mu_{\max}$. Otherwise, fix edges $e_x\ni x$ and $e_y\ni y$; since $x$ and $y$ do not share a single edge, every continuous path along the metric graph from $x$ to $y$ visits some endpoint $u$ of $e_x$ at or before its last visit to some endpoint $w$ of $e_y$. Dropping the nonnegative partial-edge costs before $u$ and after $w$ shows $T(x,y)\ge\min_{u,w}T(u,w)$ over the endpoints $u$ of $e_x$ and $w$ of $e_y$. Each such $u,w$ lies in $[-(n^b+1),n^b+1]^2\cap\Z^2$ with $|w-u|_1\le|y-x|_1+2\le(C_0+2)n$ and $|\mu(w-u)-\mu(y-x)|\le\mu(w-y)+\mu(x-u)\le 2\mu_{\max}$, so on the vertex event above,
+\begin{equation*}
+T(x,y)\ge\min_{u,w}T(u,w)\ge\min_{u,w}\mu(w-u)-n^\alpha\ge\mu(y-x)-n^\alpha-2\mu_{\max}.
+\end{equation*}
+No edge-weight maximum is needed.
+
+\emph{Measurability.} For fixed metric-graph points $x,y$, since edge weights are nonnegative, every continuous path from $x$ to $y$ along the metric graph has cost at least that of a finite route: either the direct subsegment along a common edge containing $x$ and $y$, or a finite sequence of lattice edges with partial first and last edges (joining $x$ to the first vertex visited and the last vertex visited to $y$). Thus $T(x,y)$ is the infimum of the costs of countably many finite routes, each a continuous function of finitely many weights, so $T(x,y)$ is upper semicontinuous on $[0,\infty)^E$ with the product topology. The deficit $(\mu(y-x)-T(x,y))_+$ and the quantity $\mu(y-x)-T(x,y)-n^\alpha-2\mu_{\max}$ are then lower semicontinuous, and so are their suprema over any family of pairs $(x,y)$; lower semicontinuous functions are Borel measurable (their strict superlevel sets $\{>t\}$ are open). Because $E$ is countable and $[0,\infty)$ is second-countable, the Borel $\sigma$-field of $[0,\infty)^E$ coincides with the product $\sigma$-field. Hence $\sup_{x,y}(\mu(y-x)-T(x,y))_+$ is measurable, and the event that all pairs satisfy~\eqref{eq:all-pairs}---namely, $\sup_{x,y}(\mu(y-x)-T(x,y)-n^\alpha-2\mu_{\max})\le 0$---is closed and therefore measurable. The same holds for any family of pairs, in particular for the metric-graph events of Section~\ref{links:section} that use this proposition.
+
+\emph{Expectation.} Since $T(x,y)\ge 0$, every pair with $|y-x|_1\le C_0 n$ satisfies $(\mu(y-x)-T(x,y))_+\le\mu(y-x)\le\mu_{\max}C_0 n$. Splitting on the event above bounds the expected supremum deficit by
+\begin{equation*}
+n^\alpha+2\mu_{\max}+\mu_{\max}C_0 n\cdot C_{C_0,\alpha} n^{4b+4}e^{-cn^{\alpha/8}},
+\end{equation*}
+which is at most $2n^\alpha+2\mu_{\max}$ for $n\ge n_0(b,C_0,\alpha)$.
+\end{proof}
+
+\begin{proposition}[Summary of passage-time estimates]\label{prop:metric}
+Under~\textup{(H$_p$)} and~\textup{(H$_0$)}:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Single pair.)} For every $\alpha\in(\chi,1)$ and $z\in\Z^2\setminus\{0\}$,
+\begin{equation*}
+\PP\bigl(T(0,z)<\mu(z)-|z|_1^\alpha\bigr)\le Ce^{-c|z|_1^{1/4}},\qquad
+\PP\bigl(T(0,z)>\mu(z)+|z|_1^\alpha\bigr)\le C_\alpha|z|_1^{-(p-1)/8}.
+\end{equation*}
+\item \emph{(All pairs, lower bound.)} For every $b\ge 1$, $C_0\ge 1$, and $\alpha\in(\chi,1)$, with probability at least $1-C_{C_0,\alpha}\,n^{4b+4}e^{-cn^{\alpha/8}}$ every pair of metric-graph points $x,y\in[-n^b,n^b]^2$ with $|y-x|_1\le C_0 n$ satisfies $T(x,y)\ge\mu(y-x)-n^\alpha-2\mu_{\max}$, and for $n\ge n_0(b,C_0,\alpha)$ the expected supremum of $(\mu(y-x)-T(x,y))_+$ over these pairs is at most $2n^\alpha+2\mu_{\max}$.
+\item \emph{(Mean.)} For all $z\in\Z^2$, $0\le g(z)-\mu(z)\le C(1+|z|_1)^\chi$.
+\item \emph{(Length and cheap paths.)} Uniformly in $M\in[M_0,\infty]$ and $z\in\Z^2$, $\E|\gamma_M(0,z)|\le C_\ell(|z|_1+1)$; for $z\ne 0$, $R=|z|_1$, and $m\ge K_{\mathrm{geo}}R$, $\PP(|\gamma(0,z)|\ge m)\le C R m^{-p}+Ce^{-cm}$; for fixed $z\ne 0$, almost surely $|\gamma(0,Nz)|\le(2\mu(z)/\eps_0)N$ for all large $N$; and for every finite $V\subset\Z^2$, $m\ge 1$, and $M\in[M_0,\infty]$, the probability that some self-avoiding path from $V$ has $m'\ge m$ edges and $\tau^{(M)}$-cost at most $\eps_0 m'$ is at most $C|V|e^{-cm}$.
+\item \emph{(Boundary mean.)} As $L\to\infty$, $\E\max_{y\in\Z^2:\,|y|_\infty\le L}|T(0,y)-\mu(y)|=o(L)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, put $R=|z|_1\ge 1$ and let $C_1$ be the deviation constant in~\eqref{eq:asym-tails}. Because $\alpha>\chi>\chi_1$ (strictly, since $(9-p)(7+p)=64-(p-1)^2<64$ for $p>1$), there is $R_1$ independent of $\alpha$ such that $R^\alpha\ge R^\chi\ge C_1 R^{\chi_1}$ for $R\ge R_1$; since $g(z)\ge\mu(z)$ (Lemma~\ref{lem:shape-inputs}\textup{(c)}), Lemma~\ref{lem:asym-tails} gives the lower-tail bound (with $1\le R<R_1$ absorbed into $C$). For the upper tail, Lemma~\ref{lem:nonrandom} gives $g(z)\le\mu(z)+C_2(1+R)^\chi$; since $\alpha>\chi>\chi_1$, there is $R_2(\alpha)$ such that $R^\alpha-C_2(1+R)^\chi\ge C_1 R^{\chi_1}$ for $R\ge R_2(\alpha)$, so $\{T(0,z)>\mu(z)+R^\alpha\}\subset\{T(0,z)>g(z)+C_1 R^{\chi_1}\}$ and Lemma~\ref{lem:asym-tails} gives the upper-tail bound (with $1\le R<R_2(\alpha)$ absorbed into $C_\alpha$).
+
+Item~\textup{(2)} is Proposition~\ref{prop:all-pairs}. Item~\textup{(3)} is Lemma~\ref{lem:nonrandom}. Item~\textup{(4)} combines Lemma~\ref{lem:geodesics}\textup{(b)}--\textup{(d)} and Corollary~\ref{cor:cheap-paths}. Item~\textup{(5)} is Lemma~\ref{lem:boundary-mean}.
+\end{proof}

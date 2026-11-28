@@ -1,0 +1,59 @@
+\section{Lowering weights on a fixed region}\label{s:lowering}
+
+This section constructs the change of measure used to prove the uniform positive lower bound on road defects in Section~\ref{s:roads}. On a deterministic finite set of edges, we randomly replace a small fraction of weights above $b_{\mathrm{hi}}$ by independent samples from the lower tail of $\nu$. The resulting output law has an explicit Radon--Nikodym derivative with bounded second moment relative to the original law, and with high probability the lowering decreases the weight of a selected long self-avoiding path inside the region by at least a fixed positive amount.
+
+\begin{lemma}[Levels]\label{lem:levels}
+Assume~\eqref{eq:H0} and let $b_{\mathrm{hi}}>a_0$ be as in Corollary~\ref{cor:high-edges}. Set $a_{\mathrm{lo}}=a_0$ if $\nu(\{a_0\})>0$, and otherwise fix any $a_{\mathrm{lo}}\in(a_0,b_{\mathrm{hi}})$. Then
+\[
+p_L:=\nu([0,a_{\mathrm{lo}}])>0,\qquad p_H:=\nu((b_{\mathrm{hi}},\infty))\ge 1-\nu([0,b_{\mathrm{hi}}])>\tfrac12,\qquad \Delta:=b_{\mathrm{hi}}-a_{\mathrm{lo}}>0.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\nu(\{a_0\})>0$, then $p_L\ge\nu(\{a_0\})>0$ and $a_{\mathrm{lo}}=a_0<b_{\mathrm{hi}}$. If $\nu(\{a_0\})=0$, then $a_{\mathrm{lo}}\in(a_0,b_{\mathrm{hi}})$, and since $a_0=\essinf\nu$ we have $p_L=\nu([0,a_{\mathrm{lo}}])\ge\nu([0,a_{\mathrm{lo}}))>0$. In both cases $\Delta=b_{\mathrm{hi}}-a_{\mathrm{lo}}>0$. Finally, because $\nu$ is a probability measure on $[0,\infty)$ and $\nu([0,b_{\mathrm{hi}}])<\tfrac12$ by the choice of $b_{\mathrm{hi}}$ in Corollary~\ref{cor:high-edges}, we have $p_H=1-\nu([0,b_{\mathrm{hi}}])>\tfrac12$.
+\end{proof}
+
+\begin{lemma}[Exact output likelihood]\label{lem:likelihood}
+Assume~\eqref{eq:H0} and keep the constants of Lemma~\ref{lem:levels}. Let $\mathcal E\subset E$ be a deterministic finite set of edges and let $0<\eps<1$. Adjoin auxiliary random variables, mutually independent and independent of the original inputs $(\tau,U)$ (where $U$ denotes any collection of auxiliary variables independent of $\tau$): Bernoulli coins $\xi_e\sim\operatorname{Bernoulli}(\eps)$ and samples $Y_e\sim\nu(\cdot\mid[0,a_{\mathrm{lo}}])$ taking values in $[0,a_{\mathrm{lo}}]$, for $e\in\mathcal E$. Define $\tau'=(\tau'_e)_{e\in E}$ by setting $\tau'_e=Y_e$ if $e\in\mathcal E$, $\xi_e=1$, and $\tau_e>b_{\mathrm{hi}}$, and setting $\tau'_e=\tau_e$ otherwise, while leaving $U$ unchanged. Then $\tau'_e\le\tau_e$ for every $e\in E$, and the law $\mathbb Q$ of $(\tau',U)$ is absolutely continuous with respect to the law $\PP$ of $(\tau,U)$, with density
+\[
+\frac{\dd\mathbb Q}{\dd\PP}(\tau,U)=\prod_{e\in\mathcal E}L_\eps(\tau_e),\qquad L_\eps(t)=1+\eps\Bigl(\frac{p_H}{p_L}\1_{[0,a_{\mathrm{lo}}]}(t)-\1_{(b_{\mathrm{hi}},\infty)}(t)\Bigr),
+\]
+satisfying
+\[
+\E_\PP\Bigl[\Bigl(\frac{\dd\mathbb Q}{\dd\PP}\Bigr)^2\Bigr]=(1+C_\nu\eps^2)^{|\mathcal E|},\qquad C_\nu=p_H+\frac{p_H^2}{p_L}.
+\]
+Consequently, for every measurable event $W$ of $(\tau,U)$,
+\[
+\mathbb Q(W)^2\le e^{C_\nu|\mathcal E|\eps^2}\,\PP(W).
+\]
+\end{lemma}
+
+\begin{proof}
+Whenever $\tau'_e\ne\tau_e$, we have $e\in\mathcal E$, $\tau_e>b_{\mathrm{hi}}$, and $\tau'_e=Y_e\le a_{\mathrm{lo}}<b_{\mathrm{hi}}<\tau_e$, so $\tau'_e\le\tau_e$ for every $e\in E$. For a single edge $e\in\mathcal E$ and any Borel set $A\subset[0,\infty)$, decomposing according to whether $\tau_e\le b_{\mathrm{hi}}$, $\tau_e>b_{\mathrm{hi}}$ with $\xi_e=0$, or $\tau_e>b_{\mathrm{hi}}$ with $\xi_e=1$ gives
+\[
+\PP(\tau'_e\in A)=\nu\bigl(A\setminus(b_{\mathrm{hi}},\infty)\bigr)+(1-\eps)\nu\bigl(A\cap(b_{\mathrm{hi}},\infty)\bigr)+\eps p_H\frac{\nu(A\cap[0,a_{\mathrm{lo}}])}{p_L}.
+\]
+Because $[0,a_{\mathrm{lo}}]$ and $(b_{\mathrm{hi}},\infty)$ are disjoint ($a_{\mathrm{lo}}<b_{\mathrm{hi}}$), this measure has density $L_\eps$ with respect to $\nu$. Since the coordinates $(\tau'_e)_{e\in\mathcal E}$ are mutually independent and independent of $(\tau_f)_{f\notin\mathcal E}$ and $U$, whose joint law is unchanged, the law $\mathbb Q$ of $(\tau',U)$ has density $\prod_{e\in\mathcal E}L_\eps(\tau_e)$ with respect to $\PP$.
+
+For one coordinate, $\int_{[0,\infty)}(L_\eps(t)-1)\,\nu(\dd t)=\eps((p_H/p_L)p_L-p_H)=0$, and disjointness of $[0,a_{\mathrm{lo}}]$ and $(b_{\mathrm{hi}},\infty)$ gives
+\[
+\int_{[0,\infty)}\bigl(L_\eps(t)-1\bigr)^2\,\nu(\dd t)=\eps^2\Bigl(\frac{p_H^2}{p_L^2}p_L+p_H\Bigr)=C_\nu\eps^2,
+\]
+so $\int_{[0,\infty)}L_\eps(t)^2\,\nu(\dd t)=1+C_\nu\eps^2$. Independence across $e\in\mathcal E$ yields $\E_\PP[(\dd\mathbb Q/\dd\PP)^2]=(1+C_\nu\eps^2)^{|\mathcal E|}\le e^{C_\nu|\mathcal E|\eps^2}$. For any measurable event $W$ of $(\tau,U)$, the Cauchy--Schwarz inequality gives
+\[
+\mathbb Q(W)=\E_\PP\Bigl[\1_W\,\frac{\dd\mathbb Q}{\dd\PP}\Bigr]\le\PP(W)^{1/2}\Bigl(\E_\PP\Bigl[\Bigl(\frac{\dd\mathbb Q}{\dd\PP}\Bigr)^2\Bigr]\Bigr)^{1/2}\le e^{\frac12 C_\nu|\mathcal E|\eps^2}\PP(W)^{1/2},
+\]
+and squaring gives the final bound.
+\end{proof}
+
+\begin{lemma}[Lowering on a selected path]\label{lem:saving}
+In the setting of Lemma~\ref{lem:likelihood}, let $\mathcal E$ consist of all edges in $E$ having both endpoints in a deterministic finite vertex set $S\subset\Z^2$ with $|S|\le C_V n^2$, and set $\eps=H/n$ with $H>0$ and $n>2H$. Let $m\ge 1$ be an integer, and let $\rho$ be a self-avoiding path with all its edges in $\mathcal E$ and at least $m$ edges, selected as a measurable function of the original inputs $(\tau,U)$. Then there is an event $\F_n$ of the original inputs with $\PP(\F_n)\le C C_V n^2 e^{-cm}$ (depending on $S$ and $m$, not on the selection rule for $\rho$) such that on $\F_n^c$, the path $\rho$ has at least $\theta_1 m$ edges $e$ with $\tau_e>b_{\mathrm{hi}}$; and on $\F_n^c$, conditionally on $(\tau,U)$, with probability at least $1-e^{-\theta_1 m H/n}$ we have
+\[
+\tau'(\rho)\le\tau(\rho)-\Delta.
+\]
+Moreover, $\tau'(\rho')\le\tau(\rho')$ for every finite walk $\rho'$.
+\end{lemma}
+
+\begin{proof}
+Note that $0<\eps=H/n<\tfrac12<1$, so Lemma~\ref{lem:likelihood} applies. Let $\F_n$ be the exceptional event of Corollary~\ref{cor:high-edges} for $V=S$ and $m$; it depends only on $\tau$ and satisfies $\PP(\F_n)\le C|S|e^{-cm}\le C C_V n^2 e^{-cm}$. Because $m\ge 1$ and every edge of $\rho$ has both endpoints in $S$, the starting vertex of $\rho$ belongs to $S$; hence on $\F_n^c$, the self-avoiding path $\rho$ has $m'\ge m$ edges and therefore at least $\theta_1 m'\ge\theta_1 m$ high edges $e$ (with $\tau_e>b_{\mathrm{hi}}$). Since $\rho$ is self-avoiding, these high edges are distinct elements of $\mathcal E$. Conditionally on $(\tau,U)$, the coins $(\xi_e)_{e\in\mathcal E}$ are independent $\operatorname{Bernoulli}(H/n)$ variables and the samples $(Y_e)_{e\in\mathcal E}$ take values in $[0,a_{\mathrm{lo}}]$. On $\F_n^c$, the conditional probability that $\xi_e=0$ on all high edges of $\rho$ is at most $(1-H/n)^{\lceil\theta_1 m\rceil}\le(1-H/n)^{\theta_1 m}\le e^{-\theta_1 m H/n}$. Whenever $\xi_e=1$ on at least one high edge $e$ of $\rho$, that edge satisfies $\tau_e>b_{\mathrm{hi}}$ and $\tau'_e=Y_e\le a_{\mathrm{lo}}$, reducing its weight by at least $b_{\mathrm{hi}}-a_{\mathrm{lo}}=\Delta$, while $\tau'_f\le\tau_f$ for every edge $f\in E$. Summing over the edges of $\rho$ gives $\tau'(\rho)\le\tau(\rho)-\Delta$, and edgewise domination $\tau'\le\tau$ gives $\tau'(\rho')\le\tau(\rho')$ for every walk $\rho'$.
+\end{proof}

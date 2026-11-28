@@ -1,0 +1,753 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[square]{natbib}
+\bibliographystyle{plainnat}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed,linktoc=all]{hyperref}
+\hypersetup{
+  pdftitle={Geodesics to a prescribed direction under Assumption A2}
+}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=.3em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sdual}{\mathscr S}
+\newcommand{\G}{\operatorname{Geo}}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\Tree}{\mathscr T}
+\newcommand{\Cset}{\mathscr C}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+
+\title[Ordinary terminals and ray slopes]{Geodesics to a prescribed direction under Assumption A2}
+\author{}
+\date{Draft of 26 November 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+This note was written by AI agents and reviewed by AI agents; no person has checked its proofs. Its proofs are not formalized in Lean. Its relation to the Lean formalization at \url{https://github.com/nitromannitol/FPP-Geodesics} is described in that repository.
+\end{abstract}
+\maketitle
+
+{\small\tableofcontents}
+\section{Statements and inputs}\label{sec:intro}
+\subsection{Model, shift conventions, and Assumption A2}\label{subsec:assumptions}
+
+Let $E$ denote the set of unoriented nearest-neighbor edges $\{x,y\}$ ($\norm{y-x}_1=1$) of $\Z^2$, let $\vec E:=\{(x,y)\in\Z^2\times\Z^2:\norm{y-x}_1=1\}$ denote the set of directed nearest-neighbor edges, and let $\Omega=[0,\infty)^E$ be equipped with its product Borel $\sigma$-algebra $\mathcal F_0$ (and $\Pp$-completion $\mathcal F$ where noted). For $z\in\Z^2$, define the translation $\theta_z:\Omega\to\Omega$ by
+\begin{equation}\label{eq:shift}
+  (\theta_z\omega)_e:=\omega_{e+z}\qquad(e\in E)\,.
+\end{equation}
+For a finite nearest-neighbor path $\pi=(v_0,v_1,\dots,v_m)$ in $\Z^2$ with edges $e_i=\{v_{i-1},v_i\}$ and length $|\pi|:=m$, its passage time is $T_\omega(\pi):=\sum_{i=1}^m\omega_{e_i}$, and the passage pseudometric is
+\begin{equation*}
+  T_\omega(x,y):=\inf\bigl\{T_\omega(\pi):\pi\text{ is a finite nearest-neighbor path from }x\text{ to }y\bigr\}\qquad(x,y\in\Z^2)\,.
+\end{equation*}
+Under~\eqref{eq:shift}, $T_{\theta_z\omega}(x,y)=T_\omega(x+z,y+z)$. Whenever a unique simple minimizing path from $x$ to $y$ exists, we denote it by $\G(x,y)=\G_\omega(x,y)$, which satisfies $\G_{\theta_z\omega}(x,y)=\G_\omega(x+z,y+z)-z$. Write $|x|=(x_1^2+x_2^2)^{1/2}$ for the Euclidean norm on $\R^2$, $\norm x_1=|x_1|+|x_2|$, $\norm x_\infty=\max(|x_1|,|x_2|)$, $K_R:=[-R,R]^2\cap\Z^2$ ($R\geq0$), $\partial K_n=\{v\in\Z^2:\|v\|_\infty=n\}$ for integer $n\geq1$, and $\Rot(x_1,x_2):=(-x_2,x_1)$ for counterclockwise quarter-turn rotation.
+
+A \textbf{geodesic ray} (or \textbf{infinite geodesic}, or simply \textbf{ray}) $g=(v_0,v_1,\dots)$ is a one-sided infinite simple nearest-neighbor path in $\Z^2$ every finite subpath of which minimizes $T_\omega$. A \textbf{bigeodesic} is a two-sided infinite simple nearest-neighbor path $(v_j)_{j\in\Z}$ every finite subpath of which minimizes $T_\omega$. Write $\Sigma_4:=\{e_1,e_2,-e_1,-e_2\}$ for the ordered list of unit steps, and for $x\in\Z^2$ let $\Tree_x(\omega)$ be the set of geodesic rays starting at $v_0=x$, topologized as a subspace of $\Sigma_4^\N$ via step increments $v_k-v_{k-1}$. Following Ahlberg and Hoffman~\citep[Section~2]{AH}, write $\Tree_0=\Tree_0(\omega)$ at the origin $0$. Two rays $g,h$ \textbf{coalesce} if they share an identical tail ($g_{i+k}=h_{j+k}$ for some $i,j\geq0$ and all $k\geq0$, equivalently $|E(g)\triangle E(h)|<\infty$ when finite geodesics are unique). An equivalence class of rays under coalescence is a \textbf{end}, denoted $\operatorname{end}(g)$.
+
+For a ray $g=(v_0,v_1,\dots)$ on the positive proper metric event $\Omega_{\mathrm{metric}}$ of Lemma~\ref{lem:shape}, its \textbf{Busemann function}~\citep[eq.~(3)]{AH} is
+\begin{equation}\label{eq:busemann}
+  B_g(x,y)=B_g^\omega(x,y):=\lim_{k\to\infty}\bigl[T_\omega(x,v_k)-T_\omega(y,v_k)\bigr]\qquad(x,y\in\Z^2)\,.
+\end{equation}
+We say $B_g$ is \textbf{asymptotically linear} to a linear functional $\rho:\R^2\to\R$ (or simply \textbf{linear to $\rho$}) if
+\begin{equation}\label{eq:asymp-linear}
+  \lim_{|y|\to\infty}\frac{|B_g(0,y)-\rho(y)|}{|y|}=0\,,
+\end{equation}
+and we write $\Cset_x(\omega)\subseteq(\R^2)^*$ for the set of linear functionals $\rho$ realized as asymptotic slopes of Busemann-linear rays in $\Tree_x(\omega)$ ($\Cset:=\Cset_0(\omega)$). The \textbf{set of asymptotic directions} $\Dir(g)\subseteq S^1:=\{u\in\R^2:|u|=1\}$ is the set of accumulation points of the normalized nonzero vertices $v_k/|v_k|$ as $k\to\infty$. Following AH, $u$ is a direction of $g$ when $u\in\Dir(g)$. When $\Dir(g)=\{u\}$ the normalized vertices converge to $u$. For an additive cocycle $b:\Z^2\times\Z^2\to\R$ ($b(x,z)=b(x,y)+b(y,z)$), a directed edge $(x,y)\in\vec E$ is \textbf{$b$-tight} (and $y$ is a \textbf{tight successor} of $x$) if $b(x,y)=\omega_{\{x,y\}}$.
+
+Throughout this paper, $\Pp$ is a probability measure on $(\Omega,\mathcal F_0)$ satisfying Assumption~\textbf{A2} of Ahlberg and Hoffman~\citep[Section~3, p.~7]{AH}, exactly as printed there.
+\begin{quote}
+\textbf{Assumption A2.} $\Pp$ is invariant and ergodic with respect to the full translation group $\{\theta_z:z\in\Z^2\}$ of $\Z^2$. Its remaining conditions are the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pp$ is invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn rotations);
+\item $\Ee[\omega_e^{2+\varepsilon}]<\infty$ for some $\varepsilon>0$;
+\item the asymptotic limit shape $\B=\{x\in\R^2:\mu(x)\leq1\}$ is bounded;
+\item for every two finite paths $\pi$ and $\pi'$ that differ for at least one edge, $\Pp(T(\pi)=T(\pi'))=0$;
+\item \textup{(upward finite energy)} for every $e\in E$ and every $s>0$ with $\Pp(\omega_e>s)>0$, almost surely
+\begin{equation*}
+  \Pp\bigl(\omega_e>s\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>0\,;
+\end{equation*}
+\item there exists $L<\infty$ such that as $n\to\infty$,
+\begin{equation*}
+  \Pp\bigl(|\G(x,y)|\leq Ln\text{ for all }x,y\in K_n\bigr)=1-o(1)\,;
+\end{equation*}
+\item there exist common constants $t,\delta,\gamma>0$ with the following two properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $e\in E$, almost surely
+\begin{equation*}
+  \Pp\bigl(\omega_e<t-\delta\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>\delta\,;
+\end{equation*}
+\item with probability $1-o(1)$ as $n\to\infty$, for every $x\in\partial K_n$ and every $y\in\partial K_{2n}$,
+\begin{equation*}
+  \bigl|\bigl\{e\in\G(x,y):\omega_e>t\bigr\}\bigr|>\gamma\,|\G(x,y)|\,.
+\end{equation*}
+\end{enumerate}
+\end{enumerate}
+\end{quote}
+
+\begin{remark}[Scope of~\textbf{A2}]\label{rem:a2-scope}
+Ergodicity in~\textbf{A2} is assumed only for the full two-dimensional group $\{\theta_z:z\in\Z^2\}$. Individual translations $\theta_z$ ($z\ne0$) need not be ergodic. Conditional probabilities in~\textup{(v)} and~\textup{(vii)(a)} are regular conditional distributions on the Polish space $\Omega$. These clauses allow conditional atoms and bounded weights. The $1-o(1)$ bounds in~\textup{(vi)} and~\textup{(vii)(b)} have the stated qualitative scope. The uniqueness comparisons below use simple finite paths whose unoriented edge sets differ, including paths with distinct endpoints. The shape may have corners and flat faces.
+\end{remark}
+
+By Lemma~\ref{lem:shape}, the limit shape $\B=\{x\in\R^2:\mu(x)\leq1\}$ is the unit ball of a deterministic $D_4$-symmetric norm $\mu$ on $\R^2$. Write
+\begin{equation*}
+  \Sdual:=\partial\bigl\{\rho\in(\R^2)^*:\rho(x)\leq\mu(x)\text{ for all }x\in\R^2\bigr\}=\bigl\{\rho\in(\R^2)^*:\max_{x\in\B}\rho(x)=1\bigr\}
+\end{equation*}
+for the dual unit sphere of supporting functionals, ordered counterclockwise by the directions of the gradients of the linear functionals. Following Ahlberg and Hoffman~\citep[Section~2]{AH}, $\rho\in(\R^2)^*$ is \textbf{supporting} (for $\B$ at $u/\mu(u)\in\partial\B$, $u\in S^1$) if and only if $\rho\in\Sdual$ and $\rho(u)=\mu(u)$. For $\rho\in\Sdual$, define its exposed primal face and unit-circle contact sector by
+\begin{equation*}
+  F_\rho:=\{p\in\B:\rho(p)=1\}\,,\qquad S_\rho:=\{u\in S^1:\rho(u)=\mu(u)\}\,.
+\end{equation*}
+For $p\in\partial\B$, put $I_p:=\{\rho\in\Sdual:\rho(p)=1\}$. A boundary point $p\in\partial\B$ is a \textbf{differentiability point} if $I_p$ is a singleton (its unique element is a \textbf{tangent functional}), and a \textbf{corner} if $I_p=[r_p^-,r_p^+]$ is a nondegenerate closed arc of $\Sdual$. We use the relative interior of this segment. A smooth direction is a unit vector $u$ for which $u/\mu(u)$ is a differentiability point.
+
+A \textbf{translation-covariant family of coalescing geodesics} is a measurable map of the weights alone to a path $G_\omega(x)$ at each lattice site. On a common invariant full event, every $G_\omega(x)$ belongs to $\Tree_x(\omega)$, $G_{\theta_z\omega}(x)=G_\omega(x+z)-z$ for all $x,z$, and all these rays coalesce. With unique finite geodesics these are the translates of the map in~\citep[Definition~2.3]{AH}. An \textbf{ancestor} of $y\in\Z^2$ in $G$ is a vertex $x\in\Z^2$ with $y\in G(x)$. We construct a countable collection on each prescribed set of terminals. When a collection is finite, its order at a fixed exterior direction will give covariant families.
+
+\subsection{Statements in the original numbering}
+Assume \textbf{A2} throughout. The numbers below are those in the original PDF of \citet{AH}.
+\begin{description}[leftmargin=3.8em,style=nextline]
+\item[\textbf{2.1}] For every two deterministic sequences $u_k,v_k\in\Z^2$ with $|u_k|,|v_k|\to\infty$,
+$\Pp(0\in\G(u_k,v_k))\to0$.
+\item[\textbf{2.2}] For each fixed differentiability direction $u\in S^1$ of $\partial\B$, the event of two disjoint rays having $u$ as a direction has probability zero. The event of a bigeodesic having $u$ as a direction also has probability zero. Here the directions of a bigeodesic are the union of the direction sets of its two arms.
+\item[\textbf{2.4}] The cardinality of $\Tree_0$ is almost surely constant.
+\item[\textbf{2.5}] On one event of probability one, every ray $g$ at every lattice root has $B_g(0,z)=\rho(g)(z)+o(|z|)$ as $|z|\to\infty$, for a supporting functional $\rho(g)$, and $\Dir(g)\subseteq S_{\rho(g)}$.
+\item[\textbf{2.6}] There is a deterministic closed $D\subseteq\Sdual$ containing all tangent functionals such that $\Cset_x=D$ simultaneously at every root almost surely. For each fixed $\rho\in D$, with probability one there is exactly one ray of slope $\rho$ at each root.
+\end{description}
+
+\paragraph{Stronger forms.} Write $\mathcal D$ for the set of forms $r$ for which some translation-covariant family of coalescing geodesics has Busemann function linear to $r$ almost surely; such a family is a \textbf{version of the canonical family of slope $r$}. Gaps, retained rays, skeletons, labels and monotone sequences are defined in Section~\ref{subsec:stronger}. Beyond the five statements we prove the following.
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item Midpoint decay holds uniformly over all pairs of endpoints of norm at least $R$, as $R\to\infty$: \eqref{eq:near-midpoint} at $M=0$.
+\item The expected number of vertices of $\G(0,v)$ on the chord $[0,v]$, or on the line $\R v$ inside $K_{M|v|}$ for fixed $M$, is $o(|v|)$. The number on the whole line is $o(|v|)$ in probability, and in expectation if all weights are at least some $a_0>0$ (Corollary~\ref{cor:lines}).
+\item $\mathcal D=E_*=D$, where $E_*$ is the set of extreme points of the dual ball (Section~\ref{subsec:probe}) and $D$ is the realized set of~2.6. It is a compact set of supporting forms, invariant under the lattice symmetries, containing every tangent form and every extreme point of every $I_p$; the forms strictly inside a gap lie in the relative interior of one nontrivial $I_p$ (Lemma~\ref{lem:slopeset}\textup{(i)}).
+\item Every coalescing family is a version of the canonical family of some $r\in\mathcal D$; two versions of one slope agree at all roots; a version has directions in $S_r$, finite ancestor sets and a deterministic common direction set. Uniqueness holds simultaneously for countably many prescribed slopes and versions, and \textbf{2.2} holds for every version (Lemma~\ref{lem:slopeset}\textup{(ii)--(iii)}).
+\item Prescribed canonical families have the counterclockwise planar order of their slopes, not merely up to reversal, and every ray is placed accordingly; the open end interval of every gap is empty, for arbitrary versions (Lemmas~\ref{lem:orient} and~\ref{lem:oriented}).
+\item For an arbitrary skeleton and arbitrary versions, every ray is retained, its slope is its unique label, and Busemann linearity holds uniformly over all rays at all roots (Lemma~\ref{lem:labels}, using \eqref{eq:all-uniform}).
+\item Along every deterministic monotone sequence of slopes in $\mathcal D$, arbitrary versions converge in prefixes at every root, and their Busemann differences at each pair are eventually equal to those of the limit (Lemma~\ref{lem:monotone}).
+\item The ray count is a deterministic $\kappa\in\{4m:m\geq1\}\cup\{\aleph_0,2^{\aleph_0}\}$, equal to $|\mathcal D|$ (Corollary~\ref{cor:count}).
+\end{enumerate}
+
+\subsection{Proof overview}
+We prove Ahlberg--Hoffman 2.1, 2.2, 2.4, 2.5 and 2.6 under Assumption~A2. An estimate on the two closed sides of a staircase bounds passage differences to the same distant vertex when both starting sites move. This gives spatial linearity at every smooth accumulation direction and controls a sum of areas on lattice faces by comparison of a square perimeter with its projection onto a column. At a corner, the Busemann differences of families at ordered nearby tangent forms have bounded variation at every pair of sites. Their limits give the two endpoint slopes. Joining paths to deterministic approximating terminals makes each limit the Busemann function of a coalescing family with finite sets of ancestors. The same area comparison then excludes a third end at every corner. We also obtain midpoint decay for each fixed additive excess.
+
+\subsection{Standard results}
+The definitions and theorem numbers follow~\citet*[Section~2]{AH}. The assumptions are the hypotheses of their Assumption~A2 in Section~3. We use the following general theorems.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item Kingman's subadditive ergodic theorem~\citep{Kingman68,Steele} for stationary nonnegative subadditive arrays with integrable one-step cost. We apply it under $\theta_q$ to the ordinary distances $T(iq,jq)$. The limit has mean equal to the infimum of the normalized means.
+\item Birkhoff's theorem for a probability-preserving shift (also its inverse), and the pointwise ergodic theorem for square averages of an integrable function under a measure-preserving $\Z^2$-action~\citep{Walters,Krengel}. The limit is the expectation conditional on the corresponding invariant sigma field. For one shift, $L^1$ convergence follows by truncation, bounded convergence on the truncated functions and the $L^1$ contraction of averages and of conditional expectation. A precise general statement containing the square case is~\citep[Theorem~1.2]{Lindenstrauss}. The centered lattice squares are F{\o}lner by their boundary-to-volume ratio and tempered since $\bigcup_{j<n}(K_n-K_j)\subset K_{2n}$ has at most four times their cardinality.
+\item The convergence theorems and Fubini--Tonelli for measurable functions with the bounds indicated in each use~\citep[Chapter~2]{Folland}, and regular conditional distributions for random elements of standard Borel spaces~\citep[Theorem~8.5]{Kallenberg}. The events approximable in probability by finite-coordinate events form a monotone class containing the cylinder algebra. Summable exception probabilities give almost sure eventual agreement by the union bound on tails.
+\item The universal measurability of projections of Borel sets in products of Polish spaces and the perfect set theorem for uncountable compact metric spaces~\citep[Theorem~21.10, Theorem~6.4 and Corollary~6.5]{Kechris}. The physical space is a countable product of copies of $[0,\infty)$ and the step spaces are countable products of finite alphabets.
+\item Elementary finite-dimensional convexity (supporting hyperplanes, faces and one-sided secants)~\citep[\S\S11,18,23]{Rockafellar}, König's infinity lemma on finitely branching trees~\citep[Lemma~8.1.2]{Diestel}, and Jordan separation for a simple closed curve on the sphere~\citep[\S\S61--63]{Munkres}. A proper simple line becomes such a curve by adjoining the point at infinity. Alternating boundary endpoints in a disk force an intersection of their two joining arcs by the same separation theorem.
+\end{enumerate}
+\section{Metric shape and passage fields}\label{sec:prelim}
+
+\begin{lemma}[Metric shape and local oscillation]\label{lem:shape}
+Under \textbf{A2} there are a deterministic lattice-symmetric norm $\mu$ and an invariant Borel full event $\Omega_{\mathrm{metric}}$ on which the weights are positive, the passage metric is proper, finite geodesics are unique, and $T(x,x+z)=\mu(z)+o(|z|)$ for every fixed lattice root $x$. For some $p>2$, every finite $R$ and all integers $n\geq1$, on this event
+\begin{equation}\label{eq:osc}
+       T(x,y)\leq C_{\omega,R}\,n^{2/p}\|x-y\|_\infty^{\,1-2/p}
+                           \qquad(x,y\in K_{Rn}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Positive weights.} Fix $s\geq0$ and $N\geq1$, and take $N$ distinct translates $e_1,\dots,e_N$ of an edge $e$. Under~\textbf{A2}\textup{(iv)}, at most one $e_i$ can equal $s$ outside a $\Pp$-null set, since two distinct one-edge paths of weight $s$ would tie. By stationarity, $N\Pp(\omega_e=s)\leq1$ for all $N\geq1$, whence $\Pp(\omega_e=s)=0$. Taking $s=0$ and taking the union over the countable edge set gives $\omega_e>0$ for all $e\in E$ almost surely.
+
+\emph{Directional limits.} By~\textbf{A2}\textup{(ii)}, $p:=2+\varepsilon>2$ satisfies $\norm{\omega_e}_p<\infty$, so $T(0,q)\leq\sum_{e\in\pi_{0,q}}\omega_e\in L^p(\Pp)\subseteq L^1(\Pp)$ for every $q\in\Z^2$, using a fixed coordinate path $\pi_{0,q}$. For each fixed $q\in\Z^2$, $T_{m,n}:=T(mq,nq)$ is subadditive under $\theta_q$, so Kingman's subadditive ergodic theorem~\textup{(T1)} yields a $\theta_q$-invariant limit $\tilde\mu(q)(\omega)=\lim_{n\to\infty}T(0,nq)/n$ almost surely and in $L^1(\Pp)$, with $\Ee\tilde\mu(q)=\inf_{n\geq1}\Ee[T(0,nq)]/n=:\mu(q)$. For every $h\in\Z^2$, $|T(0,nq)-T(h,h+nq)|\leq T(0,h)+T(nq,h+nq)$. As $n\to\infty$, $T(0,h)/n\to0$ almost surely and $T(nq,h+nq)/n\stackrel{d}{=}T(0,h)/n\to0$ in probability, while $T(h,h+nq)/n\to\tilde\mu(q)(\theta_h\omega)$ almost surely. Hence $\tilde\mu(q)\circ\theta_h=\tilde\mu(q)$ almost surely for every $h\in\Z^2$. By full-group $\Z^2$-ergodicity of $\Pp$, $\tilde\mu(q)=\mu(q)$ almost surely. Subadditivity and stationarity give $\mu(q_1+q_2)\leq\mu(q_1)+\mu(q_2)$, $\mu(kq)=k\mu(q)$ ($k\geq0$), and $\mu(q)\leq\norm q_1\Ee[\omega_e]$. Extending $\mu$ to $\mathbb Q^2$ by positive homogeneity and to $\R^2$ by Lipschitz continuity yields a lattice-symmetric seminorm $\mu$ with $|\mu(x)-\mu(y)|\leq c_\mu|x-y|$.
+
+In particular $\mu(z)=\inf_{k\geq1}\Ee T(0,kz)/k$ at lattice $z$. Its unique continuous homogeneous extension satisfies $\mu(v)=\lim_{n\to\infty}\mu(\lfloor nv\rfloor)/n$, with coordinatewise floor, since the rounding error has uniformly bounded norm.
+
+\emph{Interpolation on a square.} Put $p=2+\varepsilon$. In a lattice square $D$ of side $k\geq1$ extend $f(z)=T(x,z)$ affinely on the two triangles of each unit square split along its northeast diagonal. On each triangle its two partial derivatives are coordinate-edge increments, bounded in absolute value by the weights on those edges. Thus $\int_D|\nabla f|^p\leq C_p\sum_{e\subset D}\omega_e^p$. For every $y\in D$ let $f_D$ be the area average. Integrating along segments from $y$ to points of $D$ gives
+\begin{equation*}
+ |f(y)-f_D|\leq\frac{\sqrt2 k}{k^2}
+ \int_0^1\int_D|\nabla f(y+t(z-y))|\,dz\,dt
+ \leq\sqrt2 k^{1-2/p}\|\nabla f\|_{L^p(D)}\int_0^1 t^{-2/p}\,dt.
+\end{equation*}
+The change of variables in the inner integral has Jacobian $t^2$ and ranges over a square of area $t^2 k^2$, where H\"older gives the bound. The segment calculation holds for almost every $z$ also when $y$ is on an edge. The last integral is finite. For every positive integer $R$, full-group box averages of the two positive coordinate-edge weights to power $p$ bound their total in $K_{(3R+2)n}$ by $O_{\omega,R}(n^2)$ almost surely, by~\textup{(T2)}. Given distinct $x,y\in K_{Rn}$, take a square of side $k=\|x-y\|_\infty$ containing them in that larger box. Applying the last bound twice to $f=T(x,\cdot)$ gives, simultaneously there,
+\begin{equation*}
+                 T(x,y)\leq C_{\omega,R}\, n^{2/p}\|x-y\|_\infty^{1-2/p}.
+\end{equation*}
+For $\eta>0$ choose a finite $\eta$-net of $S^1$ among directions $q/|q|$ of nonzero lattice vectors. Given $z$, choose the nearest such direction and $z'=\lfloor |z|/|q|\rfloor q$. Then $|z-z'|\leq\eta |z|+O_\eta(1)$. In the last inequality use $R=1$, $n=\lceil|z|\rceil$. Directional convergence holds uniformly on the finitely many integer rays containing $z'$, and $|\mu(z)-\mu(z')|\leq c_\mu |z-z'|$. Letting $\eta\downarrow0$ gives $|T(0,z)-\mu(z)|=o(|z|)$ almost surely.
+
+\emph{Nondegeneracy, properness and attainment.} The uniform shape estimate identifies the asymptotic shape with the unit sublevel set of this seminorm. By (iii) that set is bounded, so the seminorm is positive in every nonzero direction. Intersecting the fixed-root shape event over all countable translates $\theta_x$ ($x\in\Z^2$) together with $\{T(\pi)\ne T(\pi')\}$ over the countably many pairs of simple finite paths $(\pi,\pi')$ with $E(\pi)\ne E(\pi')$ (\textbf{A2}\textup{(iv)}) gives an invariant Borel full event on which $\lim_{|z|\to\infty}|T(x,x+z)-\mu(z)|/|z|=0$ at every $x\in\Z^2$. Since $\mu$ is a norm, $\{z:T(x,z)\leq C\}$ is finite for every $C<\infty$. Every vertex of a path starting at $x$ of cost at most $C$ belongs to this finite ball, because the cost of its initial segment is at most $C$. Taking $C$ to be the cost of every fixed competitor, loop erasure in positive weights reduces minimization between $x$ and $y$ (or from $x$ to every nonempty subset of $\Z^2$) to finitely many simple paths, and $T(\pi)\ne T(\pi')$ makes every such minimizer unique.
+
+We shall also use the following consequence of full-group ergodicity. If $G$ is a measurable covariant set of lattice sites with $\Pp(0\in G)>0$, it is nonempty almost surely by ergodicity. Put $d(x)=\dist_\infty(x,G)$. For fixed integers $A,M\geq1$, the proportion of $K_{(A+1)N}$ with $d>M$ tends to $\Pp(d(0)>M)$ by (T2). If $d(x)>\epsilon N$ somewhere in $K_{AN}$, the square of radius $\epsilon N/2$ about $x$ has $d>\epsilon N/2$ by the triangle inequality. For $0<\epsilon<1$ this is a positive fraction of the larger square, whereas $\Pp(d(0)>M)\downarrow0$. Counting $A,M$ gives
+\begin{equation}\label{eq:density}
+                  \max_{x\in K_{AN}}\dist_\infty(x,G)=o(N)
+                  \qquad(A<\infty).
+\end{equation}
+For each $\eta=1/j>0$, rooted shape makes $C_\eta(c)=\sup_z[|T(c,z)-\mu(z-c)|-\eta|z-c|]_+$ finite at each site. It is measurable and covariant. Choose a finite deterministic $M$ with $\Pp(C_\eta(0)\leq M)>0$ and apply \eqref{eq:density} to these sites. For every $x,y\in K_{AN}$ choose such a $c$ within $o(N)$ of $x$, uniformly. The two triangle inequalities through $c$ give
+\begin{equation*}
+  |T(x,y)-\mu(y-x)|\leq 2M+2\mu(x-c)+\eta(|x-c|+|y-c|).
+\end{equation*}
+Divide by $N$, then let $\eta\downarrow0$. Thus
+\begin{equation}\label{eq:boxshape}
+        \sup_{x,y\in K_{AN}} |T(x,y)-\mu(y-x)|=o(N)
+                       \quad\text{for every fixed }A<\infty .
+\end{equation}
+\end{proof}
+
+An additive cocycle $b:\Z^2\times\Z^2\to\R$ is \textbf{dominated} if $|b(x,y)|\leq T(x,y)$ for all $x,y\in\Z^2$, and \textbf{recovering} if $\min_{y\sim x}(\omega_{\{x,y\}}-b(x,y))=0$ at every $x\in\Z^2$. On $\Omega_{\mathrm{metric}}$, for every ray $g=(g_0,g_1,\dots)$, $j\mapsto T(x,g_j)-T(g_0,g_j)$ is nonincreasing and bounded below by $-T(g_0,x)$, so $B_g$ in~\eqref{eq:busemann} exists, is additive, dominated, and recovering, and calibrates $g$ ($B_g(g_i,g_k)=T(g_i,g_k)$ for $i\leq k$). Recovery at an arbitrary $x$ follows by taking a first step occurring infinitely often on $\G(x,g_j)$ and passing its distance difference to the limit. The successive directions of an escaping nearest-neighbor path have distances tending to zero, so its compact limit set is connected (returning between two separated closed pieces would force a limit point outside their disjoint neighborhoods). Conversely, following tight successors of every dominated recovering cocycle produces geodesic rays.
+
+For every ray $g=(w_j)$ and vertex $v$ we have
+\begin{equation}\label{eq:tail-defect}
+ T(v,w_j)-B_g(v,w_j)
+   =T(v,w_j)-T(w_0,w_j)-B_g(v,w_0)\ \downarrow\ 0.
+\end{equation}
+The equality and convergence follow by subtracting the monotone limit defining the field with base point $w_0$.
+
+If a dominated additive field $b$ calibrates a ray $g$ from $x$, then for each $w$ on the ray, $b(x,y)=T(x,w)-b(y,w)\geq T(x,w)-T(y,w)$. Along the ray this gives
+\begin{equation}\label{eq:cal-upper}
+                         B_g(x,y)\leq b(x,y)\qquad(y\in\Z^2).
+\end{equation}
+When both fields have spatial linear asymptotes, the two forms agree, since their difference has one sign on every lattice direction, including its negative.
+
+Every root has a ray by taking a prefix limit of minimizing paths to escaping vertices. Coalescing rays have the same Busemann function by taking the defining limits on their common tail.
+
+A field of the weights is covariant if $b_{\theta_z\omega}(x,y)=b_\omega(x+z,y+z)$.
+
+\begin{lemma}[Stationary cocycles on the weights]\label{lem:cocycle}
+Every covariant dominated additive field on the weights satisfies $b(0,z)=r(z)+o(|z|)$ almost surely, with the deterministic linear form $r(q)=\Ee b(0,q)$ on lattice vectors. If $b$ recovers, then $r$ supports $\B$ and every $b$-calibrated ray has directions in $S_r$.
+\end{lemma}
+\begin{proof}
+For each $q\in\Z^2$, the increments under $\theta_q$ are integrable. Birkhoff gives $L_q=\lim_n b(0,nq)/n$ almost surely and in $L^1$. The difference between the sums from $0$ and from $h$ is bounded by $T(0,h)+T(nq,nq+h)$, which divided by $n$ tends to zero in probability by stationarity. Both averages have almost sure limits. Hence $L_q$ is invariant under all translations and equals its mean $\Ee b(0,q)$ by full-group ergodicity. These means are additive in $q$ by covariance, defining $r$. A finite net of lattice directions and domination on the connectors to that net, using \eqref{eq:boxshape}, give the stated spatial limit. Explicitly, the connector for angular mesh $\eta$ at radius $R$ has norm cost $O(\eta R)+O_\eta(1)$ and metric error $o(R)$ at fixed mesh. First increase $R$ and then decrease $\eta$. Domination gives $r\leq\mu$. Along every calibrated ray the metric and field agree on each forward segment, so rooted shape gives equality at every accumulation direction. Recovery gives at least one such ray.
+\end{proof}
+
+Every primal contact face $F_r=\{p\in\B:r(p)=1\}$ ($r\in\Sdual$) has angular contact sector $S_r=\{u\in S^1:r(u)=\mu(u)\}$ of angular width at most $\pi/2$, since in orthonormal coordinates where the supporting line is $x_1=h>0$, quarter-turn symmetry forces $|s|\leq h$ for every $(h,s)\in F_r$.
+
+\begin{lemma}[Calibration at a merger]\label{lem:compactness}
+Suppose an end has coalescing representatives $H(x)$ at every root. Every dominated additive field $b$ calibrating these rays equals their common Busemann function $B_H$. Its only tight step at $x$ is the first step of $H(x)$. Every other ray from $x$ has strictly positive $T-b$ defect on some finite prefix. If the family has finite ancestor sets, no bigeodesic has an arm in its end.
+\end{lemma}
+\begin{proof}
+At a shared vertex $m$ of $H(x),H(y)$, both $b(x,y)$ and $B_H(x,y)$ equal $T(x,m)-T(y,m)$. If $(x,y)$ is tight, that edge followed by $H(y)$ to a downstream merger is minimizing. Finite uniqueness identifies its first step with the first step of $H(x)$. A different ray must take a nontight step, and its prefix defects are sums of nonnegative edge defects. Finally, if a bigeodesic shares an $H$-tail, fix $w$ on that tail. Every vertex $z$ on its backward arm satisfies $B_H(z,w)=T(z,w)$ by taking targets along the common tail. All steps from $z$ to $w$ are tight, giving infinitely many ancestors of $w$.
+\end{proof}
+
+\section{Ends obtained from common ordinary terminals}\label{sec:joining}
+Let $U$ be a nonempty deterministic compact subset of $S^1$. Write $z\to U$ for $|z|\to\infty,\ \dist(\widehat z,U)\to0$, where $\widehat z=z/|z|$. Its tails are $\{z\notin K_j:\dist(\widehat z,U)<1/j\}$. A property occurs cofinally when it holds for some terminal in every tail. Translating these sets by a fixed lattice vector gives the same filter, since the angular directions change by $O(1/|z|)$. Let $D_x(U)$ be the set of subsequential prefix limits of $\G(x,z)$ for $z\to U$. Compactness of the finite step alphabet and escape of the targets give a nonempty set of rays. A prefix occurring cofinally can be continued to such a limit by successive selection among its four possible next steps.
+
+\begin{lemma}\label{lem:collection}
+For each such $U$ there is a measurably enumerated, translation-covariant collection $\mathcal H(U)$ of ends on the weights. Each end has a representative from every vertex. Its representatives are joint prefix limits at all sites along one sequence of ordinary terminals tending to $U$. At each $x$ their words are dense in $D_x(U)$.
+
+For a prescribed deterministic sequence $z_i$ escaping to infinity, the finite joining construction gives an all-root end along a subsequence. If the differences $T(x,z_i)-T(y,z_i)$ converge almost surely at all pairs to a covariant field $b$, then the $b$-tight steps give a single covariant coalescing family and the paths to $z_i$ converge in prefixes to it at every site.
+\end{lemma}
+\begin{proof}
+Use the deterministic angular tails above, or the tails $\{z_i:i\geq j\}$ in the sequence assertion. In either case cofinality means meeting every tail and the terminals in successively deeper tails escape every finite box. Prescribe finitely many initial paths with common last site $a$. Call them feasible when they occur together on cofinally many ordinary paths to the same terminal from their respective starts. Include the trivial path at $a$. Fix one more site $v$. For each $h\in\Z$ let $J_h$ be the event that some finite path $W$ from $a$ continues each prescribed path for cofinally many common terminals $z$ satisfying
+\begin{equation*}
+                    T^{\setminus E(W)}(v,z)\ \geq\ T(a,z)+h\delta .
+\end{equation*}
+Here edges of $W$ are deleted and an empty infimum is infinite. These events are Borel by enumeration of finite paths and targets. On $J_h$ select the first witnessing $W$ in a fixed enumeration. In each successive tail choose its first witnessing terminal beyond the preceding radius. These countable tests give a Borel sequence escaping through the prescribed tails. In the sequence case take successive indices strictly increasing. Choose successively the first step recurring cofinally along the selected sequence with the steps already fixed. This gives a Borel subsequence whose ordinary paths from $a$ converge to a ray starting with $W$.
+
+We show $\Pp(J_h\setminus J_{h+1})=0$. At a fixed edge $e$ keep the other weights and draw the new coordinate independently of the old one from their regular conditional law. Both unrestricted marginals are $\Pp$. On input $\omega_e>t$, the event $\omega'_e<t-\delta$ has conditional probability greater than $\delta$ given the input, by (vii)(a). Write $d=\omega_e-\omega'_e>\delta$ on this event. The metric conclusions hold in both marginals of each experiment. On $J_h\setminus J_{h+1}$, use a heavy edge of the selected ray past $W$ and off the prescribed paths. For all late terminals of its subsequence the relevant paths use $e$. They stay minimizing after the decrease since they save $d$, the largest saving on a simple path. Extend $W$ to $W'$ through $e$ along this prefix. Deletion of $E(W')$ removes the edit and every edge of $W$. The deleted distance can only grow while $T(a,z)$ falls by $d$. Thus $J_{h+1}$ holds in the output.
+
+Apply the same selection rule for $J_{h+1}$ in that output. Its chosen ray from $a$ must use $e$. Otherwise its convergent finite paths eventually miss $e$ in their entirety, since every minimizing path from $a$ using this fixed edge reaches the far endpoint by one of the two fixed minimizing paths from $a$ to its endpoints. Restoring the input weight then preserves the chosen paths from $a$, their extensions of the prescribed initial paths, and the bound for their deleted distance. The edit was off all the prescribed paths, and restoration only increases competitors' costs. This would give $J_{h+1}$ on the input. Moreover both the preserved input prefix and the selected output ray use $e$ in the direction of increasing new distance from $a$. Finite uniqueness makes their prefixes through it identical.
+
+Center the two squares in (vii)(b) at $a-ne_1$. The input prefix from $a$ to its first outer-boundary visit has length at least $n$, and its endpoints are on the two specified boundaries. By stationarity there are more than $\gamma n$ heavy indices on this prefix outside an event of probability $o(1)$. Its cost is at most $Mn$ outside another event of probability $o(1)$, for deterministic $M$, by rooted shape within $a+K_{3n}$. The fraction of heavy edges from (vii)(b) bounds its length by $s_n=\lceil Mn/(t\gamma)\rceil$. For every finite-coordinate event $C$ omit its edges, the prescribed edges, and the first $|W|$ indices. The event $|W|>\sqrt n$ on $J_h$ has probability tending to zero. Thus at least $\gamma n/2$ choices remain on the indicated good input events for large $n$. Sum the conditional redraw inequalities over all fixed edges with both endpoints in $a-ne_1+K_{2n}$, omitting the coordinates of $C$. In every successful experiment the same output selection at $J_{h+1}$ records the edited edge among its first $s_n$ indices. Its unrestricted marginal is physical at each fixed edge. Consequently
+\begin{equation*}
+ \delta\gamma n\,[\Pp(C\cap(J_h\setminus J_{h+1}))-o(1)]/2
+                      \leq s_n\,\Pp(C\cap J_{h+1}).
+\end{equation*}
+Divide by $n$, let $n\to\infty$, and approximate $J_h\setminus J_{h+1}$ in probability by finite-coordinate events $C$, using (T3). Disjointness proves the assertion.
+
+Count the levels and the finite input prescriptions. On feasibility the empty $W$ works for some $h$, since $T(v,z)-T(a,z)\geq-T(a,v)$. Thus all higher levels work. Choose $h\delta>T(a,v)$. For the cofinal witnessing terminals $\G(v,z)$ must use an edge of $W$, by comparison through $a$. Once it meets the path from $a$ to the same $z$, it follows that suffix by uniqueness. Its initial path to the last vertex of $W$ is the unique finite minimizer between those two sites, hence the same path for all these terminals. Together with the previous initial paths continued through $W$ it is jointly feasible.
+
+Start now with every cofinally occurring prefix at $x$. Enumerate all lattice sites relative to $x$. At each new site make the preceding extension and retain the first feasible common next step thereafter, which exists by finite branching. Each old initial path grows by at least one step per stage and all starts eventually occur. Their increasing unions give rays with common tails from each pair of starts. At stage $k$ select a terminal in the $k$-th tail witnessing the enlarged finite prescription. This one sequence converges in prefixes simultaneously at every start. At fixed $x',y'$ its passage difference is eventually exactly the Busemann difference, by cancellation at a common vertex. For the prescribed sequence start with a trivial path and enumerate the sites from zero. If the differences converge, their limit is additive and dominated, and every representative of the resulting all-root end is calibrated by $b$, since each fixed prefix occurs on the common subsequence. Lemma~\ref{lem:compactness} now gives a unique $b$-tight step at each site. Every prefix limit on the original list is calibrated by $b$, hence follows these steps. Compactness gives convergence of the entire list at every root. The steps are measurable and covariant by their equality test in $b$, even if translating the deterministic list changes its filter.
+
+For the angular filter, the choices determining the words use finite path enumerations relative to $x$, least feasible integer levels above the specified bound, and cofinal feasibility tests. These are Borel and translate with the initial prefix because the terminal filter is translation-cofinal. The particular terminals retained to demonstrate convergence need satisfy only the stated existence tests. Run the construction at every feasible prefix at every site, retaining one end per index and identifying duplicates by common tails. Translating permutes the countable indices. Each $D_x(U)$ word has one of these representatives in every one of its prefix neighborhoods, as required.
+\end{proof}
+
+\section{Differences of passage times to distant vertices}\label{sec:wall}
+\subsection{Passage through a boundary vertex}\label{subsec:wall}
+Fix a primitive lattice vector $q\ne0$ and repeat a coordinate-monotone path from $x=w_0$ to $x+q$ by integer multiples of $q$. Order the vertices of this staircase in the direction of traversal and write $w_j=x+jq$. On either closed side let $D$ be its intrinsic passage distance. The staircase connects its vertices, and ordinary properness gives attainment of their side distances. One period has integrable cost by (ii).
+
+For every four boundary vertices $a\leq b\leq c\leq d$,
+\begin{equation}\label{eq:boundary-switch}
+              D(a,c)+D(b,d)\ \geq\ D(a,d)+D(b,c).
+\end{equation}
+For distinct endpoints the two minimizing paths on the left meet. The staircase is a piecewise linear graph over its period line. Straighten it by a shear, extend its four endpoints by disjoint short segments into the opposite side to a parallel line, and enclose the paths in a half-disk based on that line. The extended paths join alternating points of its boundary, so Jordan separation forces an intersection. The extensions miss the original paths except at their own endpoints. The meeting is therefore on the lattice paths even if they visit the staircase elsewhere. Switch the two suffixes there. For coincident endpoints equality or the triangle inequality suffices.
+
+Set $b_i(h)=D(w_i,h)-D(w_{i+1},h)$ for $h\geq w_{i+1}$, and $D_i=D(w_i,w_{i+1})$. By \eqref{eq:boundary-switch}, $b_i$ decreases and $|b_i|\leq D_i$. With $X_i=\inf_{h\geq w_{i+1}}b_i(h)$, the variables $V_{i,m}=b_i(w_{i+m})-X_i$ are stationary in $i$ for fixed integer $m\geq1$, and $2D_i\geq V_{i,m}\downarrow0$. For $k\geq m,\ h\geq x$ the excess on this side is
+\begin{equation*}
+ \begin{aligned}
+ D(w_{-k},x)+D(x,h)-D(w_{-k},h)
+ &=\sum_{i=-k}^{-1}\big[b_i(x)-b_i(h)\big]\\
+ &\leq\sum_{i=-k}^{-m}V_{i,m}+2\sum_{i=-m+1}^{-1}D_i .
+ \end{aligned}
+\end{equation*}
+The last finite sum is fixed as $k$ increases. Backward Birkhoff bounds the upper limit after division by $k$, uniformly in $h$, by $\Ee[V_{0,m}\mid\mathcal I_q]$ for the invariant sigma field of the period shift. On the common event for all $m$ these conditional means decrease to zero by $2D_0\in L^1$. For $w_{-k}\leq a<w_{-k+1}\leq x$, \eqref{eq:boundary-switch} at $w_{-k},a,x,h$ bounds the excess from $a$ through $x$ by that from $w_{-k}$. Since $T(a,x)/k\to\mu(q)>0$ uniformly over the finitely many residues, for every $0<\eta<1$
+\begin{equation*}
+ D(a,h)\geq T(x,h)+(1-\eta)T(a,x)-C_\eta(x)\qquad(a<x\leq h).
+\end{equation*}
+The finitely many central $a$'s have excess bounded by $2D(a,x)$. Take the larger constant for the two closed sides.
+
+For a full-plane geodesic from a boundary vertex $p<x$ to $h\geq x$, let $v$ be its first staircase visit at or beyond $x$ and $a$ its preceding staircase visit. The segment $a\to v$ lies on one closed side and realizes its intrinsic distance. Cancel the suffix to $h$, using $T(x,h)\leq T(x,v)+T(v,h)$. This gives
+\begin{equation}\label{eq:halfwall}
+        T(p,h)-T(x,h)\geq (1-\eta)T(p,x)-C_\eta(x),
+\end{equation}
+since $T(p,a)+(1-\eta)T(a,x)\geq(1-\eta)T(p,x)$. For each fixed period word and rational $\eta$, the least nonnegative integer constant in \eqref{eq:halfwall} is a countable distance test and translates with the staircase. All translated words and constants may be tested on one event.
+
+\subsection{Two starting vertices and one distant terminal}\label{subsec:moving}
+Put $\Delta_z(x,y)=T(x,z)-T(y,z)$, $\widehat v=v/|v|$ for $v\ne0$, and use $\lfloor v\rceil$ for nearest-lattice rounding with a fixed tie rule. On one full event let $R\to\infty,\ x=x_R=O(R),\ |z|/R\to\infty,\ \widehat z\to u$. We claim that for $p=x-\lfloor Ru\rceil$
+\begin{equation}\label{eq:radial}
+                         \Delta_z(p,x)/R\longrightarrow\mu(u).
+\end{equation}
+Choose two rational directions strictly bracketing $u$ in an arc shorter than $\pi/2$, their primitive periods $q_1,q_2$, and a monotone period word for each. Fix rational $0<\eta<1$. The maximum of their constants in \eqref{eq:halfwall} at zero is finite almost surely. Fix a deterministic $M$ for which the event that this maximum is at most $M$ has positive probability. By \eqref{eq:density} the two staircase words can be started at a common $c$ within $o(R)$ of $x$, with both constants at most $M$.
+
+The minimizer from $p$ to $z$ hits one of the two forward staircases from $c$. Here is the separation argument. Relative to $c$ the words are fixed translates. Their positive halves meet only finitely often, since their limiting directions differ. Distance in $\ell^1$ from $c$ increases by one at every step, so they have the same last common vertex. The two tails past it form a proper line. Outside a fixed disk the staircases stay in small disjoint angular neighborhoods of their period directions. The points $p-c,z-c$ escape in directions $-u,u$, respectively. Extend both radially to a common large $\ell^1$-circle relative to $c$, inside sectors disjoint from the line. Its two tails cross that circle once each, putting the two radial extensions on opposite boundary arcs. Jordan separation puts $p,z$ on opposite sides. The hit of the lattice path with the line gives a boundary vertex $h\geq c$.
+
+For the period $q$ of the hit put $w=c-\lfloor R/|q|\rfloor q$. Cancel the actual suffix from $h$ and use \eqref{eq:halfwall} to get
+\begin{equation*}
+ \Delta_z(p,x)\geq T(w,h)-T(c,h)-T(p,w)-T(x,c)
+       \geq(1-\eta)T(w,c)-M-T(p,w)-T(x,c).
+\end{equation*}
+By \eqref{eq:boxshape} the normalized lower limit is at least $\min_{j=1,2}[(1-\eta)\mu(\widehat q_j)-\mu(u-\widehat q_j)]$. Take the two directions to $u$ and $\eta\downarrow0$. The upper bound is $T(p,x)/R\to\mu(u)$. One may take the least integer $M$ of positive probability in each test, and $N=\lceil R\rceil$ in the box estimate. Only the countably many deterministic pairs of words and rational tolerances were used in \eqref{eq:density}. Thus \eqref{eq:radial} permits sample-dependent sequences, sites and directions.
+
+If also $(y-x)/R\to v$, for each positive integer $A$ use $p'=x-\lfloor ARu\rceil$ in the triangle inequality to get $\Delta_z(x,y)\leq T(p',y)-\Delta_z(p',x)$. Applying \eqref{eq:boxshape} and \eqref{eq:radial} at scale $AR$ gives an upper limit $\mu(Au+v)-A\mu(u)$ after division by $R$. Every form in $I=I_{u/\mu(u)}$ bounds this secant below by its value at $v$, and, for sufficiently large $A$, a supporting form at $u+v/A$ bounds it above by its value at $v$. Compactness puts all limits of the latter forms in $I$. Send $A\to\infty$, then exchange $x,y$ at the very same $z$. We have proved
+\begin{equation}\label{eq:cofinal-bounds}
+ \min_{r\in I}r(v)\ \leq\ \liminf\frac{\Delta_z(x,y)}R
+       \ \leq\ \limsup\frac{\Delta_z(x,y)}R\ \leq\ \max_{r\in I}r(v).
+\end{equation}
+
+The same bounds apply to fields $b_R$ obtained as pointwise limits of ordinary differences to terminals approaching directions $u_R\to u$. For each tested pair, first fix the field and the pair, then take one actual terminal with radius $>R^2$, direction within $1/R$ of $u_R$, and pair error at most one. This is a pathwise implication of \eqref{eq:cofinal-bounds}. If each field is approached only on a compact angular set $U$, first pass to a subsequence of its own terminals converging in angle to a point of $U$. Further subsequences in $R$ yield the corresponding bounds by the minimum and maximum over the supports at $U$. In particular the vertices of every ray can test every of its accumulation directions. A smooth accumulation direction gives the spatial linear asymptote of that ray, on the same event at all roots and rays.
+
+\section{Planar order and the areas on lattice faces}\label{sec:order}
+\begin{lemma}[Circular order and variation of Busemann differences]\label{lem:variation}
+On $\Omega_{\mathrm{metric}}$, ends have a canonical counterclockwise planar circular order compatible with rooted geodesic trees. For every finite cyclically ordered list of distinct ends $g_1,\dots,g_k$ ($g_{k+1}:=g_1$) and every $x,y\in\Z^2$,
+\begin{equation}\label{eq:variation}
+  \sum_{i=1}^k\bigl|B_{g_{i+1}}(x,y)-B_{g_i}(x,y)\bigr|\leq 2\bigl(\max_i B_{g_i}(x,y)-\min_i B_{g_i}(x,y)\bigr)\leq 4\,T(x,y)\,.
+\end{equation}
+In particular, four cyclically ordered ends cannot have Busemann values strictly alternating across a threshold.
+\end{lemma}
+\begin{proof}
+Two rays have connected intersection by uniqueness between every two common vertices. An infinite common subpath of two one-sided simple rays is a common tail. Finitely many distinct ends therefore have disjoint proper tails after their last exits from a square enclosing all roots and pairwise intersections. Use the squares $[-R-\tfrac12,R+\tfrac12]^2$ to obtain distinct exit points. Their cyclic order is independent of the square and representatives. Compare every two choices with first arrivals on a larger square enclosing all the discarded finite prefixes and common-tail mergers. Disjoint arcs from the inner boundary to the outer boundary of an annulus preserve cyclic order, by planar separation. Apply this first-hit test to the remaining tails of both choices.
+
+We will use the following side test. If two such tails are joined by a finite simple arc making a proper simple line, the late tails of two other distinct ends are on the same side exactly when those ends are in the same one of the two cyclic intervals between the bounding ends. Choose a transverse square containing the connector, roots and mutual intersections. Keep the bounding tails after last exit and replace the discarded middle by a chord inside the square. For this new line the two arcs of the square boundary give the side test directly. The old and new lines agree outside a larger disk containing all discarded portions, including their excursions outside the first square. For remote points on the test tails, the parity of crossings on a transverse joining path outside that disk thus agrees for both lines. Jordan separation identifies this parity with separation of the points. This proves the test, including when several ends have the same limiting direction.
+
+Fix $x,y\in\Z^2$ and put $V(z):=T(x,z)-T(y,z)\in[-T(x,y),T(x,y)]$. Every vertex $z$ in a strict sublevel $\{V<s\}$ stays in $\{V<s\}$ along $\G(z,x)$ (since $T(x,w)-T(y,w)\leq T(x,z)-T(z,w)-(T(y,z)-T(z,w))=V(z)$ for $w\in\G(x,z)$), so $\{V<s\}$ is connected through $x$. By symmetry $\{V>s\}$ is connected through $y$. If four cyclically ordered ends strictly alternated across $s$, their late tails would alternate between $\{V<s\}$ and $\{V>s\}$. Connecting the two low tails through $x$ inside $\{V<s\}$ and loop-erasing produces a proper simple bi-infinite curve in $\{V<s\}$ separating the two high tails, preventing them from connecting in the disjoint set $\{V>s\}$. Thus the step function on the circle taking values $B_{g_i}(x,y)$ crosses each threshold $s\in(-T(x,y),T(x,y))$ distinct from the finitely many listed values at most twice. There are no crossings outside the range of the listed values. Integrating over $s$ yields~\eqref{eq:variation}.
+\end{proof}
+
+
+For measurable rays the equality of two ends is a countable test for equality of tails. Circular order is Borel by the last exits in the preceding proof. The same annular comparison allows a fixed Euclidean half-line as an additional arc whenever its late part is disjoint from the tails. In particular, if all the limiting directions of a finite collection lie in a closed arc missing $v$, cut its order at a half-line in direction $v$. Translating the initial point of that half-line does not change the resulting linear order. On a sufficiently large square both cut points are in the same open angular sector free of tails, and the arcs to the next larger square preserve circular order.
+
+\begin{lemma}[Four extreme slopes]\label{lem:quad}
+On a sample with the metric and end order above, suppose a collection of ends has Busemann functions with distinct spatial slopes that are extreme points of the dual ball. Their circular orders in the plane and on the dual boundary agree up to a common reversal. For countably many prescribed covariant families on a full event, the orientation of every reference triple is deterministic almost surely.
+\end{lemma}
+\begin{proof}
+Four distinct extreme points are the vertices of a convex quadrilateral with no three collinear, since a middle point on a line segment could not be extreme. Among its three pairings, only the diagonals intersect. If the physically alternating pairs were a different pairing, their two closed segments would be disjoint. Strict separation gives $v\in\R^2$ and a threshold strictly separating the evaluations at $v$ of these two pairs. At the pair $(0,\lfloor nv\rceil)$, the four costs divided by $n$ converge to those evaluations. They would alternate strictly for large $n$, contrary to Lemma~\ref{lem:variation}. Thus every quartet has the same opposite pairs in both orders.
+
+Fix three members. Each other member lies in the corresponding open arc between two of the three, since the pair of its incident arc endpoints separates it from the third member in the quartet. For two members of the same arc, their order from its first endpoint is determined by the opposite pairs in the quartet with its two endpoints. This proves the assertion with the orientation chosen on the original triple. A triple's orientation is a Borel last-exit test. Translating covariant coalescing families preserves it, so full-group ergodicity makes the sign constant almost surely.
+\end{proof}
+
+\subsection{The area of the offsets giving three colors on a face}\label{subsec:bulk}
+For three distinct ends $a,b,d$, each with representatives from every vertex, take their counterclockwise order and write $\phi_i(w)=B_i(0,w)$. At each lattice vertex take the color with largest score among
+\begin{equation}\label{eq:colors}
+                    \phi_a,\qquad \phi_b-s,\qquad \phi_d+t .
+\end{equation}
+Omit the countable union of vertex tie lines in the $(s,t)$-plane. We apply this identity to ends with representatives from every vertex. From each strict winning vertex follow its representative. Its own field increases by the full cost, and each competitor increases by at most that cost. The ray therefore stays strictly in its original color and joins the corresponding common tail.
+
+For colors $i,j$, give an oriented bond value $I_{ij}=1$ on an $i$-to-$j$ transition, $-1$ on the reverse and zero otherwise. On a closed walk the sums of $I_{ab},I_{bd},I_{da}$ are equal by balance of arrivals and departures. On a counterclockwise unit face $F$,
+\begin{equation}\label{eq:face-index}
+            \sum_{xy\in\partial F}I_{ab}(xy)
+                ={\bf1}_{\{F\text{ has vertices of all three colors}\}} .
+\end{equation}
+If a color is missing, use the balance identity. Otherwise join the center of $F$ by straight segments to one vertex of each color and continue from each along the path in its own color. The three simple proper arcs meet only at the center. The short segments have interiors in the open face and the three continuations are vertex-disjoint. Their order at the center agrees with that of their tails. Truncate at first hits of a square beyond all initial connectors to the tails. The disjoint-arc order from a small circle about the center gives the order at those hits. A larger square enclosing all excursions up to the three last exits from the first gives this same order at its first hits and the last-exit order of the tails, by annular separation. A color repeated at opposite vertices would give opposite orders according to which vertex was chosen. The repeated vertices are therefore adjacent and the three color blocks occur as $a,b,d$. This gives the sign in \eqref{eq:face-index}.
+
+Write $H_F(a,b,d)$ for the area of the offsets giving three strict colors. On each oriented bond $xy$, put $D=T(x,y)$ and extend every potential by
+\begin{equation*}
+             f(h)=\max\{f(x)-h,\ f(y)+h-D\},\qquad 0\leq h\leq D .
+\end{equation*}
+Domination gives the stated endpoint values. Reversal reverses the interpolation, and taking a maximum of scores commutes with this extension. In the interior only the two endpoint winners can therefore win, in their endpoint order. More explicitly each potential changes slope from $-1$ to $+1$ at $(D-f(y)+f(x))/2$. The difference between every two interpolants is monotone on the bond. Its total variation there is the absolute difference of its endpoint values.
+
+On $\partial F$ use $J=\phi_b-\phi_a,\ A=\phi_a-\phi_d$. At a crossing of $J=s$, the first two scores exchange as winners if and only if $t<A$, with sign the change of $J$. The finitely many breakpoint levels and triple ties on the interpolated edges give offset sets of area zero (points in $s$ and finitely many line segments in the offset plane). Cut off $t$ below a constant $t_0<\min A$ on the boundary. Below it the third color is absent and the signed count is zero. Integrating \eqref{eq:face-index} in $t$ and then in $s$ on each linear piece gives $\oint(A-t_0)\,dJ$. Integration by parts on this closed path yields
+\begin{equation}\label{eq:face-area}
+ H_F(a,b,d)=\oint_{\partial F}
+       \big(\phi_a\,d\phi_b+\phi_b\,d\phi_d+\phi_d\,d\phi_a\big).
+\end{equation}
+The area for three distinct colors is invariant under permuting the scores. Subtract the new first offset. The other two offsets are related to the old pair by a linear map with integer matrix and integer inverse.
+
+For a finite cyclic list of distinct represented ends in counterclockwise order, put $f_i=B_i(0,\cdot)$, read $i$ modulo the list length, and sum $\oint_{\partial F} f_i\,df_{i+1}$ over $i$. For zero or one end use zero, and for two the sum is the integral of an exact differential and is zero. In every list with at least two ends, inserting $k$ between $i$ and $i+1$ adds exactly $H_F(i,k,i+1)$ by \eqref{eq:face-area} and integration by parts. Thus insertion preserves all lower bounds on the list sum. For a measurably enumerated covariant collection $\mathcal H$ as in Lemma~\ref{lem:collection}, including finite unions and additional prescribed covariant families, let $H_F$ be the supremum of these nonnegative sums. It is measurable by countable finite lists, the order test and the integral of piecewise linear functions. It has the same law at every ordinary face, since translations add only constants to the potentials, and the integral of an exact increment around a face is zero.
+
+\subsection{Comparison with a walk on one column}\label{subsec:expected}
+Write $R(x,y)$ for the range of $B_i(x,y)$ over the collection, with zero for an empty collection. Take signed unit axes $a,b=\Rot a$ and $v=a+\beta b,\ |\beta|\leq1$. For $x=ja+kb$ on the perimeter of $Q_N=[0,N]^2$ in these axes put $\pi x=(k-\lfloor\beta j\rfloor)b$. Its displacement to $x$ is $jv+O(1)$. The hypothesis we use is
+\begin{equation}\label{eq:strip}
+              \max_{x\in\partial Q_N}R(\pi x,x)=o(N)
+                        \quad\text{almost surely}.
+\end{equation}
+We show that every triple has area zero on every face. A perimeter step $xy$ projects to a unit step or a stay. For one finite list let $f_i,g_i$ be its potentials along the perimeter and the projected column walk, interpolated as above with a common step parameter in $[0,1]$ and constant on a stay. Summing the integrals over unit faces cancels interior bonds. The projected integrals vanish because the closed column walk traverses each edge equally often in both directions. Set $h_i=(f_i+g_i)/2,\ d_i=f_i-g_i$. Subtracting the closed integrals and integrating by parts gives the finite identity
+\begin{equation*}
+ \sum_i\oint (f_i\,df_{i+1}-g_i\,dg_{i+1})
+             =\oint\sum_i d_i\,d(h_{i+1}-h_{i-1}).
+\end{equation*}
+The cross terms before integration by parts are $d_i\,dh_{i+1}+h_i\,d(d_{i+1})$. In the sum on the right a common value can be subtracted from all $d_i$ at each point, since the differentials sum to zero.
+
+On the step $xy$ put $S_{xy}=T(x,y)+T(\pi x,\pi y)$. At its start, the range of the $d_i$ is at most $R(\pi x,x)$, and each $d_i$ changes by at most $S_{xy}$ throughout the step. The total variations of the differences $f_{i+1}-f_i$, summed in $i$, are at most $4T(x,y)$ by monotonicity on the step and \eqref{eq:variation}. The corresponding sum for $g$ is at most $4T(\pi x,\pi y)$. Splitting each $h_{i+1}-h_{i-1}$ at $h_i$ thus bounds its total variation summed in $i$ by $4S_{xy}$. Subtract $d_1$ from all coefficients in the identity. The absolute step contribution is at most $4[R(\pi x,x)+2S_{xy}]S_{xy}$, independently of the list.
+
+On the finitely many faces of $Q_N$ take the union of finite lists witnessing every strict lower bounds on the respective suprema. Insertion preserves those bounds. Taking suprema gives
+\begin{equation*}
+ \frac1{N^2}\sum_{F\subset Q_N}(H_F\wedge1)
+ \ \leq\ \frac{4\max_{\partial Q_N}(R(\pi x,x)+2S_{xy})}{N}\,
+                      \frac{\sum_{\partial Q_N}S_{xy}}{N}.
+\end{equation*}
+The first factor tends to zero by \eqref{eq:strip} and \eqref{eq:boxshape} for unit steps inside $K_{2N+2}$. The second has bounded expectation by stationarity, integrability of ordinary neighboring distances and the $4N$ deterministic steps. Their product tends to zero in probability. The left side is bounded by one and has mean $\Ee(H_F\wedge1)$ for every $N$. This proves the claim for the whole collection, simultaneously over the countable faces.
+
+\subsection{A face with three strict colors}\label{subsec:positive}
+Suppose $a,b,d$ are distinct ends with representatives from every root. The following argument uses them in every specified order. Choose an edge $xy$ on a representative of $b$ which differs from the first step of the $a$-ray from $x$. Such a step exists since the two ends differ. By Lemma~\ref{lem:compactness},
+\begin{equation*}
+             (B_b-B_a)(x,y)=\omega_{\{x,y\}}-B_a(x,y)>0 .
+\end{equation*}
+Take $s$ strictly between $(\phi_b-\phi_a)(x)$ and $(\phi_b-\phi_a)(y)$, avoiding all vertex ties. In the comparison of $\phi_a,\phi_b-s$ the $a$-ray from $x$ and the $b$-ray from $y$ keep their own strict colors by calibration. They are disjoint. On each ray the cost from its start minus the $B_d$ increment is strictly positive at a finite vertex and is nondecreasing thereafter, by Lemma~\ref{lem:compactness}. Take $\eta>0$ below both positive values. With $P=\max(\phi_a,\phi_b-s)$, choose
+\begin{equation*}
+ \min_{w=x,y}(P-\phi_d)(w)<t<\min_{w=x,y}(P-\phi_d)(w)+\eta
+\end{equation*}
+outside all remaining ties. In the full comparison at least one of $x,y$ now has color $d$. Past the two finite witnesses the rays have colors $a,b$ because $P-\phi_d$ has gained at least $\eta$ from its value at the respective start.
+
+The two rays joined by $xy$ make a proper simple line from the $a$-tail to the $b$-tail. Write $V$ for the side away from the $d$-tail, which meets this line only finitely often. Only finitely many vertices on the line have color $d$. Every vertex $z$ of color $d$ in $V$ follows its representative in that color to the common $d$-tail. Thus it is an ancestor of one of those finitely many vertices $w$, with $B_d(z,w)=T(z,w)$.
+
+If $V$ has only finitely many such vertices $z$, some unit face has positive area for this triple. Orient the line from the $a$-tail to the $b$-tail. The signed count of $a$-to-$d$ transitions along it is one. Up to $x$ the only colors are $a,d$, and $y$ and its remaining ray have only $b,d$. If $x$ is $a$, the connector to $y$ contributes one. If $x$ is $d$, the count up to $x$ already equals one. Sum the same transitions around the faces with interiors in $V$ incident to a $d$-vertex. This is a finite sum. Contributing bonds off the line cancel, and contributing line bonds occur once in a consistent orientation. The absolute sum is one. A face missing one color gives zero by the closed-walk balance. A face with three strict colors persists for an open set of offsets, so its area is positive, also in the counterclockwise order of the ends by the offset change after \eqref{eq:face-area}.
+
+We use two sufficient conditions for the finiteness just used.
+
+\emph{(a) Finite ancestors.} If the $d$-family has finite ancestor sets, take the union of those of the finitely many $w$ on the line.
+
+\emph{(b) Three ends of a common spatial slope.} Suppose all three fields have spatial linear part $r$. By calibration and rooted shape their directions lie in $S_r$, an arc of width at most $\pi/2$. Cut the order at a half-line opposite this arc and take the first two ends as $a,b$. By the side test of Lemma~\ref{lem:variation}, the third tail and the remote half-line are on the same side of the joined line. All limiting directions of sites in the other side $V$ lie in $S_r$. A cone about $S_r$ of slightly larger width less than $\pi$ contains the tails eventually in its angular interior. Translating its vertex sufficiently far backwards includes the tails and the bounded remaining part of the line. Its open complement is connected and contains the remote half-line. Shrink the enlargement to $S_r$. If infinitely many sites in $V$ had the third color, some escaping sequence would have a common first hit $w$ on the line and a limiting direction $v\in S_r$. Calibration from those sites to $w$ gives $B_d(w,z)=-T(w,z)$. Dividing by $|z-w|$ gives $r(v)=-\mu(v)$, whereas $r(v)=\mu(v)>0$. This proves the required finiteness.
+
+\subsection{The orientation of three families}\label{subsec:orient}
+For a form $r$ write $n_r=(r(e_1),r(e_2))$ for its gradient. Since $\Sdual$ is the boundary of a convex body with the origin in its interior, three distinct noncollinear points $r_1,r_2,r_3\in\Sdual$, in particular three distinct extreme points of the dual ball, are in counterclockwise order exactly when $\det(n_{r_2}-n_{r_1},n_{r_3}-n_{r_1})>0$, by \textup{(T5)}. Three distinct extreme points of the dual ball are not collinear. The planar order of distinct ends in Lemma~\ref{lem:variation} is the cyclic order of the last visits of their rays to $K_n$, for all large $n$. Indeed the step after a last visit to $K_n$ crosses $\partial[-n-\frac12,n+\frac12]^2$ at its midpoint, and this map from the last-visit sites preserves cyclic order along the boundary. After this crossing the path never re-enters the closed square $[-n-\frac12,n+\frac12]^2$, so the crossing is the last exit used in Lemma~\ref{lem:variation}. At a corner site of $\partial K_n$ either outward step preserves the order, and distinct ends have distinct last-visit sites for all large $n$. Since $K_n$ is star-shaped about $0$, the order along $\partial K_n$ is the order of arguments.
+
+\begin{lemma}[Orientation]\label{lem:orient}
+Let $G_a,G_b,G_d$ be covariant coalescing families whose Busemann functions are linear to distinct extreme points $r_a,r_b,r_d$ of the dual ball. Almost surely their ends are in counterclockwise planar order $a,b,d$ if and only if $r_a,r_b,r_d$ are in counterclockwise order on $\Sdual$.
+\end{lemma}
+\begin{proof}
+The three ends are distinct, since coalescing rays have the same Busemann function. Write $n_i=n_{r_i}$ and $\Delta=\det(n_b-n_a,n_d-n_a)\neq0$. Let $A$ be the Borel event that the ends are in counterclockwise order $a,b,d$. We show that $\Delta<0$ implies $\Pp(A)=0$. Applied to the order $a,d,b$, with determinant $-\Delta$, this also gives the converse, since three distinct ends are in one of the two cyclic orders.
+
+Put $\phi_i=B_i(0,\cdot)$ and $Q_N=[0,N]^2$. On each perimeter bond $xy$ of $Q_N$, traversed counterclockwise, extend the three potentials as in Section~\ref{subsec:bulk} with the common parameter $h\in[0,T(x,y)]$, and let $\psi_i$ be the value of $r_i$ at the point $x+h(y-x)/T(x,y)$ of the straight bond. All integrals below are Riemann--Stieltjes integrals of continuous piecewise linear functions on the closed parameter circle. Put
+\begin{equation}\label{eq:perimeter-area}
+ I_N=\oint_{\partial Q_N}\big(\phi_a\,d\phi_b+\phi_b\,d\phi_d+\phi_d\,d\phi_a\big).
+\end{equation}
+On $A$, summing \eqref{eq:face-area} over the unit faces of $Q_N$ cancels the interior bonds, since reversal reverses the interpolation. Thus $I_N=\sum_{F\subset Q_N}H_F(a,b,d)\geq0$ on $A$. The same integral for the $\psi_i$ is $N^2\Delta$, since $\oint_{\partial Q_N}\psi_a\,d\psi_b=N^2\det(n_a,n_b)$ by Green's formula.
+
+We bound the difference. For continuous functions of bounded variation on a closed circle, $\oint f\,dg=-\oint g\,df$ and $|\oint f\,dg|\leq\sup|f|\,V(g)$, where $V$ is total variation. With $e_i=\phi_i-\psi_i$ and $\oint\phi_i\,d\phi_j-\oint\psi_i\,d\psi_j=\oint e_i\,d\phi_j-\oint e_j\,d\psi_i$,
+\begin{equation*}
+ |I_N-N^2\Delta|\leq\sum_{i}\sup|e_i|\,\bigl(V(\phi_{i+1})+V(\psi_{i-1})\bigr),
+\end{equation*}
+with $i$ read cyclically in $a,b,d$. On a bond the interpolant decreases and then increases, with its break in $[0,T(x,y)]$ by domination, so its variation there is exactly $T(x,y)$. Hence $V(\phi_i)\leq S_N:=\sum_{xy\subset\partial Q_N}T(x,y)$. With $c_1=\max_i(|r_i(e_1)|+|r_i(e_2)|)$, $V(\psi_i)\leq4c_1N$. On a bond $|\phi_i(h)-\phi_i(x)|\leq T(x,y)$ and $|\psi_i(h)-\psi_i(x)|\leq c_1$. Thus
+\begin{equation*}
+ \sup|e_i|\leq\varepsilon_N:=\max_i\max_{w\in\partial Q_N}|B_i(0,w)-r_i(w)|
+   +\max_{x\sim y,\ x,y\in K_{N+1}}T(x,y)+c_1 .
+\end{equation*}
+The first term is $o(N)$ almost surely by \eqref{eq:asymp-linear} for the three families, since $|w|\leq\sqrt2N$. The second is at most $\mu(e_1)+o(N)$ by \eqref{eq:boxshape}. So $\varepsilon_N/N\to0$ almost surely. By stationarity and $T(x,y)\leq\omega_{\{x,y\}}$, $\Ee S_N\leq4N\max_{e\ni0}\Ee\omega_e$. The perimeter variation is thus $O_P(N)$, not almost surely $O(N)$, and
+\begin{equation*}
+ \Bigl|\frac{I_N}{N^2}-\Delta\Bigr|\leq3\,\frac{\varepsilon_N}N\,\frac{S_N+4c_1N}N\longrightarrow0
+ \quad\text{in probability.}
+\end{equation*}
+If $\Delta<0$, then $\Pp(A)\leq\Pp(I_N\geq0)\leq\Pp(|I_N/N^2-\Delta|\geq|\Delta|)\to0$.
+\end{proof}
+
+Thus the reversal allowed in Lemma~\ref{lem:quad} does not occur for covariant coalescing families: it is excluded by the sign of the nonnegative face areas. The proof uses no ergodicity.
+
+\section{Ordinary paths to a prescribed direction}\label{sec:contours}
+\begin{theorem}\label{thm:exclusion}
+Fix a nonempty compact set $U$ of differentiability directions with one common supporting form $r$, or let $U=\{u\}$ for a corner direction $u$. In the first case $D_x(U)$ consists of the ray from $x$ of a single covariant coalescing family of slope $r$. In the second it consists of the rays of two such families, with slopes the two endpoints of $I_{u/\mu(u)}$. The assertions hold simultaneously at all roots, on a full event for the prescribed $U$. Each family has finite ancestor sets.
+\end{theorem}
+
+\subsection{Ordering finitely many ends and counting ancestors}\label{subsec:ancestry}
+For a finite covariant collection of ends from Lemma~\ref{lem:collection} with directions in a fixed closed semicircle, cut its circular order at a half-line pointing strictly outside that semicircle. As proved after Lemma~\ref{lem:variation}, translating the initial point of this half-line preserves the order. The cardinality is a measurable tuple test and a constant almost surely by full-group ergodicity. The member with $i-1$ distinct predecessors is a Borel selection by taking its first index in the enumeration. Two representatives at one root coincide up to a common tail vertex by finite uniqueness, and coincide thereafter by the choice of that vertex. Thus the ordered families themselves are covariant, and Lemma~\ref{lem:cocycle} gives deterministic supporting slopes.
+
+For every one such covariant coalescing family, write $s(x)$ for its first successor. Its rays follow the same suffix once they meet by finite uniqueness. The set $I$ of sites with infinitely many ancestors is a measurable covariant set by the countable visit tests. The successor of a site in $I$ belongs to $I$, and finite degree gives each site in $I$ at least one predecessor in $I$. By stationarity,
+\begin{equation*}
+ \Ee\sum_{e\in\Sigma_4}{\bf1}_{\{-e\in I,\ s(-e)=0\}}
+  =\sum_{e\in\Sigma_4}\Pp(0\in I,\ s(0)=e)=\Pp(0\in I).
+\end{equation*}
+Thus every site of $I$ has exactly one such predecessor, simultaneously almost surely. Following the unique predecessors and successors gives disjoint simple two-sided geodesics. Since the forward rays all coalesce, $I$ consists of at most one such line. For each visit $x\in I\cap K_n$ count the weight of its departure, truncated at one. All counted edges belong to the minimizing segment from the first visit to the first step following the last visit. Both endpoints belong to $K_{n+1}$. Hence
+\begin{equation}\label{eq:ancestry}
+ 0\leq\frac1{|K_n|}\sum_{x\in I\cap K_n}(1\wedge\omega_{\{x,s(x)\}})
+ \leq \frac{\max_{y,z\in K_{n+1}}T(y,z)}{|K_n|}\ \longrightarrow\ 0
+\end{equation}
+since the maximum is at most $2\max_{z\in K_{n+1}}T(0,z)=O_\omega(n)$ by rooted shape. The empty sum is zero. The left side is bounded by one, and its mean equals $\Ee[{\bf1}_{\{0\in I\}}(1\wedge\omega_{\{0,s(0)\}})]$. Positive weights and countably many translates give finite ancestor sets at every vertex.
+
+\subsection{Families for smooth terminal directions}\label{subsec:finite}
+For every prescribed $U$, the differences of an end in $\mathcal H(U)$ agree at each fixed pair with all sufficiently late ordinary differences on its common approximating sequence, by cancellation at a merger. Thus Section~\ref{subsec:moving} applies even to a different member and pair at each scale. For the projection in \eqref{eq:strip}, pass along every sequence of perimeter vertices to $j/N\to\lambda\in[0,1]$. The displacement divided by $N$ tends to $\lambda v$. To test a nonvanishing range, take two enumerated members whose values are within one of the supremum and infimum, respectively. For each choose an actual terminal at radius $>N^2$ and angular distance $<1/N$ from its prescribed set, with pair error at most one. Pass to limiting directions. If all supporting values at $\lambda v$ agree in these tests, \eqref{eq:cofinal-bounds} contradicts a positive normalized range. A fixed covariant family with spatial form $r$ can also be included. Additivity and its rooted asymptote give $B(\pi x,x)=r(x-\pi x)+o(N)$ uniformly on these boxes.
+
+First let $U$ be compact and smooth with common form $r$. Equation~\eqref{eq:cofinal-bounds} gives spatial linearity to $r$ for every represented end in $\mathcal H(U)$. Calibration puts all its directions in $S_r$, of width at most $\pi/2$. Test $\mathcal H(U)\cup\mathcal H(-U)$ on a vector parallel to $\ker r$, normalized to $a+\beta b,\ |\beta|\leq1$ in signed axes. The forms $r,-r$ for the two sets agree there, so \eqref{eq:strip} holds and all triples have zero area. Three ends within either sign would give positive area by (b). Each sign thus has at most two ends. Ordering them as in Section~\ref{subsec:ancestry} gives finite ancestor sets. Every three in the union would now give positive area by (a). Both signs are nonempty and their forms differ, so each contains exactly one end.
+
+For a finite collection the set of its representatives at each root is closed. Prefix density therefore exhausts $D_x(U)$. More explicitly, prescribe a finite depth at a fixed start. Every sufficiently late terminal has a prefix to that depth of one of the members, since a cofinal violation would have a subsequential prefix limit outside the finite list. For the smooth test the paths converge in prefixes on the whole filter at every start, including through every specified merger of the limiting paths from finitely many starts. In particular, every ray with one prescribed differentiability direction $u$ is in the corresponding family by testing its own vertices tending to $u$. Such rays coalesce, and finite ancestry and Lemma~\ref{lem:compactness} exclude a bigeodesic arm in the same end. This proves both assertions of \textbf{2.2}.
+
+Choose one differentiability direction $v_r$ in the open angular interior of each nontrivial contact $S_r$ and its smooth family $G_r$. There are at most countably many such contacts, by their disjoint angular interiors. The interior points of a straight side of $\partial\B$ have its unique supporting form, since equality of a supporting form at an interior convex combination forces equality at the two endpoints, which span the plane.
+
+\subsection{The two endpoint families at a corner}\label{subsec:means}
+Fix a corner direction $u$ and write $I=I_{u/\mu(u)}$. We first construct a covariant coalescing family at each endpoint of $I$.
+
+Take signed coordinate steps $a,b=\Rot a$ with $a+s b$ pointing along $u$. Put $f(t)=\mu(a+t b)$. For $d=b$ and $d=-b$ let $m=\max_{r\in I}r(d)$. There is a deterministic sequence of smooth directions $u_i\to u$ whose forms $s_i$ satisfy $s_i(d)\to m$. A supporting form at $a+(s+t)b$ bounds the secant of $f$ on $[s,s+t]$ from above by its evaluation on $b$, and each form at $a+sb$ bounds it from below. Compactness of the set of pairs of unit directions and supporting forms at those directions gives $f'_+(s)=\max_{r\in I}r(b)$. The reversed inequality gives $f'_-(s)=\min_{r\in I}r(b)$. On each side take differentiability points of $f$ approaching $s$. Their derivatives tend to the respective one-sided derivative by the secant inequalities for a convex function. Such points exist because its monotone one-sided derivatives have at most countably many jumps. The evaluation at $a+t b$ together with that at $b$ determines the form, so differentiability in this chart is differentiability of the norm there. Use the upper side for $d=b$ and the lower side for $d=-b$.
+
+Let $r$ be the endpoint attaining $m$. Its values on $d$ and on $a+sb$ determine it. Thus $s_i\to r$ by compactness. Take a deterministic subsequence on which the forms are constant, or distinct and in monotone order along a dual arc approaching $r$. If no form repeats infinitely, choose successively nearer forms on one side of $r$ in the angular parametrization. For a constant sequence all corresponding smooth families $H_i$ agree, by applying the unique-family assertion to each two-element set $\{u_1,u_i\}$. In the other case the forms are extreme points of the dual ball, since a line of forms norming a smooth primal direction meets this ball at just that form. Lemma~\ref{lem:quad} puts each finite initial list of the $H_i$ in this order or its reversal. Consequently on the common event for these countably many families, at every $x,y$,
+\begin{equation*}
+             \sum_{i\geq1}|B_{H_{i+1}}(x,y)-B_{H_i}(x,y)|\leq4T(x,y)
+\end{equation*}
+by \eqref{eq:variation}. In both cases $B(x,y)=\lim_i B_{H_i}(x,y)$ exists on the physical weights at all pairs. It is covariant, additive and dominated. Dominated convergence gives $\Ee B(0,q)=r(q)$ on lattice vectors, so Lemma~\ref{lem:cocycle} gives its spatial asymptote.
+
+For fixed $i$, along deterministic lattice roundings tending radially to $u_i$ the paths from all sites of $K_i$ eventually follow $H_i$ past their common merger. The pair differences on $K_i$ then equal $B_{H_i}$. Choose one deterministic terminal $z_i$ of strictly increasing radius beyond $K_i$, within $1/i$ of $u_i$ in angle, so that all these equalities hold with probability at least $1-2^{-i}$. Summable errors give $\Delta_{z_i}\to B$ almost surely at all pairs. The deterministic-sequence assertion of Lemma~\ref{lem:collection} makes the $B$-tight steps a covariant coalescing family of slope $r$, reached in prefixes along this very list at all sites. Every prefix limit of the original $H_i(x)$ is calibrated by $B$, by pointwise convergence on its finitely many steps. Thus these rays too converge at every root to the unique tight word. At each fixed pair their prefixes eventually agree through a common merger of the limit rays, so $B_{H_i}(x,y)=B(x,y)$ eventually. The ancestor sets of the limit family are finite by Section~\ref{subsec:ancestry}. Apply the construction on both sides. The two extrema on the transverse vector $b$ are distinct since the forms agree on $a+sb$ and $I$ is nontrivial.
+
+Include the two families with $\mathcal H(\{u\})$ in the square comparison. Use a vector $v=a+\beta b$ parallel to $u$, choosing the axes with $|\beta|\leq1$. Every supporting form in $I$ agrees on $v$, and the two added families have the same longitudinal evaluations. The moving-start test of Section~\ref{subsec:finite} gives \eqref{eq:strip}. Thus every triple has zero area. Every third end together with these two would give positive area by using an endpoint family as the third color in (a). Hence all ends in $\mathcal H(\{u\})$ are among these two. Prefix density and the deterministic terminal lists give equality at every root with $D_x(\{u\})$. This proves Theorem~\ref{thm:exclusion}. In particular, a ray with this corner as an accumulation direction belongs to one of the two families, by using its own vertices. Finite ancestry excludes a bigeodesic arm in either end.
+
+\paragraph{All-ray linearity.}
+The corners are countable, since their nontrivial dual segments have disjoint relatively open interiors on the dual boundary circle. Intersect their construction events with the metric event and the common comparison event of Section~\ref{subsec:moving}. Every ray at every lattice root has an accumulation direction. A smooth one gives a linear Busemann asymptote by \eqref{eq:cofinal-bounds}. If a corner is an accumulation direction, a subsequence of vertices on the ray puts the ray in one of the two endpoint families at that corner. At either kind of direction, calibration on the ray and rooted shape put every accumulation direction in the resulting contact. Additivity transports the asymptote to zero and the two coordinate evaluations determine it uniquely. This proves \textbf{2.5} on one event.
+
+\subsection{Midpoint decay at fixed additive excess}\label{subsec:midpoint}
+Let $U$ be one of the prescribed compact sets in Theorem~\ref{thm:exclusion}. Work on its event of finite prefix classification and finite ancestor sets. If exact geodesics with both endpoints escaping and forward terminal $z\to U$ visit some fixed square cofinally, extract a subsequence through one vertex $w$ of the square. Finite branching gives a two-sided simple geodesic through $w$ by diagonal extraction in both path directions. From every vertex earlier than $w$ on the oriented line, its forward suffix is a prefix limit to those same terminals, since it is the local limit of the corresponding finite suffixes. Thus infinitely many earlier vertices lie in the union of the one or two finite sets of ancestors of $w$. It follows that every fixed square is eventually avoided in this test. Explicitly, for each fixed square $S$ there is an integer $j=j(\omega,S,U)$ such that for all $|x|,|z|\geq j$ with $\dist(\widehat z,U)<1/j$, $\G(x,z)\cap S=\varnothing$. Failure for every $j$ would give exactly the sequence just excluded. These countable tests give a Borel event of the physical weights.
+
+Put $D_w(x,z)=T(x,w)+T(w,z)-T(x,z)$. We claim that, for each prescribed $U$, on one full event for all $w$,
+\begin{equation}\label{eq:excess-diverges}
+ D_w(x,z)\longrightarrow\infty\qquad
+ |x-w|,|z-w|\to\infty,\quad \dist(\widehat{z-w},U)\to0 .
+\end{equation}
+Fix $w$, an integer $M\geq0$ and $n$ with $\gamma n\delta>M$. In the square $D=w-ne_1+K_{2n}$, process every internal bond once in a fixed order. For bond $e$, let $\lambda_\eta$ be its current conditional law under $\Pp$ given the other weights $\eta$. If its weight exceeds $t$, draw from $\lambda_\eta$ restricted and normalized on $[0,t-\delta)$. Otherwise retain the weight. At a physical input the conditional output is
+\begin{equation*}
+ {\bf1}_{[0,t]}\lambda_\eta+
+ \frac{\lambda_\eta((t,\infty))}{\lambda_\eta([0,t-\delta))}
+               {\bf1}_{[0,t-\delta)}\lambda_\eta
+       \ \leq\ (1+\delta^{-1})\lambda_\eta .
+\end{equation*}
+Clause (vii)(a) supplies the denominator almost surely. Take a measurable default on the exceptional sections. Integrating a nonnegative test shows that an input dominated by $C\Pp$ gives output dominated by $C(1+\delta^{-1})\Pp$. Thus the finite sweep has absolutely continuous output and it satisfies exact avoidance for this $D,U$ almost surely. Each old high bond in $D$ loses more than $\delta$, since it is processed exactly once, and all other changes are decreases or zero.
+
+On the translated (vii)(b) event at scale $n$, the old geodesic from $w$ to every $z$ outside $D$ uses more than $\gamma n$ high internal bonds before or at its first outer-boundary hit. $w$ is on the inner boundary, the prefix is itself minimizing, and its length is at least $n$. If $D_w(x,z)\leq M$, the old route through $w$ now has cost strictly below the old $T(x,z)$. Every new minimizing path must visit $D$, since a path avoiding it keeps its old cost. A cofinal sequence of such pairs would violate exact avoidance for the single output configuration. The input event of such a sequence is Borel, using integer radii and angular tolerances $1/j$. Its probability is at most the failure probability of the translated (vii)(b) event. Let $n\to\infty$, then count $M,w$, to get \eqref{eq:excess-diverges}. Absolute continuity was used at each finite $n$.
+
+In particular, for every fixed $M<\infty$,
+\begin{equation}\label{eq:near-midpoint}
+ \lim_{R\to\infty}\sup_{|z|\geq R}
+     \Pp\bigl(\exists\,|x|\geq R:\ D_0(x,z)\leq M\bigr)=0 .
+\end{equation}
+Otherwise take deterministic $R_j,z_j$ witnessing the violation and pass to a subsequence whose directions converge to a prescribed $u$. For the prescribed singleton $U=\{u\}$, \eqref{eq:excess-diverges} makes the event indicators eventually zero. Bounded convergence proves the claim. At $M=0$, positivity and finite uniqueness identify zero excess with the ordinary geodesic visiting zero. This proves \textbf{2.1} for both deterministic escaping sequences at arbitrary relative rates. Exact avoidance above already gives the case $M=0$ by the same subsequence argument.
+
+\subsection{Geodesics on a straight line}\label{subsec:lines}
+On $\Omega_{\mathrm{metric}}$ every minimizing walk from $0$ to $v$ is simple by positivity, hence equal to $\G(0,v)$. For $v\in\Z^2\setminus\{0\}$ and a set $L\subseteq\Z^2$ let $N(v,L)$ be the number of vertices of $\G(0,v)$ in $L$. Write $[0,v]$ also for the lattice points of the chord, $\Lambda_v=\Z^2\cap\R v$, and $\Lambda_v^M=\{z\in\Lambda_v:\|z\|_\infty\leq M|v|\}$ for real $M$.
+
+\begin{corollary}\label{cor:lines}
+As $|v|\to\infty$ over $\Z^2$\textup{:}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Ee N(v,[0,v])=o(|v|)$;
+\item $\Ee N(v,\Lambda_v^M)=o(|v|)$ for every fixed real $M$;
+\item $\Pp(N(v,\Lambda_v)>\epsilon|v|)\to0$ for every $\epsilon>0$;
+\item if in addition there is $a_0>0$ with $\Pp(\omega_e\geq a_0)=1$ for every $e\in E$, then $\Ee N(v,\Lambda_v)=o(|v|)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(ii) For $M<0$ the set is empty, and $\Lambda_v^0=\{0\}$. Let $M>0$. The sites of $\Lambda_v$ are the integer multiples of a primitive vector of length at least one, so a disk of radius $\rho$ contains at most $2\rho+1$ of them, and $|\Lambda_v^M|\leq2\sqrt2M|v|+1$, uniformly in the slope. For a fixed $z\in\Lambda_v$, stationarity under $\theta_z$ and $\G_{\theta_z\omega}(-z,v-z)=\G_\omega(0,v)-z$ give $\Pp(z\in\G(0,v))=\Pp(0\in\G(-z,v-z))$. Put
+\begin{equation*}
+ p(R)=\sup_{|y|\geq R}\Pp\bigl(\exists\,|x|\geq R:\ 0\in\G(x,y)\bigr),
+\end{equation*}
+which tends to zero by \eqref{eq:near-midpoint} at $M=0$, since $D_0(x,y)=0$ exactly when $0\in\G(x,y)$. At most $2(2R+1)$ sites of $\Lambda_v$ are within distance $R$ of $0$ or of $v$. By Tonelli,
+\begin{equation*}
+ \Ee N(v,\Lambda_v^M)=\sum_{z\in\Lambda_v^M}\Pp\bigl(0\in\G(-z,v-z)\bigr)
+   \leq 2(2R+1)+(2\sqrt2M|v|+1)\,p(R).
+\end{equation*}
+Divide by $|v|$, let $|v|\to\infty$ at fixed $R$, and then let $R\to\infty$.
+
+(i) Every lattice point $z$ of the chord has $|z_j|\leq|v_j|\leq|v|$, so $[0,v]\subseteq\Lambda_v^1$.
+
+(iii) Let $c_0|z|\leq\mu(z)\leq c_1|z|$. By rooted shape at $0$, $C=\sup_z[|T(0,z)-\mu(z)|-c_0|z|/2]_+$ is finite almost surely. Every $z\in\G(0,v)$ has $T(0,z)\leq T(0,v)$, so $c_0|z|/2-C\leq(c_1+c_0/2)|v|+C$. With the deterministic $M=2c_1/c_0+2$, on $\{4C\leq c_0|v|\}$ we get $\G(0,v)\subseteq K_{M|v|}$, hence $N(v,\Lambda_v)=N(v,\Lambda_v^M)$. By Markov's inequality and (ii),
+\begin{equation*}
+ \Pp\bigl(N(v,\Lambda_v)>\epsilon|v|\bigr)\leq\frac{\Ee N(v,\Lambda_v^M)}{\epsilon|v|}+\Pp(4C>c_0|v|)\longrightarrow0 .
+\end{equation*}
+No lower bound on the weights is used.
+
+(iv) The countably many edges have weight at least $a_0$ simultaneously almost surely, so $\G(0,v)$ has at most $T(0,v)/a_0$ edges and $X_v:=N(v,\Lambda_v)/|v|\leq(1+T(0,v)/a_0)/|v|$. Let $p=2+\varepsilon$ from \textbf{A2}\textup{(ii)}. A coordinate path from $0$ to $v$ has $\|v\|_1\leq\sqrt2|v|$ edges, so Minkowski's inequality gives $\|T(0,v)\|_p\leq\sqrt2|v|\max_{e\ni0}\|\omega_e\|_p$. Hence $K:=\sup_{|v|\geq1}\|X_v\|_p<\infty$. For $\eta>0$, H\"older's inequality gives
+\begin{equation*}
+ \Ee X_v\leq\eta+\Ee[X_v{\bf1}_{\{X_v>\eta\}}]\leq\eta+K\,\Pp(X_v>\eta)^{1-1/p},
+\end{equation*}
+and the last probability tends to zero by (iii). Let $\eta\downarrow0$. No independence is used.
+\end{proof}
+
+\section{All ends and ordinary terminal limits}\label{sec:consequences}
+
+\subsection{Simultaneous realization of the extreme slopes}\label{subsec:probe}
+Write $E_*$ for the extreme points of the dual ball. Its nonextreme boundary points form the relative interiors of its nontrivial supporting segments $I_p$, since a segment in the boundary belongs to a supporting line at every interior point of the segment. Their disjoint open arcs on the dual boundary circle are countable, and $E_*$ is compact. A nontrivial supporting segment determines its unique primal corner by its supporting line, so the primal corners are countable. A vector exposes a single form of the dual ball exactly when its direction has a unique norming form. Thus the exposed points are exactly the tangent forms. Every other extreme point lies at the end of a nontrivial supporting segment. Every supporting line there has more than one point of contact, since singleton contact exposes its point. The preceding one-sided derivatives give approximation of each such endpoint by tangent forms. Thus $E_*$ is their closure.
+
+On the common full event in the proof of \textbf{2.5}, every realized slope is extreme, either a tangent form or one of the two identified corner forms.
+
+Fix every direction $u$ on this event, including one chosen from the weights. For $g\in D_x(\{u\})$, pass along a defining sequence to joint pointwise limit increments $P$ by countable diagonal compactness and domination at each pair. Every prefix of $g$ from $x$ occurs eventually on that sequence, so $P$ calibrates $g$. By \eqref{eq:cal-upper}, $B_g(x,y)\leq P(x,y)$ for every site $y$. At $y=x-\lfloor nu\rceil$, the upper bound for $P(x,y)/n$ from \eqref{eq:cofinal-bounds} is $-\mu(u)$ in the limit. Linearity and $r(g)\leq\mu$ give $r(g)(u)=\mu(u)$. Since each $D_x(\{u\})$ is nonempty, every tangent form is realized at every root. The remaining extreme forms are the corner endpoints already obtained. Thus $\Cset_x=D=E_*$ at all roots on this event.
+
+\subsection{Uniqueness for a fixed form and the cardinality}\label{subsec:uniqueness}
+Fix $r\in E_*$. Every ray of this slope has all its directions in $S_r$. If this contact is a singleton, add its prescribed smooth event if it is smooth. Its unique smooth family or its two corner families of different slopes give exactly one candidate of slope $r$ at each root. For a nontrivial contact take the distinguished $v_r,G_r$ of Section~\ref{subsec:finite}. Cover its smooth directions by countably many compact sets, exhausting the open angular interior and adding each smooth endpoint. Adjoin $v_r$ to each set. Each enlarged set has just one smooth family, and it equals $G_r$, since it contains every ordinary prefix limit to $v_r$. For a nonsmooth endpoint $u$, take smooth directions in the interior of $S_r$ tending to $u$, each paired with $v_r$. Their families equal $G_r$. Each finite prefix of $G_r(x)$ thus occurs on ordinary paths to arbitrarily large terminals arbitrarily close in angle to $u$, so $G_r(x)\in D_x(\{u\})$. The corner classification identifies it with the sole candidate there of slope $r$. This covers every possible accumulation direction and proves prescribed-slope uniqueness at all roots on its event. In particular every two prescribed covariant coalescing families with this slope agree there. Together with simultaneous realization this is \textbf{2.6}. Write $G_r$ for the prescribed covariant family thus identified, using its smooth direction, its endpoint family at a corner or its chosen direction in the interior of the face, as applicable.
+
+If $D$ is countable, intersect its individual uniqueness events. If $D$ is uncountable, its compactness gives $|D|=2^{\aleph_0}$ by the perfect set theorem, and the space of step paths gives the same upper bound for the ray count. Hence every root has exactly $|D|$ rays on one event in either case. This is \textbf{2.4}.
+
+\subsection{Circular order and uniformity on boxes}\label{subsec:grid}
+
+
+Choose a deterministic countable dense $Q\subset E_*$ including both endpoints of every nontrivial $I_p$ and four rotated tangent forms. Add the countably many uniqueness and spatial asymptote events for $G_q$, $q\in Q$, and the events of Lemma~\ref{lem:orient} for all triples of distinct members of $Q$. Let $c\neq d$ in $E_*$ have no point of $E_*$ strictly counterclockwise between them. That open dual arc consists of nonextreme points, so it lies in the relative interior of one nontrivial $I_p$, and it equals this relative interior since the endpoints of $I_p$ are extreme. Thus $c,d$ are the endpoints of $I_p$ and belong to $Q$. At least two of the four rotated forms differ from $c,d$; they are strictly counterclockwise between $d$ and $c$. Let $q$ be one. By Lemma~\ref{lem:orient} the ends of $G_c,G_d,G_q$ are in counterclockwise order $c,d,q$ at every root. A ray of slope $c,d$ or $q$ is the specified one by uniqueness. Every other ray $g$ has an extreme slope $r(g)$ distinct from $c,d,q$. By Lemma~\ref{lem:quad} the four ends are in the counterclockwise order of their slopes or in its reversal, and the reversal would reverse the order of $G_c,G_d,G_q$. So they are in the counterclockwise order of their slopes. Since $r(g)$ is not strictly counterclockwise between $c$ and $d$, the end of $g$ is not strictly counterclockwise between those of $G_c$ and $G_d$. The open counterclockwise interval of ends from $G_c$ to $G_d$ is therefore empty at all roots. This is the gap conclusion for the realized set. Lemma~\ref{lem:oriented} allows arbitrary versions of the endpoint families.
+
+In fact on this event, for every fixed finite $A$,
+\begin{equation}\label{eq:all-uniform}
+ \sup_{\substack{x\in\Z^2,\ g\in\Tree_x\\ y,z\in K_{AN}}}
+           |B_g(y,z)-r(g)(z-y)|=o(N).
+\end{equation}
+For a violation, reverse the pair if necessary and pass to a subsequence with $(z-y)/N\to v,\ r(g)\to r\in E_*$ and $B_g(y,z)/N\to b>r(v)$, using \eqref{eq:boxshape} and domination. Choose $r(v)<s<b$. Since $\mu(v)\geq b$ and an endpoint of the supporting face at $v$ attains $\mu(v)$, density gives $q_+\in Q$ with $q_+(v)>s$. Here $v\ne0$. If $r(g)=r\in Q$ along a subsequence, its field equals $B_{G_r}$, whose two endpoint errors are $o(N)$ by its spatial asymptote and additivity. This contradicts the chosen limit.
+
+Otherwise take a short open dual arc about $r$ where every evaluation at $v$ is less than $s$. In it choose two distinct members $q_1,q_2\in Q$ with $r(g)$ eventually strictly between them on this short arc, after a subsequence. On each side accumulating at $r$ take a nearby member of $Q$. On an isolated side $r$ is itself a complementary-arc endpoint in $Q$, so use $r$ on that side. In the latter case the varying slopes approach on the accumulating side, since equality to $r\in Q$ has just been disposed of. Isolation on both sides would force that equality. Thus the four slopes $q_1,r(g),q_2,q_+$ have alternating low and high members in the dual circle. Lemma~\ref{lem:quad} gives the same opposite pairs physically. At the tested vertices the normalized Busemann values of the three fixed fields converge to $q_1(v),q_2(v),q_+(v)$, while the value for $g$ tends to $b$. They alternate strictly at level $Ns$ for large $N$, contradicting Lemma~\ref{lem:variation}. The argument allows the roots and rays to vary arbitrarily. The two coordinate limits give a Borel formula for the slope on the ray graph wherever the linear asymptote exists.
+
+
+\subsection{An identity on a finite set of starting vertices}\label{subsec:finite-price}
+For one of the prescribed filters let the remaining ends be $1,\ldots,l$, $1\leq l\leq2$, and put $\phi_j(x)=B_j(0,x)$, $P_z(x)=T(0,z)-T(x,z)$. For a finite nonempty set $V$ choose, in the $j$-th family, a common vertex $m_j$ downstream of the mergers of the rays from all of $V$. When $l=2$, choose it past the first differing step of the two rays at each of those starts, on the $j$-th ray there. At each $x\in V$ all sufficiently late ordinary paths then run through one of the $m_j$ on the corresponding family prefix, by finite prefix convergence to the list. Taking a common filter tail over $V$, ordinary comparison through every $m_j$ and equality for the actual prefix give
+\begin{equation}\label{eq:finite-max}
+ P_z(x)=\max_{1\leq j\leq l}\{\phi_j(x)+a_{j,z}\},\qquad
+ a_{j,z}=T(0,z)-T(m_j,z)-\phi_j(m_j),\qquad x\in V .
+\end{equation}
+We used $T(x,m_j)=\phi_j(m_j)-\phi_j(x)$. For every maximizing term, concatenating the finite family segment with the minimizing suffix from $m_j$ gives a walk of exactly the minimum cost. A loop would have strictly positive cost. Thus finite uniqueness and the choice past the differing steps identify its actual prefix index at $x$. In particular, taking $V=\{x,y\}$ gives on that tail
+\begin{equation}\label{eq:finite-range}
+ \min_j B_j(x,y)\leq T(x,z)-T(y,z)\leq\max_j B_j(x,y).
+\end{equation}
+One may evaluate the maximum on all of $V$ using two vertex values of $P_z$ if $l=2$. Each $a_{j,z}$ can be increased to $\min_{x\in V}(P_z(x)-\phi_j(x))$ without changing the maximum. For $j=1$ this minimum is attained where $\phi_1-\phi_2$ is largest, for $j=2$ where it is smallest, by \eqref{eq:finite-max}. When using the actual prefix index we use the original merger coefficients in \eqref{eq:finite-max}.
+
+\subsection{Finite sets of ancestors for geodesics to distant vertices}\label{subsec:ancestors}
+Fix a terminal direction $u$, a site $w$, and the one or two families of Theorem~\ref{thm:exclusion} at $\{u\}$. Write $A_j(w)=\{v:w\in G_j(v)\}$, finite almost surely. For each $j$ consider every path $P:y\to w$ consisting of a step $y v$ differing from the $j$-successor at $y$, followed by the $j$-segment from $v\in A_j(w)$ to $w$. There are at most $4|A_j(w)|$ such paths. Their positive excesses
+\begin{equation*}
+                T(P)-B_j(y,w)=\omega_{\{y,v\}}-B_j(y,v)>0
+\end{equation*}
+are strict by Lemma~\ref{lem:compactness}. Choose $\kappa>0$ smaller than all these numbers, taking every positive value if the lists are empty.
+
+Use \eqref{eq:finite-max} on the finite set consisting of $w$ and all the starting sites $y$ in these lists. For every late terminal $z$ let $j=j(w,z)$ be the index of its actual prefix at $w$, past the distinguishing steps. Its term in the maximum is active there. Hence $P_z(y)-P_z(w)\geq\phi_j(y)-\phi_j(w)$ for every listed $y$. A walk of excess at most $\kappa$ visiting $w$ cannot have a listed $j$-suffix before that visit, since replacing the part from $y$ to $z$ by an ordinary minimizer saves at least
+\begin{equation*}
+           T(P)+T(w,z)-T(y,z)=T(P)+P_z(y)-P_z(w)>\kappa .
+\end{equation*}
+If any step before the visit differs from the $j$-successor there, the last such step followed by the remaining $j$-segment gives one of the listed suffixes. This proves, uniformly in the starting site and in the choice of walk,
+
+\begin{equation}\label{eq:incoming}
+ \begin{gathered}
+   \text{if a walk of excess at most $\kappa$ visits $w$, its whole word up to}\\
+   \text{that visit is the segment to $w$ of $G_{j(w,z)}(s)$.}
+ \end{gathered}
+\end{equation}
+In particular $s\notin A_{j(w,z)}(w)$ forces $T(s,w)+T(w,z)-T(s,z)>\kappa$. The ancestor sets, finite paths and first differing steps are Borel visit tests. A common merger beyond the required depths can be taken as the first qualifying vertex along the family ray from $w$. Choose the first sufficiently small positive rational tolerance in a fixed enumeration. Radius and angular tests defining a common filter tail may be based at $w$, since translation preserves cofinality. All these choices can therefore be made measurably and covariantly relative to $w$.
+
+The same implication also treats starts inside the ancestor sets. At a fixed $s$ and fixed depth $d$, apply \eqref{eq:incoming} at each possible endpoint of a $d$-step word from $s$. There are finitely many endpoints. Take the minimum tolerance and a common filter tail, also ensuring the terminal lies beyond $d$ steps from $s$. Every walk of this tolerance then begins with one of the candidate prefixes at $s$. If $s\in\bigcap_j A_j(w)$, take $d$ large enough that all candidate rays from $s$ have visited $w$ by that depth. Only finitely many such starts occur, so one tolerance works for all of them. This gives the positive interior tolerance and the terminal-dependent exterior bound. With one candidate, the starting sites whose ordinary paths to $z$ visit $w$ eventually equal $A_1(w)$.
+
+The graph of ordinary rays is Borel by the countably many finite simplicity and minimizing tests. The graph test $g\in D_x(\{u\})$ requires that each prefix of length $j$ occur for some terminal outside $K_j$ within $1/j$ of $u$. These are countable Borel tests. The field $B_g$ is a pointwise limit of Borel functions on the ray graph, and a spatial slope, where it exists, is read from two coordinate limits. Exceptional existence tests for disjoint rays, bigeodesics or two rays of fixed slope are projections of Borel conditions in the finite-alphabet path spaces, hence measurable in the completion by (T4). The same holds for strict thresholds on the supremum in \eqref{eq:all-uniform}. For \textbf{2.5} we count the corners and their two deterministic smooth approximations in addition to the metric and moving-start events. On that common event \eqref{eq:cal-upper} and the rear evaluation give simultaneous realization by a pathwise test for every direction. For \textbf{2.2} the direction is prescribed first, and for \eqref{eq:excess-diverges} the compact terminal set is prescribed first. For uniqueness in \textbf{2.6} the additional windows are countable after fixing the form. The uniform estimate adds the families at the countable $Q$. Countable $E_*$ permits intersecting all its uniqueness events for \textbf{2.4}. For uncountable $E_*$ simultaneous realization suffices. For every completed full event take a Borel conull subset and intersect all lattice translates when invariance is required.
+
+\paragraph{Polygonal shapes.}
+If $\B$ is a polygon with $m$ maximal sides, the extreme points of the dual ball are exactly its $m$ normalized side normals. Thus every root has exactly $m$ rays almost surely. For $\mu(z)=c\|z\|_1$ this gives the four normals $c(\pm1,\pm1)$. For $\mu(z)=c\|z\|_\infty$ it gives $\{\pm ce_1,\pm ce_2\}$. At the east diamond corner the two supports agree along $e_1$ and take values $\pm c$ on $e_2$. At the northeast square corner they agree on $(1,1)$ and take values $\pm c$ on $(1,-1)$. The two contact sectors can fill a closed semicircle in either calculation. In both cases each corner endpoint is approached from a smooth incident side. Its covariant family has finite ancestor sets and gives condition (a) of Section~\ref{subsec:positive}. The long displacement in \eqref{eq:strip} can be taken in the common longitudinal direction, to within a bounded lattice rounding. Condition (b) is used only in the smooth-family construction.
+
+\subsection{Coalescing families, orientation and labels}\label{subsec:stronger}
+A covariant coalescing family may be given with each of its properties holding almost surely, for all sites and translations. The intersection of these full events is invariant: if $\omega$ is in it, then $G_{\theta_w\theta_z\omega}(x)=G_\omega(x+z+w)-z-w=G_{\theta_z\omega}(x+w)-w$, and rays and coalescence translate. So this agrees with the definition in Section~\ref{subsec:assumptions}. A family measurable for the completion agrees at all sites, off a Borel null set $N$, with a Borel map $G'$ into the Polish path space, since a completion-measurable map into a Polish space agrees off a null set with a Borel map and there are countably many sites. If $E$ is the invariant full event above, then $\bigcap_{z\in\Z^2}\theta_z^{-1}(E\setminus N)$ is an invariant Borel full event, because each $\theta_z$ preserves $\Pp$, and $G'$ has all the properties on it. We apply this to the families of Sections~\ref{sec:contours}--\ref{sec:consequences}. Recall $\mathcal D$ and versions from Section~\ref{sec:intro}.
+
+A \textbf{gap} of a closed set $D'\subseteq\Sdual$ is a pair $(c,d)$ of distinct points of $D'$ with no point of $D'$ strictly counterclockwise between them. Given versions $G_c,G_d$, its open end interval at a root $x$ consists of the rays from $x$ whose ends are strictly counterclockwise between those of $G_c(x)$ and $G_d(x)$. A ray is \textbf{retained} if it lies in no such interval. A \textbf{skeleton} is a countable dense $Q\subseteq\mathcal D$ containing both points of every gap of $\mathcal D$ and the four rotations $q\circ\Rot^k$ of one member $q$. Given versions $G_q$ ($q\in Q$), a \textbf{label} of a ray $g$ from $x$ is an $r\in\mathcal D$ such that whenever $r$ is strictly counterclockwise between $q_1,q_2\in Q$, the end of $g$ is strictly counterclockwise between those of $G_{q_1}(x)$ and $G_{q_2}(x)$. A sequence $s_n\in\Sdual$ is \textbf{monotone toward $r$} if for every $n$, $s_{n+1}$ equals $s_n$ or $r$ or is strictly counterclockwise between $s_n$ and $r$, or if the same holds with clockwise.
+
+\begin{lemma}[Slope set and coalescing families]\label{lem:slopeset}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal D=E_*=D$. It is a compact set of supporting forms containing every tangent form and every extreme point of every $I_p$, and $r\circ L\in\mathcal D$ for $r\in\mathcal D$ and every lattice symmetry $L$. For every gap $(c,d)$ of $\mathcal D$ there is $p\in\partial\B$ with $I_p$ nontrivial whose relative interior contains every form strictly counterclockwise between $c$ and $d$.
+\item Every covariant coalescing family $G$ is a version of the canonical family of some $r\in\mathcal D$. Two versions of slope $r$ agree at all sites almost surely. For a version of slope $r$, almost surely every ray $G(x)$ has $\Dir(G(x))\subseteq S_r$, all ancestor sets are finite, and $\Dir(G(x))=K$ at every $x$, for a deterministic nonempty compact connected $K\subseteq S_r$.
+\item For a countable $S\subseteq\mathcal D$ and versions $G_r$ \textup{(}$r\in S$\textup{)}, almost surely every ray from every root $v$ linear to some $r\in S$ is $G_r(v)$. For a differentiability direction $u$ with tangent form $r_u$, $r_u\in\mathcal D$, and for every version $G$ of slope $r_u$, almost surely every ray from every root $x$ with direction $u$ is $G(x)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Each $r\in E_*$ has the family $G_r$ of Section~\ref{subsec:uniqueness}, after the Borel modification above, so $E_*\subseteq\mathcal D$. Conversely, for a version $G$ of slope $r$, on the event of \textbf{2.5} the ray $G(0)$ has slope $r$, and every realized slope is extreme (Section~\ref{subsec:probe}). Thus $\mathcal D=E_*$, and $E_*=D$ by Section~\ref{subsec:probe}, which also gives compactness and the tangent forms. An extreme point of the segment $I_p$ is extreme in the dual ball, since $I_p$ is the intersection of the ball with a supporting line. A lattice symmetry $L$ preserves $\mu$ (Lemma~\ref{lem:shape}), so $r\mapsto r\circ L$ is a linear bijection of the dual ball onto itself and preserves its extreme points. For a gap, the open counterclockwise arc from $c$ to $d$ is connected and consists of nonextreme points. The relative interiors of the nontrivial $I_p$ are disjoint relatively open arcs covering these points (Section~\ref{subsec:probe}), so the arc lies in one of them.
+
+(ii) The rays of $G$ have one Busemann function $B_G$ by common tails. It is measurable as a pointwise limit, covariant by covariance of $G$ and of $T$, and additive, dominated and recovering (Section~\ref{sec:prelim}). Lemma~\ref{lem:cocycle} gives a deterministic supporting $r$ with $B_G(0,z)=r(z)+o(|z|)$ and $\Dir(G(x))\subseteq S_r$, so $G$ is a version of slope $r$ and $r\in\mathcal D$. The argument of Section~\ref{subsec:ancestry} for \eqref{eq:ancestry} applies to every covariant coalescing family and gives finite ancestor sets. Two versions of slope $r\in E_*$ agree at every root with the unique ray of slope $r$ there (Section~\ref{subsec:uniqueness}), on the intersection of that event with the full events of the two families. Rays with a common tail have the same direction set, so $K(\omega)=\Dir(G_\omega(x))$ does not depend on $x$. Since a fixed translation does not change accumulation directions, covariance gives $K(\theta_z\omega)=K(\omega)$. A compact subset of $S^1$ is determined by the open arcs with rational endpoint angles that it meets. It meets such an arc $O$ exactly when the normalized vertices visit some closed rational arc inside $O$ infinitely often. These events are Borel and invariant, so they have probability zero or one by ergodicity. Hence $K(\omega)=K$ almost surely for a deterministic $K$, which is nonempty, compact and connected (Section~\ref{sec:prelim}) and lies in $S_r$.
+
+(iii) Intersect the prescribed-slope uniqueness events of Section~\ref{subsec:uniqueness} at the countably many $r\in S$ with the agreement events of (ii). A tangent form is exposed, hence extreme, so $r_u\in\mathcal D$. By Section~\ref{subsec:finite} every ray with direction $u$ belongs to the smooth family of slope $r_u$, which agrees with $G$ by (ii).
+\end{proof}
+
+\begin{lemma}[Oriented order and gaps]\label{lem:oriented}
+Let $S\subseteq\mathcal D$ be countable with versions $G_r$ \textup{(}$r\in S$\textup{)}, and write $r(g)$ for the slope of a ray $g$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely, at every root $x$ and for all $r_1,r_2,r_3\in S$, the ends of $G_{r_1}(x),G_{r_2}(x),G_{r_3}(x)$ are in strict counterclockwise order if and only if $r_1,r_2,r_3$ are.
+\item If $S$ has at least four members, then almost surely, for every ray $g$ from every root $x$ with slope $r(g)$ and all $q_1,q_2\in S$, the end of $g$ is strictly counterclockwise between those of $G_{q_1}(x)$ and $G_{q_2}(x)$ if and only if $r(g)$ is strictly counterclockwise between $q_1$ and $q_2$.
+\item For an arbitrary version $G_c$ at each point $c$ of each gap of $\mathcal D$, almost surely the open end interval of every gap is empty at every root. In particular every ray is retained, and no ray in such an interval is Busemann linear.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The members of $S$ are extreme by Lemma~\ref{lem:slopeset}\textup{(i)}. The rays of a coalescing family from different roots have common tails, so their last visits to $K_n$ agree for large $n$ and the order of ends does not depend on the root. For distinct $r_i$, apply Lemma~\ref{lem:orient} to the countably many ordered triples. If two of the $r_i$ coincide, two of the rays are equal and neither order is strict.
+
+(ii) Work on the event of (i), the uniqueness event of Lemma~\ref{lem:slopeset}\textup{(iii)} for $S$, and the event of \textbf{2.5}, on which $r(g)\in E_*$. If $r(g)\in\{q_1,q_2\}$, then $g$ is $G_{r(g)}(x)$ and neither side holds. If $q_1=q_2$, neither side holds. Otherwise choose $p\in S\setminus\{q_1,q_2,r(g)\}$. The four ends have distinct extreme slopes. By Lemma~\ref{lem:quad} they are in the counterclockwise order of their slopes or its reversal. The reversal would reverse the order of the three families, contrary to (i). So all four are in the counterclockwise order of their slopes, which proves the equivalence.
+
+(iii) The gaps are countable, since their open arcs are disjoint. The conclusion for one gap $(c,d)$ uses only the families at $c$ and $d$, so it also holds when versions are given only at the two endpoints of one gap: take the families of Section~\ref{subsec:uniqueness} at all other points. The ray $G_c(x)$ at every root $x$ is Busemann linear to $c$, since it has a common tail with $G_c(0)$, and likewise for $d$. Apply (ii) to the union of their points, with the given versions, and the four rotations of a tangent form, with the families of Section~\ref{subsec:uniqueness} at those not already included. For a gap $(c,d)$ no slope $r(g)\in\mathcal D$ is strictly counterclockwise between $c$ and $d$, so no end of a ray is strictly counterclockwise between those of $G_c(x)$ and $G_d(x)$.
+\end{proof}
+
+\begin{lemma}[Labels and uniform linearity]\label{lem:labels}
+Let $Q$ be a skeleton with arbitrary versions $G_q$ \textup{(}$q\in Q$\textup{)}. Almost surely every ray $g$ from every root is retained and its slope $r(g)$ is its unique label. For every root $x$ and $\epsilon>0$ there is $N$ with $|B_g(x,x+z)-r(g)(z)|\leq\epsilon|z|$ for all rays $g$ from all roots and all $|z|\geq N$. Every $r\in\mathcal D$ is the slope of a ray from every root.
+\end{lemma}
+\begin{proof}
+Work on the events of Lemma~\ref{lem:oriented}\textup{(ii)} for $S=Q$, which has four distinct rotations of a nonzero form, of Lemma~\ref{lem:oriented}\textup{(iii)} with the given versions at the gap points in $Q$, of \textbf{2.5}, of simultaneous realization, and of \eqref{eq:all-uniform}. Every ray is retained by Lemma~\ref{lem:oriented}\textup{(iii)}. Let $g$ be a ray from $x$ with slope $r=r(g)\in\mathcal D$.
+
+By Lemma~\ref{lem:oriented}\textup{(ii)}, $r$ is a label of $g$. Let $r'\in\mathcal D$, $r'\neq r$. We find $q_1\in Q$ equal to $r$ or strictly counterclockwise between $r$ and $r'$. If $r'$ is a limit of points of $\mathcal D$ strictly counterclockwise between $r$ and $r'$, density of $Q$ gives such a $q_1\neq r$. Otherwise let $q_1$ be the last point of the closed set $\mathcal D$ on the counterclockwise arc from $r$ to $r'$ before $r'$; then $(q_1,r')$ is a gap and $q_1\in Q$. In the same way find $q_2\in Q$ equal to $r$ or strictly counterclockwise between $r'$ and $r$. Both equal $r$ only if both arcs miss $\mathcal D$, which is impossible since $\mathcal D$ has at least four points. Thus $r'$ is strictly counterclockwise between $q_1$ and $q_2$, while $r$ is not. By Lemma~\ref{lem:oriented}\textup{(ii)} the end of $g$ is not strictly counterclockwise between those of $G_{q_1}(x),G_{q_2}(x)$, so $r'$ is not a label.
+
+Given $x$ and $z$ with $|z|\geq\|x\|_\infty$, apply \eqref{eq:all-uniform} with $A=2$ and $N=\lceil|z|\rceil$; then $x,x+z\in K_{2N}$ and $N\leq2|z|$ for $|z|\geq1$. This gives the uniform bound, at the slope, which is the unique label. Simultaneous realization gives the last assertion, and the realizing rays are retained.
+\end{proof}
+
+\begin{lemma}[Monotone limits]\label{lem:monotone}
+Let $s_n\in\mathcal D$ be monotone toward $r$ with $s_n\to r$. Then $r\in\mathcal D$. For arbitrary versions $H_n$ of slope $s_n$ and $G$ of slope $r$, almost surely $H_n(x)\to G(x)$ in prefixes at every root $x$, and for every $x,y$ we have $B_{H_n}(x,y)=B_G(x,y)$ for all large $n$.
+\end{lemma}
+\begin{proof}
+No form is strictly counterclockwise between $r$ and $r$, so $s_{n+1}=r$ forces $s_{n+2}=r$. If $s_n=r$ eventually, then $r\in\mathcal D$, and $H_n=G$ at all sites for all large $n$ almost surely by Lemma~\ref{lem:slopeset}\textup{(ii)} at countably many $n$.
+
+Otherwise $s_n\neq r$ for all $n$ and $r\in\mathcal D$ by compactness. Each value occurs only finitely often, since the limit is $r$. Let $t_1,t_2,\dots$ be the distinct values in order of appearance, say in the counterclockwise case. Then $t_{k+1}$ is strictly counterclockwise between $t_k$ and $r$, and by induction $t_1,\dots,t_K,r$ are in strict counterclockwise order. Fix one version $H'_k$ of slope $t_k$. By Lemma~\ref{lem:slopeset}\textup{(ii)} at countably many slopes, it suffices to prove the assertions for $H'_k$ and for the family $F$ constructed below. Write $B_k=B_{H'_k}$.
+
+The $t_k$ are distinct extreme points. On the common event of the $H'_k$, Lemma~\ref{lem:quad} gives each finite list $H'_1,\dots,H'_K$ the physical cyclic order $t_1,\dots,t_K$ or its reversal, and \eqref{eq:variation} gives, at every $x,y$,
+\begin{equation}\label{eq:monotone-variation}
+ \sum_{k\geq1}|B_{k+1}(x,y)-B_k(x,y)|\leq4T(x,y).
+\end{equation}
+So $B(x,y)=\lim_kB_k(x,y)$ exists at all pairs. It is covariant, additive and dominated, and recovering since a minimum over the four neighbors passes to the limit. Dominated convergence and Lemma~\ref{lem:cocycle} give $\Ee B(0,q)=\lim_kt_k(q)=r(q)$ on lattice vectors and $B(0,z)=r(z)+o(|z|)$ almost surely.
+
+Every $t\in E_*$ has a deterministic escaping sequence of terminals along which, almost surely, the ordinary paths from every site converge in prefixes to $G_t$. If $t$ is exposed, it is the unique norming form at some direction $u$, which is smooth and lies in $S_t$. Use the roundings $\lfloor nu\rceil$ and Theorem~\ref{thm:exclusion} for $U=\{u\}$, whose family has slope $t$ and agrees with $G_t$, together with the prefix convergence along the whole filter at every start of Section~\ref{subsec:finite}. Otherwise $t$ is an endpoint of a nontrivial $I_p$ (Section~\ref{subsec:probe}), and we use the terminal list of Section~\ref{subsec:means} for that endpoint at the corner direction $p/|p|$. On a finite set of sites the paths then pass through a common vertex of the limit rays for all late terminals, so the passage differences on that set equal $B_{G_t}$ exactly. Hence we may choose deterministic $z_k$ with $|z_k|>\max(k,|z_{k-1}|)$ and
+\begin{equation*}
+ \Pp\bigl(\Delta_{z_k}(x,y)\neq B_k(x,y)\ \text{for some }x,y\in K_k\bigr)<2^{-k}.
+\end{equation*}
+Summable errors give $\Delta_{z_k}\to B$ almost surely at all pairs. The sequence assertion of Lemma~\ref{lem:collection} makes the $B$-tight steps a covariant coalescing family $F$, measurable by the tight-step test. Its rays are calibrated by $B$, so $B=B_F$ by Lemma~\ref{lem:compactness}, and $F$ is a version of slope $r$.
+
+Let $g$ be a prefix limit of $H'_k(x)$ along a subsequence. Each step of $g$ is $B_k$-tight for infinitely many $k$, hence $B$-tight. Lemma~\ref{lem:compactness} gives $g=F(x)$, and compactness of the step space gives $H'_k(x)\to F(x)$ in prefixes. For $x,y$ take a common vertex $m$ of $F(x)$ and $F(y)$. For all large $k$, $H'_k(x)$ and $H'_k(y)$ contain the prefixes of $F(x)$ and $F(y)$ up to $m$, so $B_k(x,y)=T(x,m)-T(y,m)=B(x,y)$. All this holds on one event for the given sequence and all roots and pairs.
+\end{proof}
+
+\begin{corollary}[Number of rays]\label{cor:count}
+There is a deterministic $\kappa\in\{4m:m\geq1\}\cup\{\aleph_0,2^{\aleph_0}\}$ such that almost surely every root has exactly $\kappa$ rays. Moreover $\kappa=|\mathcal D|$; in particular $\kappa=2^{\aleph_0}$ exactly when $\mathcal D$ is uncountable. For arbitrary versions at the gap points the open end intervals of the gaps are almost surely empty, so the case of a nonempty interval does not occur.
+\end{corollary}
+\begin{proof}
+Section~\ref{subsec:uniqueness} gives exactly $|D|$ rays at every root on one event, and $D=\mathcal D$. The set $\mathcal D$ is nonempty, since tangent forms exist, and invariant under $r\mapsto r\circ\Rot$. For $r\neq0$, $r\circ\Rot^2=-r\neq r$, so the orbit $\{r\circ\Rot^k\}$ has exactly four members. If $\mathcal D$ is finite, its orbits partition it and $|\mathcal D|=4m$ with $m\geq1$. An infinite countable $\mathcal D$ gives $\aleph_0$, and an uncountable compact one gives $2^{\aleph_0}$ by \textup{(T4)}. The last sentence is Lemma~\ref{lem:oriented}\textup{(iii)}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem[Ahlberg and Hoffman(2019)]{AH}
+D.~Ahlberg and C.~Hoffman, \emph{Random coalescing geodesics in first-passage percolation}, arXiv:1609.02447v2 (used solely for the definitions and statements of Section~2 and Assumption~\textbf{A2} of Section~3).
+
+\bibitem[Diestel(2017)]{Diestel} R.~Diestel, \emph{Graph Theory}, 5th ed., Springer, 2017.
+\bibitem[Folland(1999)]{Folland} G.~B.~Folland, \emph{Real Analysis}, 2nd ed., Wiley, 1999.
+\bibitem[Lindenstrauss(2001)]{Lindenstrauss} E.~Lindenstrauss, Pointwise theorems for amenable groups,
+\emph{Invent.\ Math.} \textbf{146} (2001), 259--295.
+\bibitem[Munkres(2000)]{Munkres} J.~R.~Munkres, \emph{Topology}, 2nd ed., Prentice Hall, 2000.
+\bibitem[Rockafellar(1970)]{Rockafellar} R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton University Press, 1970.
+\bibitem[Steele(1989)]{Steele} J.~M.~Steele, Kingman's subadditive ergodic theorem,
+\emph{Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.} \textbf{25} (1989), 93--98.
+\bibitem[Walters(1982)]{Walters} P.~Walters, \emph{An Introduction to Ergodic Theory}, Springer, 1982, Theorem~1.14.
+
+\bibitem[Kallenberg(2021)]{Kallenberg}
+O.~Kallenberg, \emph{Foundations of Modern Probability}, 3rd ed., Springer, Cham, 2021.
+
+\bibitem[Kechris(1995)]{Kechris}
+A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem[Kingman(1968)]{Kingman68}
+J.~F.~C.~Kingman, \emph{The ergodic theory of subadditive stochastic processes}, J.\ Roy.\ Statist.\ Soc.\ Ser.\ B \textbf{30} (1968), 499--510.
+
+\bibitem[Krengel(1985)]{Krengel}
+U.~Krengel, \emph{Ergodic Theorems}, de Gruyter Studies in Mathematics \textbf{6}, Walter de Gruyter, Berlin, 1985.
+
+\end{thebibliography}
+
+\end{document}

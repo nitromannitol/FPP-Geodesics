@@ -1,0 +1,172 @@
+\section{One ray in each fixed contact sector}\label{a1:s:sector}
+
+Coalescence gives each extreme a deterministic Busemann slope.
+Differentiability makes those slopes equal. We first show why two
+coalescing families with the same slope must coincide, and then
+exclude infinite backward ancestry. Both arguments use stationarity
+without any averaging of boundary edge weights.
+
+\begin{lemma}\label{a1:l:equal}
+Let $A,H$ be measurable covariant coalescing families whose common
+Busemann functions are both linear to a fixed $\rho$. Suppose that,
+in a fixed coordinate frame, $s\to+\infty$ along all their rays. Then
+$A(x)=H(x)$ for all $x$, almost surely.
+\end{lemma}
+\begin{proof}
+\emph{A strict crossing difference.}
+If a ray of one family coalesces with a ray of the other, all
+same-root rays share arbitrarily late vertices and are identical
+by finite-geodesic uniqueness. Otherwise the two coalescence classes
+have a strict tail order. Strip separation gives this order for
+disjoint tails; changing representatives within a class changes
+only finite prefixes. Thus the two order events are measurable and
+translation invariant. Condition on a positive-probability event
+where $A$ is above $H$. The conditional law is stationary.
+
+Call $x$ good at integer radius $R\in\N$ if the common prefix
+of $A(x)$ and $H(x)$ is contained in the closed Euclidean ball
+$\{z\in\Z^2:|z-x|\le R\}$, and every vertex $z$ of either ray satisfies
+\[
+ s(z)\ge s(x)-R,\qquad
+ |t(z)-t(x)|\le R\quad\text{whenever }s(z)<s(x).
+\]
+Since $s\to+\infty$ and the two rays split, every site is good for
+all sufficiently large $R$. Fix $R$ with positive good-site probability.
+
+If good $x,y$ have the same $s$ coordinate and $t(y)-t(x)>2R$,
+then $A(x)$ meets $H(y)$. To verify this, take a distant $L_J$
+whose first hits on these rays have the reverse transverse order,
+as prescribed by the tail order. Prepend to each first-hit prefix
+the horizontal segment of length $R$ ending at its root. The two
+walks lie in the strip $s(x)-R\le s\le J$ and join oppositely
+ordered endpoints on its boundaries. Planar separation forces a
+meeting. The prepended segments do not meet each other. A segment
+cannot meet the other ray strictly behind the root line, since the
+good-site transverse bounds and $t(y)-t(x)>2R$ exclude it. A
+meeting on the root line is already a meeting of the original rays.
+Thus there is an intersection $z\in A(x)\cap H(y)$.
+
+Take $v$ on the common $A(x),A(y)$ tail beyond $z$ along $A(x)$,
+and $w$ on the common $H(x),H(y)$ tail beyond $z$ along $H(y)$.
+Writing $\mathcal D=B_A-B_H$, tightness gives
+\begin{align*}
+ \mathcal D(x,y)&=[T(y,z)+T(z,v)-T(y,v)]\\
+       &\quad+[T(x,z)+T(z,w)-T(x,w)]\ge0.
+\end{align*}
+Equality would, by uniqueness, put $z$ on both common prefixes:
+on $A(y)\cap H(y)$ and on $A(x)\cap H(x)$. These lie in disjoint
+radius-$R$ balls. Hence $\mathcal D(x,y)>0$.
+
+\emph{Counting positive increments.}
+Choose an integer $L>2R$ and use translation by $Le_t$. Recurrence
+gives almost every good site a next good site on this arithmetic
+line. If its positive index is $r$, the preceding difference is
+positive. For some fixed $J_0<\infty$ and $\eta>0$, the event
+\[
+ E=\{0\text{ is good},\ r\le J_0,\ \mathcal D(0,rLe_t)\ge \eta\}
+\]
+therefore has positive conditional probability. Put
+$f(k)=\mathcal D(0,kLe_t)$. Between any two good indices $f$ strictly
+increases. Each occurrence of $E$ before index $n-J_0$ contributes
+at least $\eta$ to a different increment between consecutive good
+indices before $n$. Consequently
+\[
+ \eta\,\#\{0\le k<n-J_0:\theta_{kLe_t}\omega\in E\}
+ \le 2\max_{0\le k\le n}|f(k)|.
+\]
+Equal slopes give
+$f(k)=o(k)$ and hence a sublinear running maximum. Thus the
+frequency on the left, divided by $n$, tends to zero pathwise.
+It is bounded by one, whereas stationarity gives its expectation
+tending to $\Pp(E)$ under the conditional law. Dominated convergence
+forces $\Pp(E)=0$, a contradiction. Reverse the families for the
+other order. This argument uses recurrence and measure preservation,
+not ergodicity of the transverse shift.
+\end{proof}
+
+\begin{lemma}\label{a1:l:ancestry}
+A stationary nearest-neighbour directed graph with one outgoing edge
+at each vertex, no cycles, coalescing forward paths, and
+$s\to+\infty$ along every forward path has finite ancestor sets
+almost surely.
+\end{lemma}
+\begin{proof}
+Let $I$ be the vertices with infinitely many ancestors. Each vertex
+in $I$ has its successor in $I$ and at least one predecessor in $I$,
+since indegrees are finite. A vertex outside $I$ has no predecessor
+in $I$. Send one unit from each vertex of $I$ to its successor.
+By \eqref{a1:e:transport}, the expected number of predecessors in $I$
+at zero equals $\Pp(0\in I)$. That number is pointwise at least
+$\1_{\{0\in I\}}$, so equality holds almost surely, at all vertices.
+Thus each vertex of $I$ has exactly one predecessor and successor
+within $I$. Without cycles, $I$ is a union of directed double rays.
+
+Coalescence permits at most one such double ray: common forward
+tails and unique predecessors in $I$ identify the whole double ray.
+On every $L_N$ it meets, select its last visit in forward order.
+It exists because $s\to+\infty$ forward. Transverse translations
+translate this selected vertex and preserve the line. The events
+that it equals the different vertices of $L_N$ are disjoint and
+have equal probability, hence each has probability zero. Countably
+many vertices and lines exclude the double ray. Therefore $I$ is
+empty.
+\end{proof}
+
+\begin{theorem}\label{a1:t:sector}
+For each fixed deterministic $\rho\in\supps$, there is a measurable
+covariant coalescing family $G_\rho(x)$ with the following properties
+on one probability-one event depending on $\rho$.
+\begin{enumerate}[label=(\alph*)]
+\item At every root, every ray whose direction set meets $S_\rho$
+      is $G_\rho$ at that root.
+\item For every escaping target sequence $z_n$ approaching $S_\rho$,
+      $\Geo(x,z_n)$ converges in every finite prefix to $G_\rho(x)$,
+      at every root. The target sequence may depend on the environment.
+\item Its common Busemann function is linear to $\rho$, and every
+      ancestor set is finite. No bigeodesic has a direction in $S_\rho$.
+\item There is a finite random integer $n_0$ such that no pair $u,v$
+      with $|u|,|v|\ge n_0$ and
+      $\dist(v/|v|,S_\rho)\le1/n_0$ satisfies
+      $0\in\Geo(u,v)$.
+\end{enumerate}
+For this fixed $\rho$, its ray is almost surely unique at every root
+among rays with Busemann function linear to $\rho$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{a1:p:coalescence} and Lemma~\ref{a1:l:rayb} give
+deterministic supporting slopes $\sigma^-,\sigma^+$ to the two
+extremes. An accumulation direction $u$ of either extreme satisfies
+both $\rho(u)=\mu(u)$ and $\sigma^\pm(u)=\mu(u)$. Unique support at
+$u/\mu(u)$ gives $\sigma^- =\sigma^+ =\rho$.
+Lemma~\ref{a1:l:equal} identifies the extremes. Every sector-directed
+ray is therefore this ray. Lemma~\ref{a1:l:extremes} identifies every
+local limit of every approaching target sequence with it. Compactness
+gives (b), pathwise, without intersecting events over target sequences.
+If a ray merely has a direction in $S_\rho$, choose a subsequence
+of its vertices approaching that direction. The finite geodesics
+to these vertices are its own prefixes; (b) identifies the ray.
+This proves (a).
+
+Lemma~\ref{a1:l:ancestry} applies to the selected family. If a
+bigeodesic has a direction in $S_\rho$, one end has that direction.
+At each of its vertices, the ray toward this end is $G_\rho$ by
+(a). The opposite half supplies infinitely many distinct ancestors
+of its central vertex, contradicting finite ancestry. This proves
+(c). A ray linear to $\rho$ is directed in $S_\rho$ by
+Lemma~\ref{a1:l:rayb}, proving the final uniqueness assertion.
+
+For (d), failure would give, for every $n$, a pair $u_n,v_n$ with
+$|u_n|,|v_n|\ge n$, $\dist(v_n/|v_n|,S_\rho)\le1/n$, and
+$0\in\Geo(u_n,v_n)$. This is a pathwise choice from countable
+sets. Choose an integer $j$ exceeding the number of ancestors of
+zero. For large $n$ the portion from zero toward $u_n$ has at least
+$j$ edges. Pass to a subsequence on which its first $j$ edges
+stabilize, as $0,h_1,\ldots,h_j$. These vertices are distinct
+because the finite witnesses are simple. For each $i\le j$,
+$\Geo(h_i,v_n)$ begins $h_i,h_{i-1},\ldots,0$. Part (b), at this
+fixed root, identifies that prefix with $G_\rho(h_i)$. Thus the
+$j$ distinct $h_i$ are ancestors of zero, a contradiction.
+The events asserting a witnessing pair for a given $n$ are
+measurable countable unions. Thus the random threshold assertion
+also has the stated measurable probability-one meaning.
+\end{proof}

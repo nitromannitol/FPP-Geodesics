@@ -1,0 +1,168 @@
+\section{Proof of midpoint decay}\label{sec:midpoint-proof}
+
+We now assemble the tools of Sections~\ref{sec:prelim}--\ref{sec:strips} to prove Theorem~\ref{thm:A2}\textup{(i)} and Corollary~\ref{cor:line-intersection} under~\textbf{A2}, with no assumption on the geometry of the limit shape.
+
+\subsection{Root-\texorpdfstring{$0$}{0} barrier systems, exterior exclusion, and the universal \texorpdfstring{$D_4$}{D4} minor-interval lemma}
+
+Fix any boundary point $p=w/\mu(w)\in\partial\B$ ($w\in S^1$) with supporting arc $I_p=[r_w^-,r_w^+]\subset\Sdual$ ($r_w^-=r_w^+$ when $p$ is a differentiability point). First construct Borelian root-$0$ \emph{outer barrier rays} $(L_{w,n}^-(0))_{n\ge1}$ clockwise of $G_{r_w^-}(0)$ and $(L_{w,n}^+(0))_{n\ge1}$ counterclockwise of $G_{r_w^+}(0)$ according to the local topology of $D$:
+\begin{itemize}
+\item \textbf{(C1) Accumulating $D$ outside $I_p$:} If $r_w^-$ is a clockwise cluster point of $D\setminus I_p$, fix a strictly increasing sequence $s_n^-\in D$ clockwise of $r_w^-$ with $s_n^-\uparrow r_w^-$ (chosen close enough to $r_w^-$ that $S_{s_1^-}$ lies within angle $\pi/6$ of the clockwise endpoint $u_0^-$ of $S_{r_w^-}$, since $S_{s_n^-}$ lies clockwise of $u_0^-$ and $r\mapsto S_r$ is upper semicontinuous, and also, as a normal, within normal angle $\pi/6$ of $r_w^-$, which is possible since $s_n^-\uparrow r_w^-$), and set $L_{w,n}^-(0):=G_{s_n^-}(0)$.
+\item \textbf{(C2a) Nonempty adjacent interval:} If $D$ does not accumulate clockwise at $r_w^-$, then $r_w^-$ is the counterclockwise endpoint of a component $J^-=(a_w^-,r_w^-)\subset\operatorname{int}I_{p'}$ of $\Sdual\setminus D$ for the corner $p'\ne p$ adjacent to $p$ along the flat face $F_{r_w^-}$. If $\cO_{J^-}\ne\varnothing$, set $L_{w,n}^-(0):=h_n^{J^-,+}$ (Lemma~\ref{lem:rooted-gap}).
+\item \textbf{(C2b) Empty adjacent interval:} If $J^-=(a_w^-,r_w^-)$ has $\cO_{J^-}=\varnothing$, set $L_{w,n}^-(0):=G_{a_w^-}(0)$ for all $n\ge1$.
+\end{itemize}
+Define $L_{w,n}^+(0)$ counterclockwise of $G_{r_w^+}(0)$ symmetrically via~\textbf{(C1)}, \textbf{(C2a)}, or~\textbf{(C2b)}. Observe that in all three cases $+w\notin\Dir(L_{w,n}^-(0))\cup\Dir(L_{w,n}^+(0))$: in~\textbf{(C1)} and~\textbf{(C2b)}, $s_n^-,a_w^-\notin I_p$ do not norm $p$, while in~\textbf{(C2a)}, $\Dir(h_n^{J^-,+})=\{p'/|p'|\}\ne\{+w\}$ by Lemma~\ref{lem:rooted-gap}\textup{(i)}. Moreover, in cases~\textbf{(C2a)} and~\textbf{(C2b)}, $-r_w^-\notin[a_w^-,r_w^-]$ and $-r_w^+\notin[r_w^+,b_w^+]$ (every component $J^\pm$ lies inside a single corner subdifferential of normal angle $<\pi$), and in case~\textbf{(C1)}, $-r_w^-\notin[s_1^-,r_w^-]$ and $-r_w^+\notin[r_w^+,s_1^+]$ because $s_1^\pm$ lies within normal angle $\pi/6$ of $r_w^\pm$; so $L_{w,n}^-(0)<G_{r_w^-}(0)\le G_{r_w^+}(0)<L_{w,n}^+(0)$ are distinct rays, with $G_{-r_w^-}(0)$ strictly outside $[L_{w,n}^-(0),G_{r_w^-}(0)]$, $G_{-r_w^+}(0)$ strictly outside $[G_{r_w^+}(0),L_{w,n}^+(0)]$, and $G_{r_w^-}(0)$ strictly outside the back sector $W_0(L_{w,n}^+(0),L_{w,n}^-(0))$.
+
+\begin{definition}[Sparse and active corners]\label{def:active-corner}
+A corner $p=w/\mu(w)\in\partial\B$ ($r_w^-<r_w^+$) is \emph{sparse} if $D\cap\operatorname{int}I_p$ is finite and $\cO_J=\varnothing$ for every component $J$ of $I_p\setminus D$, and \emph{active} otherwise (i.e.\ $|D\cap\operatorname{int}I_p|=\infty$ or $\cO_J\ne\varnothing$ for some component $J\subset\operatorname{int}I_p$). By $180^\circ$ lattice symmetry of $\Pp$, $p$ is active if and only if $-p$ is active.
+\end{definition}
+
+\begin{lemma}[Root-$0$ exterior and non-active exclusion]\label{lem:exterior-exclusion}
+ Let $(u_k)_{k\ge1},(v_k)_{k\ge1}$ in $\Z^2$ satisfy $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$ and $v_k/|v_k|\to w\in S^1$, with $p=w/\mu(w)\in\partial\B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $p$ is either a differentiability point ($I_p=\{r_w\}$) or a sparse corner, then $\lim_{k\to\infty}\Pp(0\in\G(u_k,v_k))=0$.
+\item If $p$ is an active corner, then $\lim_{k\to\infty}\Pp\bigl(0\in\G(u_k,v_k),\;v_k\notin W_0(G_{r_w^-}(0),G_{r_w^+}(0))\bigr)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$. By Theorem~\ref{thm:families}\textup{(i)} and Lemma~\ref{lem:compactness}, for any finite subset $S\subset D$ (taking $S=\{r_w^-,r_w^+\}$, or $S=D\cap I_p$ when $p$ is a sparse corner, together with $a_w^-,b_w^+$ in case~\textbf{(C2b)}), there exists a deterministic integer $m_0\ge1$ such that with $\Pp$-probability $\ge 1-\epsilon$, no geodesic $\G(u_k,v_k)$ through $0$ (for large $k$) shares the $m_0$-step prefix of $G_s(0)$ for any $s\in S$, and $G_s(0)[0,m_0]\ne G_{-s}(0)[0,m_0]$ for all $s\in S$. Next choose deterministic $n_0\ge1$ so that in cases~\textbf{(C1)} and~\textbf{(C2a)}, $L_{w,n_0}^-(0)[0,m_0]=G_{r_w^-}(0)[0,m_0]$ and $L_{w,n_0}^+(0)[0,m_0]=G_{r_w^+}(0)[0,m_0]$ with $\Pp$-probability $\ge 1-\epsilon$ (Theorem~\ref{thm:families}\textup{(iv)} and Lemma~\ref{lem:rooted-gap}\textup{(ii)}).
+
+Now partition $\Z^2$ at root~$0$ into the back wedge $W_{\mathrm{back}}:=W_0(L_{w,n_0}^+(0),L_{w,n_0}^-(0))$ (with exterior reference $G_{r_w^-}(0)$), the two flank wedges $W_{\mathrm{fl}}^-:=W_0(L_{w,n_0}^-(0),G_{r_w^-}(0))$ (exterior ref $G_{-r_w^-}(0)$) and $W_{\mathrm{fl}}^+:=W_0(G_{r_w^+}(0),L_{w,n_0}^+(0))$ (exterior ref $G_{-r_w^+}(0)$), and---when $r_w^-<r_w^+$---the corner wedge $W_0(G_{r_w^-}(0),G_{r_w^+}(0))$ (exterior ref $G_{-r_w^-}(0)$; Lemma~\ref{lem:wedge}\textup{(ii)}).
+\begin{itemize}
+\item On $W_{\mathrm{back}}$, in coordinates with $+w=(1,0)$ we have $\mathcal A^-:=\Dir(L_{w,n_0}^+(0))\subset[\theta_1,\pi]$ and $\mathcal A^+:=\Dir(L_{w,n_0}^-(0))\subset[-\pi,-\theta_1]$ for some $\theta_1>0$ (since $|S_r|\le\pi/2$ for all $r\in\Sdual$). Either $\mathcal A^-\cap\mathcal A^+=\varnothing$, or $\mathcal A^-\cap\mathcal A^+=\{-w\}$. The latter occurs only in~\textbf{(C2b)}, when $\B$ is an $\ell^1$ diamond and $w$ is an axial corner direction, or when $\B$ is an axis-parallel square and $w$ is a diagonal corner direction. In either geometry the lattice reflection across the normal line of the face $F_{r_w^-}$ (a diagonal reflection for the diamond, an axial reflection for the square; \textbf{A2}\textup{(i)}) fixes $r_w^-$, maps $S_{r_w^-}$ onto itself, and preserves the deterministic connected direction set of $G_{r_w^-}$, which therefore contains the face-normal direction, the midpoint of $S_{r_w^-}$; thus that midpoint lies in $\Dir(G_{r_w^-}(0))\setminus[\pi/2,3\pi/2]$. In both cases Lemma~\ref{lem:wedge}\textup{(iii)} excludes an open angular neighborhood of $+w$ from $W_{\mathrm{back}}$ outside a tight radius, so $\Pp(v_k\in W_{\mathrm{back}})\to0$ as $v_k/|v_k|\to w$.
+\item On $W_{\mathrm{fl}}^-$ (and symmetrically $W_{\mathrm{fl}}^+$), in cases~\textbf{(C1)} and~\textbf{(C2a)}, Lemma~\ref{lem:wedge}\textup{(iv)} squeezes $\G(0,v_k)$ onto $G_{r_w^-}(0)[0,m_0]$, while in case~\textbf{(C2b)} ($\cO_{(a_w^-,r_w^-)}=\varnothing$), Lemma~\ref{lem:wedge}\textup{(v)} squeezes $\G(0,v_k)$ for large $|v_k|$ onto $G_{a_w^-}(0)[0,m_0]$ or $G_{r_w^-}(0)[0,m_0]$; both prefixes are excluded from $\G(u_k,v_k)$ when $0\in\G(u_k,v_k)$ outside probability $2\epsilon+o(1)$.
+\end{itemize}
+Sending $\epsilon\downarrow0$ proves~\textup{(ii)}, and proves~\textup{(i)} when $r_w^-=r_w^+$. Finally, when $p$ is a sparse corner with $D\cap I_p=\{s_0,\dots,s_q\}$ ($r_w^-=s_0<\dots<s_q=r_w^+$), Lemma~\ref{lem:wedge}\textup{(ii)} partitions $W_0(G_{r_w^-}(0),G_{r_w^+}(0))=\bigcup_{j=1}^q W_0(G_{s_{j-1}}(0),G_{s_j}(0))$, where each $\cO_{(s_{j-1},s_j)}=\varnothing$, so Lemma~\ref{lem:wedge}\textup{(v)} squeezes $\G(0,v_k)$ onto $G_{s_j}(0)[0,m_0]$ for some $0\le j\le q$, again excluded outside probability $2\epsilon+o(1)$. This completes~\textup{(i)}.
+\end{proof}
+
+Now let $p=w/\mu(w)\in\partial\B$ be an \textbf{active corner} ($r_w^-<r_w^+$). Define Borelian root-$0$ \emph{inner barrier rays} $(K_{w,n}^-(0))_{n\ge1}$ and $(K_{w,n}^+(0))_{n\ge1}$ inside $(G_{r_w^-}(0),G_{r_w^+}(0))$ as follows:
+\begin{itemize}
+\item \textbf{(I1) Nonempty boundary interval:} If $J^-=(r_w^-,b_w^-)$ is a component of $I_p\setminus D$ with $\cO_{J^-}\ne\varnothing$, set $K_{w,n}^-(0):=h_n^{J^-, -}$ (Lemma~\ref{lem:rooted-gap}).
+\item \textbf{(I2a) Accumulating $D$ inside $I_p$:} If $r_w^-$ is a cluster point of $D\cap\operatorname{int}I_p$, fix $s_n^{I,-}\in D\cap\operatorname{int}I_p$ decreasing strictly to $r_w^-$ and set $K_{w,n}^-(0):=G_{s_n^{I,-}}(0)$.
+\item \textbf{(I2b) Empty boundary interval inside an active corner:} If $J^-=(r_w^-,b_w^-)$ is a component of $I_p\setminus D$ with $\cO_{J^-}=\varnothing$, activity of $p$ forces $b_w^-\in D\cap\operatorname{int}I_p$; set $K_{w,n}^-(0):=G_{b_w^-}(0)$ for all $n\ge1$.
+\end{itemize}
+Define $K_{w,n}^+(0)$ symmetrically at $r_w^+$ (choosing the initial terms in~\textbf{(I2a)} so $K_{w,1}^-(0)<K_{w,1}^+(0)$; note that in~\textbf{(I2b)} on both sides, $b_w^-=a_w^+$ would make $D\cap I_p=\{r_w^-,b_w^-,r_w^+\}$ with both intervals empty, contradicting activity of $p$, while~\eqref{eq:rooted-gap-order} gives $h_n^{J,-}<h_n^{J,+}$ when $J=(r_w^-,r_w^+)$). In the mixed \textbf{(I2a)/(I2b)} cases choose $s_1^{I,-}<a_w^+$, or $b_w^-<s_1^{I,+}$ in the reversed case; monotonicity preserves this strict order for all $n$. If the lower boundary uses \textbf{(I1)} with interval $J^-=(r_w^-,b_w^-)$, then $D\cap J^-=\varnothing$ puts the opposite canonical inner slope, or the start of a different opposite interval, at or beyond $b_w^-$. Its upper barrier therefore lies strictly above the lower interior ray. The symmetric argument treats an upper \textbf{(I1)} interval. This covers \textbf{(I1)/(I2a)}, \textbf{(I1)/(I2b)}, and distinct-interval \textbf{(I1)/(I1)}; the same-interval case is covered by~\eqref{eq:rooted-gap-order}. Every $s\in\operatorname{int}I_p$ uniquely supports $\B$ at $p$ ($S_s=\{+w\}$), so by Theorem~\ref{thm:families}\textup{(i)} and Lemma~\ref{lem:rooted-gap}\textup{(i)},
+\begin{equation}\label{eq:inner-singleton}
+ \Dir\bigl(K_{w,n}^-(0)\bigr)=\Dir\bigl(K_{w,n}^+(0)\bigr)=\{+w\}\qquad\text{almost surely for all }n\ge1\,.
+\end{equation}
+Since $-p$ is also active, $E_w(0):=K_{-w,1}^-(0)$ has $\Dir(E_w(0))=\{-w\}$ and lies strictly inside $(G_{-r_w^-}(0),G_{-r_w^+}(0))$ (the point reflection $r\mapsto-r$ preserves counterclockwise order, so $I_{-p}=[-r_w^-,-r_w^+]$), yielding seven strictly ordered root-$0$ rays
+\[
+ L_{w,n}^-(0)<G_{r_w^-}(0)<K_{w,n}^-(0)<K_{w,n}^+(0)<G_{r_w^+}(0)<L_{w,n}^+(0)<E_w(0)\,.
+\]
+Using $E_w(0)$ as exterior reference for $\alpha\in\{0,1,2,3,4\}$ and $K_{w,1}^-(0)$ as exterior reference for $\alpha=5$, Lemma~\ref{lem:wedge}\textup{(ii)} partitions $\Z^2=\bigcup_{\alpha=0}^5\mathcal M_{w,n,\alpha}(0)$ into six closed root-$0$ wedges:
+\begin{align}
+ \mathcal M_{w,n,0}(0)&:=W_0\bigl(K_{w,n}^-(0),K_{w,n}^+(0)\bigr)\quad\text{(main cone, direction $\{+w\}$)},\notag\\
+ \mathcal M_{w,n,1}(0)&:=W_0\bigl(L_{w,n}^-(0),G_{r_w^-}(0)\bigr),\qquad
+ \mathcal M_{w,n,2}(0):=W_0\bigl(G_{r_w^-}(0),K_{w,n}^-(0)\bigr),\label{eq:six-sectors}\\
+ \mathcal M_{w,n,3}(0)&:=W_0\bigl(K_{w,n}^+(0),G_{r_w^+}(0)\bigr),\qquad
+ \mathcal M_{w,n,4}(0):=W_0\bigl(G_{r_w^+}(0),L_{w,n}^+(0)\bigr),\notag\\
+ \mathcal M_{w,n,5}(0)&:=W_0\bigl(L_{w,n}^+(0),L_{w,n}^-(0)\bigr)\quad\text{(exterior back wedge)}\,.\notag
+\end{align}
+For any vertex $z\in\Z^2$, define the shifted wedges $\widetilde{\mathcal M}_{w,n,\alpha}(z;\omega):=z+\mathcal M_{w,n,\alpha}(0;\theta_z\omega)$ ($0\le\alpha\le5$), which likewise partition $\Z^2$ at $z$ and have laws independent of $z$.
+
+\begin{lemma}[Universal $D_4$ active minor-interval half-plane lemma]\label{lem:minor-gap}
+ Let $p=w/\mu(w)\in\partial\B$ be an active corner and fix $n\ge1$. For every $\alpha\in\{0,1,2,3,4\}$, there exists a deterministic compact connected direction arc $\widehat{\mathcal A}_{w,\alpha}\subset S^1$ of angular length strictly less than $\pi$ such that $+w\in\widehat{\mathcal A}_{w,\alpha}$ and $\Pp$-almost surely both boundary direction sets of $\mathcal M_{w,n,\alpha}(0)$ and the counterclockwise closed arc between them (avoiding $-w$) are contained in $\widehat{\mathcal A}_{w,\alpha}$. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any $\alpha\in\{0,1,2,3,4\}$, there exists a primitive integer vector $\xi\in\Z^2\setminus\{0\}$ such that $\xi\cdot z>0$ for all $z\in\widehat{\mathcal A}_{w,\alpha}$ and $\xi\cdot(-w)<0$ \textup{(i.e.\ $\widehat{\mathcal A}_{-w,0}=\{-w\}\subset\{\xi\cdot z<0\}$)}.
+\item Symmetrically, for any $\beta\in\{0,1,2,3,4\}$, there exists a primitive integer vector $\xi\in\Z^2\setminus\{0\}$ such that $\xi\cdot z<0$ for all $z\in\widehat{\mathcal A}_{-w,\beta}$ and $\xi\cdot(+w)>0$ \textup{(i.e.\ $\widehat{\mathcal A}_{w,0}=\{+w\}\subset\{\xi\cdot z>0\}$)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\alpha=0$, $\widehat{\mathcal A}_{w,0}:=\{+w\}$ has angular length $0<\pi$ by~\eqref{eq:inner-singleton}. For $\alpha=2$ and $\alpha=3$, take $\widehat{\mathcal A}_{w,2}:=S_{r_w^-}$ and $\widehat{\mathcal A}_{w,3}:=S_{r_w^+}$, each containing $+w$ with angular length $\le\pi/2<\pi$. For $\alpha=1$ (and symmetrically $\alpha=4$): in case~\textbf{(C1)}, $\widehat{\mathcal A}_{w,1}:=[u_0^--\pi/6,+w]$ contains $S_{s_n^-}\cup S_{r_w^-}$ and has length $\le\pi/6+\pi/2=2\pi/3<\pi$; in case~\textbf{(C2a)}, $\Dir(L_{w,n}^-(0))=\{p'/|p'|\}\subset S_{r_w^-}$, so $\widehat{\mathcal A}_{w,1}:=S_{r_w^-}$ has length $\le\pi/2<\pi$; in case~\textbf{(C2b)}, $p'/|p'|\in S_{a_w^-}\cap S_{r_w^-}$ connects $\widehat{\mathcal A}_{w,1}:=S_{a_w^-}\cup S_{r_w^-}$, which contains $+w$ and has length $|S_{a_w^-}|+|S_{r_w^-}|\le\pi/2+\pi/2=\pi$. Suppose for contradiction that $|S_{a_w^-}|=|S_{r_w^-}|=\pi/2$ in case~\textbf{(C2b)}. Then $F_{a_w^-}$ and $F_{r_w^-}$ are flat boundary segments each subtending angle $\pi/2$ at $0$; together with $-F_{a_w^-}$ and $-F_{r_w^-}$ they cover $S^1$, making $\B$ a $D_4$-symmetric quadrilateral whose four corners $\{p,\Rot p,-p,-\Rot p\}$ form a single orbit under $\Rot$, with $p'=-\Rot p$. Moreover, $|S_{a_w^-}|=\pi/2>0$ prevents $a_w^-$ from lying in $\operatorname{int}I_{p'}$, forcing $a_w^-=r_{p'}^-$ and $r_w^-=r_{p'}^+$, i.e.\ $J^-=\operatorname{int}I_{p'}$ with $D\cap\operatorname{int}I_{p'}=\varnothing$ and $\cO_{J^-}=\varnothing$. Thus $p'=-\Rot p$ is sparse, so $\Rot$-invariance of $\Pp$ (\textbf{A2}\textup{(i)}) makes $p=\Rot p'$ sparse as well, contradicting that $p$ is an active corner. Hence $|\widehat{\mathcal A}_{w,\alpha}|<\pi$ in every case. Density of rational slopes on $S^1$ supplies primitive $\xi\in\Z^2\setminus\{0\}$ strictly positive on $\widehat{\mathcal A}_{w,\alpha}$; since $+w\in\widehat{\mathcal A}_{w,\alpha}$, $\xi\cdot(+w)>0$ gives $\xi\cdot(-w)<0$, proving~\textup{(i)}, and~\textup{(ii)} is identical at $-w$.
+\end{proof}
+
+\subsection{Exhaustive endpoint reduction to active opposite-corner and shared-face cases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A2}\textup{(i)}: the sequence form]
+Let $(u_k)_{k\ge1}$ and $(v_k)_{k\ge1}$ be deterministic sequences in $\Z^2$ with $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\to\infty$. To prove $\Pp(0\in\G(u_k,v_k))\to0$, suppose for contradiction that along a subsequence $\Pp(0\in\G(u_k,v_k))\ge\delta_0>0$. First note that if $\liminf_{k\to\infty}\norm{v_k-u_k}_\infty<\infty$, passing to a subsequence with $v_k-u_k=h$ constant gives $0\in\G(u_k,u_k+h)\implies T(0,u_k)\le T(u_k,u_k+h)\stackrel{d}{=}T(0,h)$ (tight), contradicting $T(0,u_k)\to\infty$ a.s.\ (Lemma~\ref{lem:shape}). Thus $\norm{v_k-u_k}_\infty\to\infty$. By compactness of $S^1$ and $[0,1]$, pass to a further subsequence along which
+\begin{equation}\label{eq:subseq-limits}
+ \frac{u_k}{|u_k|}\longrightarrow u_*\in S^1,\qquad
+ \frac{v_k}{|v_k|}\longrightarrow v_*\in S^1,\qquad
+ \frac{|u_k|}{|u_k|+|v_k|}\longrightarrow\lambda\in[0,1],\qquad
+ \frac{v_k-u_k}{|v_k-u_k|}\longrightarrow w\in S^1\,,
+\end{equation}
+and put $p_u:=u_*/\mu(u_*)\in\partial\B$, $p_v:=v_*/\mu(v_*)\in\partial\B$.
+
+\begin{itemize}
+\item \textbf{Case 1 (Non-corner or sparse corner at $p_u$ or $p_v$):} If either $p_v$ or $p_u$ is a differentiability point or a sparse corner (Definition~\ref{def:active-corner}), Lemma~\ref{lem:exterior-exclusion}\textup{(i)} (applied to $(u_k,v_k)$ or $(v_k,u_k)$) yields $\Pp(0\in\G(u_k,v_k))\to0$, contradicting $\delta_0>0$.
+\end{itemize}
+Henceforth both $p_u$ and $p_v$ (and $-p_u,-p_v$) are \textbf{active corners} of $\partial\B$.
+
+\begin{itemize}
+\item \textbf{Case 2.1 (Active corners with $I_{p_u}\cap(-I_{p_v})=\varnothing$):} Write $I_{p_u}=[r_{u_*}^-,r_{u_*}^+]$ and $I_{p_v}=[r_{v_*}^-,r_{v_*}^+]$. Since $I_{p_u}$ and $-I_{p_v}$ are disjoint compact subarcs of $\Sdual$ (and neither $I_{p_u}$ nor $I_{p_v}$ spans normal angle $\ge\pi$), the union of $I_{p_u}$ and $I_{p_v}$ lies inside an open semicircle of $\Sdual$. Indeed, $I_{p_u}$ misses its antipodal arc $-I_{p_u}$, and the connected arc $I_{p_v}$ misses $-I_{p_u}$ because $I_{p_u}\cap(-I_{p_v})=\varnothing$; hence both lie in the open arc $\Sigma_u:=\Sdual\setminus(-I_{p_u})$, which runs counterclockwise from $-r_{u_*}^+$ to $-r_{u_*}^-$. Ordering $\Sigma_u$ counterclockwise, let $r_1:=\min(r_{u_*}^-,r_{v_*}^-)$ and $r_2:=\max(r_{u_*}^+,r_{v_*}^+)$ be the outer endpoints, so that $I_{p_u}\cup I_{p_v}\subseteq[r_1,r_2]\subset\Sigma_u$. The arc $[r_1,r_2]$ spans normal angle strictly less than $\pi$: either it equals $I_{p_v}$, or one of its endpoints is $r_{u_*}^-$ or $r_{u_*}^+$, and an arc spanning normal angle $\ge\pi$ with endpoint $r_{u_*}^\pm$ would contain the antipodal point $-r_{u_*}^\pm\in-I_{p_u}$, which does not lie in $\Sigma_u$ (the hypothesis $I_{p_u}\cap(-I_{p_v})=\varnothing$ enters through $I_{p_v}\subset\Sigma_u$). Moreover $r_1,r_2\in D$ by Theorem~\ref{thm:families}\textup{(ii)} and $W_0(G_{r_{u_*}^-}(0),G_{r_{u_*}^+}(0))\cup W_0(G_{r_{v_*}^-}(0),G_{r_{v_*}^+}(0))\subseteq W_0(G_{r_1}(0),G_{r_2}(0))$. By Lemma~\ref{lem:exterior-exclusion}\textup{(ii)} applied at $p_u$ and at $p_v$, $\Pp\bigl(0\in\G(u_k,v_k),\;\{u_k,v_k\}\not\subset W_0(G_{r_1}(0),G_{r_2}(0))\bigr)\to0$, while Proposition~\ref{prop:sector}\textup{(ii)} applied to $(r_1,r_2)$ with $K=\{0\}$ gives $\Pp\bigl(0\in\G(u_k,v_k),\;u_k,v_k\in W_0(G_{r_1}(0),G_{r_2}(0))\bigr)\to0$, a contradiction.
+\end{itemize}
+
+There remains only $I_{p_u}\cap(-I_{p_v})\ne\varnothing$. Two distinct corners $q_1\ne q_2$ of $\partial\B$ share at most one supporting functional (the normal to the flat face $[q_1,q_2]$), so either $p_u=-p_v$ ($u_*=-v_*$, hence $w=v_*=-u_*$)---\textbf{Subcase 2.2A}---or $u_*\ne -v_*$ and $I_{p_u}\cap(-I_{p_v})=\{r_0\}$ for a single flat-face normal $-r_0\in(-I_{p_u})\cap I_{p_v}$ ($F_{-r_0}=[-p_u,p_v]$)---\textbf{Subcase 2.2B}.
+
+\begin{itemize}
+\item \textbf{Subcase 2.2B(i) ($u_*\ne -v_*$ and $\lambda\in(0,1)$):} Here $w=(-\lambda u_*+(1-\lambda)v_*)/|-\lambda u_*+(1-\lambda)v_*|$ lies in the \emph{open} interior of the flat-face arc $S_{-r_0}$ strictly between $-u_*$ and $+v_*$ (say $-u_*$ is clockwise of $+v_*$ along $S_{-r_0}$, which has angular width $\le\pi/2<\pi$). Since $-p_u$ and $+p_v$ are active corners, $(R_1^-(0),R_1^+(0)):=(K_{-u_*,1}^-(0),K_{v_*,1}^+(0))$ (with exterior reference $K_{u_*,1}^-(0)$) have singleton directions $\{-u_*\}$ and $\{+v_*\}$ whose intervening arc $S_{-r_0}$ has width $\le\pi/2<\pi$ and contains $w$ in its open interior; symmetrically $(R_2^-(0),R_2^+(0)):=(K_{u_*,1}^-(0),K_{-v_*,1}^+(0))$ at $v_k$ (with exterior reference $K_{-u_*,1}^-(0)$) have singleton directions $\{+u_*\}$ and $\{-v_*\}$ whose intervening arc $S_{r_0}=-S_{-r_0}$ contains $-w$ in its open interior. Choose primitive $\xi\in\Z^2\setminus\{0\}$ strictly positive on $S_{-r_0}$ (hence strictly negative on $S_{r_0}$). The hypotheses of Proposition~\ref{prop:brackets-xi} then hold with the fixed arcs $\widehat{\mathcal A}_1:=S_{-r_0}$ and $\widehat{\mathcal A}_2:=S_{r_0}$, which miss the exterior directions $\{u_*\}$ and $\{-u_*\}$ because $(-r_0)(u_*)=-\mu(u_*)<\mu(u_*)$. Lemma~\ref{lem:wedge}\textup{(iii)} gives $\Pp(v_k\in W^{(1)}(u_k),\;u_k\in W^{(2)}(v_k))\to1$ as $k\to\infty$, so Proposition~\ref{prop:brackets-xi} gives $\Pp(0\in\G(u_k,v_k))\to0$, a contradiction.
+\end{itemize}
+
+Finally, if $u_*\ne -v_*$ and $\lambda\in\{0,1\}$, swapping $u_k\leftrightarrow v_k$ if $\lambda=1$ reduces to $\lambda=0$ ($|u_k|/|v_k|\to0$, so $w=v_*$)---\textbf{Subcase 2.2B(ii)}.
+
+\subsection{The remaining corner cases: an expectation bound}\label{subsec:expectation}
+The preceding reductions leave either $u_*=-v_*$, or the shared-face case with $|u_k|/|v_k|\to0$. In both cases the displacement direction is $w=v_*$, both endpoint-limit corners are active, and there is a primitive integer vector $\xi_0$ with $\xi_0\cdot u_*<0<\xi_0\cdot v_*$. In the shared-face case the signs follow from $(-r_0)(u_*)=-\mu(u_*)$ and $(-r_0)(v_*)=\mu(v_*)$. Put $\eta_0=\Rot\xi_0$.
+
+Write $A_k=\{0\in\G(u_k,v_k)\}$. We prove that $\limsup_k\Pp(A_k)=0$ directly. Fix $\epsilon\in(0,1)$. All choices below are deterministic, and are made in the order in which they appear. In these two cases the choices are made in the order
+\begin{multline}\label{eq:param-chain}
+ (u_*,v_*,w,\xi_0)\ \longrightarrow\ \epsilon\ \longrightarrow\ m_0
+ \ \longrightarrow\ n_0\ \longrightarrow\ (\rho_0,c_0)\ \longrightarrow\ \ell\ \longrightarrow\ M\ \longrightarrow\ \tau\\
+ \longrightarrow\ m\ \longrightarrow\ n_2\ \longrightarrow\ R_{\mathrm{emp}}
+ \ \longrightarrow\ k\to\infty.
+\end{multline}
+For each of the finitely many endpoint wedge pairs with a main cone, the normal in the strip theorem is fixed after $n_2$. The finite endpoint offsets used inside that theorem are fixed before its scale limit. The expectation argument allows at most $6\times6=36$ indices with minor wedges at both endpoints and makes every remaining fixed wedge event negligible.
+
+\emph{Midpoint wedges and spacing.} Lemma~\ref{lem:exterior-exclusion}\textup{(ii)} first reduces each endpoint to its root-$0$ corner wedge with an $o(1)$ probability error. The inner minor wedges, with indices $2,3$, squeeze onto canonical prefixes. In cases~\textbf{(I1)/(I2a)} this follows from convergence of the inner barriers to the endpoint canonical ray and Lemma~\ref{lem:wedge}\textup{(iv)}. In case~\textbf{(I2b)}, use empty-interval squeezing, Lemma~\ref{lem:wedge}\textup{(v)}, at the two canonical endpoints. There are only finitely many canonical slopes involved, including the extra~\textbf{(I2b)} endpoints. Choose a deterministic depth $m_0$ so that, except on probability $\epsilon/2+o(1)$, Lemma~\ref{lem:compactness} excludes all those canonical prefixes from $A_k$ and each prefix differs from its corresponding exterior reference prefix. This joint choice is possible because the finite canonical list has finite ancestry and every relevant exterior end is distinct. Then choose the deterministic inner barrier index $n_0$ to match the canonical prefixes, with total additional probability error at most $\epsilon/2$. Empty-interval cutoffs are almost surely finite; their failure for the remote endpoints contributes $o(1)$. Thus, writing $C_q=\mathcal M_{q,n_0,0}(0)$ for $q\in\{u_*,v_*\}$,
+\begin{equation}\label{eq:central-error}
+ \Pp\bigl(A_k,\ u_k\notin C_{u_*}\text{ or }v_k\notin C_{v_*}\bigr)\le\epsilon+o(1)\,.
+\end{equation}
+Both boundary rays of $C_q$ have the singleton direction $q$. Lemma~\ref{lem:wedge}\textup{(iii)}, with exterior direction $-q$, gives a measurable finite $\rho_0$ and deterministic $c_0>0$ such that
+\begin{equation}\label{eq:midpoint-cone-bound}
+ z\in C_{u_*}\cup C_{v_*},\quad |z|\ge\rho_0
+ \quad\Longrightarrow\quad |\xi_0\cdot z|\ge c_0|z|>0\,.
+\end{equation}
+Choose an integer $\ell\ge1$ with $\Pp(\rho_0>\ell)\le\epsilon$. Now choose an integer $M>36/\epsilon$, and put $x_i=i\ell\eta_0$ for $0\le i<M$. Let $I_{k,i}$ indicate that $x_i\in\G(u_k+x_i,v_k+x_i)$, that both endpoints belong to the translated midpoint wedges $x_i+C_{u_*}(\theta_{x_i}\omega)$ and $x_i+C_{v_*}(\theta_{x_i}\omega)$ respectively, and that $\rho_0(\theta_{x_i}\omega)\le\ell$. Stationarity and~\eqref{eq:central-error} give, for $S_k=\sum_{i=0}^{M-1}I_{k,i}$,
+\begin{equation}\label{eq:count-lower}
+ \Ee S_k\ge M\bigl(\Pp(A_k)-2\epsilon-o(1)\bigr)\,.
+\end{equation}
+If $I_{k,i}=1$, no $x_j$, $j\ne i$, lies on that translated finite geodesic. Indeed its two arms stay in the midpoint wedges by geodesic convexity. But $|x_j-x_i|\ge\ell$ and $\xi_0\cdot(x_j-x_i)=0$, contradicting~\eqref{eq:midpoint-cone-bound} if the path visited $x_j$.
+
+\emph{Endpoint mergers after the midpoint set is fixed.} At $+w$, list the two canonical corner endpoints, the at most two extra outer endpoints of~\textbf{(C2b)}, and the at most two extra inner endpoints of~\textbf{(I2b)}. Denote this deterministic list by $S^+$; its size is at most six. Define $S^-$ at $-w$ in the same way. Set $\tau=\epsilon/(8M)$. Coalescence of the canonical families permits a deterministic depth $m$ such that, with probability at least $1-\tau$, for every $s\in S^+\cup S^-$ all the rays $G_s(x_i)$ meet at a common vertex $z_s$ within their first $m$ steps. Increase $m$ so that, with probability at least $1-\tau$, every relevant canonical prefix at root $0$ differs from its own wedge's exterior reference prefix. No separation from the opposite wedge's reference is requested.
+
+Next choose a deterministic endpoint barrier index $n_2$ so that the outer and inner approximants in~\textbf{(C1)/(C2a)/(I1)/(I2a)} match their canonical $m$-prefixes with probability at least $1-\tau$, jointly for the finite list at $\pm w$. Choose a deterministic empty-interval cutoff $R_{\mathrm{emp}}\ge m$ giving the $m$-prefix alternative in all~\textbf{(C2b)/(I2b)} minor wedges with probability at least $1-\tau$. At the finitely many endpoint shifts $u_k+x_i,v_k+x_i$, the back wedges are excluded with probability $1-o(1)$. Indeed, for $q=\pm w$ the cyclic partition of Lemma~\ref{lem:wedge}\textup{(ii)} uses $K_{q,1}^-(0)$ as the exterior ray of $\mathcal M_{q,n_2,5}(0)$. Reading angles from $q$, its two boundary direction sets lie in $[\theta_1,\pi]$ and $[-\pi,-\theta_1]$ for some $\theta_1>0$, whereas that exterior ray has direction $\{q\}$. The first alternative of Lemma~\ref{lem:wedge}\textup{(iii)} therefore excludes a neighborhood of $q$ from this back wedge beyond an almost-surely finite measurable radius. The radius has the same law at every shifted root; the displacement directions tend to $w,-w$ and their lengths diverge. A union bound over the fixed $2M$ shifts proves the assertion, with no square or diamond exception. Union bounds over the two merger events, $2M$ prefix-separation events, $2M$ approximation events and $2M$ empty-interval events produce an event $E_k$ such that
+\begin{equation}\label{eq:endpoint-error}
+ \Pp(E_k^c)\le(6M+2)\tau+o(1)\le\epsilon+o(1)\,.
+\end{equation}
+For large $k$ all endpoint distances and the endpoint displacement exceed $R_{\mathrm{emp}}+2m$. On $E_k$ each endpoint belongs to one of the five wedges indexed $0,\ldots,4$ at the opposite endpoint. If both selected wedges are minor, prefix squeezing makes that path pass within its first $m$ steps through one common merger $u_k+z_s(\theta_{u_k}\omega)$, $s\in S^+$, and within its last $m$ steps through $v_k+z_t(\theta_{v_k}\omega)$, $t\in S^-$. The common mergers here belong to the canonical families. Independently shifted anchored approximants are used only through their matching prefixes.
+
+Among the indices with $I_{k,i}=1$, at most $|S^+||S^-|\le36$ can have minor wedges at both endpoints on $E_k$. If two such indices had the same merger pair, uniqueness would make their paths share the geodesic between the two mergers. Each marked midpoint lies between its mergers because their depths are at most $m$ and the distances from that midpoint to both endpoints tend to infinity. Thus one path would visit the other's marked midpoint, contradicting the preceding no-visit property. To remove ambiguity on shared wedge boundaries, choose the least available wedge index, then the least available canonical prefix; these are choices from finite lists.
+
+\emph{Taking expectations.} For $\alpha,\beta\in\{0,\ldots,4\}$ put
+\begin{equation*}
+ F_{k,i}^{\alpha,\beta}=\left\{\begin{aligned}
+ &x_i\in\G(u_k+x_i,v_k+x_i),\\
+ &v_k+x_i\in\widetilde{\mathcal M}_{w,n_2,\alpha}(u_k+x_i),\\
+ &u_k+x_i\in\widetilde{\mathcal M}_{-w,n_2,\beta}(v_k+x_i)
+ \end{aligned}\right\}\,.
+\end{equation*}
+Let $F_{k,i}$ be the union of these events over the nine pairs with $\alpha=0$ or $\beta=0$. The preceding deterministic count gives
+\begin{equation}\label{eq:count-upper-pathwise}
+ S_k\le36+M1_{E_k^c}+\sum_{i=0}^{M-1}1_{F_{k,i}}\,.
+\end{equation}
+For each of the nine fixed wedge pairs, Lemma~\ref{lem:minor-gap} supplies a primitive normal strictly positive on its forward arc and strictly negative on its backward arc. The arcs are deterministic; their exterior singleton directions have the opposite signs. Proposition~\ref{prop:brackets-xi} therefore makes the corresponding root-$0$ midpoint probability tend to zero. Stationarity identifies every translated event with that root-$0$ event, so
+\begin{equation*}
+ \Pp(F_{k,i})=\Pp(F_{k,0})=o(1)\qquad(0\le i<M)\,.
+\end{equation*}
+Taking expectations in~\eqref{eq:count-upper-pathwise}, and combining~\eqref{eq:count-lower} and~\eqref{eq:endpoint-error}, yields
+\begin{equation*}
+ \limsup_k\Pp(A_k)\le3\epsilon+\frac{36}{M}<4\epsilon\,.
+\end{equation*}
+The parameters are fixed before $k\to\infty$. Since $\epsilon>0$ was arbitrary, the midpoint probabilities tend to zero. This closes both remaining corner cases and proves~\eqref{eq:midpoint-seq}.
+\end{proof}
+
+\subsection{Uniform formulation and sublinear straight-line intersection}
+
+\begin{proof}[Completion of Theorem~\ref{thm:A2}\textup{(i)} and Proof of Corollary~\ref{cor:line-intersection}]
+If~\eqref{eq:midpoint-uniform} failed, there would exist $\epsilon_0>0$ and deterministic pairs $(u_k,v_k)\in\Z^2\times\Z^2$ with $\min(\norm{u_k}_\infty,\norm{v_k}_\infty)\ge k$ and $\Pp(0\in\G(u_k,v_k))\ge\epsilon_0$ for all $k\ge1$, directly contradicting~\eqref{eq:midpoint-seq}.
+
+For Corollary~\ref{cor:line-intersection}, let $|v|\to\infty$ in $\Z^2\setminus\{0\}$ and fix $\eta\in(0,1/2)$ and $M\ge1$. Along $L_{0,v}\cap K_{M|v|}$ (which contains $[0,v]$ when $M=1$), moving by unit $\ell^\infty$-steps shows $|\Z^2\cap L_{0,v}\cap K_{M|v|}|\le 2\sqrt2 M|v|+1$, and at most $4\eta|v|+4$ vertices $z\in\Z^2\cap L_{0,v}\cap K_{M|v|}$ satisfy $\min(\norm z_\infty,\norm{v-z}_\infty)<\lfloor(\eta/\sqrt2)|v|\rfloor=:R(v)$. Every remaining $z$ satisfies $\Pp(z\in\G(0,v))=\Pp(0\in\G(-z,v-z))\le\sup_{\min(\norm{u'}_\infty,\norm{v'}_\infty)\ge R(v)}\Pp(0\in\G(u',v'))=o(1)$ by~\eqref{eq:midpoint-uniform}. Summing expectations over $z$, dividing by $|v|$, and letting $|v|\to\infty$ then $\eta\downarrow0$ proves~(a) ($M=1$) and the first half of~(b). If $\Pp(\omega_e\ge a_0)=1$ ($a_0>0$), then $|\G(0,v)|\le a_0^{-1}T(0,v)$, so $\G(0,v)$ exits $K_{M|v|}$ only when $T(0,v)\ge a_0 M|v|$; since $\sup_{v\ne0}\norm{T(0,v)/|v|}_{2+\varepsilon}\le\sqrt2\norm{\omega_e}_{2+\varepsilon}<\infty$ by~\textbf{A2}\textup{(ii)}, uniform integrability of $\{T(0,v)/|v|\}_{v\ne0}$ makes $\sup_{v\ne0}\Ee[(a_0^{-1}T(0,v)/|v|+1)1_{\{T(0,v)\ge a_0 M|v|\}}]\to0$ as $M\to\infty$, giving $\Ee|\G(0,v)\cap L_{0,v}|=o(|v|)$. Finally, without any positive lower bound on $\omega_e$, choosing $M_0>3\max_{|u|=1}\mu(u)/\min_{|u|=1}\mu(u)$ makes $\Pp(\G(0,v)\not\subseteq K_{M_0|v|})\to0$ by Lemma~\ref{lem:shape}, and Markov's inequality on $\{\G(0,v)\subseteq K_{M_0|v|}\}$ using~(b) gives $|\G(0,v)\cap L_{0,v}|/|v|\to0$ in $\Pp$-probability, proving~(c).
+\end{proof}

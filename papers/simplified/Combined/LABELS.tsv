@@ -1,0 +1,222 @@
+paper	label in the separate paper	label in the combined paper	printed in the combined paper
+StationaryWeights	cor:count	A2:cor:count	Part III, Corollary 5.5
+StationaryWeights	cor:lines	A2:cor:lines	Part III, Corollary 4.2
+StationaryWeights	eq:all-uniform	A2:eq:all-uniform	Part III, (5.1)
+StationaryWeights	eq:ancestry	A2:eq:ancestry	Part III, (4.1)
+StationaryWeights	eq:asymp-linear	P:eq:asymp-linear	Part II, (1.3)
+StationaryWeights	eq:boundary-switch	P:eq:boundary-switch	Part II, (3.1)
+StationaryWeights	eq:boxshape	P:eq:boxshape	Part II, (2.3)
+StationaryWeights	eq:busemann	P:eq:busemann	Part II, (1.2)
+StationaryWeights	eq:cal-upper	P:eq:cal-upper	Part II, (2.5)
+StationaryWeights	eq:cofinal-bounds	P:eq:cofinal-bounds	Part II, (3.4)
+StationaryWeights	eq:colors	P:eq:colors	Part II, (5.1)
+StationaryWeights	eq:density	P:eq:density	Part II, (2.2)
+StationaryWeights	eq:excess-diverges	A2:eq:excess-diverges	Part III, (4.2)
+StationaryWeights	eq:face-area	P:eq:face-area	Part II, (5.3)
+StationaryWeights	eq:face-index	P:eq:face-index	Part II, (5.2)
+StationaryWeights	eq:finite-max	A2:eq:finite-max	Part III, (5.2)
+StationaryWeights	eq:finite-range	A2:eq:finite-range	Part III, (5.3)
+StationaryWeights	eq:halfwall	P:eq:halfwall	Part II, (3.2)
+StationaryWeights	eq:incoming	A2:eq:incoming	Part III, (5.4)
+StationaryWeights	eq:monotone-variation	A2:eq:monotone-variation	Part III, (5.5)
+StationaryWeights	eq:near-midpoint	A2:eq:near-midpoint	Part III, (4.3)
+StationaryWeights	eq:osc	P:eq:osc	Part II, (2.1)
+StationaryWeights	eq:perimeter-area	A2:eq:perimeter-area	Part III, (3.1)
+StationaryWeights	eq:radial	P:eq:radial	Part II, (3.3)
+StationaryWeights	eq:shift	P:eq:shift	Part II, (1.1)
+StationaryWeights	eq:strip	P:eq:per-group	Part II, (5.5)
+StationaryWeights	eq:tail-defect	P:eq:tail-defect	Part II, (2.4)
+StationaryWeights	eq:variation	P:eq:variation	Part II, (4.1)
+StationaryWeights	lem:cocycle	P:lem:cocycle	Part II, Lemma 2.2
+StationaryWeights	lem:collection	A2:lem:collection	Part III, Lemma 2.1
+StationaryWeights	lem:compactness	P:lem:compactness	Part II, Lemma 2.3
+StationaryWeights	lem:labels	A2:lem:labels	Part III, Lemma 5.3
+StationaryWeights	lem:monotone	A2:lem:monotone	Part III, Lemma 5.4
+StationaryWeights	lem:orient	A2:lem:orient	Part III, Lemma 3.2
+StationaryWeights	lem:oriented	A2:lem:oriented	Part III, Lemma 5.2
+StationaryWeights	lem:quad	A2:lem:quad	Part III, Lemma 3.1
+StationaryWeights	lem:shape	P:lem:shape	Part II, Lemma 2.1
+StationaryWeights	lem:slopeset	A2:lem:slopeset	Part III, Lemma 5.1
+StationaryWeights	lem:variation	P:lem:variation	Part II, Lemma 4.1
+StationaryWeights	rem:a2-scope	P:subsec:assumptions	Part II, Section 1.2
+StationaryWeights	sec:consequences	A2:sec:consequences	Part III, Section 5
+StationaryWeights	sec:contours	A2:sec:contours	Part III, Section 4
+StationaryWeights	sec:intro	A2:sec:intro	Part III, Section 1
+StationaryWeights	sec:joining	A2:sec:joining	Part III, Section 2
+StationaryWeights	sec:order	A2:sec:order	Part III, Section 3
+StationaryWeights	sec:prelim	P:sec:prelim	Part II, Section 2
+StationaryWeights	sec:wall	P:sec:wall	Part II, Section 3
+StationaryWeights	subsec:ancestors	A2:subsec:ancestors	Part III, Section 5.5
+StationaryWeights	subsec:ancestry	A2:subsec:ancestry	Part III, Section 4.1
+StationaryWeights	subsec:assumptions	P:subsec:assumptions	Part II, Section 1.2
+StationaryWeights	subsec:bulk	P:subsec:bulk	Part II, Section 5.1
+StationaryWeights	subsec:expected	P:subsec:expected	Part II, Section 5.2
+StationaryWeights	subsec:finite	A2:subsec:finite	Part III, Section 4.2
+StationaryWeights	subsec:finite-price	A2:subsec:finite-price	Part III, Section 5.4
+StationaryWeights	subsec:grid	A2:subsec:grid	Part III, Section 5.3
+StationaryWeights	subsec:lines	A2:subsec:lines	Part III, Section 4.5
+StationaryWeights	subsec:means	A2:subsec:means	Part III, Section 4.3
+StationaryWeights	subsec:midpoint	A2:subsec:midpoint	Part III, Section 4.4
+StationaryWeights	subsec:moving	P:subsec:moving	Part II, Section 3.2
+StationaryWeights	subsec:orient	A2:subsec:orient	Part III, Section 3.1
+StationaryWeights	subsec:positive	P:subsec:positive	Part II, Section 5.3
+StationaryWeights	subsec:probe	A2:subsec:probe	Part III, Section 5.1
+StationaryWeights	subsec:stronger	A2:subsec:stronger	Part III, Section 5.6
+StationaryWeights	subsec:uniqueness	A2:subsec:uniqueness	Part III, Section 5.2
+StationaryWeights	subsec:wall	P:subsec:wall	Part II, Section 3.1
+StationaryWeights	thm:exclusion	A2:thm:exclusion	Part III, Theorem 4.1
+BigeodesicsStationaryWeights	eq:asymp-linear	P:eq:asymp-linear	Part II, (1.3)
+BigeodesicsStationaryWeights	eq:blocktest	B2:eq:blocktest	Part IV, (2.1)
+BigeodesicsStationaryWeights	eq:boxshape	P:eq:boxshape	Part II, (2.3)
+BigeodesicsStationaryWeights	eq:busemann	P:eq:busemann	Part II, (1.2)
+BigeodesicsStationaryWeights	eq:class-product	P:eq:class-product	Part II, (5.7)
+BigeodesicsStationaryWeights	eq:class-variation	B2:eq:class-variation	Part IV, (5.1)
+BigeodesicsStationaryWeights	eq:cone-positive	B2:eq:cone-positive	Part IV, (3.1)
+BigeodesicsStationaryWeights	eq:excess	B2:eq:excess	Part IV, (6.1)
+BigeodesicsStationaryWeights	eq:halfwall	P:eq:halfwall	Part II, (3.2)
+BigeodesicsStationaryWeights	eq:osc	P:eq:osc	Part II, (2.1)
+BigeodesicsStationaryWeights	eq:per-group	P:eq:per-group	Part II, (5.5)
+BigeodesicsStationaryWeights	eq:polar	P:eq:polar	Part II, (5.6)
+BigeodesicsStationaryWeights	eq:price	P:eq:cofinal-bounds	Part II, (3.4)
+BigeodesicsStationaryWeights	eq:reciprocal	B2:eq:reciprocal	Part IV, (6.3)
+BigeodesicsStationaryWeights	eq:shift	P:eq:shift	Part II, (1.1)
+BigeodesicsStationaryWeights	eq:transverse-escape	B2:eq:transverse-escape	Part IV, (6.2)
+BigeodesicsStationaryWeights	eq:two-bounds	P:eq:two-bounds	Part II, (3.5)
+BigeodesicsStationaryWeights	eq:variation	P:eq:variation	Part II, (4.1)
+BigeodesicsStationaryWeights	eq:weightedlimit	P:eq:weightedlimit	Part II, (5.8)
+BigeodesicsStationaryWeights	lem:compactness	P:lem:compactness	Part II, Lemma 2.3
+BigeodesicsStationaryWeights	lem:oneblock	B2:lem:oneblock	Part IV, Lemma 2.1
+BigeodesicsStationaryWeights	lem:shape	P:lem:shape	Part II, Lemma 2.1
+BigeodesicsStationaryWeights	lem:variation	P:lem:variation	Part II, Lemma 4.1
+BigeodesicsStationaryWeights	rem:a2-scope	P:subsec:assumptions	Part II, Section 1.2
+BigeodesicsStationaryWeights	sec:area	B2:subsec:positive	Part IV, Section 4
+BigeodesicsStationaryWeights	sec:brackets	B2:sec:brackets	Part IV, Section 3
+BigeodesicsStationaryWeights	sec:count	B2:sec:count	Part IV, Section 5
+BigeodesicsStationaryWeights	sec:intro	B2:sec:intro	Part IV, Section 1
+BigeodesicsStationaryWeights	sec:joining	B2:sec:joining	Part IV, Section 2
+BigeodesicsStationaryWeights	sec:order	P:sec:order	Part II, Section 4
+BigeodesicsStationaryWeights	sec:pairs	B2:sec:pairs	Part IV, Section 5.3
+BigeodesicsStationaryWeights	sec:prelim	P:sec:prelim	Part II, Section 2
+BigeodesicsStationaryWeights	sec:row	B2:sec:row	Part IV, Section 6
+BigeodesicsStationaryWeights	sec:wall	P:sec:wall	Part II, Section 3
+BigeodesicsStationaryWeights	subsec:area-identity	P:subsec:bulk	Part II, Section 5.1
+BigeodesicsStationaryWeights	subsec:assumptions	P:subsec:assumptions	Part II, Section 1.2
+BigeodesicsStationaryWeights	subsec:blocks	B2:subsec:blocks	Part IV, Section 2.1
+BigeodesicsStationaryWeights	subsec:class-tests	B2:subsec:class-tests	Part IV, Section 5.2
+BigeodesicsStationaryWeights	subsec:perimeter	P:subsec:expected	Part II, Section 5.2
+BigeodesicsStationaryWeights	subsec:positive	B2:subsec:positive	Part IV, Section 4
+BigeodesicsStationaryWeights	subsec:wall	P:subsec:wall	Part II, Section 3.1
+BigeodesicsStationaryWeights	thm:absence	B2:thm:absence	Part IV, Theorem 1.1
+StrictConvexity	access:accounting	S:access:accounting	Part V, Lemma 7.2
+StrictConvexity	access:center-cost	S:access:center-cost	Part V, (7.2)
+StrictConvexity	access:charge	S:access:charge	Part V, (7.1)
+StrictConvexity	access:collection	S:access:collection	Part V, Proposition 7.1
+StrictConvexity	access:cut-control	S:access:cut-control	Part V, (7.5)
+StrictConvexity	access:cut-tail	S:access:cut-tail	Part V, (7.6)
+StrictConvexity	access:horizontal-hyp	S:access:horizontal-hyp	Part V, (7.7)
+StrictConvexity	access:horizontal-submotion	S:access:horizontal-submotion	Part V, (7.8)
+StrictConvexity	access:negative-accounting	S:access:negative-accounting	Part V, (7.4)
+StrictConvexity	access:phases	S:access:phases	Part V, Section 7.1
+StrictConvexity	access:section	S:access:section	Part V, Section 7
+StrictConvexity	access:selected-cuts	S:access:selected-cuts	Part V, Lemma 7.3
+StrictConvexity	access:wall-bound	S:access:wall-bound	Part V, (7.3)
+StrictConvexity	block:comparison	S:block:comparison	Part V, (9.9)
+StrictConvexity	block:crossing-path	S:block:crossing-path	Part V, Section 9.1
+StrictConvexity	block:end-tail	S:block:end-tail	Part V, (9.4)
+StrictConvexity	block:ends	S:block:ends	Part V, Section 9.2
+StrictConvexity	block:estimate	S:block:estimate	Part V, Section 9.4
+StrictConvexity	block:independence	S:block:independence	Part V, (9.8)
+StrictConvexity	block:offer-region	S:block:offer-region	Part V, (9.6)
+StrictConvexity	block:offer-tail	S:block:offer-tail	Part V, (9.7)
+StrictConvexity	block:one-link	S:block:one-link	Part V, (9.1)
+StrictConvexity	block:paste	S:block:paste	Part V, Section 9.3
+StrictConvexity	block:period	S:block:period	Part V, Section 9.5
+StrictConvexity	block:price	S:block:price	Part V, (9.10)
+StrictConvexity	block:primary	S:block:primary	Part V, (9.3)
+StrictConvexity	block:rows	S:block:rows	Part V, (9.5)
+StrictConvexity	block:strip	S:block:strip	Part V, (9.2)
+StrictConvexity	calibration:construction	S:calibration:construction	Part V, Lemma 3.1
+StrictConvexity	def:fb-road	S:def:fb-road	Part V, Definition 3.2
+StrictConvexity	eq:fb-calibration	S:eq:fb-calibration	Part V, (3.1)
+StrictConvexity	eq:fb-coordinate-comparison	S:eq:fb-coordinate-comparison	Part V, (3.4)
+StrictConvexity	eq:fb-cut-covariance	S:eq:fb-cut-covariance	Part V, (3.6)
+StrictConvexity	eq:fb-defect	S:eq:fb-defect	Part V, (3.2)
+StrictConvexity	eq:fb-geometry-constants	S:eq:fb-geometry-constants	Part V, (3.5)
+StrictConvexity	eq:fb-period-identity	S:eq:fb-period-identity	Part V, (3.7)
+StrictConvexity	finite:walk	S:finite:walk	Part V, (3.3)
+StrictConvexity	found:eq-anchor-means	S:found:eq-anchor-means	Part V, (4.1)
+StrictConvexity	found:eq-cross-projection	S:found:eq-cross-projection	Part V, (4.5)
+StrictConvexity	found:eq-gauge-formula	S:found:eq-gauge-formula	Part V, (4.2)
+StrictConvexity	found:eq-interpolation	S:found:eq-interpolation	Part V, (4.7)
+StrictConvexity	found:eq-interpolation-error	S:found:eq-interpolation-error	Part V, (4.9)
+StrictConvexity	found:eq-mean	S:found:eq-mean	Part V, (4.3)
+StrictConvexity	found:eq-potential	S:found:eq-potential	Part V, (4.4)
+StrictConvexity	found:eq-short	S:found:eq-short	Part V, (4.8)
+StrictConvexity	found:eq-slope	S:found:eq-slope	Part V, (4.6)
+StrictConvexity	found:lem-cost-bounds	S:found:lem-cost-bounds	Part V, Lemma 4.3
+StrictConvexity	found:lem-finite-cell	S:found:lem-finite-cell	Part V, Lemma 4.2
+StrictConvexity	found:lem-gauge-tail	S:found:lem-gauge-tail	Part V, Lemma 4.4
+StrictConvexity	found:lem-network	S:found:lem-network	Part V, Lemma 4.1
+StrictConvexity	found:sec-gauges	S:found:sec-gauges	Part V, Section 4
+StrictConvexity	improvement:contraction-proposition	S:improvement:contraction-proposition	Part V, Proposition 9.1
+StrictConvexity	improvement:section	S:improvement:section	Part V, Section 9
+StrictConvexity	lem:fb-random-cuts	S:lem:fb-random-cuts	Part V, Lemma 3.3
+StrictConvexity	links:boundary-cuts	S:links:boundary-cuts	Part V, (8.17)
+StrictConvexity	links:cap-section	S:links:cap-section	Part V, Section 8.4
+StrictConvexity	links:cap-sum	S:links:cap-sum	Part V, (8.20)
+StrictConvexity	links:definition	S:links:definition	Part V, (8.2)
+StrictConvexity	links:effective-gauge	S:links:effective-gauge	Part V, (8.6)
+StrictConvexity	links:extraction	S:links:extraction	Part V, Proposition 8.3
+StrictConvexity	links:extraction-event	S:links:extraction-event	Part V, (8.8)
+StrictConvexity	links:extreme	S:links:extreme	Part V, Lemma 8.1
+StrictConvexity	links:extreme-modulus	S:links:extreme-modulus	Part V, (8.4)
+StrictConvexity	links:fine-choices	S:links:fine-choices	Part V, (8.15)
+StrictConvexity	links:first-levels	S:links:first-levels	Part V, (8.5)
+StrictConvexity	links:joint-cut-bound	S:links:joint-cut-bound	Part V, (8.16)
+StrictConvexity	links:long-path	S:links:long-path	Part V, (8.14)
+StrictConvexity	links:negative-moment	S:links:negative-moment	Part V, (8.3)
+StrictConvexity	links:one-cap	S:links:one-cap	Part V, Proposition 8.4
+StrictConvexity	links:ordered-pieces	S:links:ordered-pieces	Part V, Lemma 8.2
+StrictConvexity	links:piece-clip	S:links:piece-clip	Part V, (8.19)
+StrictConvexity	links:piece-cost	S:links:piece-cost	Part V, (8.7)
+StrictConvexity	links:piece-lower-bound	S:links:piece-lower-bound	Part V, (8.13)
+StrictConvexity	links:retained-cost	S:links:retained-cost	Part V, (8.9)
+StrictConvexity	links:retained-geometry	S:links:retained-geometry	Part V, (8.10)
+StrictConvexity	links:section	S:links:section	Part V, Section 8
+StrictConvexity	links:selected-rows	S:links:selected-rows	Part V, (8.12)
+StrictConvexity	links:tail-error	S:links:tail-error	Part V, (8.18)
+StrictConvexity	links:unclipped-comparison	S:links:unclipped-comparison	Part V, (8.11)
+StrictConvexity	metric:coordinate-increase	S:metric:coordinate-increase	Part V, (2.2)
+StrictConvexity	metric:entropy	S:metric:entropy	Part V, Lemma 2.2
+StrictConvexity	metric:finite-concentration	S:metric:finite-concentration	Part V, (2.1)
+StrictConvexity	metric:marked	S:metric:marked	Part V, Lemma 2.1
+StrictConvexity	metric:mean-proxy	S:metric:mean-proxy	Part V, (2.3)
+StrictConvexity	metric:proxy	S:metric:proxy	Part V, Proposition 2.3
+StrictConvexity	metric:proxy-tails	S:metric:proxy-tails	Part V, (2.4)
+StrictConvexity	model:metric	S:model:metric	Part V, Proposition 2.4
+StrictConvexity	model:section	S:model:section	Part V, Section 2
+StrictConvexity	phase:cycle	S:phase:cycle	Part V, (5.1)
+StrictConvexity	phases:locality	S:phases:locality	Part V, Lemma 5.1
+StrictConvexity	phases:section	S:phases:section	Part V, Section 5
+StrictConvexity	probability:approximate-order	S:probability:approximate-order	Part V, (6.5)
+StrictConvexity	probability:collection-assumption	S:probability:collection-assumption	Part V, (6.4)
+StrictConvexity	probability:integrated-tails	S:probability:integrated-tails	Part V, Corollary 6.2
+StrictConvexity	probability:row-concentration	S:probability:row-concentration	Part V, (6.8)
+StrictConvexity	probability:rows	S:probability:rows	Part V, Lemma 6.4
+StrictConvexity	probability:section	S:probability:section	Part V, Section 6
+StrictConvexity	probability:sparse	S:probability:sparse	Part V, Lemma 6.1
+StrictConvexity	probability:sparse-bound	S:probability:sparse-bound	Part V, (6.1)
+StrictConvexity	probability:sparse-union	S:probability:sparse-union	Part V, (6.2)
+StrictConvexity	probability:tail-integral	S:probability:tail-integral	Part V, (6.3)
+StrictConvexity	probability:thin-tail-bound	S:probability:thin-tail-bound	Part V, (6.6)
+StrictConvexity	probability:thin-tails	S:probability:thin-tails	Part V, Lemma 6.3
+StrictConvexity	probability:third	S:probability:third	Part V, (6.7)
+StrictConvexity	prop:fb-upper	S:prop:fb-upper	Part V, Proposition 3.4
+StrictConvexity	sec:fb-bounds	S:sec:fb-bounds	Part V, Section 3.3
+StrictConvexity	sec:fb-calibration	S:sec:fb-calibration	Part V, Section 3.1
+StrictConvexity	sec:fb-roads	S:sec:fb-roads	Part V, Section 3.2
+StrictConvexity	sec:final	S:sec:final	Part V, Section 10
+StrictConvexity	sec:roads	S:sec:roads	Part V, Section 3
+StrictConvexity	thm:strict-convexity	S:thm:strict-convexity	Part V, Theorem 1.1
+StrictConvexity	weak:section	S:weak:section	Part V, Section 11
+StrictConvexity	weak:theorem	S:weak:theorem	Part V, Theorem 11.1

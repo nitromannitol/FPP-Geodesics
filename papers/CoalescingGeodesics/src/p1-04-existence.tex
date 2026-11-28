@@ -1,0 +1,427 @@
+\section{Directed rays and extreme rays}\label{a1:s:existence}
+
+The half-plane construction below has a limited purpose: it proves
+that rays exist in each contact sector. We select the extreme rays
+directly from the original environment afterwards. This avoids any
+need to preserve infinite-ray selections under weak convergence.
+
+\begin{proposition}\label{a1:p:exist}
+For each fixed $\rho\in\supps$, there is a stationary extension with a
+dominated additive cocycle $\mathfrak b$ linear to $\rho$ and a geodesic ray from every vertex
+along which $\mathfrak b$ is tight. In particular, almost surely the
+original environment has a ray from every root directed in $S_\rho$.
+\end{proposition}
+\begin{proof}
+\emph{Averaging half-plane targets.}
+Put $H_t=\{z\in\Z^2:\rho(z)\ge t\}$ and $h_t(x)=T(x,H_t)$.
+A minimum is attained by comparison with a fixed target and
+properness of the metric. It is unique by the no-tie property for
+finite paths, even with different endpoints. Mark its first edge
+when $x\notin H_t$, and no edge otherwise. Suffixes minimize distance
+to the same set, so the arrows are compatible. The cocycle
+$\mathfrak b_t(x,y)=h_t(x)-h_t(y)$ is dominated by $T$ and equals the edge
+weight along every arrow.
+
+Average the joint laws of the weights, the cocycle coordinates and
+the arrows over $t\in[0,N]$. These laws are tight in the countable
+product of their coordinate spaces: the environment marginal is
+fixed, the arrow space is finite at each vertex, and each cocycle
+coordinate is bounded by an integrable continuous finite-coordinate
+function from Lemma~\ref{a1:l:metric}. Take a weak subsequential limit.
+A translation by $z$ shifts the averaging interval by $\rho(z)$;
+the total variation discrepancy is at most $2|\rho(z)|/N$. The limit
+is stationary. The averaged probability of no arrow at $x$ is at
+most $\max(\rho(x),0)/N$. This event is both closed and open in the
+arrow coordinates, so its limiting probability is zero. A countable
+intersection gives an outgoing arrow at every limiting vertex.
+
+Additivity and the arrow identities $\mathfrak b(x,y)=\omega_{\{x,y\}}$, for each arrow from $x$ to $y$, are closed conditions in finitely
+many coordinates. Domination passes through the countably many
+closed inequalities $|\mathfrak b(x,y)|\le T_\omega(\pi)$, one for every finite path
+$\pi:x\to y$. A directed cycle would have positive total weight but
+zero cocycle sum. Thus every outgoing path is infinite and simple;
+the cocycle equals the weight of each segment and is dominated, so each segment is geodesic. These are
+the only path properties passed through the weak limit.
+
+\emph{The mean cocycle.}
+Let $f(t)=\E h_t(0)$, with $f(t)=0$ for $t\le0$. Shape gives
+$h_t(0)/t\to1$: use $\mu(z)\ge\rho(z)\ge t$ for the lower bound,
+and integer multiples in rational directions approaching a contact
+point for the upper bound. We also have
+\begin{equation}\label{a1:e:halfmean}
+ f(t)/t\longrightarrow1.
+\end{equation}
+To check the expectation, for a fixed lattice $v$ the almost-sure
+convergence $T(0,nv)/n\to\mu(v)$ holds in $L^1$. Indeed it is bounded
+above by the average of the identically distributed integrable
+variables $X_j=T(jv,(j+1)v)$. Such averages are uniformly integrable:
+if $A_n=n^{-1}\sum X_j$ and $Q_n=n^{-1}\sum X_j\1_{\{X_j>K/2\}}$,
+then on $\{A_n>K\}$ we have $A_n\le2Q_n$, whence
+$\E[A_n\1_{\{A_n>K\}}]\le2\E[X_0\1_{\{X_0>K/2\}}]$.
+Choose first a rational direction near contact, then a large lattice
+multiple $q$ with $\rho(q)>0$ and
+$\E T(0,q)/\rho(q)<1+\eta$. Subadditivity gives
+$f(t)\le\lceil t/\rho(q)\rceil\E T(0,q)$. Fatou gives the opposite
+limiting inequality, proving \eqref{a1:e:halfmean}.
+
+Stationarity of the metric gives
+$\E \mathfrak b_t(0,z)=f(t)-f(t-\rho(z))$. For fixed real $r$,
+\[
+ \frac1N\int_0^N[f(t)-f(t-r)]\,dt\longrightarrow r.
+\]
+Cancel the overlapping intervals: the interval near $N$ has fixed
+length $|r|$ and $f(t)=t+o(t)$ there; the fixed interval near zero
+contributes $o(1)$ after division by $N$. Oriented integrals handle
+$r<0$. The same finite-coordinate bound used for tightness of the averaged laws gives
+uniform integrability when passing expectations through the weak
+limit. Consequently $\E \mathfrak b(0,z)=\rho(z)$.
+
+\emph{The slope on each component.}
+Lemma~\ref{a1:l:cocycle} gives an invariant random $R\le\mu$ with
+$\E R=\rho$. Fix $p\in F_\rho$. Since $R(p)\le1$ and
+$\E R(p)=1$, $R(p)=1$ almost surely. The unique supporting line at
+$p$ forces $R=\rho$. Tightness along each arrow ray, together with shape, therefore puts its accumulation directions in $S_\rho$.
+This uses tightness directly, without identifying $\mathfrak b$ as that
+ray's Busemann function.
+
+Existence of a ray in a specified closed sector is a universally
+measurable environmental event. In fact finite geodesicity and
+eventual membership in each neighbourhood of that sector are
+countable Borel tests on environment times path space; project this
+Borel set and use measurable projection in the completed field.
+Its probability is one on the extension and hence for the marginal.
+Intersect over roots and any specified countable list of supports.
+\end{proof}
+
+The following convex geometry explains why exterior rays are
+available even when the chosen contact face is a segment.
+
+\begin{lemma}\label{a1:l:geometry}
+The sectors $S_\rho$ are disjoint and cyclically ordered by the
+supporting normals. Each lies strictly in a coordinate half-plane.
+From either side of $\rho$, entire contact sectors of distinct
+supports approach the corresponding endpoint of $S_\rho$ from
+outside. Nontrivial contact sectors are countable. If $S_\rho$ is
+a singleton and $\rho_n\to\rho$, every point of $S_{\rho_n}$ tends
+uniformly to that singleton.
+\end{lemma}
+\begin{proof}
+A shared contact point would have two supporting lines. If unit
+normals $\xi,\xi'$ support at $p,p'$, their inequalities give
+$(\xi-\xi')\cdot(p-p')\ge0$. To see the cyclic order explicitly, use a
+boundary chart $p(r)=(r,f(r))$ with $\B$ below the concave graph $f$.
+The slope $\ell$ of a supporting line satisfies
+$f(r')\le f(r)+\ell(r'-r)$. For $r_1<r_2$, the corresponding slopes
+therefore satisfy
+\[
+ \ell_1\ge\frac{f(r_2)-f(r_1)}{r_2-r_1}\ge\ell_2.
+\]
+The outward normal, proportional to $(-\ell,1)$, turns monotonically
+in boundary order. Such charts cover the boundary and give the
+asserted cyclic order.
+Write $\rho(z)=\xi\cdot z$ and let $J$ be a quarter-turn. Symmetry gives
+$|\xi\cdot Jp|\le \xi\cdot p=1$ at contact. Thus each contact direction
+lies within $\pi/4$ of $\xi$. A contact arc of width $\pi/2$ would
+have endpoints on quarter-turn-related rays. Their boundary points
+are then $p,Jp$, by symmetry, and both $\rho$ and $\rho\circ J$
+support at $p$. They are distinct. Hence the width is less than
+$\pi/2$, so some coordinate half-plane contains the arc strictly.
+
+Supports are parameterized by their unit normals $\xi$ as
+$\rho_\xi(z)=\xi\cdot z/h_{\B}(\xi)$, where $h_{\B}(\xi)=\max_{p\in\B}\xi\cdot p$.
+This is a homeomorphism from $S^1$ onto $\supps$. Compactness puts
+every limit of contact points for $\rho_n\to\rho$ in $F_\rho$.
+For a one-sided approximation, take $\xi_n=\cos\theta_n\,\xi+
+\sin\theta_n\,J\xi$, with $\theta_n\downarrow0$. If $p_+$ maximizes
+$J\xi\cdot p$ on $F_\rho$ and $r_n\in F_{\rho_{\xi_n}}$, then
+\[
+ \xi_n\cdot(r_n-p_+)\ge0,\qquad \xi\cdot(r_n-p_+)\le0,
+ \quad\text{so}\quad J\xi\cdot r_n\ge J\xi\cdot p_+.
+\]
+Every limit must be the endpoint $p_+$. The other side uses $-J\xi$.
+This proves convergence of the entire faces and the singleton
+assertion. Distinct nontrivial radial face arcs have disjoint
+interiors, each containing a different rational angle.
+\end{proof}
+
+Fix a deterministic $\rho$. Rotate lattice coordinates to $(s,t)$
+so $S_\rho\subset\{s>0\}$, and write $L_N=\{s=N\}$. The coordinates
+are ordinary integer coordinates; $e_t$ is the unit vector in the
+$t$ direction. Proposition~\ref{a1:p:exist} supplies
+rays at every root for a countable sequence of exterior supports on
+both sides and for $\rho$ itself. Work on their common full-measure event.
+
+We use elementary separation in the planar embedding of the lattice.
+The two winding classes of a simple polygon can be defined by parity
+of intersections with a generic ray. This parity is constant along
+any path avoiding the polygon and changes across a polygon edge.
+Truncation at a large rectangle gives the corresponding crossing
+rule for proper paths. This does not assert connectivity, or even
+nonemptiness, of the lattice vertices strictly inside a polygon.
+
+We need an order determined by tails, including comparisons between
+paths from different roots or environments. The next lemma identifies
+that order with the side of a line formed by two rooted rays.
+
+\begin{lemma}[Ends and sides]\label{a1:l:endsides}
+For a nearest-neighbour path $w$ along which $s\to+\infty$, let
+$f_M(w)$ be its first vertex on $L_M$, for all sufficiently large
+integers $M$, and put $V_M=\{s=M+\tfrac12\}\subset\R^2$.
+\begin{enumerate}[label=(\alph*)]
+\item If $w,w'$ have vertex-disjoint tails, the nonzero difference
+      $t(f_M(w'))-t(f_M(w))$ has a constant sign for all large $M$.
+      Write $w\prec w'$ when that sign is positive. This relation
+      depends only on tails, not on an environment, and is a strict
+      total order on every set of paths with pairwise disjoint tails.
+\item Let $a,b$ be self-avoiding paths from a common vertex, otherwise
+      vertex-disjoint, with $s\to+\infty$ along both and $a\prec b$.
+      Their union $\Lambda$ is a proper simple line. Let $O$ be the
+      component of $\R^2\setminus\Lambda$ containing
+      $\{s<\min_\Lambda s\}$, and let $\Sigma$ be the other component.
+      If $s\to+\infty$ along $w$ and its vertices are eventually off
+      $\Lambda$, its tail lies in $\Sigma$ exactly when
+      $a\prec w\prec b$, and lies in $O$ otherwise.
+\item Let $S_1,S_2\subset\{s>0\}$ be closed arcs such that every
+      slope $t/s$ in $S_1$ is smaller than every slope in $S_2$.
+      If $w$ is directed in $S_1$ and $w'$ in $S_2$, their tails are
+      vertex-disjoint and $w\prec w'$. If moreover $a,b$ in (b) are
+      directed in $S_1,S_2$, then every sufficiently distant point
+      with direction in a fixed closed arc strictly between $S_1$
+      and $S_2$ belongs to $\Sigma$. Also, for every open angular
+      cone $C$ containing the closed arc from $S_1$ to $S_2$, the
+      set $\Sigma\setminus C$ is bounded.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{First visits and tail order.}
+Choose $N$ beyond the starting vertices and every $s$ coordinate
+preceding the disjoint tails, and let $\ell,\ell'$ be the last
+visits of $w,w'$ to $L_N$. Choose $M_0>N$ beyond every $s$ coordinate
+before these last visits.
+For $M\ge M_0$, the portions from $\ell,\ell'$ to the first visits
+to $L_M$ are disjoint crossings of $N\le s\le M$, meeting its
+boundary lines only at their endpoints. Strip separation preserves
+the transverse endpoint order. Thus the sign in (a) is the sign of
+$t(\ell')-t(\ell)$. A finite initial change does not affect the first
+visits to sufficiently distant lines. Transitivity follows by taking
+$M$ sufficiently large for three paths at once.
+
+\emph{Tail order and sides.}
+For (b), take $N$ beyond the starting vertices and beyond every
+intersection of $w$ with $\Lambda$. Let $\ell_a,\ell_b,\ell_w$
+be the last visits to $L_N$. The tails $a^*,b^*,w^*$ starting there are
+pairwise disjoint, and thereafter lie in $\{s>N\}$. Take $M$
+beyond the preceding finite pieces, so that
+$\Lambda\cap V_M=(a^*\cup b^*)\cap V_M$, and large enough to test all
+three pairwise orders in (a). The intersections of $\Lambda$ with
+$V_M$ are finite and transverse, and each of $a^*,b^*$ crosses $V_M$
+an odd number of times: it starts to the left and eventually stays
+to the right.
+
+For $p\in V_M\setminus\Lambda$, the parity rule gives
+\begin{equation}\label{a1:e:side-parity}
+ p\in\Sigma\quad\Longleftrightarrow\quad
+ \#\{z\in\Lambda\cap V_M:t(z)<t(p)\}\text{ is odd}.
+\end{equation}
+Indeed each crossing along the downward half-line changes component.
+Its far end is in $O$: the portion of $\Lambda$ in $\{s\le M+1\}$
+is finite, so at a sufficiently low noninteger height a horizontal
+segment joins $V_M$ to $\{s<\min_\Lambda s\}$ without meeting it.
+
+Let $\hat a,\hat b,\hat w$ be the first points of $a^*,b^*,w^*$ on $V_M$.
+The three prefixes to these points are disjoint strip crossings.
+Their transverse order is their end order, by (a). In particular,
+$t(\hat a)<t(\hat b)$, and $a\prec w\prec b$ is equivalent to
+$t(\hat a)<t(\hat w)<t(\hat b)$.
+
+List the later crossings of $a^*$ with $V_M$ in path order as
+$z_2,\ldots,z_{2i+1}$. For each $j\le i$, its excursion from
+$z_{2j}$ to $z_{2j+1}$ is a simple arc to the left of $V_M$, meeting
+that line only at its ends and staying strictly to the right of
+$L_N$. With the intervening vertical segment $I_j\subset V_M$,
+it bounds a Jordan domain $R_j\subset\{N<s\le M+\tfrac12\}$.
+The point $\hat w$ cannot lie inside $I_j$. Otherwise the last part
+of $w^*$ before its first crossing $\hat w$ would lie in $R_j$,
+although $\ell_w\notin R_j$ and that prefix meets neither $a^*$
+nor $V_M$. This contradicts polygon separation. The same argument
+applies to each left excursion of $b^*$.
+
+Each pair of later crossings is consequently wholly above
+or wholly below $\hat w$. The parity in \eqref{a1:e:side-parity} at
+$\hat w$ is therefore the parity of
+\[
+ \1_{\{t(\hat a)<t(\hat w)\}}+
+ \1_{\{t(\hat b)<t(\hat w)\}},
+\]
+which is odd precisely between $\hat a$ and $\hat b$. Since the tail
+$w^*$ misses $\Lambda$, it stays in this same component. This proves (b).
+
+\emph{Separated directions.}
+Far vertices of paths directed in $S_1$ and in $S_2$ lie in disjoint
+cones, so their tails are disjoint. Their first visits to $L_M$ have
+slopes approaching the respective arcs, so strict slope separation
+gives $w\prec w'$. This uses nothing from (b).
+All crossings of $a^*$ with a far $V_M$ lie in a thin cone
+around $S_1$, and those of $b^*$ in a thin cone around $S_2$.
+Thus a point on $V_M$ with direction in a fixed closed arc between
+them has all $a^*$ crossings below and all $b^*$ crossings above. The
+odd crossing count and \eqref{a1:e:side-parity} put it in $\Sigma$.
+Any sufficiently distant point in that fixed arc can be moved
+horizontally by at most one to a point of such a half-integer line
+whose direction lies in a slightly larger closed arc, still strictly
+between $S_1$ and $S_2$. The short segment stays between the thin
+cones and avoids $\Lambda$, proving the assertion for all points.
+
+For the last assertion choose a slightly smaller open angular cone
+inside $C$, still containing the closed arc and lying strictly in
+$\{s>0\}$. Outside a large disk it contains $\Lambda$. In the
+planar embedding, the complement of this cone outside that disk is
+connected, misses $\Lambda$, and joins to
+$\{s<\min_\Lambda s\}$. It is therefore in $O$. This proves the
+boundedness assertion; no connectivity of exterior lattice vertices
+is claimed.
+\end{proof}
+
+For rooted rays $a\prec c$ from $x$, let $\Lambda$ be the line formed
+by their branches after their split and let $\Sigma$ be its component
+from Lemma~\ref{a1:l:endsides}(b). A target lies \emph{above $a$ and
+below $c$} if it lies in $\Sigma\cup\Lambda$ or on their common
+stem. For separated contact sectors, Lemma~\ref{a1:l:endsides}(c)
+puts every sufficiently distant point whose direction lies in a
+fixed closed arc strictly between the sectors in this closed forward
+region, and confines the region, outside a disk, to any open angular
+cone containing the sectors and the arc between them. No condition
+is imposed on the side of the root.
+
+\begin{lemma}\label{a1:l:extremes}
+Every local limit of $\Geo(x,z_n)$ for escaping targets approaching
+$S_\rho$ is directed in $S_\rho$. The set $K_x$ of rays so directed
+is nonempty and compact. Its confinement is uniform over $K_x$ at a
+fixed root. It has lower and upper extremes $G^-(x),G^+(x)$ in the
+end order $\prec$, measurable and covariant. If targets approaching $S_\rho$
+lie above $G^+(x)$ and below an upper exterior ray from $x$, their
+geodesics converge locally to $G^+(x)$; the lower assertion is
+reflected.
+\end{lemma}
+\begin{proof}
+\emph{Trapping.}
+Rooted geodesics cannot separate and reunite, by uniqueness. Two
+rooted rays with their common stem removed form a proper simple
+line. The forward side is the one between their ordered ends. A
+rooted geodesic cannot leave into the other side and later cross a
+boundary: uniqueness at its first boundary meeting would prescribe
+its entire prefix. This argument uses the side of the target and
+does not require the root to be on a specified side of the line.
+
+Choose exterior rays on both sides in any prescribed angular
+neighbourhood of $S_\rho$. Lemma~\ref{a1:l:endsides}(c) puts all
+sufficiently far targets approaching $S_\rho$ in their forward
+region and confines that region outside a disk to the prescribed
+angular neighbourhood.
+
+The rooted crossing rule now confines the finite geodesics and
+all sector rays uniformly. Apply successively closer exterior pairs.
+Local limits of finite geodesics are rays, since a finite simple
+prefix is geodesic. They have directions in $S_\rho$. The same
+uniform confinement makes $K_x$ closed in the compact prefix space
+of rooted rays. It is nonempty by Proposition~\ref{a1:p:exist}.
+
+\emph{Order and extremes.}
+Two rays from one root coincide or split and never meet again.
+Two arbitrary rays coalesce or have finitely many common vertices,
+by finite-geodesic uniqueness. Hence distinct rays of $K_x$ have
+disjoint tails, and Lemma~\ref{a1:l:endsides}(a) strictly totally orders
+$K_x$; write $\preceq$ for its non-strict version. Choose lower and
+upper exterior rays $a_x,c_x$ from $x$.
+Part (c) gives $a_x\prec g\prec c_x$ for all $g\in K_x$.
+
+Strict lower and upper sets are open in $K_x$. Indeed, if $h\prec g$,
+then $a_x\prec h\prec g$, so part (b), applied after the split of
+$a_x,g$, puts the tail of $h$ in their forward component $\Sigma$.
+Choose a prefix of $h$ beyond both splits with its endpoint in
+$\Sigma$. Any $h'\in K_x$ sharing that prefix has split from both
+boundaries and can never meet either again. It stays in $\Sigma$,
+and part (b) gives $h'\prec g$. For strict upper sets use $c_x$.
+
+If $K_x$ had no largest element, its open sets
+$\{h\in K_x:h\prec g\}$, $g\in K_x$, would cover it. No finite
+subfamily covers: the largest of finitely many $g_i$ belongs to
+none of their lower sets. This contradicts compactness. Thus a
+largest element $G^+(x)$ exists; the reflected argument gives
+$G^-(x)$.
+
+\emph{Measurability.}
+Existence of a sector-directed extension of a finite prefix is an
+analytic projection, hence measurable in the completed field.
+Recursively choose the first extendable child in a fixed order;
+closedness gives a ray. Doing this in each nonempty cylinder gives
+a dense sequence $(r_i)$. Comparisons $r_i\prec r_j$ are measurable,
+being eventual first-visit orders. Put
+$\bar r_n=\max_\prec\{r_1,\ldots,r_n\}$. Any limit point $\bar r$ in compact
+$K_x$ satisfies $r_i\preceq \bar r$ for every $i$, since each non-strict
+upper set is closed. If $\bar r\prec G^+(x)$, the nonempty open strict
+upper set of $\bar r$ would contain an $r_i$, a contradiction. Hence
+$\bar r_n\to G^+(x)$, making the upper extreme measurable; reflect for
+the lower extreme. Their intrinsic definitions give covariance.
+Borel versions agree on a full-measure set; intersect its translates
+over all lattice shifts.
+
+\emph{One-sided targets.}
+Let targets approaching $S_\rho$ lie above $G^+(x)$ and below an
+upper exterior ray $c_x$. The rooted crossing rule puts every local
+limit $h$ of their geodesics in the closed forward region. More
+explicitly, a prefix past both splits on the exterior side could
+not extend to one of these targets without meeting a boundary,
+which uniqueness forbids. The first part of the proof puts $h$ in
+$K_x$. If $h\ne G^+(x)$, it also differs from $c_x$, and its tail
+lies in $\Sigma$. Lemma~\ref{a1:l:endsides}(b) then gives
+$G^+(x)\prec h$, contradicting maximality. Compactness gives
+convergence of the entire sequence. Reflect for the lower extreme.
+\end{proof}
+
+The extremes must also be compatible between roots and stable under
+the modifications used below. Both properties follow from the
+one-sided target rule.
+
+\begin{lemma}\label{a1:l:stable}
+Each extreme selection is consistent: its suffix at a visited vertex
+$y$ is the selected ray at $y$. Thus selected rays merge on meeting.
+Increasing an edge outside a selected ray leaves that ray unchanged
+whenever both configurations satisfy the preceding full-measure
+properties. The assertion iterates for finitely many such increases.
+\end{lemma}
+\begin{proof}
+Let $g=G^+(x)$ visit $y$, let $g_y$ be its suffix, and suppose
+$h=G^+(y)\ne g_y$. Since $g_y\in K_y$, we have $g_y\prec h$.
+Tail invariance gives $g\prec h$. For an upper exterior ray $c_x$
+from $x$, Lemma~\ref{a1:l:endsides}(c) gives $h\prec c_x$.
+The ray $h$ meets $g$ finitely often: it splits from $g_y$, and
+the prefix of $g$ to $y$ is finite. It meets $c_x$ finitely often
+because their far parts lie in disjoint cones. Part (b) puts the
+late vertices of $h$ above $g$ and below $c_x$, so they are targets
+for the one-sided rule. Their geodesics from $x$ converge to $g$
+and eventually contain its prefix through $y$ and through the first
+disagreement. Their suffixes from $y$ are instead prefixes of $h$,
+a contradiction.
+
+Increase $e\notin g$ by $d\ge0$. The unchanged $g$ remains a ray.
+In the new environment $g$ still belongs to $K_x$, so a different
+new upper extreme $h$ satisfies $g\prec h$. This order is independent
+of the environment. If $h$ uses $e$, every sufficiently long prefix
+was minimizing before the increase: it receives the full penalty
+$d$, and each simple competitor receives zero or $d$. Thus $h$ was
+an old sector ray with $g\prec h$, contradicting old maximality.
+If $h$ avoids $e$, let $c_x$ be an old upper exterior ray from $x$.
+Part (c) gives $h\prec c_x$. The new rays $g,h$ meet only finitely
+often, and $h,c_x$ meet finitely often because their tails lie in
+disjoint cones. Lemma~\ref{a1:l:endsides}(b), applied to the old
+boundary paths $g,c_x$ and the path $h$, puts its late vertices
+above $g$ and below $c_x$. Old geodesics to those vertices converge
+to $g$ by the one-sided rule. Choose a
+prefix of $g$ longer than the old finite geodesics to both endpoints
+of $e$. No geodesic extending that prefix can later use $e$, by
+uniqueness of its prefix to that endpoint. The old geodesics to
+late targets therefore avoid $e$ and remain uniquely minimizing
+after the increase. They are new prefixes of $h$, forcing $h=g$.
+Reflection and iteration prove the remaining assertions.
+\end{proof}

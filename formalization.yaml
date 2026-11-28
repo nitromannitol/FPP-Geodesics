@@ -1,0 +1,647 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Geodesics and the limit shape in planar first-passage percolation"
+  description: >-
+    A Lean 4 / Mathlib formalization of results on infinite geodesics and on
+    the limit shape of first-passage percolation on Z^2, with independent or
+    stationary edge weights. Under assumption A1 of Ahlberg and Hoffman
+    (independent edge weights with a common atomless law and a finite second
+    moment of the minimum of the four weights at the origin) it proves the five
+    Section 2 theorems of "Random coalescing geodesics in first-passage
+    percolation" (arXiv:1609.02447v2), numbered 2.1, 2.2, 2.4, 2.5 and 2.6 in
+    its PDF: the probability that a geodesic between two points that go to
+    infinity visits the origin tends to zero; in a fixed direction there are
+    almost surely no two disjoint rays and no bigeodesic; every vertex has
+    continuum many rays; every ray from the origin has a Busemann function
+    asymptotically linear to a supporting functional of the limit shape, whose
+    contact arc contains the directions of the ray; and the realized
+    functionals are almost surely all supporting functionals, with at most one
+    ray from the origin for each. It also proves the shape theorem under A1,
+    that the limit shape norm is differentiable at every nonzero vector, and
+    that almost surely there is no bigeodesic. Under assumption A2 of Ahlberg
+    and Hoffman (invariance and ergodicity under the translations of Z^2, the
+    symmetries of Z^2, a moment of order 2 + epsilon, a bounded limit shape, no
+    ties between simple paths, upward and downward finite energy, and geodesics
+    of linear length) it proves the same five theorems in the forms that need
+    no regularity of the limit shape, with the realized slopes equal to a
+    deterministic compact set D, the asymptotic slopes of the translation
+    covariant coalescing families of rays, and that almost surely there is no
+    bigeodesic. For independent weights whose law has a finite p-th moment for
+    some p > 1 and an atom of mass less than 1/2 at its essential infimum, it
+    proves that the limit shape is strictly convex. The proofs follow
+    AI-written manuscripts, pinned under sources/, and no lemma of Ahlberg and
+    Hoffman is used.
+  authors:
+    - "Scott Armstrong"
+    - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Scott Armstrong"
+    - "Ahmed Bou-Rabee"
+  affiliations:
+    - "Scott Armstrong: CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of Mathematics, Computing, and Data Science, New York University"
+    - "Ahmed Bou-Rabee: Department of Mathematics, University of Pennsylvania"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "82B43"]
+
+sources:
+  - title: "Random coalescing geodesics in first-passage percolation"
+    authors:
+      - "Daniel Ahlberg"
+      - "Christopher Hoffman"
+    type: "article"
+    id: "arXiv:1609.02447v2"
+    location: "https://arxiv.org/abs/1609.02447v2: the definitions, assumptions A1 and A2, and the statements of Theorems 2.1, 2.2, 2.4, 2.5 and 2.6 (numbered as in the PDF)"
+    relationship: "independently-proves"
+    note: >-
+      Only the paper's definitions, its assumptions A1 and A2 and the
+      statements of its five Section 2 theorems are used; none of its lemmas is
+      an input. The A1 theorems are proved in the paper's wording (ah_2_2,
+      ah_2_4, ah_2_6, and midpoint_problem and all_rays_linear) and in sharper
+      forms (no_disjoint_rays_no_bigeodesic for every direction, card_rays with
+      continuum many rays at every vertex, realized_eq and unique_at_support).
+      The readings of the printed statements are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "unknown"
+  - title: "Five planar first-passage conclusions from a smooth limit shape (R418), and differentiability with the shape-theorem moment (R413)"
+    type: "other"
+    location: "sources/R418-proof.tex and sources/R413-proof.md"
+    relationship: "formalizes"
+    note: >-
+      The two AI-written proofs that the A1 development follows: R418 proves
+      the five Section 2 conclusions under A1 from the differentiability of the
+      limit shape, and R413 proves that differentiability. The findings of the
+      formalization against them, none of which changes a statement, are listed
+      in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "unknown"
+  - title: "Strict convexity of the planar first-passage limit shape under a (1+)-moment and a subcritical infimum atom"
+    type: "other"
+    location: "sources/strict/proof.md, with sources/strict/R415/ and sources/strict/report.md"
+    relationship: "formalizes"
+    note: >-
+      The AI-written proof that the strict-convexity development follows; its
+      contraction step reuses the construction of an earlier AI-written proof
+      (R415), whose pinned files are under sources/strict/R415/.
+    license: "unknown"
+  - title: "Absence of bigeodesics in planar first-passage percolation"
+    type: "other"
+    location: "sources/bigeo/proof.tex"
+    relationship: "formalizes"
+    note: >-
+      The AI-written proof of Theorem 1.1, no bigeodesic under A1, that the
+      bigeodesic development follows. It follows the architecture of the proof
+      in OpenAI's preprint "No bigeodesics in planar first-passage
+      percolation" (24 September 2026, Sections 3-8), whose proof relies on
+      structure theorems of Ahlberg and Hoffman; here those inputs are the A1
+      theorems of this library.
+    license: "unknown"
+  - title: "The A2 manuscripts: Midpoint decay and geodesic structure under A2; Ergodic classification of geodesic rays under A2; Theorem 2.5 under A2; Absence of bigeodesics under A2"
+    type: "other"
+    location: "sources/a2/combined.tex, sources/a2e/proof.tex, sources/a2t/proof.tex, sources/a2b/proof.tex"
+    relationship: "formalizes"
+    note: >-
+      The four AI-written manuscripts that the A2 development follows, in this
+      order: midpoint decay, Theorems 2.2 and 2.6 in part, and the structure of
+      the slope set D (sources/a2/combined.tex); the realized slopes equal to D
+      and the constant number of rays (sources/a2e/proof.tex); the emptiness of
+      the corner end intervals and Theorem 2.5 (sources/a2t/proof.tex); and no
+      bigeodesic (sources/a2b/proof.tex).
+    license: "unknown"
+
+  - title: "Coalescing geodesics in planar first-passage percolation under independent and stationary weights"
+    type: "article"
+    location: "papers/CoalescingGeodesics/paper.pdf (draft of 19 November 2026, 88 pages): Theorems 1.1, 1.2 and 1.3 and Corollary 1.4"
+    relationship: "formalizes"
+    note: >-
+      The paper's proofs of the five Section 2 theorems of Ahlberg and Hoffman
+      under A1 and under A2, written by AI agents and refereed by AI agents
+      (papers/CoalescingGeodesics/referees/). Its Appendix B maps its results to
+      the Lean theorems: the A1 theorems at the root 0, with the forms at every
+      root from R418.Allrays.allrays, and the A2 theorems as stated.
+    license: "CC-BY-4.0"
+  - title: "Absence of bigeodesics in planar first-passage percolation under independent and stationary weights"
+    type: "article"
+    location: "papers/AbsenceOfBigeodesics/paper.pdf (draft of 20 November 2026, 86 pages): Theorems 1.1 and 1.2"
+    relationship: "formalizes"
+    note: >-
+      No bigeodesics under A1 (Bigeo.no_bigeodesic) and under A2
+      (A2.no_bigeodesic_a2), written by AI agents and refereed by two AI
+      referees, with a recheck of the repairs (papers/AbsenceOfBigeodesics/referees/).
+    license: "CC-BY-4.0"
+  - title: "Differentiability of the limit shape in planar first-passage percolation"
+    type: "article"
+    location: "papers/LimitShapeDifferentiability/paper.pdf (draft of 20 November 2026, 30 pages): Theorem A"
+    relationship: "formalizes"
+    note: >-
+      Theorem A is proved in the paper for laws with E min(t_1, ..., t_4)^2 <
+      infinity and mass less than 1/2 at the essential infimum; the Lean
+      theorem differentiableAt_shapeNorm covers the laws without atoms (A1).
+      Written by AI agents and refereed by an AI agent, with a recheck of the
+      later changes (papers/LimitShapeDifferentiability/referees/).
+    license: "CC-BY-4.0"
+  - title: "Strict convexity of the limit shape in planar first-passage percolation"
+    type: "article"
+    location: "papers/LimitShapeStrictConvexity/paper.pdf (draft of 21 November 2026, 99 pages): Theorem A"
+    relationship: "formalizes"
+    note: >-
+      Theorem A, with the same hypotheses as Strict.strictConvex_shapeNorm.
+      Written by AI agents and refereed by two AI referees, with a recheck of
+      the repairs (papers/LimitShapeStrictConvexity/referees/).
+    license: "CC-BY-4.0"
+
+related_formalizations:
+  - id: "https://github.com/nitromannitol/FPP-variance"
+    relationship: "builds-on"
+    note: "A Lake dependency, pinned at commit cfe58d1d241d86bd831c2e1b3c61273200fb780b: lattice first-passage percolation on Z^d, the critical probability of bond percolation and Kesten's estimate on paths of small passage time."
+
+status:
+  scope: >-
+    All planned theorems are proved: 49 theorems whose statements were fixed
+    before their proofs, recorded in the four hash files frozen-anchors.json (13 A1 theorems, with 27 definitions),
+    frozen-anchors-strict.json (13 theorems on strict convexity and its
+    percolation inputs, with 12 definitions), frozen-anchors-bigeo.json (no
+    bigeodesic under A1) and frozen-anchors-a2.json (22 A2 theorems, with 22
+    definitions). Each statement file is byte-identical to the approved file
+    outside its one-line proof, which only applies a theorem proved in the
+    library. Every textbook input that the proofs use (the ergodic and
+    subadditive ergodic theorems, the shape theorem, the BK inequality, planar
+    separation, mass transport, universal measurability of analytic sets, and
+    Harris's bound p_c >= 1/2 for bond percolation on Z^2) is proved in the
+    library or in its dependency FPP-variance from Mathlib. Fourteen comparator
+    challenges under AhlbergHoffmanAudit/ restate the main theorems with
+    Mathlib alone. Differentiability of the limit shape is proved under A1, so
+    for laws without atoms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "AhlbergHoffman.midpoint_problem"
+      file: "AhlbergHoffman/Statements/Main/MidpointProblem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Midpoint/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.no_disjoint_rays_no_bigeodesic"
+      file: "AhlbergHoffman/Statements/Main/NoDisjointRaysNoBigeodesic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Directions/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.card_rays"
+      file: "AhlbergHoffman/Statements/Main/CardRays.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Cardinality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.all_rays_linear"
+      file: "AhlbergHoffman/Statements/Main/AllRaysLinear.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/AllGeodesics/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.realized_eq"
+      file: "AhlbergHoffman/Statements/Main/RealizedEq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Realized/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.unique_at_support"
+      file: "AhlbergHoffman/Statements/Main/UniqueAtSupport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Realized/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.ah_2_2"
+      file: "AhlbergHoffman/Statements/Main/Ah22.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Directions/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.ah_2_4"
+      file: "AhlbergHoffman/Statements/Main/Ah24.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Cardinality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.ah_2_6"
+      file: "AhlbergHoffman/Statements/Main/Ah26.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Realized/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.exists_isShapeNorm"
+      file: "AhlbergHoffman/Statements/Main/ExistsIsShapeNorm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.differentiableAt_shapeNorm"
+      file: "AhlbergHoffman/Statements/Main/DifferentiableAtShapeNorm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Differentiability/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.ae_pos_and_existsUnique_geodesic"
+      file: "AhlbergHoffman/Statements/Main/AePosAndExistsUniqueGeodesic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.isShapeNorm_unique"
+      file: "AhlbergHoffman/Statements/Main/IsShapeNormUnique.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.assumptionA1_of_noAtoms_moment"
+      file: "AhlbergHoffman/Strict/Statements/Interfaces/AssumptionA1OfNoAtomsMoment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.le_roadInfimum"
+      file: "AhlbergHoffman/Strict/Statements/Interfaces/RoadInfimumPos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.roadInfimum_nonneg_le"
+      file: "AhlbergHoffman/Strict/Statements/Interfaces/RoadInfimumUpper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.contraction_property"
+      file: "AhlbergHoffman/Strict/Statements/Main/Contraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.exists_isShapeNorm"
+      file: "AhlbergHoffman/Strict/Statements/Main/ExistsIsShapeNorm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.strictConvex_of_contraction"
+      file: "AhlbergHoffman/Strict/Statements/Main/StrictConvexOfContraction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.strictConvex_shapeNorm"
+      file: "AhlbergHoffman/Strict/Statements/Main/StrictConvexShapeNorm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/StrictConvexity/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.strictConvex_shapeNorm_of_noAtoms"
+      file: "AhlbergHoffman/Strict/Statements/Main/StrictConvexShapeNormOfNoAtoms.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/StrictConvexity/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.half_le_bondCriticalProb"
+      file: "AhlbergHoffman/Strict/Statements/Percolation/HalfLeBondCriticalProb.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.measure_longPaths_cheap_le"
+      file: "AhlbergHoffman/Strict/Statements/Percolation/LongPathsCheap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.measure_longPaths_fewClosed_le"
+      file: "AhlbergHoffman/Strict/Statements/Percolation/LongPathsClosedEdges.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.measure_longPaths_fewHigh_le"
+      file: "AhlbergHoffman/Strict/Statements/Percolation/LongPathsHighEdges.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Strict.measure_clusterRadius_ge_le"
+      file: "AhlbergHoffman/Strict/Statements/Percolation/SubcriticalRadius.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.Bigeo.no_bigeodesic"
+      file: "AhlbergHoffman/Bigeo/Surface/Main/NoBigeodesic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/Bigeodesics/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.midpoint_decay"
+      file: "AhlbergHoffman/A2/Surface/Main/MidpointDecay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/MidpointA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.geodesic_chord_intersection"
+      file: "AhlbergHoffman/A2/Surface/Main/ChordIntersection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/MidpointA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.geodesic_line_window_intersection"
+      file: "AhlbergHoffman/A2/Surface/Main/LineWindowIntersection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/MidpointA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.geodesic_line_intersection_of_lowerBound"
+      file: "AhlbergHoffman/A2/Surface/Main/LineIntersectionOfLowerBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/MidpointA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.geodesic_line_intersection_tendsto_probability"
+      file: "AhlbergHoffman/A2/Surface/Main/LineIntersectionInProbability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/MidpointA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.slopeSet_subset_isCompact_symmetric"
+      file: "AhlbergHoffman/A2/Surface/Main/SlopeSetCompact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.coalescingFamily_slope_bijection"
+      file: "AhlbergHoffman/A2/Surface/Main/SlopeBijection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.slopeSet_supports_and_gaps"
+      file: "AhlbergHoffman/A2/Surface/Main/SlopeSetSupports.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.canonicalFamily_cyclic_order"
+      file: "AhlbergHoffman/A2/Surface/Main/CyclicOrder.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.canonicalFamily_monotone_limit"
+      file: "AhlbergHoffman/A2/Surface/Main/MonotoneLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.retained_busemann_linear"
+      file: "AhlbergHoffman/A2/Surface/Main/RetainedLinear.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.gap_direction_profile"
+      file: "AhlbergHoffman/A2/Surface/Main/GapStructure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.realized_slopes"
+      file: "AhlbergHoffman/A2/Surface/Main/RealizedSlopes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.fixed_slope_uniqueness"
+      file: "AhlbergHoffman/A2/Surface/Main/FixedSlopeUniqueness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.fixed_direction_coalescence"
+      file: "AhlbergHoffman/A2/Surface/Main/FixedDirection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/DirectionsA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.card_rays_of_not_countable"
+      file: "AhlbergHoffman/A2/Surface/Main/CardRaysUncountable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.card_rays_of_countable"
+      file: "AhlbergHoffman/A2/Surface/Main/CardRaysCountable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.realized_slopes_eq_slopeSet"
+      file: "AhlbergHoffman/A2/Extension/Surface/RealizedSlopesEqSlopeSet.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/RealizedA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.exists_card_rays_eq"
+      file: "AhlbergHoffman/A2/Extension/Surface/CardRaysConstant.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/CardinalityA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.gap_end_intervals_empty"
+      file: "AhlbergHoffman/A2/Extension/Surface/GapEndIntervalsEmpty.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/CardinalityA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.all_rays_busemann_linear"
+      file: "AhlbergHoffman/A2/Extension/Surface/AllRaysBusemannLinear.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/AllGeodesicsA2/comparator.json"
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.A2.no_bigeodesic_a2"
+      file: "AhlbergHoffman/A2/Extension/Surface/NoBigeodesicA2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "AhlbergHoffmanAudit/BigeodesicsA2/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "claude-sonnet-5-5"
+        - "gpt-6.1-sol"
+      framework: >-
+        Claude Code (Claude Opus 5.5 orchestrators and Claude Sonnet 5.5
+        workers) and Codex (GPT-6.1 Sol workers and reviewers), directed by the
+        authors.
+      tool_setup: >-
+        Lean 4 v4.35.0-rc2, Mathlib (commit
+        065356127b1dc0016f66b7283ce0ce2c4055aa55) and FPP-variance (commit
+        cfe58d1d241d86bd831c2e1b3c61273200fb780b). The exact Lean statements of
+        the main theorems and of the definitions they use were written first,
+        audited against the paper of Ahlberg and Hoffman and the pinned
+        manuscripts by agents that did not write them, approved by Scott
+        Armstrong, and recorded in the hash files frozen-anchors*.json, which
+        record the hash of every byte outside each proof body; a theorem was
+        accepted as proved, after an independent AI check, when its proof body
+        became an application of a theorem proved elsewhere in the library. Verification uses full
+        builds, axiom checks, the frozen-anchor checker, and the Mathlib-only
+        comparator challenges with Lean's comparator and the independent kernel
+        checkers bundled with the toolchain.
+      cost:
+        wall_time: "about nine days of Lean development (2026-11-12 to 2026-11-20)"
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared 8-core (16-thread) / 124 GiB RAM Linux machine"
+      prompting_notes: >-
+        The authors provided the targets, the rules on admissible inputs and
+        the pinned manuscripts, and approved the frozen statements. The
+        mathematical manuscripts that the Lean follows were themselves written
+        and refereed by AI agents.
+  spend_usd: "not separately tracked (subscription-based usage)"
+  notes: >-
+    All Lean code was written by the listed models under the direction of the
+    authors. Every proof is checked by the Lean kernel; the library contains no
+    sorry and no axiom declaration. The comparator challenges in
+    AhlbergHoffmanAudit/ each contain one intentional statement-level sorry per
+    theorem, filled by the corresponding solution.
+
+fidelity:
+  divergences: >-
+    The weights are a configuration Edge -> [0, infinity) on the nearest-
+    neighbour edges of Z^2, with the product sigma-algebra. A1 is a predicate on
+    the law P of the configuration: some atomless probability law F on [0,
+    infinity) such that the weights are independent with law F, and a finite
+    second moment of the minimum of the four weights at the origin. A2 is a
+    structure with one field per clause; its no-ties clause is assumed only for
+    simple paths with different edge sets, a weaker hypothesis than the printed
+    one, so the A2 theorems are formally stronger. The limit shape norm enters
+    as any norm mu with IsShapeNorm P mu (almost surely T(0, z) = mu(z) +
+    o(|z|)); such a norm exists under each assumption and is unique
+    (exists_isShapeNorm, isShapeNorm_unique,
+    A2.exists_isShapeNorm_of_assumptionA2). The event that 0 is on the geodesic
+    from u to v is the event that some geodesic walk from u to v visits 0;
+    rays are nearest-neighbour sequences whose finite segments are geodesic
+    walks; the directions of a ray are the accumulation points of g_k/|g_k|.
+    Under A1, all_rays_linear, realized_eq and unique_at_support are stated at
+    the root 0, and the realized set consists by definition of supporting
+    functionals; the forms of the first two at every root, on one event,
+    follow from R418.Allrays.allrays with the differentiability of the shape
+    norm, and the form of the third at every root is not stated as a
+    declaration. Differentiability of the limit shape is formalized
+    for atomless laws only (A1). The strict-convexity theorem assumes a finite
+    p-th moment for some p > 1 and F({ess inf F}) < 1/2, and allows other atoms
+    and zero weights. Every reading of a printed A1 statement, and every
+    finding of the formalization against the A1 proof sources, is listed in
+    docs/ERRATA-AND-DEVIATIONS.md.
+
+review:
+  status: "author-approved-statements"
+  reviewers:
+    - "Scott Armstrong"
+  notes: >-
+    Lean checks each proof against its formal statement. The frozen statements
+    and definitions were audited against the paper of Ahlberg and Hoffman and
+    the pinned manuscripts by AI agents that did not write them, and approved
+    by Scott Armstrong; the statement of AhlbergHoffman.A2.no_bigeodesic_a2 was
+    approved on 21 November 2026, as recorded in frozen-anchors-a2.json. No
+    person has checked the proofs, formal or written.
+
+alignment:
+  namespace: "AhlbergHoffman"
+  statements:
+    - source: "Ahlberg–Hoffman, Theorem 2.1 under A1 (midpoint problem)"
+      lean: "AhlbergHoffman.midpoint_problem"
+      module: "AhlbergHoffman.Statements.Main.MidpointProblem"
+      status: "proved"
+      note: "A1; for sequences u_k, v_k tending to infinity, the probability that some geodesic walk from u_k to v_k visits 0 tends to 0."
+    - source: "Ahlberg–Hoffman, Theorem 2.2 under A1, in its wording"
+      lean: "AhlbergHoffman.ah_2_2"
+      module: "AhlbergHoffman.Statements.Main.Ah22"
+      status: "proved"
+      note: "A1 and a unit vector u at which the shape norm is differentiable: no two disjoint rays and no bigeodesic with direction u, with probability one."
+    - source: "Ahlberg–Hoffman, Theorem 2.2 under A1, for every direction"
+      lean: "AhlbergHoffman.no_disjoint_rays_no_bigeodesic"
+      module: "AhlbergHoffman.Statements.Main.NoDisjointRaysNoBigeodesic"
+      status: "proved"
+      note: "A1; every unit vector u, with no differentiability hypothesis."
+    - source: "Ahlberg–Hoffman, Theorem 2.4 under A1, in its wording"
+      lean: "AhlbergHoffman.ah_2_4"
+      module: "AhlbergHoffman.Statements.Main.Ah24"
+      status: "proved"
+      note: "A1; the number of rays from 0 is almost surely a deterministic cardinal."
+    - source: "Ahlberg–Hoffman, Theorem 2.4 under A1, sharper form"
+      lean: "AhlbergHoffman.card_rays"
+      module: "AhlbergHoffman.Statements.Main.CardRays"
+      status: "proved"
+      note: "A1; almost surely every vertex has continuum many rays."
+    - source: "Ahlberg–Hoffman, Theorem 2.5 under A1"
+      lean: "AhlbergHoffman.all_rays_linear"
+      module: "AhlbergHoffman.Statements.Main.AllRaysLinear"
+      status: "proved"
+      note: "A1 and the shape norm mu; almost surely every ray from 0 is Busemann-linear to a supporting functional whose contact arc contains its directions."
+    - source: "Ahlberg–Hoffman, Theorem 2.6 under A1, in its wording"
+      lean: "AhlbergHoffman.ah_2_6"
+      module: "AhlbergHoffman.Statements.Main.Ah26"
+      status: "proved"
+      note: "A1; a deterministic closed set C of supporting functionals containing the tangent ones equals the realized set almost surely, and for each element at most one ray from 0 is linear to it."
+    - source: "Ahlberg–Hoffman, Theorem 2.6 under A1, sharper form"
+      lean: "AhlbergHoffman.realized_eq"
+      module: "AhlbergHoffman.Statements.Main.RealizedEq"
+      status: "proved"
+      note: "A1; almost surely the realized functionals at 0 are all supporting functionals (with unique_at_support for uniqueness)."
+    - source: "Differentiability of the limit shape under A1"
+      lean: "AhlbergHoffman.differentiableAt_shapeNorm"
+      module: "AhlbergHoffman.Statements.Main.DifferentiableAtShapeNorm"
+      status: "proved"
+      note: "A1 (so laws without atoms); the shape norm is differentiable at every nonzero vector."
+    - source: "No bigeodesics under A1"
+      lean: "AhlbergHoffman.Bigeo.no_bigeodesic"
+      module: "AhlbergHoffman.Bigeo.Surface.Main.NoBigeodesic"
+      status: "proved"
+      note: "A1; the event that a self-avoiding bigeodesic exists is measurable and has probability 0."
+    - source: "Strict convexity of the limit shape"
+      lean: "AhlbergHoffman.Strict.strictConvex_shapeNorm"
+      module: "AhlbergHoffman.Strict.Statements.Main.StrictConvexShapeNorm"
+      status: "proved"
+      note: "Independent weights with law F, a finite p-th moment for some p > 1 and F({ess inf F}) < 1/2; the unit ball of the shape norm is strictly convex. The atomless case is strictConvex_shapeNorm_of_noAtoms; a shape norm exists under these hypotheses (Strict.exists_isShapeNorm)."
+    - source: "Ahlberg–Hoffman, Theorem 2.1 under A2"
+      lean: "AhlbergHoffman.A2.midpoint_decay"
+      module: "AhlbergHoffman.A2.Surface.Main.MidpointDecay"
+      status: "proved"
+      note: "A2; midpoint decay for sequences and uniformly over pairs at distance at least R. Its corollaries on geodesics and lines are the four geodesic_*_intersection theorems."
+    - source: "Ahlberg–Hoffman, Theorem 2.2 under A2"
+      lean: "AhlbergHoffman.A2.fixed_direction_coalescence"
+      module: "AhlbergHoffman.A2.Surface.Main.FixedDirection"
+      status: "proved"
+      note: "A2 and a unit vector u with a unique supporting functional r_u; r_u is in D, rays with direction u coalesce with the canonical family of r_u, and there are no two disjoint rays and no bigeodesic with direction u."
+    - source: "Ahlberg–Hoffman, Theorem 2.4 under A2"
+      lean: "AhlbergHoffman.A2.exists_card_rays_eq"
+      module: "AhlbergHoffman.A2.Extension.Surface.CardRaysConstant"
+      status: "proved"
+      note: "A2; a deterministic number of rays at every vertex, 4m, aleph_0 or the continuum; the continuum if D is uncountable, and |D| if D is countable once the corner end intervals are empty (A2.gap_end_intervals_empty)."
+    - source: "Ahlberg–Hoffman, Theorem 2.5 under A2"
+      lean: "AhlbergHoffman.A2.all_rays_busemann_linear"
+      module: "AhlbergHoffman.A2.Extension.Surface.AllRaysBusemannLinear"
+      status: "proved"
+      note: "A2; on one event, every ray from every vertex is Busemann-linear to a unique slope in D, a supporting functional whose contact arc contains its directions, uniformly over the roots and the rays."
+    - source: "Ahlberg–Hoffman, Theorem 2.6 under A2"
+      lean: "AhlbergHoffman.A2.realized_slopes_eq_slopeSet"
+      module: "AhlbergHoffman.A2.Extension.Surface.RealizedSlopesEqSlopeSet"
+      status: "proved"
+      note: "A2; almost surely the realized slopes at every vertex are the deterministic set D, which is compact, symmetric and contains every tangent functional (A2.slopeSet_subset_isCompact_symmetric, A2.slopeSet_supports_and_gaps), and each slope in D has a unique linear ray (A2.realized_slopes)."
+    - source: "No bigeodesics under A2"
+      lean: "AhlbergHoffman.A2.no_bigeodesic_a2"
+      module: "AhlbergHoffman.A2.Extension.Surface.NoBigeodesicA2"
+      status: "proved"
+      note: "A2; the event that a self-avoiding bigeodesic exists is measurable and has probability 0."
+    - source: "Assumption A1 of Ahlberg–Hoffman"
+      lean: "AhlbergHoffman.AssumptionA1"
+      module: "AhlbergHoffman.Statements.AssumptionA1"
+      status: "defined"
+      note: "Independent weights with a common atomless law F, and E[(min of the four weights at the origin)^2] < infinity."
+    - source: "Assumption A2 of Ahlberg–Hoffman"
+      lean: "AhlbergHoffman.A2.AssumptionA2"
+      module: "AhlbergHoffman.A2.Statements.AssumptionA2"
+      status: "defined"
+      note: "Eight fields: ergodicity under the translations of Z^2, invariance under the quarter turn and the reflection, a moment of order 2 + epsilon, a bounded limit shape, no ties between simple paths with different edge sets, upward finite energy, geodesics of linear length, downward finite energy."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, Lake and FPP-variance; the comparator challenges
+  are checked with leanprover/comparator and the independent kernel checkers
+  bundled with the Lean toolchain. The proof of no bigeodesics under A1
+  follows the architecture of the proof in OpenAI's preprint "No bigeodesics
+  in planar first-passage percolation" (24 September 2026). The proofs of
+  differentiability and strict convexity follow OpenAI's preprint "Strict
+  convexity and differentiability of the planar exponential first-passage
+  limit shape" (24 September 2026). S. Armstrong was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement No. 101200828.

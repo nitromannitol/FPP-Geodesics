@@ -1,0 +1,128 @@
+\section{Common setting}\label{sec:common}
+
+This section fixes the notation for paths, rays, bigeodesics, Busemann functions and supporting functionals, which is the same in both parts, and lists the standard facts used in both parts. It also proves two statements about measurability that involve no probability measure: K\"onig's Borel projection and selection lemma, and the lemma that the set of configurations with a bigeodesic lies in $\mathcal F_0$.
+
+\subsection{Paths, geodesics and rays}\label{subsec:defs}
+
+Let $\N=\{1,2,\dots\}$ and $\N_0=\{0,1,2,\dots\}$. Recall from Subsection~\ref{subsec:model} the passage times $T_\omega(\pi)$ and $T(x,y)=T_\omega(x,y)$, the unique simple geodesic $\Geo(x,y)=\Geo_\omega(x,y)$ when it exists, the Euclidean norm $|x|$ and the norms $\norm x_1$ and $\norm x_\infty$, the box $K_R$ and its boundary $\partial K_R$, the quarter-turn $\Rot$, and, under~\eqref{eq:A1} or~\textbf{A2}, the norm $\mu$ and the limit shape $\B$. A \emph{path} is a finite or infinite sequence of vertices of $\Z^2$ in which consecutive vertices are nearest neighbours; it is \emph{simple} if its vertices are pairwise distinct, and a \emph{subpath} is a block of consecutive vertices. The passage time $T$ is finite, symmetric and satisfies the triangle inequality. A finite path $\pi$ from $x$ to $y$ is a \emph{geodesic} if $T_\omega(\pi)=T_\omega(x,y)$. Every subpath of a geodesic is a geodesic: if $\pi$ is a geodesic from $a$ to $d$ that is the concatenation of paths $\pi_1$ from $a$ to $b$, $\pi_2$ from $b$ to $c$ and $\pi_3$ from $c$ to $d$, then
+\begin{equation*}
+ T_\omega(\pi_1)+T_\omega(\pi_2)+T_\omega(\pi_3)=T(a,d)\le T(a,b)+T(b,c)+T(c,d)\le T_\omega(\pi_1)+T_\omega(\pi_2)+T_\omega(\pi_3)\,,
+\end{equation*}
+so $T_\omega(\pi_2)=T(b,c)$. For a path $\pi=(v_i)$ and $z\in\Z^2$ write $\pi+z$ for the path with vertices $v_i+z$. Each edge $e$ of a finite path $\pi$ has weight $(\theta_z\omega)_e=\omega_{e+z}$ in $\theta_z\omega$, so $T_{\theta_z\omega}(\pi)=T_\omega(\pi+z)$ and
+\begin{equation}\label{eq:shift-metric}
+ T_{\theta_z\omega}(a,b)=T_\omega(a+z,b+z)\qquad(a,b\in\Z^2)\,.
+\end{equation}
+In particular, $\pi$ is a geodesic of $\theta_z\omega$ if and only if $\pi+z$ is a geodesic of $\omega$.
+
+Let $\Sigma_4:=\{e_1,e_2,-e_1,-e_2\}$, where $e_1=(1,0)$, $e_2=(0,1)$, ordered $e_1<e_2<-e_1<-e_2$. A \emph{geodesic ray} (or simply \emph{ray}) $g=(g_0,g_1,\dots)$ is an infinite simple path every finite subpath of which is a geodesic; it is a ray \emph{from} $g_0$. Write $\Tree_x=\Tree_x(\omega)$ for the set of rays from $x$. A ray from $x$ is identified with its sequence of steps $(g_{j+1}-g_j)_{j\in\N_0}\in\Sigma_4^{\N_0}$. A sequence $\xi\in\Sigma_4^{\N_0}$ is the step sequence of a ray from $x$ if and only if, for every $n$, the path $x,x+\xi_0,\dots,x+\xi_0+\dots+\xi_{n-1}$ is simple and a geodesic. This is a condition on finite prefixes, so $\Tree_x(\omega)$ is a closed, hence compact, subset of $\Sigma_4^{\N_0}$ for the product of the discrete topologies. At a fixed root, convergence of rays, and local convergence of finite paths, means stabilization of every finite prefix.
+
+A \emph{bigeodesic} is a two-sided infinite simple path $q=(q_j)_{j\in\Z}$ every finite subpath of which is a geodesic. Its \emph{forward ray} $q^+:=(q_j)_{j\ge0}$ and \emph{backward ray} $q^-:=(q_{-j})_{j\ge0}$ are rays from $q_0$, and the reversed path $(q_{-j})_{j\in\Z}$ is again a bigeodesic. A two-sided path $q$ with $q_0=z$ is coded by the sequence $\xi=(\xi_n)_{n\in\N_0}\in(\Sigma_4\times\Sigma_4)^{\N_0}$ with $\xi_n=(a_n,b_n)$, where $a_n=q_{n+1}-q_n$ and $b_n=q_{-n-1}-q_{-n}$. Conversely, $z\in\Z^2$ and $\xi$ determine the path $q^{z,\xi}$ by
+\begin{equation*}
+ q_0=z\,,\qquad q_{n+1}=q_n+a_n\,,\qquad q_{-n-1}=q_{-n}+b_n\qquad(n\in\N_0)\,.
+\end{equation*}
+The alphabet $\Sigma_4\times\Sigma_4$ carries the lexicographic order induced by that of $\Sigma_4$.
+
+Two rays $g,h$ \emph{coalesce} when they have the same ordered tail: $g_{i+k}=h_{j+k}$ for some $i,j\ge0$ and all $k\ge0$. Coalescence is an equivalence relation. A \emph{global end} is an equivalence class of rays under coalescence, and $\operatorname{end}(g)$ denotes the class of $g$. A family $G(x)$ of rays is \emph{coalescing} if all pairs of its rays coalesce. Disjointness of rays means vertex-disjointness.
+
+Let $S^1=\{u\in\R^2:|u|=1\}$. The \emph{direction set} $\Dir(g)\subset S^1$ of a ray $g$ is the set of cluster points of $g_j/|g_j|$ as $j\to\infty$. Since $g$ is simple, $|g_j|\to\infty$, so $\Dir(g)$ is nonempty and compact, and it does not change if $g_j$ is replaced by $g_j-x$ for a fixed $x\in\Z^2$. For a bigeodesic $q$, $\Dir(q):=\Dir(q^+)\cup\Dir(q^-)$ is the union of the direction sets of its two ends.
+
+A function $b:\Z^2\times\Z^2\to\R$ is an \emph{additive cocycle} if $b(x,z)=b(x,y)+b(y,z)$ for all $x,y,z$, and it is \emph{dominated} if $|b(x,y)|\le T(x,y)$ for all $x,y$. The \emph{Busemann function} of a ray $g$ is
+\begin{equation}\label{eq:busemann}
+ B_g(x,y)=B_g^\omega(x,y):=\lim_{j\to\infty}\bigl(T(x,g_j)-T(y,g_j)\bigr)\qquad(x,y\in\Z^2)\,.
+\end{equation}
+The limit exists for every configuration $\omega\in\Omega$ and every ray $g$ (compare~\cite[Lemma~3.3]{CG}). To see this, put $h_j(x):=T(x,g_j)-T(g_0,g_j)$. Because $g$ is a ray, $T(g_0,g_{j+1})=T(g_0,g_j)+T(g_j,g_{j+1})$, and the triangle inequality $T(x,g_{j+1})\le T(x,g_j)+T(g_j,g_{j+1})$ gives $h_{j+1}(x)\le h_j(x)$. Also $h_j(x)\ge-T(g_0,x)$, again by the triangle inequality. So $h_j(x)$ converges as $j\to\infty$, and $B_g(x,y)$ is the difference of the limits at $x$ and at $y$. Hence $B_g$ is an additive cocycle, it is dominated since $|T(x,g_j)-T(y,g_j)|\le T(x,y)$, and it is \emph{tight along $g$}: for $i<k$ and $j\ge k$ the path $(g_i,\dots,g_j)$ is a geodesic, so $T(g_i,g_j)-T(g_k,g_j)=T(g_i,g_k)$, and therefore $B_g(g_i,g_k)=T(g_i,g_k)$.
+
+For a dominated additive cocycle $b$, a directed edge $(x,y)$ with $\{x,y\}\in E$ is \emph{tight for $b$} if $b(x,y)=\omega_{\{x,y\}}$, and a finite or infinite path is \emph{tight for $b$} if all its forward directed edges are. A path $(v_0,v_1,\dots)$ is tight for $b$ if and only if every finite subpath of it is a geodesic and $b(v_i,v_j)=T(v_i,v_j)$ for all $i<j$. Indeed, if all edges are tight then, for $i<j$, additivity and domination give $b(v_i,v_j)=\sum_{l=i+1}^{j}\omega_{\{v_{l-1},v_l\}}\ge T(v_i,v_j)\ge b(v_i,v_j)$, so both inequalities are equalities. Conversely, if every finite subpath is a geodesic and $b(v_i,v_j)=T(v_i,v_j)$ for all $i<j$, each edge satisfies $\omega_{\{v_{i-1},v_i\}}=T(v_{i-1},v_i)=b(v_{i-1},v_i)$. In particular, a ray $g$ is \emph{tight for} a dominated additive cocycle $b$ if and only if $b(g_i,g_j)=T(g_i,g_j)$ for $i<j$, and every ray is tight for its own Busemann function $B_g$.
+
+Translation acts on all of these objects through~\eqref{eq:shift-metric}. A configuration $\omega$ has a bigeodesic if and only if $\theta_z\omega$ has one, and $q$ is a bigeodesic of $\theta_z\omega$ if and only if $q+z$ is a bigeodesic of $\omega$. Moreover, $\Tree_x(\theta_z\omega)=\Tree_{x+z}(\omega)-z$. For a ray $g$ of $\theta_z\omega$ we have $B_g^{\theta_z\omega}(a,b)=B_{g+z}^{\omega}(a+z,b+z)$, and $\Dir(g+z)=\Dir(g)$. A family of rays $G_\omega(x)$, $x\in\Z^2$, is \emph{covariant} if $G_{\theta_z\omega}(x)=G_\omega(x+z)-z$.
+
+Under~\eqref{eq:A1} or~\textbf{A2}, the limit shape $\B$ is a compact convex set, symmetric about $0$, with $0$ in its interior. A ray $g$, or its Busemann function, is \emph{linear to} a linear functional $\rho:\R^2\to\R$ (or \emph{asymptotically linear} with slope $\rho$) if
+\begin{equation}\label{eq:linear}
+ B_g(0,z)=\rho(z)+o(|z|)\qquad(|z|\to\infty,\ z\in\Z^2)\,,
+\end{equation}
+that is, $\sup_{|z|\ge N}|B_g(0,z)-\rho(z)|/|z|\to0$ as $N\to\infty$. The rate may depend on the ray; a rate common to all rays is a separate assertion and is stated where it holds.
+
+Supporting functionals are normalized by
+\begin{equation}\label{eq:supports}
+ \begin{aligned}
+ &\Sdual=\{\rho\text{ linear}:\rho\le\mu,\ \max_{\B}\rho=1\}=\partial\{\rho\in(\R^2)^*:\rho\le\mu\},\\
+ &F_\rho=\{p\in \B:\rho(p)=1\},\qquad
+ S_\rho=\{u\in S^1:\rho(u)=\mu(u)\}.
+ \end{aligned}
+\end{equation}
+The set $\Sdual$ is the boundary of the dual unit ball, a circle, ordered counterclockwise by outward normals. The contact face $F_\rho$ is a point or a segment; the contact arc $S_\rho$ is its radial image. For $p\in\partial\B$ put $I_p:=\{\rho\in\Sdual:\rho(p)=1\}$. A boundary point $p$ is a \emph{differentiability point} if $I_p$ is a singleton, whose element is a \emph{tangent functional}, and a \emph{corner} if $I_p=[r_p^-,r_p^+]$ is a nondegenerate closed arc of $\Sdual$. Differentiability of $\partial\B$ means that every boundary point is a differentiability point; it permits flat faces.
+
+\subsection{Textbook facts}\label{subsec:textbook}
+
+Besides the results of~\cite{CG} and~\cite{Diff} quoted in Sections~\ref{a1:sec:inputs} and~\ref{a2:sec:inputs}, and the shape theorem~\cite{CoxDurrett,Kesten}, the two parts use the following standard facts. They are quoted at their points of use with their hypotheses checked there, and Part~\ref{part:A2} refers to them by their numbers. They are used in their nonergodic forms unless ergodicity is explicitly verified.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item Birkhoff's pointwise and $L^1$ ergodic theorems for a measure-preserving map of a probability space, whose limit is the conditional expectation given the invariant $\sigma$-field, together with their two-sided form for invertible maps (forward and backward averages have the same limit); Poincar\'e's recurrence theorem on a finite measure space $(X,m)$, also in its two-sided form for invertible maps (almost every point of a measurable set $U$ returns to $U$ infinitely often in both time directions); and, for the first-return time $r_U(x):=\inf\{n\ge1:S^n x\in U\}$ to $U$ of a measure-preserving map $S$ of $(X,m)$, Kakutani's theorem that the induced first-return map $S_U(x):=S^{r_U(x)}x$ (defined almost everywhere on $U$) preserves the restriction $m|_U$---hence the normalized measure $m(\cdot\cap U)/m(U)$ when $m(U)>0$---and is invertible on the two-sided recurrent subset of $U$ when $S$ is invertible, together with Kac's bound $\int_U r_U\,dm\le m(X)$~\cite{Krengel}. No ergodicity of an individual map is assumed.
+\item Invariant mass transport on $\Gamma\in\{\Z,\Z^2\}$~\cite{LyonsPeres}. Let $(\theta_z)_{z\in\Gamma}$ be measure-preserving maps of a probability space $(\Omega',\Pp')$, for instance a stationary extension of $\Pp$, and let $F(\omega,x,y)\ge0$ ($x,y\in\Gamma$) be measurable in $\omega$ and covariant, that is, $F(\theta_z\omega,x-z,y-z)=F(\omega,x,y)$. Tonelli's theorem and stationarity give
+\begin{equation*}
+ \Ee\sum_y F(\omega,0,y)=\sum_y\Ee F(\omega,-y,0)
+ =\Ee\sum_x F(\omega,x,0)\,.
+\end{equation*}
+\item Regular conditional distributions of random variables with values in Polish spaces~\cite{Kallenberg}; the monotone and dominated (in particular bounded) convergence theorems, Fatou's lemma, the Fubini--Tonelli theorem and the Borel--Cantelli lemma; and Markov's inequality (hence Chebyshev's), H\"older's inequality and its special case, the Cauchy--Schwarz inequality.
+\item Descriptive set theory~\cite{Kechris}: universal measurability of analytic sets, hence of projections of Borel sets~\cite[Theorem~21.10]{Kechris}; the Borel projection theorem for Borel sets with compact sections (Arsenin--Kunugui)~\cite[Theorem~28.8]{Kechris}, by which a Borel subset of a product of a standard Borel space and a Polish space all of whose sections are compact has a Borel projection; Jankov--von Neumann measurable uniformization~\cite[Theorem~18.1]{Kechris}; and Borel modifications: if $\Pp$ is a Borel probability measure on a Polish space $X$, every subset of $X$ measurable for the $\Pp$-completion of the Borel $\sigma$-algebra (in particular every universally measurable subset) differs from a Borel set by a $\Pp$-null set, and every map from $X$ into a Polish space measurable for that $\Pp$-completion (in particular every universally measurable map) agrees $\Pp$-almost everywhere with a Borel map. Compact-section Borel selections are constructed from the projection theorem by first extendible finite words, as in Lemma~\ref{lem:konig}\textup{(c)}.
+\item Lipschitz calculus: a Lipschitz function on a compact interval is absolutely continuous, differentiable almost everywhere, and equal, up to a constant, to the integral of its derivative (Rademacher--Lebesgue differentiation)~\cite{Kallenberg}; K\"onig's infinity lemma (an infinite finitely branching tree has an infinite branch); the Jordan separation theorem for simple closed polygons in $\R^2$ and, after adding a point at infinity, for proper bi-infinite simple polygonal curves; and elementary plane convex geometry, for instance that $\partial\B$ has at most countably many corners and flat faces and that $\rho\mapsto S_\rho$ is upper semicontinuous.
+\end{enumerate}
+
+\subsection{K\"onig's Borel projection and lexicographic selection}\label{subsec:konig}
+
+We record an elementary measurability principle on compact finite-alphabet sequence spaces; its proof uses neither analytic sets nor completions of $\sigma$-algebras. Let $\Sigma$ be a finite nonempty set equipped with a strict total order $<$, and equip $\Sigma^{\N_0}$ with the product topology of discrete topologies. For $\xi=(\xi_0,\xi_1,\dots)\in\Sigma^{\N_0}$ and $k\ge 1$, write $\xi|_{[0,k)}=(\xi_0,\dots,\xi_{k-1})\in\Sigma^k$, and write $\Sigma^*=\bigcup_{k\ge1}\Sigma^k$, with $|u|$ the length of $u\in\Sigma^*$.
+
+\begin{lemma}[K\"onig's Borel projection and selection]\label{lem:konig}
+Let $(\mathcal{X},\mathcal{A})$ be any measurable space. Call a family $(F(x))_{x\in\mathcal{X}}$ of subsets $F(x)\subset\Sigma^{\N_0}$ \emph{$\mathcal{A}$-closed} if there exist sets $E_{k,u}\in\mathcal{A}$ ($k\ge 1$, $u\in\Sigma^k$) such that
+\begin{equation}\label{eq:F-closed}
+F(x)=\bigl\{\xi\in\Sigma^{\N_0}:\forall k\ge 1,\ x\in E_{k,\xi|_{[0,k)}}\bigr\}\qquad (x\in\mathcal{X})\,.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For each $x\in\mathcal{X}$, $F(x)$ is closed (hence compact) in $\Sigma^{\N_0}$. Any finite union and any countable intersection of $\mathcal{A}$-closed families is $\mathcal{A}$-closed.
+\item Replacing $E_{k,u}$ by $\widetilde{E}_{k,u}:=\bigcap_{j=1}^k E_{j,u|_{[0,j)}}\in\mathcal{A}$ leaves $F(x)$ unchanged and makes $\{u\in\Sigma^*:x\in\widetilde{E}_{|u|,u}\}$ closed under taking prefixes. Consequently,
+\[
+\{x\in\mathcal{X}:F(x)\ne\varnothing\}=\bigcap_{k=1}^\infty\bigcup_{u\in\Sigma^k}\widetilde{E}_{k,u}\in\mathcal{A}\,.
+\]
+\item On $\mathcal{X}_+:=\{x\in\mathcal{X}:F(x)\ne\varnothing\}$, $F(x)$ has a unique lexicographically least element $\xi^*(x)\in F(x)$, and $\xi^*:\mathcal{X}_+\to\Sigma^{\N_0}$ is measurable for the trace $\sigma$-algebra $\mathcal{A}|_{\mathcal{X}_+}$ and the Borel $\sigma$-algebra of $\Sigma^{\N_0}$ (equivalently, each coordinate $\xi^*_n$ is measurable). Moreover, applying the same rule inside each cylinder $[u]=\{\xi\in\Sigma^{\N_0}:\xi|_{[0,|u|)}=u\}$ ($u\in\Sigma^*$) yields a countable sequence of measurable maps $(r_i:\mathcal{X}_+\to\Sigma^{\N_0})_{i\ge 1}$ such that $\{r_i(x):i\ge 1\}$ is dense in $F(x)$ for every $x\in\mathcal{X}_+$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For fixed $x$, each condition $x\in E_{k,\xi|_{[0,k)}}$ depends only on the first $k$ coordinates of $\xi$, hence defines a clopen subset of $\Sigma^{\N_0}$; their intersection over $k\ge 1$ is closed in the compact space $\Sigma^{\N_0}$. If $(F^{(1)}(x))$ and $(F^{(2)}(x))$ are represented by $E^{(1)}_{k,u}$ and $E^{(2)}_{k,u}$, then
+\begin{align*}
+\xi\in F^{(1)}(x)\cup F^{(2)}(x)&\iff \forall k_1,k_2\ge 1,\ x\in E^{(1)}_{k_1,\xi|_{[0,k_1)}}\cup E^{(2)}_{k_2,\xi|_{[0,k_2)}}\\
+&\iff \forall k\ge 1,\ x\in\bigcap_{k_1,k_2=1}^k\Bigl(E^{(1)}_{k_1,\xi|_{[0,k_1)}}\cup E^{(2)}_{k_2,\xi|_{[0,k_2)}}\Bigr),
+\end{align*}
+which is $\mathcal{A}$-closed. If $(F^{(m)}(x))_{m\ge 1}$ are represented by $E^{(m)}_{k,u}$, then $\bigcap_{m=1}^\infty F^{(m)}(x)$ is represented by
+\[
+E^{\cap}_{k,u}:=\bigcap_{m=1}^k\bigcap_{j=1}^k E^{(m)}_{j,u|_{[0,j)}}\in\mathcal{A}\qquad(k\ge 1,\ u\in\Sigma^k)\,:
+\]
+for $\xi\in\Sigma^{\N_0}$, the condition $x\in E^{\cap}_{k,\xi|_{[0,k)}}$ for all $k\ge 1$ says exactly that $x\in E^{(m)}_{j,\xi|_{[0,j)}}$ for all $m,j\ge 1$ (given $m,j$, take $k\ge\max(m,j)$), that is, $\xi\in F^{(m)}(x)$ for every $m\ge 1$. The prefix constraints $E^{(m)}_{j,\cdot}$ with $j<m$ must be included in this way; testing only $\bigcap_{m\le k}E^{(m)}_{k,u}$ would never test them.
+
+(b) Clearly $F(x)$ is unchanged when $E_{k,u}$ is replaced by $\widetilde{E}_{k,u}$. If $F(x)\ne\varnothing$, pick $\xi\in F(x)$; then $x\in\widetilde{E}_{k,\xi|_{[0,k)}}$ for every $k\ge 1$. Conversely, if for every $k\ge 1$ there exists $u^{(k)}\in\Sigma^k$ with $x\in\widetilde{E}_{k,u^{(k)}}$, then by finiteness of $\Sigma$ (K\"onig's infinity lemma, or diagonal compactness in $\Sigma^{\N_0}$), a subsequence $(u^{(k_m)})$ agrees on longer and longer prefixes and converges to $\xi\in\Sigma^{\N_0}$; prefix-monotonicity gives $x\in\widetilde{E}_{j,\xi|_{[0,j)}}$ for every $j\ge 1$, so $\xi\in F(x)$. Since $\Sigma^k$ is finite, $\bigcap_{k=1}^\infty\bigcup_{u\in\Sigma^k}\widetilde{E}_{k,u}\in\mathcal{A}$.
+
+(c) For any $u\in\Sigma^j$, $F(x)\cap[u]$ is $\mathcal{A}$-closed: it is represented by $E^{[u]}_{k,w}:=E_{k,w}$ when the prefixes are compatible, $w|_{[0,\min(k,j))}=u|_{[0,\min(k,j))}$, and $E^{[u]}_{k,w}:=\varnothing$ otherwise ($k\ge 1$, $w\in\Sigma^k$). Indeed, for $\xi\in\Sigma^{\N_0}$ the compatibility conditions $\xi|_{[0,\min(k,j))}=u|_{[0,\min(k,j))}$ for all $k\ge 1$ hold if and only if $\xi\in[u]$ (take $k\ge j$), and prefixes $w$ shorter than $u$ are not rejected merely because they cannot extend $u$. So $A_u:=\{x\in\mathcal{X}:F(x)\cap[u]\ne\varnothing\}\in\mathcal{A}$ by~(b). On $\mathcal{X}_+$, recursively define $\xi^*_0(x)=\min\{a\in\Sigma:x\in A_{(a)}\}$ and $\xi^*_j(x)=\min\{a\in\Sigma:x\in A_{(\xi^*_0(x),\dots,\xi^*_{j-1}(x),a)}\}$. Compactness of $F(x)$ puts $\xi^*(x)\in F(x)$ as its lexicographic minimum, and $\{x\in\mathcal{X}_+:\xi^*(x)|_{[0,k)}=u\}$ is a finite Boolean combination of the measurable sets $A_w$ ($|w|\le k$). Enumerating $u\in\Sigma^*$, let $r_u(x)$ be the lexicographic minimum of $F(x)\cap[u]$ when $x\in A_u$ and $\xi^*(x)$ when $x\notin A_u$. Each $r_u$ is measurable on $A_u$, by the first assertion applied to the $\mathcal{A}$-closed family $F\cap[u]$, and on $\mathcal{X}_+\setminus A_u$, by the first assertion applied to $F$. Then $\{r_u(x):u\in\Sigma^*\}\subset F(x)$ meets every nonempty cylinder slice $F(x)\cap[u]$ and is therefore dense in $F(x)$.
+\end{proof}
+
+\subsection{The bigeodesic event}\label{subsec:bigeo-event}
+
+Recall that $E_{\mathrm{bi}}$ is the set of configurations $\omega\in\Omega=[0,\infty)^E$ for which there is a bigeodesic in $\Z^2$ (Section~\ref{subsec:main}). The following lemma involves no probability measure.
+
+\begin{lemma}[The bigeodesic event is Borel]\label{lem:bigeo-borel}
+The set $E_{\mathrm{bi}}$ belongs to the product Borel $\sigma$-algebra $\mathcal F_0$ of $\Omega$. In particular, for every probability measure $\Pp$ on $(\Omega,\mathcal F_0)$, with no assumption on $\Pp$, the probability $\Pp(E_{\mathrm{bi}})$ is defined without completing.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma:=\Sigma_4\times\Sigma_4$, a finite nonempty totally ordered alphabet. For $z\in\Z^2$, $m\ge1$ and a word $u=(\xi_0,\dots,\xi_{m-1})\in\Sigma^m$, let $q^{z,u}=(q_j)_{-m\le j\le m}$ be the finite path from $q_{-m}$ to $q_m$ with $2m$ edges given by the recursion of Section~\ref{subsec:defs}, which uses only $\xi_0,\dots,\xi_{m-1}$. If $\xi\in\Sigma^{\N_0}$ and $u=\xi|_{[0,m)}$, then $q^{z,u}$ is the restriction of $q^{z,\xi}$ to $[-m,m]$. Set $E^z_{m,u}:=\varnothing$ if the vertices $q_{-m},\dots,q_m$ of $q^{z,u}$ are not pairwise distinct, and otherwise define
+\begin{equation*}
+ E^z_{m,u}:=\bigcap_{\pi'}\bigl\{\omega\in\Omega:T_\omega(q^{z,u})\le T_\omega(\pi')\bigr\}\,,
+\end{equation*}
+where $\pi'$ ranges over the countably many finite paths from $q_{-m}$ to $q_m$. Since $T_\omega(\pi)=\sum_e n_e(\pi)\,\omega_e$ is a finite sum of coordinates, with $n_e(\pi)$ the number of traversals of $e$ by $\pi$, each set $\{T_\omega(q^{z,u})\le T_\omega(\pi')\}$ is determined by finitely many coordinates and lies in $\mathcal F_0$. Hence $E^z_{m,u}\in\mathcal F_0$ for all $z\in\Z^2$, $m\ge1$ and $u\in\Sigma^m$. These countable intersections are the only finite-word events used. Since $T_\omega(q_{-m},q_m)=\inf_{\pi'}T_\omega(\pi')$, we have $\omega\in E^z_{m,u}$ if and only if $q^{z,u}$ is simple and a geodesic of $\omega$.
+
+For $z\in\Z^2$ and $\omega\in\Omega$ let $F_z(\omega)$ be the set of $\xi\in\Sigma^{\N_0}$ such that $q^{z,\xi}$ is a simple bigeodesic of $\omega$. We claim
+\begin{equation*}
+ F_z(\omega)=\bigl\{\xi\in\Sigma^{\N_0}:\forall m\ge1,\ \omega\in E^z_{m,\xi|_{[0,m)}}\bigr\}\,,
+\end{equation*}
+so that $(F_z(\omega))_{\omega\in\Omega}$ is an $\mathcal F_0$-closed family in the sense of~\eqref{eq:F-closed}, with $(\mathcal X,\mathcal A)=(\Omega,\mathcal F_0)$. If $q=q^{z,\xi}$ is a simple bigeodesic, then each subpath $q|_{[-m,m]}=q^{z,\xi|_{[0,m)}}$ is simple and a geodesic, so $\omega\in E^z_{m,\xi|_{[0,m)}}$ for all $m\ge1$. Conversely, suppose that $q|_{[-m,m]}$ is simple and a geodesic for every $m\ge1$. Any two indices $i\ne j$ lie in $[-m,m]$ for large $m$, so $q_i\ne q_j$ and $q$ is simple. Every finite subpath $(q_i,\dots,q_j)$ is a subpath of $q|_{[-m,m]}$ for large $m$, hence a geodesic, because subpaths of geodesics are geodesics. So $q$ is a simple bigeodesic, which proves the claim.
+
+By Lemma~\ref{lem:konig}(b), $\{\omega\in\Omega:F_z(\omega)\ne\varnothing\}\in\mathcal F_0$ for every $z\in\Z^2$. Finally, $E_{\mathrm{bi}}=\bigcup_{z\in\Z^2}\{\omega:F_z(\omega)\ne\varnothing\}$. If $q$ is a bigeodesic of $\omega$, put $z=q_0$ and $\xi_n=(q_{n+1}-q_n,\,q_{-n-1}-q_{-n})$, so that $q=q^{z,\xi}$ and $\xi\in F_z(\omega)$; the other inclusion is the definition of $F_z$. Since $\Z^2$ is countable, $E_{\mathrm{bi}}\in\mathcal F_0$.
+\end{proof}

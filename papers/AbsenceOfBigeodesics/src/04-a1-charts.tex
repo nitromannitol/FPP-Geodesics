@@ -1,0 +1,169 @@
+% Source: A1 proof.tex lines 1127-1290 (f32030f7)
+\section{Opposite functionals, charts, ray order, and uniform cone confinement}\label{a1:sec:charts}
+%======================================================================
+
+\begin{lemma}[Opposite functionals on a bigeodesic]\label{a1:lem:opp-func}
+Let $\omega\in\Omega_{\mathrm{ray}}$ (from Lemma~\ref{a1:lem:borel-interface}), let $p=(p_n)_{n\in\Z}$ be a bigeodesic, oriented by its indexing (an \emph{oriented bigeodesic}), passing through $z=p_0$, and let $p^+=(p_n)_{n\ge 0}$ and $p^-=(p_{-n})_{n\ge 0}$ be its forward and backward rays starting at $z$. For every $w\in\Z^2$,
+\begin{equation}\label{a1:eq:bigeo-sum}
+B_{p^+}(z,w)+B_{p^-}(z,w)\le 0\,.
+\end{equation}
+Consequently $\rho_{p^-}=-\rho_{p^+}$, and shifting the basepoint $z$ along $p$ leaves $B_{p^+}$, $B_{p^-}$, $\rho_{p^+}$, and $\rho_{p^-}$ unchanged.
+\end{lemma}
+
+\begin{proof}
+For $i,j\ge 0$, optimality of $p[-j,i]$ and the triangle inequality through $w$ give
+\[
+T(z,p^+_i)+T(z,p^-_j)=T(p^-_j,p^+_i)\le T(w,p^+_i)+T(w,p^-_j)\,.
+\]
+Since $\omega\in\Omega_{\mathrm{ray}}\subset\Omega_{\mathrm{uniq}}$ (Lemma~\ref{a1:lem:borel-interface}), rearranging and letting $i,j\to\infty$ yields~\eqref{a1:eq:bigeo-sum}. By Theorem~\ref{a1:thm:inputs}(i) and additivity (Lemma~\ref{a1:lem:finite-mod}(a)), the left-hand side of~\eqref{a1:eq:bigeo-sum} equals $(\rho_{p^+}+\rho_{p^-})(w-z)+o(|w|)$; testing at $w=z\pm ne_1$ and $w=z\pm ne_2$, dividing by $n$, and letting $n\to\infty$ gives $\rho_{p^+}+\rho_{p^-}=0$. Basepoint invariance along $p$ is tail invariance in Lemma~\ref{a1:lem:finite-mod}(a).
+\end{proof}
+
+By $\Z^2$-symmetry of $\mu$, $-\supps=\supps$. Fix once and for all a countable dense subset $D_0\subset\supps$, symmetric under negation ($-D_0=D_0$), containing all $\rho\in\supps$ with $|S_\rho|>1$ (countable by Theorem~\ref{a1:thm:inputs}(iv)).
+
+\begin{lemma}[Countable chart cover]\label{a1:lem:charts}
+Assume~\eqref{eq:A1}. There is a countable family of \emph{charts}, each specified by a $\Z^2$-preserving orthogonal coordinate frame $(e_1,e_2)$ (from Section~\ref{a1:sec:charts} on in Part~\ref{part:A1}, $(e_1,e_2)$ denotes the chart frame), a compact arc $J=[\rho_\ell,\rho_r]\subset\supps$ with distinct endpoints $\rho_\ell,\rho_r\in D_0$, and deterministic constants $c_J>0$ and $s_J>0$, with the following properties:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $\rho\in J$ and every $d=(d_1,d_2)\in S_\rho$, $d_2\ge c_J>0$ and $d_2>2s_J|d_1|$.
+\item Setting $r(\rho):=\rho(e_1)$, $r$ is injective on the set $\supps^+:=\{\rho\in\supps:\exists d\in S_\rho,\,d_2>0\}\supset J$ of supporting functionals having a contact direction with positive second coordinate, and strictly orders $J$ from left to right: $r(\rho_\ell)<r(\rho_r)$; moreover, $r:J\to[r(\rho_\ell),r(\rho_r)]$ is an increasing homeomorphism. On $-J$, $r(-\beta)=-r(\beta)<-r(\alpha)=r(-\alpha)$ whenever $r(\alpha)<r(\beta)$.
+\item Every $\rho\in\supps\setminus D_0$ belongs to the relative interior $J^\circ$ of at least one chart $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider any $\rho\in\supps\setminus D_0$, so $S_\rho=\{d\}$ is a singleton. Since $d_1^2+d_2^2=1$, one of the four $\Z^2$-preserving quarter-turns gives $d_2\ge 1/\sqrt{2}>0$. By Theorem~\ref{a1:thm:inputs}(iv), $S_{\rho'}\to\{d\}$ uniformly as $\rho'\to\rho$, so some open neighborhood $U_\rho\subset\supps$ of $\rho$ has $d'_2\ge c>0$ for all $\rho'\in U_\rho$ and $d'\in S_{\rho'}$. Pick $\rho_\ell,\rho_r\in D_0\cap U_\rho$ on opposite sides of $\rho$ so the compact arc $J$ between them through $\rho$ lies in $U_\rho$; since $D_0$ is countable and there are four quarter-turns, only countably many such charts arise. Compactness of $\bigcup_{\rho'\in J}S_{\rho'}\subset\{d'_2\ge c_J\}$ allows choosing $s_J>0$ with $d'_2>2s_J|d'_1|$ throughout $J$.
+
+If $\rho_1,\rho_2\in\supps^+$ satisfied $\rho_1(e_1)=\rho_2(e_1)$ and $\rho_1(e_2)<\rho_2(e_2)$, choosing $d\in S_{\rho_1}$ with $d_2>0$ would give $\rho_2(d)=\rho_1(e_1)d_1+\rho_2(e_2)d_2>\rho_1(d)=\mu(d)$, contradicting $\rho_2\le\mu$. Thus $r(\rho)=\rho(e_1)$ is injective on $\supps^+$; relabeling the distinct endpoints $\rho_\ell,\rho_r\in\supps^+$ if needed makes $r(\rho_\ell)<r(\rho_r)$, and continuity on the connected arc $J$ makes $r:J\to[r(\rho_\ell),r(\rho_r)]$ an increasing homeomorphism.
+\end{proof}
+
+For each chart $J=[\rho_\ell,\rho_r]$, choose nested finite subsets $\{\rho_\ell,\rho_r\}\subset D_{J,1}\subset D_{J,2}\subset\cdots\subset J$ whose union $D_J=\bigcup_{j=1}^\infty D_{J,j}$ is dense in $J$. At level $j$, list $D_{J,j}$ in increasing $r$-order; consecutive members $\alpha,\beta\in D_{J,j}$ define the open bin $(\alpha,\beta)_J=\{\rho\in J:r(\alpha)<r(\rho)<r(\beta)\}$ of the partition $\Pi_j$, whose bin widths $r(\beta)-r(\alpha)$ sum to
+\begin{equation}\label{a1:eq:WJ}
+W_J:=r(\rho_r)-r(\rho_\ell)>0\,.
+\end{equation}
+Any two distinct labels in $J\setminus D_J$ are separated by some member of $D_J$ and hence lie in distinct bins of $\Pi_j$ for all large $j$. Let $Q_{\mathrm{all}}\subset\supps$ be the union of $D_0$ and $D_J\cup(-D_J)$ over all charts $J$ of the countable family of Lemma~\ref{a1:lem:charts} (measured in the standard lattice frame); since $D_0$, the chart family, and each $D_J$ are countable and $-\supps=\supps$, $Q_{\mathrm{all}}$ is a countable subset of $\supps$. With $\Omega_{\mathrm{ray}}\subset\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}$ and, for each $\gamma\in Q_{\mathrm{all}}$, the event $\Omega_\gamma$ and the $\mathcal F_0$-measurable covariant ray family $(G_\gamma(x))_{x\in\Z^2}$ from Lemma~\ref{a1:lem:borel-interface}, define
+\begin{equation}\label{a1:eq:Omega0}
+\Omega_0:=\Omega_{\mathrm{ray}}\cap\bigcap_{\gamma\in Q_{\mathrm{all}}}\Omega_\gamma\in\mathcal F_0\,,\qquad \Pp(\Omega_0)=1\,.
+\end{equation}
+Because $Q_{\mathrm{all}}$ is countable and Lemma~\ref{a1:lem:borel-interface} gives $\Omega_{\mathrm{ray}},\Omega_\gamma\in\mathcal F_0$ of probability~$1$ with $\theta_v^{-1}\Omega_{\mathrm{ray}}=\Omega_{\mathrm{ray}}$ and $\theta_v^{-1}\Omega_\gamma=\Omega_\gamma$ for all $v\in\Z^2$, the event $\Omega_0\subset\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}$ belongs to $\mathcal F_0$, has probability~$1$, and is shift-invariant ($\theta_v^{-1}\Omega_0=\Omega_0$ for all $v\in\Z^2$). On $\Omega_0$, no bigeodesic has an end in $Q_{\mathrm{all}}$, since $\Omega_0\subset\Omega_\gamma$ for every $\gamma\in Q_{\mathrm{all}}$ (Lemma~\ref{a1:lem:borel-interface}(ii)). Moreover, for any oriented bigeodesic $p=(p_n)_{n\in\Z}$ on $\Omega_0$, Theorem~\ref{a1:thm:inputs}(i) and Lemma~\ref{a1:lem:opp-func} give labels $\rho:=\rho_{p^+}\in\supps$ and $\rho_{p^-}=-\rho$; since $D_0\subset Q_{\mathrm{all}}$, we have $\rho\in\supps\setminus D_0$, so Lemma~\ref{a1:lem:charts}(iii) supplies a chart $J$ in the countable family with $\rho\in J^\circ\subset J$, and since $\{\rho_\ell,\rho_r\}\subset D_J\subset Q_{\mathrm{all}}$, its forward and backward rays have labels $\rho_{p^+}\in J\setminus D_J\subset J^\circ$ and $\rho_{p^-}=-\rho_{p^+}\in(-J)\setminus(-D_J)$ in that chart.
+
+Fix a chart $J$ from the countable family of Lemma~\ref{a1:lem:charts}, with its lattice coordinates $(e_1,e_2)$ and constants $c_J,s_J>0$ (so $D_J\cup(-D_J)\subset Q_{\mathrm{all}}$); $J$ may also be the vertical reflection of such a chart (Section~\ref{a1:sec:opposite}). On $\Omega_0$, call a ray $p$ an \emph{upper ray} if $\rho_p\in J$ (then $p_{n,2}\to+\infty$ by $\Dir(p)\subset S_{\rho_p}$ and Lemma~\ref{a1:lem:charts}(i)), and a \emph{lower ray} if $\rho_p\in -J$ (then $p_{n,2}\to-\infty$). For an oriented bigeodesic $p=(p_n)_{n\in\Z}$, the \emph{upper label} is the label of whichever of $p^\pm$ is an upper ray.
+
+\begin{lemma}[Local horizontal ray order]\label{a1:lem:local-order}
+On $\Omega_0$, two upper rays $p,q$ with disjoint tails have a stable left-to-right order at their first arrivals on horizontal rows $\{w_2=N\}$ as $N\to+\infty$: if $p$ arrives strictly left of $q$ for all large $N$, then
+\begin{equation}\label{a1:eq:r-order}
+r(\rho_p)\le r(\rho_q)\,.
+\end{equation}
+In particular, upper rays with $r(\rho_p)<r(\rho_q)$ have disjoint tails and strictly ordered first arrivals on $\{w_2=N\}$ for all large $N$. The analogous statements hold for lower rays as $N\to-\infty$, ordered from left to right by $r(\rho_p)<r(\rho_q)$ ($\rho_p,\rho_q\in -J$). More generally, on $\Omega_0$ the same conclusions hold for any two rays $p,q$ along which $w_2\to+\infty$ (respectively $w_2\to-\infty$), and in particular whenever $\rho_p\in J$ and $S_{\rho_q}\subset\{d_2>0\}$ (respectively $\rho_p\in -J$ and $S_{\rho_q}\subset\{d_2<0\}$).
+\end{lemma}
+
+\begin{proof}
+Work on $\Omega_0\subset\Omega_{\mathrm{uniq}}\cap\Omega_{\mathrm{shape}}$ with any two rays $p,q$ satisfying $p_{n,2},q_{n,2}\to+\infty$. Rays meeting infinitely often agree between shared vertices by finite-geodesic uniqueness and hence coalesce, giving equal Busemann functions and equal labels by Lemma~\ref{a1:lem:finite-mod}(a) and Theorem~\ref{a1:thm:inputs}(i). For disjoint tails, pick $h\in\Z$ strictly above both roots and all vertices up to their last shared indices; since $p_{n,2},q_{n,2}\to+\infty$, both rays have last visits $\ell,\ell'$ to $\{w_2=h\}$. For any integer $N>h$ strictly above the prefixes preceding $\ell,\ell'$, the segments $P,Q$ from $\ell,\ell'$ to the first arrivals $a,a'$ on $\{w_2=N\}$ are vertex-disjoint walks in $\{h\le w_2\le N\}$ whose strictly intermediate vertices lie in $\{h<w_2<N\}$: if $\ell_1<\ell'_1$ and $a'_1<a_1$, closing the loop-erasure of $P$ via $a\to(a_1,N+1)\to(L,N+1)\to(L,h-1)\to(\ell_1,h-1)\to\ell$ for $L<\min_{P\cup Q}w_1-1$ forms a simple closed polygon disjoint from $Q$ (since lattice edges meet only at shared endpoints) with $\ell'$ in its exterior (via $\{(\ell'_1+\tau,h):\tau\ge 0\}$) and $a'$ in its interior (via $\{(a'_1,N+\tau):\tau\ge 0\}$), contradicting Jordan separation. Thus first arrivals on $\{w_2=N\}$ preserve the strict horizontal order of $\ell,\ell'$ for all large $N$.
+
+Suppose $p$ arrives strictly left of $q$ on $\{w_2=N\}$ for all large $N$, and suppose for contradiction that $r(\rho_p)>r(\rho_q)$. Since $|\lambda(e_1)|\le\mu(e_1)=\mu(-e_1)$ for every $\lambda\in\supps$, we have $-\mu(e_1)\le r(\rho_q)<r(\rho_p)\le\mu(e_1)$, so the minimum difference $\gamma:=\min\{\mu(-e_1)-\rho_p(-e_1),\,\mu(e_1)-\rho_q(e_1)\}=\min\{\mu(e_1)+r(\rho_p),\,\mu(e_1)-r(\rho_q)\}$ is strictly positive. Given $\varepsilon\in(0,\gamma/16)$,~\eqref{a1:eq:two-end-shape} and~\eqref{eq:linear} yield $K_\varepsilon\in[0,\infty)$ such that for all $x,y\in\Z^2$,
+\[
+|T(x,y)-\mu(y-x)|\le\varepsilon(|x|+|y|)+K_\varepsilon\,,\qquad |B_p(0,x)-\rho_p(x)|+|B_q(0,x)-\rho_q(x)|\le\varepsilon|x|+K_\varepsilon\,.
+\]
+Fix $n\in\N$ with $3K_\varepsilon\le\gamma n/4$, and put $u=(-n,0)$, $v=(n,0)$ in chart coordinates. For $j\ge 0$, let $\gamma_j$ be the walk concatenating $\Geo(v,p_j)$ with $p[j,\infty)$, and put $\delta_j=T(v,p_j)-B_p(v,p_j)\downarrow 0$ (by~\eqref{a1:eq:cal-defect}). By Lemma~\ref{a1:lem:finite-mod}(a) (domination, additivity, and tightness along $p[j,\infty)$) and optimality of $\Geo(v,p_j)$, every vertex $w\in\gamma_j$ satisfies $0\le T(v,w)-B_p(v,w)\le\delta_j$. For any row-zero vertex $w=(t,0)$ with $t\le 0$, $w-v=-(n-t)e_1$ has $d:=|w-v|=n+|t|\ge n$ and $|v|+|w|=d$, so $|B_p(v,w)-\rho_p(w-v)|\le\varepsilon d+2K_\varepsilon$ and
+\[
+T(v,w)-B_p(v,w)\ge(\gamma-2\varepsilon)d-3K_\varepsilon\ge\frac{\gamma d}{2}-\frac{\gamma n}{4}\ge\frac{\gamma n}{4}\,.
+\]
+Defining $\xi_j$ similarly from $u$ via $q_j$ with error $\delta'_j=T(u,q_j)-B_q(u,q_j)\downarrow 0$, any row-zero vertex $w=(t,0)$ with $t\ge 0$ has $w-u=(n+t)e_1$, $d':=|w-u|=n+|t|\ge n$, and $T(u,w)-B_q(u,w)\ge\gamma n/4$. Choose $j$ so large that $\delta_j,\delta'_j<\gamma n/4$. Then every visit of $\gamma_j$ to $\{w_2=0\}$ has $w_1>0$ while every visit of $\xi_j$ to $\{w_2=0\}$ has $w_1<0$. Pick $N>0$ strictly above $\Geo(v,p_j)$ and $\Geo(u,q_j)$ (including $p[0,j]$ and $q[0,j]$) so large that $p$ arrives strictly left of $q$ on $\{w_2=N\}$; then the first visits of $\gamma_j$ and $\xi_j$ to $\{w_2=N\}$ occur at the exact first arrivals $p_N,q_N$ of $p,q$ with $(p_N)_1<(q_N)_1$. Applying strip separation on $\{0\le w_2\le N\}$ (the Jordan argument of the first paragraph, with $h=0$) to the subwalks of $\gamma_j,\xi_j$ from their last visits to $\{w_2=0\}$ prior to $p_N,q_N$ forces a common vertex $w_j\in\gamma_j\cap\xi_j$, where
+\begin{align*}
+B_p(u,v)=B_p(u,w_j)-B_p(v,w_j)&\le T(u,w_j)-T(v,w_j)+\delta_j\\
+&\le B_q(u,w_j)-B_q(v,w_j)+\delta_j+\delta'_j=B_q(u,v)+\delta_j+\delta'_j\,.
+\end{align*}
+Letting $j\to\infty$ gives $B_p(u,v)\le B_q(u,v)$; dividing by $2n$ and sending $n\to\infty$ via~\eqref{eq:linear} gives $r(\rho_p)\le r(\rho_q)$, contradicting $r(\rho_p)>r(\rho_q)$ and proving~\eqref{a1:eq:r-order}. Conversely, if $r(\rho_p)<r(\rho_q)$, then $\rho_p\ne\rho_q$, so $p$ and $q$ cannot coalesce and hence have disjoint tails, and~\eqref{a1:eq:r-order} rules out $q$ arriving strictly left of $p$ for large $N$. Finally, on $\Omega_0$ every ray $q$ is simple with $|q_n-q_0|\to\infty$, so if $S_{\rho_q}\subset\{d_2>0\}$, compactness gives $\min_{d\in S_{\rho_q}}d_2>0$ and $\Dir(q)\subset S_{\rho_q}$ forces $q_{n,2}\to+\infty$. Reflection $(w_1,w_2)\mapsto(w_1,-w_2)$ preserves $e_1$ and proves the $w_2\to-\infty$ and lower-ray statements.
+\end{proof}
+
+For $z\in\Z^2$ and $H\ge 0$, define the closed convex cones
+\begin{equation}\label{a1:eq:cones}
+Q^\pm(z,H)=\bigl\{w\in\R^2:\pm(w_2-z_2)\ge s_J|w_1-z_1|-H\bigr\}\,.
+\end{equation}
+On $\Omega_0$, define the $\mathcal F_0$-measurable offset
+\begin{equation}\label{a1:eq:HJ-def}
+H_J(z;\omega):=1+\Bigl\lceil\max_{\lambda\in\{\rho_\ell,\rho_r,-\rho_\ell,-\rho_r\}}\sup_{w\in G_\lambda(z)}\bigl(s_J|w_1-z_1|-\sigma_\lambda(w_2-z_2)\bigr)_+\Bigr\rceil\in\N\cup\{\infty\}\,,
+\end{equation}
+where $\sigma_\lambda=+1$ for $\lambda\in\{\rho_\ell,\rho_r\}$ and $\sigma_\lambda=-1$ for $\lambda\in\{-\rho_\ell,-\rho_r\}$ (with $1+\lceil\infty\rceil:=\infty$), and set $H_J(z;\omega):=1$ off $\Omega_0$; since $\{\pm\rho_\ell,\pm\rho_r\}\subset D_0\subset Q_{\mathrm{all}}$ and each step $G_\lambda(z)_k$ ($k\ge 0$) is $\mathcal F_0$-measurable by Lemma~\ref{a1:lem:borel-interface}, $H_J(z;\cdot)$ is $\mathcal F_0$-measurable on $\Omega$.
+
+\begin{proposition}[Uniform all-ray cone confinement]\label{a1:prop:confinement}
+On $\Omega_0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $z\in\Z^2$, $H_J(z;\omega)<\infty$ (so $H_J(z;\cdot)$ takes values in $\N$ on all of $\Omega$), and for every fixed $L<\infty$,
+\begin{equation}\label{a1:eq:HJ-sublinear}
+\lim_{n\to\infty}\frac{1}{n}\max_{|z|\le Ln}H_J(z;\omega)=0\,.
+\end{equation}
+\item Whenever $z\in\Z^2$ and $H\ge 1$ satisfy $G_{\rho_\ell}(z),G_{\rho_r}(z)\subset Q^+(z,H)$ and $G_{-\rho_\ell}(z),G_{-\rho_r}(z)\subset Q^-(z,H)$---in particular for $H=H_J(z;\omega)$---every upper ray from $z$ lies in $Q^+(z,H)$ and every lower ray from $z$ lies in $Q^-(z,H)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For each $\lambda\in\Lambda:=\{\rho_\ell,\rho_r,-\rho_\ell,-\rho_r\}$, $\Dir(G_\lambda(z))\subset S_\lambda\subset\{\sigma_\lambda d_2>2s_J|d_1|\}$, so only finitely many vertices of $G_\lambda(z)$ leave $Q^{\sigma_\lambda}(z,0)$, giving $H_J(z;\omega)<\infty$. Given $L<\infty$ and $\eta>0$, whenever $|z|\le Ln$ and $w=z+d\in G_\lambda(z)$ has $|d|\ge\eta n$, we have $|z|+|w|\le(1+2L/\eta)|d|$, so tightness $T(z,w)=B_\lambda(z,w)=B_\lambda(0,w)-B_\lambda(0,z)$ for the common Busemann function $B_\lambda$ of Theorem~\ref{a1:thm:inputs}(ii),~\eqref{a1:eq:two-end-shape}, and~\eqref{eq:linear} yield $\sup_{\lambda\in\Lambda,\,|z|\le Ln,\,w\in G_\lambda(z),\,|w-z|\ge\eta n}|\mu(w-z)-\lambda(w-z)|/|w-z|\to 0$ as $n\to\infty$. Since $\min_{\lambda\in\Lambda}\min\{\mu(d)-\lambda(d):d\in S^1,\ \sigma_\lambda d_2\le s_J|d_1|\}>0$ (the minimum of a continuous function over a compact set, positive because $d\in S^1$ with $\mu(d)=\lambda(d)$ lies in $S_\lambda\subset\{\sigma_\lambda d_2>2s_J|d_1|\}$), for large $n$ all displacements on $G_\lambda(z)$ ($|z|\le Ln$) with $|d|\ge\eta n$ satisfy $\sigma_\lambda d_2>s_J|d_1|$, while those with $|d|<\eta n$ have $(s_J|d_1|-\sigma_\lambda d_2)_+\le(s_J+1)\eta n$, giving $\max_{|z|\le Ln}H_J(z;\omega)\le 2+(s_J+1)\eta n$. Sending $\eta\downarrow 0$ proves~\eqref{a1:eq:HJ-sublinear}.
+
+(ii) Suppose $a:=G_{\rho_\ell}(z)$ and $b:=G_{\rho_r}(z)$ lie in $Q:=Q^+(z,H)$, and let $p$ be any upper ray from $z$. If $\rho_p\in\{\rho_\ell,\rho_r\}$, Theorem~\ref{a1:thm:inputs}(ii) gives $p\in\{a,b\}\subset Q$. Otherwise $r(\rho_\ell)<r(\rho_p)<r(\rho_r)$. By Lemma~\ref{a1:lem:local-order} and finite-geodesic uniqueness from $z$, $a$ and $b$ have disjoint tails and agree up to a last shared split vertex $v$, with $a[v,\infty)\cap b[v,\infty)=\{v\}$. Suppose $p$ visited some $w\notin Q$ (Figure~\ref{a1:fig:trapping}). Choose an integer row $N$ strictly above $a[z,v]$, above $p[z,w]$, and large enough for Lemma~\ref{a1:lem:local-order} to give $(a_N)_1<(p_N)_1<(b_N)_1$ for the first arrivals $a_N,b_N,p_N$ on $\{y_2=N\}$. Prior to $a_N$ and $b_N$, both $a[v,a_N]$ and $b[v,b_N]$ lie strictly in $\{y_2<N\}$, so $a[v,a_N]$, $b[v,b_N]$, and the top segment $[a_N,b_N]$ form a simple closed polygon $\mathcal{J}\subset Q\cap\{y_2\le N\}$ (by convexity of $Q$) bounding a Jordan domain $\mathcal{D}$ with $\overline{\mathcal{D}}\subset Q$. Because $p[z,p_N]$ stays in $\{y_2\le N-1\}$ prior to $p_N$, its last step is the vertical edge from $p_N-e_2$ to $p_N\in(a_N,b_N)$; since $\{p_N+\tau e_2:\tau>0\}$ lies in $\{y_2>N\}$ (in the unbounded exterior of $\mathcal{J}$) and crosses $\mathcal{J}$ transversely at $p_N$, points of that last step just below $p_N$ lie in $\mathcal{D}$. Starting at $w\notin Q\supset\overline{\mathcal{D}}$, $p[w,p_N]$ stays in $\{y_2<N\}$ prior to $p_N$ and so cannot meet $[a_N,b_N]$ before $p_N$, hence by Jordan separation must meet $a[v,a_N]\cup b[v,b_N]$ at some lattice vertex $u$ (as lattice edges meet only at shared endpoints); finite-geodesic uniqueness then forces $p[z,u]$ to equal $a[z,u]\subset Q$ or $b[z,u]\subset Q$, contradicting $w\in p[z,u]\setminus Q$. Vertical reflection handles lower rays.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=.78cm,font=\small]
+ \fill[figurefill] (-1.8,3.6)--(0,.6)--(1.9,3.6)--cycle;
+ \draw[conebound] (-3.2,3.8)--(0,-1.0)--(3.2,3.8);
+ \node[right] at (2.85,3.2) {$Q^+(z,H)$};
+ \draw[guide] (-3.4,3.6)--(3.4,3.6) node[right] {$\{y_2=N\}$};
+ \draw (-1.8,3.6)--(1.9,3.6);
+ \draw[boundary] (0,-0.3)--(0.15,0.2)--(0,0.6);
+ \draw[boundary,->] (0,0.6)--(-0.8,1.5)--(-1.4,2.6)--(-1.8,3.6);
+ \draw[boundary,->] (0,0.6)--(0.9,1.6)--(1.5,2.5)--(1.9,3.6);
+ \draw[candidate,->] (0,0.2)--(-1.5,0.2)--(-2.3,0.9)--(-1.1,2.0)--(-0.1,2.7)--(-0.1,3.6);
+ \foreach \p in {(0,-0.3),(0,0.6),(-1.8,3.6),(1.9,3.6),(-0.1,3.6),(-2.3,0.9),(-1.1,2.0)} \fill \p circle (1.4pt);
+ \node[below] at (0,-0.3) {$z$};
+ \node[right] at (0.05,0.55) {$v$};
+ \node[above] at (-1.8,3.6) {$a_N$};
+ \node[above] at (-0.1,3.6) {$p_N$};
+ \node[above] at (1.9,3.6) {$b_N$};
+ \node[left] at (-2.3,0.9) {$w\notin Q$};
+ \node[above left] at (-1.1,2.0) {$u$};
+ \node at (0.35,2.2) {$\mathcal{D}$};
+\end{tikzpicture}
+\caption{First-arrival trapping in Proposition~\ref{a1:prop:confinement}(ii). Any intermediate upper ray visiting $w\notin Q^+(z,H)$ must contact $a[v,a_N]\cup b[v,b_N]$ at some vertex $u$ before entering $\mathcal{D}$ into $p_N\in(a_N,b_N)$, contradicting uniqueness of $\Geo(z,u)$.}
+\label{a1:fig:trapping}
+\end{figure}
+
+\begin{lemma}[$\mathcal F_0$-closed characterization of chart rays, bigeodesics, and label equality]\label{a1:lem:closed-chart}
+Work in chart $J$ and encode rays from $z$ in $\Sigma_4^{\N_0}$ and doubly infinite paths $p=(p_n)_{n\in\Z}$ through $p_0=z$ in $(\Sigma_4\times\Sigma_4)^{\N_0}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $z\in\Z^2$ and $H\ge 1$, define $\widetilde{R}_z(H)\in\mathcal F_0$ by requiring $G_{\rho_\ell}(z),G_{\rho_r}(z)\subset Q^+(z,H)$ and $G_{-\rho_\ell}(z),G_{-\rho_r}(z)\subset Q^-(z,H)$. On $\Omega_0$, $\widetilde{R}_z(H)$ holds if and only if every upper ray from $z$ lies in $Q^+(z,H)$ and every lower ray from $z$ lies in $Q^-(z,H)$.
+\item For $\alpha,\beta\in D_J$ with $r(\alpha)<r(\beta)$, on $\Omega_0$ let $\Lambda^+_{z,\alpha,\beta}$ be the union of $G_\alpha(z)$ and $G_\beta(z)$ after their common stem $\mathrm{stem}^+_{z,\alpha,\beta}$, and define $y\in O^+_{z,\alpha,\beta}$ when $y\notin\Lambda^+_{z,\alpha,\beta}$ and $\#\{n\in\Z:n\le y_2\text{ and }\{(y_1,n),(y_1+1,n)\}\in\mathcal{E}(\Lambda^+_{z,\alpha,\beta})\}$ is even (set $O^+_{z,\alpha,\beta}=\mathrm{stem}^+_{z,\alpha,\beta}=\varnothing$ off $\Omega_0$). On $\Omega_0$, the set $K^+_{z,[\alpha,\beta]}(\omega)$ of rays from $z$ with $\rho_g\in[\alpha,\beta]_J:=\{\rho\in J:r(\alpha)\le r(\rho)\le r(\beta)\}$ coincides with the $\mathcal F_0$-closed family
+\begin{align*}
+\bigl\{g\in\Sigma_4^{\N_0}:\ &g\text{ is a simple geodesic ray from }z\text{ in }Q^+(z,H_J(z;\omega))\\
+&\text{and }\forall k\ge 1,\,g_k\notin O^+_{z,\alpha,\beta}\setminus\mathrm{stem}^+_{z,\alpha,\beta}\bigr\}\,,
+\end{align*}
+and analogously $K^-_{z,[-\beta,-\alpha]}(\omega)$ (using upward vertical parity $n\ge y_2+1$) is $\mathcal F_0$-closed. Write $K^+_{z,J}=K^+_{z,[\rho_\ell,\rho_r]}$ and $K^-_{z,-J}=K^-_{z,[-\rho_r,-\rho_\ell]}$.
+\item For $z_1,z_2\in\Z^2$, on $\Omega_0$ the equal-label set $\{(p,q)\in K^+_{z_1,J}(\omega)\times K^+_{z_2,J}(\omega):\rho_p=\rho_q\}$ equals
+\[
+\bigcap_{\substack{\alpha,\beta\in D_J\\ r(\alpha)<r(\beta)}}\Bigl(\bigl(K^+_{z_1,[\alpha,\rho_r]}\times K^+_{z_2,J}\bigr)\cup\bigl(K^+_{z_1,J}\times K^+_{z_2,[\rho_\ell,\beta]}\bigr)\Bigr)\cap\Bigl(\bigl(K^+_{z_1,[\rho_\ell,\beta]}\times K^+_{z_2,J}\bigr)\cup\bigl(K^+_{z_1,J}\times K^+_{z_2,[\alpha,\rho_r]}\bigr)\Bigr),
+\]
+and is $\mathcal F_0$-closed in $(\Sigma_4\times\Sigma_4)^{\N_0}$ (and analogously on $K^-_{z_1,-J}\times K^-_{z_2,-J}$).
+\item For $z\in\Z^2$, $H_0\ge 1$, and $\alpha,\beta\in D_J$ ($r(\alpha)<r(\beta)$), on $\Omega_0$ the set of oriented bigeodesics $p$ through $p_0=z$ with $p^\pm\subset Q^\pm(z,H_0)$ and $\rho_{p^+}\in(\alpha,\beta)_J\setminus D_J$ coincides with the $\mathcal F_0$-closed family of simple bigeodesics $p$ through $z$ satisfying $p^\pm\subset Q^\pm(z,H_0)$, $p^+\in K^+_{z,[\alpha,\beta]}$, and $p^-\in K^-_{z,[-\beta,-\alpha]}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), since $\pm\rho_\ell,\pm\rho_r\in D_0\subset Q_{\mathrm{all}}$, each step $G_\lambda(z)_k$ is $\mathcal F_0$-measurable by Lemma~\ref{a1:lem:borel-interface}, placing $\widetilde{R}_z(H)$ in $\mathcal F_0$; on $\Omega_0$, $G_{\rho_\ell}(z),G_{\rho_r}(z)$ are upper rays and $G_{-\rho_\ell}(z),G_{-\rho_r}(z)$ are lower rays by Theorem~\ref{a1:thm:inputs}(ii), so the equivalence follows from Proposition~\ref{a1:prop:confinement}(ii).
+
+For~(b), encode $\xi=(\xi_0,\xi_1,\dots)\in\Sigma_4^{\N_0}$ as $g_0=z$ and $g_k=z+\sum_{i=0}^{k-1}\xi_i$ ($k\ge 1$), so $(g_0,\dots,g_k)$ depends only on $\xi|_{[0,k)}\in\Sigma_4^k$. By the triangle inequality, $g$ is a simple geodesic ray from $z$ in $Q^+(z,H_J(z;\omega))$ iff for every $k\ge 1$, $g_0,\dots,g_k$ are distinct, $\sum_{i=0}^{k-1}\omega_{\{g_i,g_{i+1}\}}=T(z,g_k)$, and $g_k\in Q^+(z,H_J(z;\omega))$, each an event in $\mathcal F_0$. Since $\alpha,\beta\in D_J\subset Q_{\mathrm{all}}$ with $r(\alpha)<r(\beta)$, on $\Omega_0$ the $\mathcal F_0$-measurable rays $G_\alpha(z)$ and $G_\beta(z)$ have disjoint tails (Lemma~\ref{a1:lem:local-order}), so their split index $m_0(\omega)=\min\{m\ge 0:G_\alpha(z)_{m+1}\ne G_\beta(z)_{m+1}\}$ is finite and Borel on $\Omega_0$, and both lie in $Q^+(z,H_J(z;\omega))\subset\{w_2\ge z_2-H_J(z;\omega)\}$ with $H_J(z;\omega)\in\N$ by Proposition~\ref{a1:prop:confinement}. For each fixed $y\in\Z^2$, membership $y\in\mathrm{stem}^+_{z,\alpha,\beta}\cup\Lambda^+_{z,\alpha,\beta}$ is a countable union of Borel events on $\Omega_0$, and only the finitely many integers $n\in[z_2-H_J(z;\omega),y_2]$ can satisfy $\{(y_1,n),(y_1+1,n)\}\in\mathcal{E}(\Lambda^+_{z,\alpha,\beta})$; since $\Omega_0\in\mathcal F_0$ and $O^+_{z,\alpha,\beta}=\mathrm{stem}^+_{z,\alpha,\beta}=\varnothing$ off $\Omega_0$, $\{\omega\in\Omega:y\notin O^+_{z,\alpha,\beta}\setminus\mathrm{stem}^+_{z,\alpha,\beta}\}\in\mathcal F_0$, making the displayed family $\mathcal F_0$-closed. Pathwise on $\Omega_0\subset\Omega_{\mathrm{uniq}}$, every ray $g$ from $z$ is simple, and every $g$ with $\rho_g\in[\alpha,\beta]_J\subset J$ lies in $Q^+(z,H_J(z;\omega))$ by Proposition~\ref{a1:prop:confinement}(ii), while any ray $g$ from $z$ in $Q^+(z,H_J(z;\omega))$ has $|g_n-z|\to\infty$, hence $g_{n,2}\to+\infty$ and $\Dir(g)\subset S_{\rho_g}\cap\{d_2\ge s_J|d_1|\}$, giving $\rho_g\in\supps^+$. Geometrically, the downward ray $(y_1+\frac{1}{3},y_2-\tau)$ ($\tau\ge 0$) avoids $\Lambda^+_{z,\alpha,\beta}$ at $\tau=0$ when $y\notin\Lambda^+_{z,\alpha,\beta}$, crosses transversely precisely those horizontal edges $\{(y_1,n),(y_1+1,n)\}\in\mathcal{E}(\Lambda^+_{z,\alpha,\beta})$ with $n\le y_2$, and reaches $\{w_2<z_2-H_J(z;\omega)\}\subset O^+_{z,\alpha,\beta}$ for large $\tau$. For $g\in\{G_\alpha(z),G_\beta(z)\}$ both conditions hold; for $g\notin\{G_\alpha(z),G_\beta(z)\}$ in $Q^+(z,H_J(z;\omega))$, finite-geodesic uniqueness from $z$ keeps $g$ eventually off $\Lambda^+_{z,\alpha,\beta}$ and prevents $g$ from meeting $\Lambda^+_{z,\alpha,\beta}$ after visiting $O^+_{z,\alpha,\beta}\setminus\mathrm{stem}^+_{z,\alpha,\beta}$, so $g$ avoids $O^+_{z,\alpha,\beta}\setminus\mathrm{stem}^+_{z,\alpha,\beta}$ for all $k\ge 1$ iff its tail lies in $\Sigma^+_{z,\alpha,\beta}$, the component $\Sigma$ of Theorem~\ref{a1:thm:inputs}(v) for $a=G_\alpha(z)$, $c=G_\beta(z)$ (root $z$, stem $[0,m_0]$) in the frame $(s,t)=(w_2,w_1)$. By Theorem~\ref{a1:thm:inputs}(v), this holds iff first arrivals on high rows $\{w_2=N\}$ satisfy $(G_\alpha(z)_N)_1<(g_N)_1<(G_\beta(z)_N)_1$; by the $w_2\to+\infty$ extension of Lemma~\ref{a1:lem:local-order}, uniqueness at $\alpha,\beta$ in Theorem~\ref{a1:thm:inputs}(ii), and injectivity of $r$ on $\supps^+$ with $[r(\alpha),r(\beta)]\subset r(J)$ (Lemma~\ref{a1:lem:charts}(ii)), this holds iff $\rho_g\in[\alpha,\beta]_J$. Using $(y_1+\frac{1}{3},y_2+\tau)$ ($\tau\ge 0$) in $Q^-(z,H_J(z;\omega))\subset\{w_2\le z_2+H_J(z;\omega)\}$ and vertical reflection gives the $K^-_{z,[-\beta,-\alpha]}$ statement.
+
+Part~(c) follows from Lemma~\ref{lem:konig}(a) (since products of $\mathcal F_0$-closed families in $\Sigma_4^{\N_0}$ are $\mathcal F_0$-closed in $(\Sigma_4\times\Sigma_4)^{\N_0}$ via $E_{k,(u,v)}=E_{k,u}\cap E'_{k,v}$, and $r(\alpha)<r(\beta)$ in $D_J$ forces $r(\alpha)<r(\rho_r)$ and $r(\rho_\ell)<r(\beta)$) because $t_1,t_2\in[r(\rho_\ell),r(\rho_r)]$ satisfy $t_1=t_2$ iff no $\alpha,\beta\in D_J$ with $r(\alpha)<r(\beta)$ separates them ($t_1<r(\alpha)<r(\beta)<t_2$ or vice versa). For~(d), encode $p=(p_n)_{n\in\Z}$ through $p_0=z$ by $((\xi^+_i,\xi^-_i))_{i\ge 0}\in(\Sigma_4\times\Sigma_4)^{\N_0}$ with $p_n=z+\sum_{i=0}^{n-1}\xi^+_i$ and $p_{-n}=z+\sum_{i=0}^{n-1}\xi^-_i$ ($n\ge 1$); by the triangle inequality, $p$ is a simple bigeodesic with $p^\pm\subset Q^\pm(z,H_0)$ iff for every $k\ge 1$, $p_{-k},\dots,p_k$ are distinct, $\sum_{j=-k}^{k-1}\omega_{\{p_j,p_{j+1}\}}=T(p_{-k},p_k)$, and $p_k\in Q^+(z,H_0)$, $p_{-k}\in Q^-(z,H_0)$, so conjoining the $\mathcal F_0$-prefix conditions for $p^+\in K^+_{z,[\alpha,\beta]}$ and $p^-\in K^-_{z,[-\beta,-\alpha]}$ yields an $\mathcal F_0$-closed family. On $\Omega_0$, every bigeodesic is simple, $\rho_{p^-}=-\rho_{p^+}$ by Lemma~\ref{a1:lem:opp-func}, and no bigeodesic has an end in $D_J\subset Q_{\mathrm{all}}$, so $\rho_{p^+}\in[\alpha,\beta]_J\iff\rho_{p^+}\in(\alpha,\beta)_J\setminus D_J$.
+\end{proof}
+
+\begin{lemma}[Separated ray crossing]\label{a1:lem:sep-cross}
+On $\Omega_0$, let $x_1<y_1$, and suppose upper rays $p$ from $x$ and $q$ from $y$ satisfy $p\subset Q^+(x,H_x)$, $q\subset Q^+(y,H_y)$, $r(\rho_p)>r(\rho_q)$, and
+\begin{equation}\label{a1:eq:sep-cond}
+s_J(y_1-x_1)>H_x+H_y+|x_2-y_2|\,.
+\end{equation}
+Then $p\cap q\ne\varnothing$. The same holds for lower rays $p\subset Q^-(x,H_x)$, $q\subset Q^-(y,H_y)$ with $r(\rho_p)>r(\rho_q)$.
+\end{lemma}
+
+\begin{proof}
+For upper rays, put $h=\max(x_2,y_2)$; since $p_0=x$ and $q_0=y$ lie in $\{w_2\le h\}$ and $p_{n,2},q_{n,2}\to+\infty$, $p$ and $q$ have last visits $\hat{x},\hat{y}$ to $\{w_2=h\}$. The cone bounds give $|\hat{x}_1-x_1|\le(h-x_2+H_x)/s_J$ and $|\hat{y}_1-y_1|\le(h-y_2+H_y)/s_J$; since $(h-x_2)+(h-y_2)=|x_2-y_2|$,~\eqref{a1:eq:sep-cond} gives $\hat{x}_1<\hat{y}_1$. Disjointness of $p,q$ would preserve $\hat{x}_1<\hat{y}_1$ at first arrivals on high rows $\{w_2=N\}$ (by strip separation as in Lemma~\ref{a1:lem:local-order}), contradicting $r(\rho_p)>r(\rho_q)$ in Lemma~\ref{a1:lem:local-order}. For lower rays ($p_{n,2},q_{n,2}\to-\infty$), put $h=\min(x_2,y_2)\le x_2,y_2$; then $(x_2-h)+(y_2-h)=|x_2-y_2|$ and $Q^-(x,H_x),Q^-(y,H_y)$ give $\hat{x}_1<\hat{y}_1$ at last visits to $\{w_2=h\}$, contradicting $r(\rho_p)>r(\rho_q)$ on low rows $\{w_2=N\}$ as $N\to-\infty$.
+\end{proof}
+
+%======================================================================

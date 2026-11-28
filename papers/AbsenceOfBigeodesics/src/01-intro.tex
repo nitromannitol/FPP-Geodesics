@@ -1,0 +1,121 @@
+\section{Introduction}\label{sec:intro}
+
+In first-passage percolation on $\Z^2$, each nearest-neighbour edge carries a random nonnegative weight, and the passage time between two vertices is the least total weight of a lattice path joining them. Under mild assumptions the passage time grows linearly, with a deterministic norm $\mu$ as its asymptotic rate, and minimizing paths exist and are unique. A geodesic ray is a one-sided infinite simple path all of whose finite segments minimize passage time, and a bigeodesic is a doubly infinite simple path with the same property. Rays are studied through their Busemann functions, the limits of differences of passage times from two vertices to a far point of the ray.
+
+Whether bigeodesics exist is a question that Kesten (1986)~\cite[p.~258]{Kesten} attributes to Furstenberg. In planar first-passage percolation it was studied by Newman (1995)~\cite{Newman95} and by Licea and Newman (1996)~\cite{LiceaNewman96}. For independent weights with a common continuous law, and under further hypotheses, Licea and Newman ruled out bigeodesics whose two end directions are prescribed in a deterministic set of directions of full Lebesgue measure; the simultaneous exclusion of bigeodesics in all random directions, on one event of probability one, remained open. The conjecture is that almost surely there is no bigeodesic when the weights are i.i.d.\ with a continuous law. Ahlberg and Hoffman (2019)~\cite{AH} stated theorems describing all rays under two assumptions: independent weights with a common atomless law and a moment condition~\eqref{eq:A1}, and a stationary assumption~\textbf{A2} that does not require independence, both displayed in Subsection~\ref{subsec:model}. Among their theorems is the absence of two disjoint rays and of bigeodesics in a fixed direction of differentiability of the limit shape.
+
+We prove that almost surely there is no bigeodesic under~\eqref{eq:A1} (Theorem~\ref{thm:A1}) and under~\textbf{A2} (Theorem~\ref{thm:A2}), and that the event that a bigeodesic exists is Borel. Under~\eqref{eq:A1}, the absence of bigeodesics is the main theorem of a preprint of OpenAI (2026)~\cite{OpenAI}, whose proof takes structure theorems of Ahlberg and Hoffman as inputs. Our proof of Theorem~\ref{thm:A1} follows the architecture of that proof, with these inputs proved in two companion papers~\cite{CG,Diff}, and is therefore unconditional; it does not depend on the printed proofs of Ahlberg and Hoffman, which contain errors (Subsection~\ref{subsec:previous}). Assumption~\textbf{A2} allows dependent weights and corners of the limit shape, whereas the argument of the preprint uses independence; in Part~\ref{part:A2} we replace independence by the finite-energy conditions of~\textbf{A2}, ergodicity and stationarity along horizontal lines.
+
+\subsection{The model and the two assumptions}\label{subsec:model}
+
+Let $E$ be the set of unoriented nearest-neighbour edges of $\Z^2$, and let $\Omega=[0,\infty)^E$ with its product Borel $\sigma$-algebra $\mathcal F_0$. A configuration $\omega=(\omega_e)_{e\in E}\in\Omega$ assigns a weight to every edge. The law $\Pp$ of the weights is a probability measure on $(\Omega,\mathcal F_0)$ that satisfies one of the two assumptions below, and $\mathcal F$ denotes the completion of $\mathcal F_0$ under $\Pp$. For $z\in\Z^2$ the lattice shift $\theta_z:\Omega\to\Omega$ is
+\begin{equation}\label{eq:shift}
+ (\theta_z\omega)_e:=\omega_{e+z}\qquad(e\in E)\,.
+\end{equation}
+For a finite nearest-neighbour path $\pi=(v_0,v_1,\dots,v_m)$ in $\Z^2$, its passage time is $T_\omega(\pi):=\sum_{i=1}^m\omega_{\{v_{i-1},v_i\}}$, edges traversed repeatedly being counted with multiplicity, and the passage time between $x,y\in\Z^2$ is
+\begin{equation*}
+ T(x,y)=T_\omega(x,y):=\inf\bigl\{T_\omega(\pi):\pi\text{ is a finite nearest-neighbour path from }x\text{ to }y\bigr\}\,.
+\end{equation*}
+Whenever a unique simple minimizing path from $x$ to $y$ exists, we denote it by $\Geo(x,y)=\Geo_\omega(x,y)$; then $\Geo_{\theta_z\omega}(x,y)=\Geo_\omega(x+z,y+z)-z$. We write $|x|$ for the Euclidean norm on $\R^2$, $\norm x_1=|x_1|+|x_2|$, $\norm x_\infty=\max(|x_1|,|x_2|)$, $K_R:=[-R,R]^2\cap\Z^2$ and $\partial K_R:=\{x\in\Z^2:\norm x_\infty=R\}$ for $R\geq0$, and $\Rot(x_1,x_2):=(-x_2,x_1)$ for the counterclockwise quarter-turn.
+
+In the first assumption, the weights are independent with a common law $\nu$ on $[0,\infty)$; with $t_1,\dots,t_4$ independent random variables of law $\nu$, it reads
+\begin{equation}\tag{A1}\label{eq:A1}
+ (\omega_e)_{e\in E}\text{ are i.i.d. with an atomless law }\nu,
+ \qquad \E\min(t_1,t_2,t_3,t_4)^2<\infty\,.
+\end{equation}
+No edge mean is assumed. Under~\eqref{eq:A1}, $\Pp=\nu^{E}$ is the product measure on $(\Omega,\mathcal F_0)$. The shape theorem of Cox and Durrett (1981)~\cite{CoxDurrett} and Kesten (1986)~\cite{Kesten} gives a deterministic norm $\mu$, nondegenerate because $\nu(\{0\})=0<\tfrac12$, the bond percolation threshold, such that $T(0,z)=\mu(z)+o(|z|)$ almost surely.
+
+The second assumption is Assumption~\textbf{A2} of Ahlberg and Hoffman~\cite[Section~3]{AH}, for a translation-invariant probability measure $\Pp$ on $(\Omega,\mathcal F_0)$:
+\begin{quote}
+The measure $\Pp$ is invariant and ergodic with respect to the full translation group $\{\theta_z:z\in\Z^2\}$ of $\Z^2$, and satisfies:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Pp$ is invariant under all lattice symmetries of $\Z^2$ (reflections and quarter-turn rotations);
+\item $\Ee[\omega_e^{2+\varepsilon}]<\infty$ for some $\varepsilon>0$;
+\item the asymptotic limit shape $\B=\{x\in\R^2:\mu(x)\leq 1\}$ is bounded;
+\item for any two finite paths $\pi$ and $\pi'$ whose edge sets differ in at least one edge, $\Pp(T(\pi)=T(\pi'))=0$;
+\item \textup{(upward finite energy)} for every $e\in E$ and every $s>0$ with $\Pp(\omega_e>s)>0$, almost surely
+\begin{equation*}
+ \Pp\bigl(\omega_e>s\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>0\,;
+\end{equation*}
+\item there exists $L<\infty$ such that as $n\to\infty$,
+\begin{equation*}
+ \Pp\bigl(|\G(x,y)|\leq Ln\text{ for all }x,y\in K_n\bigr)=1-o(1)\,,
+\end{equation*}
+where $|\pi|$ denotes the number of edges of $\pi$;
+\item there exist common constants $t,\delta,\gamma>0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $e\in E$, almost surely
+\begin{equation*}
+ \Pp\bigl(\omega_e<t-\delta\;\big|\;\{\omega_f:f\in E\setminus\{e\}\}\bigr)>\delta\,;
+\end{equation*}
+\item with probability $1-o(1)$ as $n\to\infty$, for every $x\in\partial K_n$ and every $y\in\partial K_{2n}$,
+\begin{equation*}
+ \bigl|\bigl\{e\in\G(x,y):\omega_e>t\bigr\}\bigr|>\gamma\,|\G(x,y)|\,.
+\end{equation*}
+\end{enumerate}
+\end{enumerate}
+\end{quote}
+Clause~\textup{(vii)(a)} is downward finite energy, and an edge $e$ is heavy if $\omega_e>t$, as in~\textup{(vii)(b)}. Ergodicity in~\textbf{A2} is for the full two-dimensional group $\Z^2$ only; individual shifts $\theta_z$ ($z\ne 0$) are not assumed ergodic. Conditional probabilities in~\textup{(v)} and~\textup{(vii)(a)} are regular conditional distributions on the Polish space $\Omega$; conditional densities are not assumed, and no quantitative rate is assumed in the $1-o(1)$ clauses of~\textup{(vi)} or~\textup{(vii)(b)}. No differentiability, curvature or strict convexity of the limit shape is assumed: corners and flat faces of $\partial\B$ are allowed. Under~\textbf{A2} the norm $\mu$ is constructed in~\cite[Lemma~9.1]{CG}.
+
+Under either assumption, $\mu$ is a norm on $\R^2$ and $\B=\{x\in\R^2:\mu(x)\leq1\}$ is the \textbf{limit shape}.
+
+\subsection{Main results}\label{subsec:main}
+
+A \textbf{bigeodesic} is a two-sided infinite simple nearest-neighbour path in $\Z^2$ every finite segment of which minimizes passage time; Section~\ref{sec:common} gives the definition. The event that a bigeodesic exists is
+\begin{equation*}
+ E_{\mathrm{bi}}:=\bigl\{\omega\in\Omega:\text{there is a bigeodesic in }\Z^2\bigr\}\,.
+\end{equation*}
+
+\begin{theorem}[Absence of bigeodesics, independent weights]\label{thm:A1}
+Assume~\eqref{eq:A1}. Then $E_{\mathrm{bi}}\in\mathcal F_0$ and $\Pp(E_{\mathrm{bi}})=0$.
+\end{theorem}
+
+\begin{theorem}[Absence of bigeodesics, stationary weights]\label{thm:A2}
+Assume~\textbf{A2}. Then $E_{\mathrm{bi}}\in\mathcal F_0$ and $\Pp(E_{\mathrm{bi}})=0$.
+\end{theorem}
+
+The membership $E_{\mathrm{bi}}\in\mathcal F_0$ holds with no assumption on $\Pp$ (Lemma~\ref{lem:bigeo-borel}), so $\Pp(E_{\mathrm{bi}})$ is defined without completing $\mathcal F_0$; the assumptions are used only to show that it vanishes. Theorem~\ref{thm:A1} is proved in Part~\ref{part:A1} and Theorem~\ref{thm:A2} in Part~\ref{part:A2}; the two parts share only the setting of Section~\ref{sec:common}, which fixes the notation and the textbook facts used in both.
+
+\subsection{Strategy of the proofs}\label{subsec:ideas}
+
+Under either assumption, almost surely every ray $g=(g_j)$ has a linear functional $\rho$, its \textbf{slope}, such that $\lim_{j\to\infty}(T(0,g_j)-T(z,g_j))=\rho(z)+o(|z|)$, and $\rho$ is a supporting functional of $\B$: a linear functional $\rho\leq\mu$ whose maximum on $\B$ is~$1$ (Sections~\ref{a1:sec:inputs} and~\ref{a2:sec:inputs}). The two ends of a bigeodesic have opposite slopes. Indeed, let $z$ be a vertex of a bigeodesic; for every vertex $w$, the passage times from $w$ to two far vertices of the bigeodesic, one on each side of $z$, sum to at least the passage time between these two vertices, which is the sum of their passage times to $z$. So the Busemann functions of the two ends, based at $z$, sum to a nonpositive function of $w$.
+
+Both proofs suppose that bigeodesics exist with positive probability and fix a chart: an arc of supporting functionals and a lattice frame in which these functionals are ordered by their values at the horizontal unit vector and the rays with slopes in the arc stay in upward cones. Along a horizontal line, both proofs add the Busemann functions of the coalescing families whose slopes are the left end of an interval of the chart and the opposite of its right end. The increments of this sum between successive grid sites telescope and grow at a rate given by the length of the interval, and each grid site crossed by a bigeodesic with slope in the interval adds a nonnegative excess; so the density of such sites times their excess is at most the length of the interval. Part~\ref{part:A1} makes this excess large by perturbing the weights; Part~\ref{part:A2} uses the bound only to show that each vertex carries finitely many slopes.
+
+Part~\ref{part:A1} follows the preprint of OpenAI~\cite{OpenAI}. Under~\eqref{eq:A1} the slope of a ray is called its label, and the companion papers give each fixed label a coalescing family of rays (Section~\ref{a1:sec:inputs}).
+\begin{enumerate}
+\item In Section~\ref{a1:sec:charts}, we cover the labels outside a countable set by countably many charts, and show that all rays with labels in a chart stay in cones around its vertical axis, with offsets determined by the rays with the two end labels of the chart, whose maximum over a box grows sublinearly in its size.
+\item In Section~\ref{a1:sec:opposite}, we show that at each exceptional label, at which two distinct rays with that label start at one vertex or have different Busemann functions, all rays with the opposite label coalesce. The proof resamples independently the half-planes above and below a horizontal line.
+\item In Section~\ref{a1:sec:budget}, we prove the horizontal label bound (Proposition~\ref{a1:prop:label-budget}): if the sites of a horizontal grid of spacing $l$ are marked with equal probabilities $q$ and carry bigeodesics with labels in an interval that each gained at least $b$ from a local increase of the weights, then $bq/l$ is at most the length of the interval. With the resampling of one edge, it excludes forks: two bigeodesics with the same label that share a backward ray and then separate.
+\item In Section~\ref{a1:sec:perturb}, we raise low weights to high weights in truncated cones around the grid sites, with probabilities that decay with the height of the edge and samples shared among the sites, at a small cost in total variation. In the union of two perturbed environments, two marked bigeodesics with the same label would give a path cheaper than one of them, so distinct marked sites carry distinct labels.
+\item In Section~\ref{a1:sec:final}, refining a partition of the labels and applying the horizontal label bound with gain $M$ bounds the density of the marked sites by a multiple of $1/M$, whereas this density is bounded below independently of $M$.
+\end{enumerate}
+
+In Part~\ref{part:A2}, under~\textbf{A2}, the companion paper~\cite{CG} shows that the slopes of rays lie in a deterministic compact set, the realized slopes, and that each realized slope has a coalescing family of rays (Section~\ref{a2:sec:inputs}).
+\begin{enumerate}
+\item In Section~\ref{a2:sec:corners}, we show that at each corner of $\B$ at most one realized slope lies in the interior of the arc of supporting functionals at the corner (Theorem~\ref{a2:thm:one-corner}), by a coarea formula for level curves of the difference of two Busemann functions and Atkinson's recurrence theorem: the partial sums of an integrable function with zero conditional mean along an invertible measure-preserving map return near zero infinitely often. Hence the slope $\rho$ of the forward ray of a bigeodesic has a single contact direction, a unit vector $u$ with $\rho(u)=\mu(u)$; the boundary of $\B$ is differentiable at $u/\mu(u)$, and the two rays of the bigeodesic have directions $u$ and $-u$.
+\item In Section~\ref{a2:sec:chart}, we build a narrow chart as in Section~\ref{a1:sec:charts} and prove the horizontal telescoping bound (Proposition~\ref{a2:prop:telescoping}), the analogue of the horizontal label bound. With the lowering of single weights given by downward finite energy, it shows that every vertex carries finitely many bigeodesic slopes in the chart.
+\item The detour cost of a bigeodesic is the least extra passage time of a path that avoids a long stretch of its forward ray, in the limit as the stretch grows. In Section~\ref{a2:sec:resampling}, redrawing a single weight, we show that for each vertex, rational interval of slopes and initial segment of the forward ray, the largest detour cost of the bigeodesics with these data is almost surely not finite (Theorem~\ref{a2:thm:detour}). Hence a slope carried by a bigeodesic through a heavy edge at a site with bounded cone offsets is carried at infinitely many such sites of the same horizontal grid, in both directions.
+\item In Section~\ref{a2:sec:palm-extremal}, the grid sites that carry a fixed slope form a horizontal Palm system, whose measure is invariant under the shift to the next such site. From each vertex, the rays with a given slope have a first and a last element in the order of their ends, the extreme rays. If the first rays with a slope from two vertices do not coalesce, a bigeodesic with one of them as forward ray has detour cost at most four times the passage time between the vertices (Proposition~\ref{a2:prop:noncoal-bound}). With the result on detour costs above, this excludes the case in which both rays of every bigeodesic through these sites are extreme rays (Theorem~\ref{a2:thm:no-extremal}).
+\item In Section~\ref{a2:sec:case-a2}, the central step, we treat the remaining case, in which some ray lies strictly between the two extreme rays of its slope. The difference of the Busemann functions of the two extreme families then diverges along the Palm system, and each extreme family coalesces globally (Propositions~\ref{a2:prop:jump-diverge} and~\ref{a2:prop:global-coal}). We parametrize the rays between the two families by the variation of their Busemann functions (Lemma~\ref{a2:lem:var-param}), follow level curves of this family and, by Atkinson's theorem, obtain a bigeodesic that is covariant under the shift along a level curve. Along its returns to record positions, its defect relative to one extreme family vanishes, so its forward end is the end of that family, which the cyclic order of the ends excludes.
+\end{enumerate}
+
+\subsection{Relation to previous work}\label{subsec:previous}
+
+The preprint of OpenAI (2026)~\cite{OpenAI}, \emph{No bigeodesics in planar first-passage percolation}, dated 24 September 2026, states that almost surely there is no bigeodesic for independent edge weights with a common atomless law on $[0,\infty)$ satisfying $\E[\min\{X_1,X_2,X_3,X_4\}^2]<\infty$ for four independent copies~\cite[Theorem~1.1]{OpenAI}. This is exactly the class~\eqref{eq:A1}: Theorem~\ref{thm:A1} covers the same laws, and also shows that $E_{\mathrm{bi}}\in\mathcal F_0$. The proof of the preprint takes as input a structure theorem quoted from Ahlberg and Hoffman in~\cite[Theorem~2.3]{OpenAI}: every ray has an asymptotically linear Busemann function with a unique supporting functional, the set of realized functionals is deterministic, and at each fixed functional the rays are unique, coalesce and have finite backward clusters. Appendix~A of the preprint replaces the boundary-expectation step of~\cite[Lemma~4.6]{AH} used in the proof of~\cite[Proposition~4.4]{AH}. The companion paper~\cite{CG} proves these structure results under~\eqref{eq:A1}, using~\cite[Theorem~A]{Diff}, by which every boundary point of $\B$ has a unique supporting line under~\eqref{eq:A1}, and under~\textbf{A2}, without~\cite{Diff} and with no regularity of $\B$; it takes no result of~\cite{AH} as an input. Theorem~\ref{thm:A1} therefore holds without any conditional input.
+
+Sections~\ref{a1:sec:charts}--\ref{a1:sec:final} follow Sections~3--8 of the preprint: charts with cone confinement by bounding rays, the bound on the number of labels of bigeodesics crossing a horizontal segment, half-plane cut transfer by independent resampling, fork exclusion through counts of edges and labels, and widening perturbations with shared samples, compared in the union of the perturbed environments. The design of this argument, including its final contradiction, is OpenAI's.
+
+Ahlberg and Hoffman stated five theorems on the rays of planar first-passage percolation, their Theorems~2.1, 2.2, 2.4, 2.5 and~2.6. These theorems are true: the companion paper~\cite{CG} proves them under~\eqref{eq:A1} and under~\textbf{A2}. The printed proofs contain errors. An audit by AI agents, not checked by a person, found that two auxiliary statements are false as printed, the boundary expectation in Lemma~4.6 under~\eqref{eq:A1} and Proposition~7.2, and that one step does not follow as written, the exchange of limits after equation~(18) in the proof of Lemma~6.7. The printed proofs of the statements quoted by the preprint are therefore incomplete; two examples are that exchange of limits and the proof of~\cite[Proposition~4.5]{AH} in~\cite[Section~4.6]{AH}, which has a gap. Appendix~A of~\cite{CG} describes these errors, and the file \texttt{docs/AH-ERRATA.md} of the repository named below lists all 41 findings of the audit, down to the misprints. No result of~\cite{AH} is used in this paper; from~\cite{AH} we take only definitions, the displayed assumption~\textbf{A2} and the history of the problem.
+
+The laws in~\textbf{A2} that are not i.i.d.\ lie outside the scope of the preprint, whose argument uses independence in the resampling of half-planes and in the product perturbations. Under~\textbf{A2}, Ahlberg and Hoffman~\cite[Section~2]{AH} stated the absence of bigeodesics only in each fixed direction outside an at most countable set. The classes~\eqref{eq:A1} and~\textbf{A2} overlap, and neither contains the other. I.i.d.\ weights with $\Pp(\omega_e>s)=s^{-1}$ for $s\geq1$ satisfy~\eqref{eq:A1}, since the minimum of four copies has tail $s^{-4}$, but not~\textbf{A2}\textup{(ii)}, since their mean is infinite; for other i.i.d.\ laws,~\textbf{A2}\textup{(vi)} and~\textup{(vii)} are further conditions. Conversely,~\textbf{A2} contains dependent laws. For instance, with independent vertex marks $V_x$ and edge marks $U_e$, uniform on $[0,1]$, and fair coins $c_e\in\{0,1\}$, let $\omega_e:=1+U_e$ if $c_e=1$ and $\omega_e:=1+U_e/2+(V_x+V_y)/4$ if $c_e=0$, for $e=\{x,y\}$. Adjacent edges are positively correlated, and~\textbf{A2} holds: this symmetric ergodic factor takes values in $[1,2]$ (\textbf{A2}\textup{(i)}--\textup{(iii)}, \textup{(vi)} with $L=8$), the branch $c_e=1$ is independent of the other weights (\textbf{A2}\textup{(v)}, \textup{(vii)(a)} with $t=1+\eta$, $\delta=\eta/4$), and given $(V_x)$ the weights are independent with densities at most $3/2$ (\textbf{A2}\textup{(iv)} and, by a path union bound for small $\eta>0$, \textbf{A2}\textup{(vii)(b)} with $\gamma=1/2$). The same bounds, with $c_e=1$ for every edge, show that i.i.d.\ weights uniform on $[1,2]$ satisfy both~\eqref{eq:A1} and~\textbf{A2}.
+
+\subsection*{Formalization}
+
+Theorems~\ref{thm:A1} and~\ref{thm:A2} are stated and proved in Lean~4 with the Mathlib library, in the repository \url{https://github.com/nitromannitol/FPP-Geodesics}. The formal statements differ from the printed ones in one hypothesis: the Lean form of the no-tie condition~\textbf{A2}\textup{(iv)} excludes ties only between simple paths, a weaker hypothesis, so the formal form of Theorem~\ref{thm:A2} is stronger than the statement above. The formal event that a bigeodesic exists requires the path to be injective, which is the word ``simple'' in our definition, so it is $E_{\mathrm{bi}}$; as in Theorems~\ref{thm:A1} and~\ref{thm:A2}, its measurability is asserted for $\mathcal F_0$, not for its completion. The Lean kernel checks the formal proofs, which use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The Lean development has formal counterparts of the numbered statements of this paper, some only in part. The formal proofs of the two theorems follow the main steps of the written proofs, but not step by step: in places they use other arguments, and they do not use every one of these counterparts. AI agents compared each of the two theorems with its Lean counterpart: hypotheses, quantifier order, events and conclusions. This comparison is a reading, not a machine check, and the written proofs are not machine-checked. Appendix~\ref{app:lean} gives the Lean statements, the release and the Lean declarations for the statements of this paper; the README of the repository describes the whole formalization.
+
+% BEGIN-DISCLOSURE
+\subsection*{Use of artificial intelligence}
+
+The arguments, the text and the formal proofs of this paper were written by AI agents. The paper was refereed by AI agents, the models GPT-6.1 Sol and GPT-6.2 Sol in Codex. Two referees read the first version independently; the first made no findings, and the second made twelve, none of them fatal. AI agents repaired all twelve, and a fresh referee found them resolved and no new error. Their reports are in the folder \texttt{papers/AbsenceOfBigeodesics/referees} of the repository named above. The companion papers~\cite{CG,Diff}, which prove the inputs, have their own statements of this kind. No person has checked the written proofs.
+% END-DISCLOSURE

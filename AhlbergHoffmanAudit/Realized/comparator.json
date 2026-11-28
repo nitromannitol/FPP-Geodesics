@@ -1,0 +1,20 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.Realized.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.Realized.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA1.ah_2_6",
+    "AhlbergHoffmanA1.realized_eq",
+    "AhlbergHoffmanA1.unique_at_support",
+    "AhlbergHoffmanA1.weightLaw_iid",
+    "AhlbergHoffmanA1.eq_weightLaw",
+    "AhlbergHoffmanA1.tendsto_integral_passageTime_div",
+    "AhlbergHoffmanA1.shapeNorm_isNorm",
+    "AhlbergHoffmanA1.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

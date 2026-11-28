@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,enumitem,xcolor,fancyhdr}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1.6em}
+\definecolor{paperlink}{RGB}{0,0,114}
+\colorlet{figurefill}{black!8}
+\tikzset{boundary/.style={line width=.85pt},
+  candidate/.style={draw=paperlink,dashed,line width=.9pt},
+  guide/.style={draw=gray,densely dashed},
+  conebound/.style={draw=gray,dashed,line width=.5pt}}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,hypertexnames=false,linkcolor=paperlink,
+ citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Absence of bigeodesics in planar first-passage percolation under independent and stationary weights}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=.3em,topsep=.4em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Absence of bigeodesics in planar first-passage percolation}
+\fancyhead[R]{\small\thepage}\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Number sets, probability and common operators
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\nf}[2]{#1/#2}
+\newcommand{\dd}{\mathrm{d}}
+% Geodesics, rays and shapes
+\newcommand{\Geo}{\operatorname{Geo}}
+\newcommand{\G}{\operatorname{Geo}}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sdual}{\mathscr S}
+\newcommand{\supps}{\mathscr S}
+\newcommand{\Tree}{\mathscr T}
+\newcommand{\rays}{\mathscr T}
+\newcommand{\Cset}{\mathscr C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\Sbi}{\mathcal S_{\mathrm{bi}}}
+\newcommand{\Qbi}{\mathcal Q}
+
+\title{Absence of bigeodesics in planar first-passage percolation\\ under independent and stationary weights}
+\author{}
+\date{Draft of 20 November 2026}
+
+\begin{document}
+\maketitle
+
+\input{src/00-abstract}
+
+\tableofcontents
+\clearpage
+
+\input{src/01-intro}
+\input{src/02-common}
+
+\part{Independent weights}\label{part:A1}
+\input{src/03-a1-inputs}
+\input{src/04-a1-charts}
+\input{src/05-a1-opposite}
+\input{src/06-a1-budget}
+\input{src/07-a1-perturb}
+\input{src/08-a1-final}
+
+\part{Stationary weights}\label{part:A2}
+\input{src/09-a2-inputs}
+\input{src/10-a2-corners}
+\input{src/11-a2-chart}
+\input{src/12-a2-detour}
+\input{src/13-a2-palm}
+\input{src/14-a2-final}
+\input{src/15-a2-var}
+
+\appendix
+\input{src/appA-lean}
+
+\input{src/bib}
+
+\end{document}

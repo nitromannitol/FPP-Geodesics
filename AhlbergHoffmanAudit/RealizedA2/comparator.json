@@ -1,0 +1,22 @@
+{
+  "challenge_module": "AhlbergHoffmanAudit.RealizedA2.Challenge",
+  "solution_module": "AhlbergHoffmanAudit.RealizedA2.Solution",
+  "theorem_names": [
+    "AhlbergHoffmanA2.realized_slopes_eq_slopeSet",
+    "AhlbergHoffmanA2.realized_slopes",
+    "AhlbergHoffmanA2.fixed_slope_uniqueness",
+    "AhlbergHoffmanA2.slopeSet_subset_isCompact_symmetric",
+    "AhlbergHoffmanA2.slopeSet_supports_and_gaps",
+    "AhlbergHoffmanA2.coalescingFamily_slope_bijection",
+    "AhlbergHoffmanA2.tendsto_timeConstant_floorPt_div",
+    "AhlbergHoffmanA2.shapeNorm_toPlane",
+    "AhlbergHoffmanA2.shapeNorm_isNorm",
+    "AhlbergHoffmanA2.shape_theorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

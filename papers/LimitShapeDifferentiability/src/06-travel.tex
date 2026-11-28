@@ -1,0 +1,51 @@
+\section{Travel at the speed of the norm}\label{s:travel}
+
+The shape theorem controls passage times from one origin. The constructions below need simultaneous control over many pairs of endpoints at a common scale $s$, with paths that stay near the straight segment between their endpoints. For points $p,q$ and $\lambda>0$, the \emph{tube} event $\mathrm{Tube}(p,q;\lambda,\delta)$ is the event that some path from $p$ to $q$ has passage time at most $\mu(q-p)+\lambda$ and lies within Euclidean distance $\delta$ of the segment $[p,q]$.
+
+\begin{lemma}\label{l:tube}
+For all $D,\eta,\delta>0$,
+\begin{equation*}
+\lim_{s\to\infty}\ \inf\bigl\{\P\bigl(\mathrm{Tube}(p,q;\eta s,\delta s)\bigr):p,q\in\Z^2,\ |q-p|\le Ds\bigr\}=1\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Choose an integer $B$ with $\nf{\beta D}B\le\nf{\alpha\delta}8$, and then $\eta'>0$ with $\eta'\le\nf\alpha2$, $\eta'(1+D)\le\nf{\alpha\delta}{32}$ and $\eta'(B+D)\le\nf\eta2$. Given $p,q$, let $v_i$ be a lattice point nearest to $p+\nf iB(q-p)$, with $v_0=p$ and $v_B=q$; then $|v_{i+1}-v_i|\le\nf{Ds}B+2$. We work on the event $\bigcap_{i<B}\mathcal G_s(\eta';v_i)$ of~\eqref{e:Gs}, whose probability tends to $1$ uniformly in $p,q$ by Lemma~\ref{l:uniformshape}.
+
+Let $\pi_i$ be a path from $v_i$ to $v_{i+1}$ with $t(\pi_i)\le T(v_i,v_{i+1})+1$. Then
+\begin{equation*}
+t(\pi_i)\le\mu(v_{i+1}-v_i)+\eta'\bigl(s+|v_{i+1}-v_i|\bigr)+1\le\frac{\alpha\delta s}8+\frac{\alpha\delta s}{32}+O(1)\,,
+\end{equation*}
+where $O(1)$ depends only on $\beta$. If $\pi_i$ visited a vertex $y$ with $|y-v_i|\ge\nf{\delta s}2$, then $t(\pi_i)\ge T(v_i,y)\ge(\alpha-\eta')|y-v_i|-\eta's\ge\nf{\alpha\delta s}4-\nf{\alpha\delta s}{32}$, which is larger than the previous bound once $s$ is large. So $\pi_i$ stays within $\nf{\delta s}2$ of $v_i$, hence within $\nf{\delta s}2+1\le\delta s$ of $[p,q]$. Concatenating, and using $\sum_i\mu(v_{i+1}-v_i)\le\mu(q-p)+2B\beta$,
+\begin{equation*}
+\sum_{i<B}t(\pi_i)\le\mu(q-p)+2B\beta+\eta'(Bs+Ds+2B)+B\le\mu(q-p)+\frac{\eta s}2+O(B)\,,
+\end{equation*}
+which is at most $\mu(q-p)+\eta s$ for large $s$.
+\end{proof}
+
+For a set $V\subset\Z^2$ let $\mathrm{Use}(V;\lambda,\delta)$ be the event that $\mathrm{Tube}(p,q;\lambda,\delta)$ holds for every pair of usable vertices $p,q\in V$.
+
+\begin{lemma}\label{l:allusable}
+For all $D,\eta,\delta>0$,
+\begin{equation*}
+\lim_{s\to\infty}\ \inf\bigl\{\P\bigl(\mathrm{Use}(V;\eta s,\delta s)\bigr):V\subset\Z^2,\ \operatorname{diam}V\le Ds\bigr\}=1\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For a vertex $z$ let $k(z)=\min\{k\ge0:z+ke_1\in\Use\}$, which is finite almost surely by Lemmas~\ref{l:smallholes} and~\ref{l:runs}(ii), let $\varrho(z)=z+k(z)e_1$, and let $Y(z)$ be the passage time of the horizontal path from $z$ to $\varrho(z)$. The pair $(k(z),Y(z))$ is a finite random variable whose law does not depend on $z$.
+
+Choose $\gamma_0\in(0,1]$ with $(300M+3\beta+2)\,4\gamma_0\le\eta$ and $128\gamma_0\le\delta$, and put $g=\lceil\gamma_0s\rceil$. Given $V$, pick $v\in V$; then $V\subset v+[-Ds,Ds]^2$. The net $Z_V=\{v+g(i,j):|i|,|j|\le\lceil\nf D{\gamma_0}\rceil+1\}$ has a number $N_0$ of points that depends only on $D$ and $\gamma_0$, and every $p\in V$ lies in a cell $z+\{0,\dots,g-1\}^2$ with $z\in Z_V$. Consider the events
+\begin{enumerate}[label=(\alph*)]
+\item $k(z)\le g$ and $Y(z)\le\gamma_0s$ for every $z\in Z_V$;
+\item $\mathrm{Conn}(Q_z)$ for every $z\in Z_V$, where $Q_z$ is the square of side $3g$ at $z-(g,g)$;
+\item $\mathrm{Tube}(z,z';\nf{\eta s}2,\nf{\delta s}2)$ for all $z,z'\in Z_V$.
+\end{enumerate}
+By the previous paragraph, Lemma~\ref{l:localconn} and Lemma~\ref{l:tube} (the net has diameter at most $3(D+2)s$), each fails with probability tending to $0$ uniformly in $V$, since the number of events involved is bounded by $N_0^2$.
+
+On these events let $p,q\in V$ be usable, in the cells of $z,z'$. Both $p$ and $\varrho(z)$ are usable vertices of $Q_z$, so Lemma~\ref{l:localconn} joins $p$ to $\varrho(z)$ with passage time at most $150Mg$, within sup distance $18g$ of $Q_z$. Continue by the horizontal path back to $z$, of passage time $Y(z)\le\gamma_0s$, then by the tube path from $z$ to $z'$, and attach $q$ to $z'$ in the same way. Since $\mu(z'-z)\le\mu(q-p)+\beta(|z-p|+|z'-q|)\le\mu(q-p)+3\beta g$, the total passage time is at most
+\begin{equation*}
+\mu(q-p)+\frac{\eta s}2+2\bigl(150Mg+\gamma_0s\bigr)+3\beta g\le\mu(q-p)+\eta s\,,
+\end{equation*}
+for large $s$, using $g\le2\gamma_0s$. The attachments lie within $30g\le\nf{\delta s}2$ of $p$ and $q$, and the tube path lies within $\nf{\delta s}2$ of $[z,z']$, which is within $2g$ of $[p,q]$ in Hausdorff distance. So the path lies within $\delta s$ of $[p,q]$.
+\end{proof}
