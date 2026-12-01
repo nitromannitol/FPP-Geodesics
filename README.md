@@ -3,24 +3,18 @@
 [![Build and verify](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/build.yml)
 [![Comparators](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/nitromannitol/FPP-Geodesics/actions/workflows/comparators.yml)
 
-This repository contains the paper
-[Geodesics and the limit shape in planar first-passage percolation](papers/simplified/Combined/paper.pdf) and a Lean 4
-formalization of its main theorems. The paper and the Lean were written by AI agents. Together they
-prove the following results on first-passage percolation on the square lattice; the terms are
-explained [below](#the-problem).
+This repository contains [*Geodesics and the limit shape in planar first-passage percolation*](papers/simplified/Combined/paper.pdf) and Lean proofs of its main results. The paper and the Lean were written by AI agents.
 
-- **The theorems of Ahlberg and Hoffman.** In a paper first posted in 2016, Ahlberg and Hoffman
-  stated five theorems that describe all infinite geodesics, for independent weights and for a
-  class of dependent weights. All five are proved here, under both of their assumptions.
-- **The limit shape has no corners and no flat edges.** In September 2026, OpenAI proved that the
-  limit shape has no corners when the weights have a Gamma distribution, and no flat edges when they
-  are exponential. Both are proved here for general distributions and checked in Lean (for
-  distributions with atoms, the Lean proof of the first assumes that the limit shape exists).
-- **There are no bigeodesics,** for independent weights and for the dependent weights of Ahlberg
-  and Hoffman. OpenAI stated the first of these, with a proof that takes the theorems of Ahlberg
-  and Hoffman as inputs and is not formalized in Lean.
+A geodesic minimizes the sum of the edge weights between its endpoints. The limit shape describes the set that can be reached in a large time.
 
-An [earlier release](#release-v10) formalizes stronger results with longer proofs.
+| Result | Setting of the Lean proof |
+| --- | --- |
+| The five theorems of Ahlberg and Hoffman | Their independent-weight and stationary-weight assumptions [A1 and A2](#the-two-assumptions-of-ahlberg-and-hoffman). |
+| Differentiability of the limit shape | Independent weights, with a moment condition on the minimum of four weights and probability less than $1/2$ at the smallest weight. For laws with atoms, the statement also assumes the time constant exists. |
+| Strict convexity of the limit shape | Independent weights with a finite moment of order $p>1$ and probability less than $1/2$ at the smallest weight. |
+| Absence of bigeodesics | Both A1 and A2. A bigeodesic is an infinite geodesic in both directions. |
+
+The [results in Lean](#the-results-in-lean) link the theorems and their comparator statements.
 
 ## The problem
 
