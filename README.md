@@ -16,6 +16,8 @@ A geodesic minimizes the sum of the edge weights between its endpoints. The limi
 
 The [results in Lean](#the-results-in-lean) link the theorems and their comparator statements.
 
+An [earlier release](#release-v10) formalizes stronger results with longer proofs.
+
 ## The problem
 
 Give each edge $e$ of the square lattice $\mathbb Z^2$ a random weight $\omega_e\ge0$. The
