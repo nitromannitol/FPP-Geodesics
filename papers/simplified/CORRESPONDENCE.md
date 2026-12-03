@@ -16,7 +16,7 @@ listed in [docs/LEAN-STATEMENTS.md](../../docs/LEAN-STATEMENTS.md).
 | 2.5 under A1 | Theorem A(iv) | [`AllGeodesics`](../../AhlbergHoffmanAudit/AllGeodesics) | `all_rays_linear` |
 | 2.6 under A1 | Theorem A(v) | [`Realized`](../../AhlbergHoffmanAudit/Realized) | `ah_2_6`, `realized_eq`, `unique_at_support` |
 | Differentiability under A1 | Theorem C | [`Differentiability`](../../AhlbergHoffmanAudit/Differentiability) | `differentiableAt_shapeNorm` |
-| Differentiability for laws with atoms | Theorem C | none | `differentiableAt_shapeNorm_of_atom_lt_half`, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` |
+| Differentiability for laws with atoms | Theorem C | none | `exists_isShapeNorm_of_atom_lt_half`, `differentiableAt_shapeNorm_of_atom_lt_half`, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` |
 | Absence of bigeodesics under A1 | Theorem E | [`Bigeodesics`](../../AhlbergHoffmanAudit/Bigeodesics) | `no_bigeodesic` |
 | 2.1 under A2 | Theorem B(i) | [`MidpointA2`](../../AhlbergHoffmanAudit/MidpointA2) | `midpoint_decay` |
 | 2.2 under A2 | Theorem B(ii) | [`DirectionsA2`](../../AhlbergHoffmanAudit/DirectionsA2) | `fixed_direction_coalescence` |
@@ -34,9 +34,8 @@ listed in [docs/LEAN-STATEMENTS.md](../../docs/LEAN-STATEMENTS.md).
   (`exists_isShapeNorm`). The theorems `differentiableAt_shapeNorm_of_atom_lt_half` and
   `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` prove both conclusions with atoms, for every
   norm $\mu$ with $T(0,z)=\mu(z)+o(\vert z\vert)$ almost surely, which they take as a hypothesis.
-  Lean proves that such a norm exists for laws without atoms and for laws with a finite moment of
-  some order $p\gt1$ (`Strict.exists_isShapeNorm`), not under the second moment of the minimum
-  alone. These two theorems are not restated in a challenge.
+  Under the same hypotheses such a norm exists (`exists_isShapeNorm_of_atom_lt_half`), and it is
+  unique (`isShapeNorm_unique`). These three theorems are not restated in a challenge.
 - **Strict convexity.** The comparison with `strictConvex_shapeNorm` is for weights with a finite
   moment of order greater than one and mass below $1/2$ at the essential infimum (Theorem D, which
   is Part V, Theorem 1.1). Part V, Theorem 11.1, assumes i.i.d. weights, the same bound at the

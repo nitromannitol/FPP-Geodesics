@@ -10,7 +10,7 @@ A geodesic minimizes the sum of the edge weights between its endpoints. The limi
 | Result | Setting of the Lean proof |
 | --- | --- |
 | The five theorems of Ahlberg and Hoffman | Their independent-weight and stationary-weight assumptions [A1 and A2](#the-two-assumptions-of-ahlberg-and-hoffman). |
-| Differentiability of the limit shape | Independent weights, with a moment condition on the minimum of four weights and probability less than $1/2$ at the smallest weight. For laws with atoms, the statement also assumes the time constant exists. |
+| Differentiability of the limit shape | Independent weights, with a moment condition on the minimum of four weights and probability less than $1/2$ at the smallest weight. |
 | Strict convexity of the limit shape | Independent weights with a finite moment of order $p>1$ and probability less than $1/2$ at the smallest weight. |
 | Absence of bigeodesics | Both A1 and A2. A bigeodesic is an infinite geodesic in both directions. |
 
@@ -68,9 +68,8 @@ the proofs:
 - **Differentiability for general laws.** The limit shape is differentiable for every law of
   independent weights that gives probability less than $1/2$ to its smallest value and satisfies
   the moment condition $(\ast)$ below. This includes every continuous law with that moment
-  condition, and no finite mean is needed. OpenAI: Gamma laws. Lean checks it for all these laws;
-  for laws with atoms, the Lean theorem assumes that the time constant exists, which Lean proves
-  when the law also has a finite moment of some order $p\gt1$.
+  condition, and no finite mean is needed. OpenAI: Gamma laws. Lean checks it for all these laws,
+  together with the existence of the time constant.
 - **Strict convexity for general laws.** The limit shape is strictly convex for every law of
   independent weights that gives probability less than $1/2$ to its smallest value and has a finite
   moment of some order $p\gt1$. OpenAI: exponential laws. Some condition on the smallest value is
@@ -273,8 +272,8 @@ In the paper: Theorems A, C and E. Exact Lean statements: [docs/LEAN-STATEMENTS.
 - **Differentiability.** The norm $\mu$ is differentiable at every nonzero vector. For a norm this
   is equivalent to a unique supporting line at every boundary point of the limit shape. The same
   holds, and the unit sphere of $\mu$ is a regular $C^1$ curve, for independent weights whose law
-  may have atoms, satisfies $(\ast)$ and gives probability less than $1/2$ to its smallest value,
-  for every norm $\mu$ with $T(0,z)=\mu(z)+o(\vert z\vert)$ almost surely.
+  may have atoms, satisfies $(\ast)$ and gives probability less than $1/2$ to its smallest value.
+  For these laws, too, there is a norm $\mu$ with $T(0,z)=\mu(z)+o(\vert z\vert)$ almost surely.
 - **No bigeodesics.** The event that a bigeodesic exists is measurable, for the product
   $\sigma$-algebra, and has probability $0$.
 
@@ -343,9 +342,7 @@ slopes.
   theorems (`Ordinary.ae_busemannLinearTo_of_injective_ray`,
   `Ordinary.ae_exists_injective_ray_busemannLinearTo`, `Ordinary.ae_prescribed_coalescing_family`),
   whose statements were not fixed in advance.
-- For laws with atoms, differentiability is formalized for a given norm $\mu$ of the limit shape;
-  Lean proves that such a norm exists only for laws without atoms and for laws with a finite moment
-  of some order $p\gt1$. The unique supporting line at every boundary point, equivalent to
+- The unique supporting line at every boundary point of the limit shape, equivalent to
   differentiability for a norm, is not stated separately in Lean.
 - Strict convexity under a first moment only, for the limit of mean passage times (Part V,
   Theorem 11.1), is not formalized.
@@ -370,7 +367,7 @@ The right column links to the restatement of each result using only Mathlib
 | A1, Theorem 2.5 | `all_rays_linear` | [AllGeodesics](AhlbergHoffmanAudit/AllGeodesics) |
 | A1, Theorem 2.6 | `realized_eq`, `unique_at_support`; as printed, `ah_2_6` | [Realized](AhlbergHoffmanAudit/Realized) |
 | A1, differentiability | `differentiableAt_shapeNorm` | [Differentiability](AhlbergHoffmanAudit/Differentiability) |
-| Differentiability, laws with atoms | `differentiableAt_shapeNorm_of_atom_lt_half`, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` | not restated |
+| Differentiability, laws with atoms | `exists_isShapeNorm_of_atom_lt_half`, `differentiableAt_shapeNorm_of_atom_lt_half`, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` | not restated |
 | A1, no bigeodesics | `Bigeo.no_bigeodesic` | [Bigeodesics](AhlbergHoffmanAudit/Bigeodesics) |
 | Strict convexity | `Strict.strictConvex_shapeNorm`, `Strict.strictConvex_shapeNorm_of_noAtoms` | [StrictConvexity](AhlbergHoffmanAudit/StrictConvexity) |
 | A2, Theorem 2.1 and the lines | `A2.midpoint_decay` and the four `A2.geodesic_*_intersection` | [MidpointA2](AhlbergHoffmanAudit/MidpointA2) |
@@ -382,8 +379,9 @@ The right column links to the restatement of each result using only Mathlib
 
 The statements of 50 theorems were fixed before their proofs were written: 15 under A1, 13 on
 strict convexity and the percolation estimates it uses, the absence of bigeodesics under A1, and 21
-under A2. The files `frozen-anchors*.json` record a hash of each of these statements, so that any
-later change to a statement would be detected
+under A2. The statement of one further A1 theorem, `exists_isShapeNorm_of_atom_lt_half`, was fixed
+after its proof. The files `frozen-anchors*.json` record a hash of each of these statements, so that
+any later change to a statement would be detected
 ([how](docs/LEAN-STATEMENTS.md#how-the-statements-were-fixed)).
 
 ## The comparators
@@ -425,9 +423,9 @@ What the comparator does not check:
 - whether the hypotheses can be met. The bigeodesics challenge under A1 checks from Mathlib alone
   that A1 can be met. The A2 challenges do not show that A2 can be met, and no law satisfying A2 is
   constructed in Lean;
-- the theorems that are not restated. The fourteen challenges restate 29 of the 50 theorems whose
-  statements were fixed in advance; the others are intermediate steps, the two A1 statements for
-  laws with an atom at the smallest value, the existence and uniqueness
+- the theorems that are not restated. The fourteen challenges restate 29 of the 51 theorems whose
+  statements are fixed; the others are intermediate steps, the three A1 statements for laws with an
+  atom at the smallest value, the existence and uniqueness
   of the time constant and the uniqueness of geodesics under A1 (the first two restated in another
   form by the supporting theorems), and two further facts about the A2 coalescing families
   ([details](docs/LEAN-STATEMENTS.md#mathlib-only-restatements)).
@@ -479,19 +477,19 @@ The checks:
 
 | Path | Contents |
 |---|---|
-| [AhlbergHoffman/Statements](AhlbergHoffman/Statements) | The A1 definitions, one per file, and the 15 A1 theorems (`Main`) |
+| [AhlbergHoffman/Statements](AhlbergHoffman/Statements) | The A1 definitions, one per file, and the 16 A1 theorems (`Main`) |
 | [AhlbergHoffman/Strict](AhlbergHoffman/Strict) | Strict convexity: the statements (`Statements`) and their proofs |
 | [AhlbergHoffman/Bigeo](AhlbergHoffman/Bigeo) | No bigeodesics under A1: the statement (`Surface/Main`), and lemmas on bigeodesics used by its proof and under A2; the proof is in `AhlbergHoffman/Ordinary` |
 | [AhlbergHoffman/A2](AhlbergHoffman/A2) | A2: the assumption and the linear growth of the passage time (`Statements`), the definitions and theorems (`Surface`, `Extension/Surface`), and their proofs |
 | [AhlbergHoffman/Ordinary](AhlbergHoffman/Ordinary) | The proofs of the A1 theorems, of differentiability (also for laws with atoms) and of no bigeodesics under A1, following Part I of the paper |
-| [AhlbergHoffman/Providers](AhlbergHoffman/Providers), [AhlbergHoffman/R418](AhlbergHoffman/R418), [AhlbergHoffman/R413](AhlbergHoffman/R413) | The proofs of the shape theorem and of the uniqueness of the time constant under A1, and the formal versions of the two A1 manuscripts of release v1.0, R418 ([sources/R418-proof.tex](sources/R418-proof.tex)) and R413 ([sources/R413-proof.md](sources/R413-proof.md)), which supply lemmas to the other proofs |
+| [AhlbergHoffman/Providers](AhlbergHoffman/Providers), [AhlbergHoffman/R418](AhlbergHoffman/R418), [AhlbergHoffman/R413](AhlbergHoffman/R413) | The proofs of the shape theorem (under A1, and for laws with an atom of mass less than $1/2$ at the smallest value) and of the uniqueness of the time constant, and the formal versions of the two A1 manuscripts of release v1.0, R418 ([sources/R418-proof.tex](sources/R418-proof.tex)) and R413 ([sources/R413-proof.md](sources/R413-proof.md)), which supply lemmas to the other proofs |
 | [AhlbergHoffman/Infra](AhlbergHoffman/Infra), [AhlbergHoffman/Bridge](AhlbergHoffman/Bridge) | General results proved for this library (ergodic theorems, the linear growth of the passage time, the van den Berg–Kesten inequality, planar separation, mass transport, analytic sets, weak limits, convex geometry) and the links to FPP-variance |
 | [AhlbergHoffman/Release](AhlbergHoffman/Release) | The explicit product law and limit of mean passage times used by the Mathlib-only restatements |
 | [AhlbergHoffmanAudit](AhlbergHoffmanAudit) | The fourteen Mathlib-only restatements and their proofs |
 | [AhlbergHoffmanTools](AhlbergHoffmanTools) | Checks of the development run at build time (not a default target, not needed for the build) |
-| `frozen-anchors*.json` | The hashes of the statements fixed in advance |
+| `frozen-anchors*.json` | The hashes of the fixed statements |
 | [papers/simplified/Combined](papers/simplified/Combined) | The paper: its PDF, its LaTeX source and `SHA256SUMS`; the folder [papers/simplified](papers/simplified) also holds the list of statements not formalized and the correspondence with the Lean theorems |
-| [sources](sources) | The AI-written manuscripts that the Lean proofs of release v1.0 follow, cited by the hash files, and an earlier version of Part I of the paper that the two statements for laws with an atom cite (`sources/independent-weights`); [sources/SOURCES.md](sources/SOURCES.md) lists them with their hashes |
+| [sources](sources) | The AI-written manuscripts that the Lean proofs of release v1.0 follow, cited by the hash files, and an earlier version of Part I of the paper that the three statements for laws with an atom cite (`sources/independent-weights`); [sources/SOURCES.md](sources/SOURCES.md) lists them with their hashes |
 | [docs/LEAN-STATEMENTS.md](docs/LEAN-STATEMENTS.md) | The exact Lean statements and definitions |
 | [docs/AH-ERRATA.md](docs/AH-ERRATA.md) | The printed proofs of Ahlberg and Hoffman compared with the proofs here |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | What the formalization found in the A1 manuscripts and in earlier versions of the paper, and how it reads the printed statements |

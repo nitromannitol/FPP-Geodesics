@@ -2760,6 +2760,104 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "exists_isShapeNorm_of_atom_lt_half_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Ahmed Bou-Rabee, 2026-12-03, in session (\"yes go ahead\"), after being shown the exact Lean; statement reviewed against the source by the integrator",
+        "approved_at": "2026-12-03",
+        "approval_ref": "Ahmed Bou-Rabee, 2026-12-03: approval of the exact Lean of the shape theorem for laws with an atom below one half at the essential infimum, under the hypotheses of differentiableAt_shapeNorm_of_atom_lt_half; fixed after its proof",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036",
+        "range": "sources/independent-weights/paper.tex:31-33,57,72",
+        "files": [
+          {
+            "path": "sources/independent-weights/paper.tex",
+            "origin": "sources/independent-weights/paper.tex",
+            "sha256": "a5dc4b82c3373a1fc07d68aae8255ca4844b917bc78d59e72c9c18c4447b5036"
+          }
+        ]
+      },
+      "contract": {
+        "id": "ordinary.thm.shape_with_atoms",
+        "version": "1"
+      },
+      "path": "AhlbergHoffman/Statements/Main/ExistsIsShapeNormOfAtomLtHalf.lean",
+      "export": "AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half",
+      "implementation": {
+        "module": "AhlbergHoffman.Providers.AtomLtHalf.ExistsIsShapeNorm",
+        "export": "AhlbergHoffman.Providers.AtomLtHalf.exists_isShapeNorm"
+      },
+      "split_policy": {
+        "source_group": "ordinary.thm.shape_with_atoms",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "Ahmed Bou-Rabee, 2026-12-03: one statement, the existence of the limit shape norm"
+      },
+      "abi_sha256": "eeff5b3d60709ca23d1799961778454ff22770bcc045af871eaf94599b9eaaa2",
+      "definition_closure": [
+        {
+          "path": "AhlbergHoffman/Statements/Config.lean",
+          "sha256": "4ec02d53a8f626639ad1d4aae79bdeb040850825ee9e83464960ac5442eab01c"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Edge.lean",
+          "sha256": "2d3ef76520dbda4ae57e907ecf5f92a162c292a17ac460c174093cf807e537ed"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Grid.lean",
+          "sha256": "38fc7d0ea3e672fd7be478944befabf23b6efd137ffaa056d67920b70924399f"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/HEdge.lean",
+          "sha256": "6e6617c5e3e52ea8756c923deb61e623b4f6917645f32ac6e01f184402e25b31"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsIIDWeights.lean",
+          "sha256": "340d427bb3cce5fc2b8b436655c6a9964e7627eb24c4c6f90a6af5224dcb11fc"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/IsShapeNorm.lean",
+          "sha256": "c05d270fe075212a5bba1fd2ea06affacf55a25d0324895d24aa8e967861487b"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PassageTime.lean",
+          "sha256": "e9459b8b552976824b392e3bbe8132675b9b76350c626c0790553f72d1cd3706"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/Plane.lean",
+          "sha256": "0f45b517bc2671ce0b0215cc0e67ace69239a945d37755c4b945f32889a2fdff"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/PlaneNorm.lean",
+          "sha256": "a024956e1ce80926201613a82ad2246ab97356b4d79d69a1fc7f0611e0893735"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/ToPlane.lean",
+          "sha256": "2e1056ee4c7320af530ba2b1f703e9ffcf443e1561cd4d2008c86c99c685c6dd"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/VEdge.lean",
+          "sha256": "086b15f646edf4f4efaeb17ba3e93e637cc0766563c7b14a1dbceb34912f4af2"
+        },
+        {
+          "path": "AhlbergHoffman/Statements/WalkCost.lean",
+          "sha256": "ccdf6fe8875c55108b05884a53a10d1bced456f000550e1c39ddd363eadd7a6b"
+        },
+        {
+          "path": "AhlbergHoffman/Strict/Statements/WeightEssInf.lean",
+          "sha256": "4e7c2ecc55592b5a1fcefc418ba76137d10d59c400a909176cc0444958e42935"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "8f494303c3a2ae7ddc60a6641650177a2d373d301145c626b0e5c4172893d3a0",
+      "suffix_sha256": "11d4957038f3c7a10c45828670f1e4907ac0e67e775bfcc642ccfb72b6204c66",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

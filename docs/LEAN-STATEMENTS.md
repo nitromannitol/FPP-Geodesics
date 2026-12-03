@@ -40,8 +40,8 @@ file.
   point as a point of the plane, and `PlaneNorm` the norms on $\mathbb R^2$. `IsShapeNorm P μ`
   says that almost surely $\vert T(0,z)-\mu(z)\vert/\vert z\vert\to0$ as $\vert z\vert\to\infty$.
   The theorems take such a `μ` as a hypothesis; under each assumption one exists and it is unique
-  (`exists_isShapeNorm`, `isShapeNorm_unique`, `A2.exists_isShapeNorm_of_assumptionA2`), so the
-  hypothesis names the limit shape.
+  (`exists_isShapeNorm`, `exists_isShapeNorm_of_atom_lt_half`, `isShapeNorm_unique`,
+  `A2.exists_isShapeNorm_of_assumptionA2`), so the hypothesis names the limit shape.
 - **Functionals.** A functional is `ρ : Plane →L[ℝ] ℝ`. `IsSupporting μ ρ` says that $\lbrace\rho=1\rbrace$
   is a supporting line of the unit ball of `μ` at a boundary point, `IsTangent μ ρ` that it is the
   unique supporting line there, and `contactArc μ ρ` is the set of unit vectors $x$ with
@@ -269,13 +269,24 @@ theorem differentiableAt_shapeNorm (P : Measure Config) [IsProbabilityMeasure P]
 
 Laws with atoms: let the weights be independent with law $F$ on $[0,\infty)$, with
 $F(\lbrace a_0\rbrace)\lt1/2$ at the essential infimum $a_0$ of $F$ (atoms elsewhere are allowed) and a
-finite second moment of the minimum of the four weights at the origin. Then every norm `μ` with
-`IsShapeNorm P μ` is differentiable at every nonzero vector, and its unit sphere is a regular $C^1$
-curve: the range of a $C^1$, $2\pi$-periodic map with nowhere vanishing derivative, injective on one
-period. Here `μ` is a hypothesis: Lean proves that it exists for laws without atoms
-(`exists_isShapeNorm`) and for laws with a finite moment of some order $p\gt1$
-(`Strict.exists_isShapeNorm`, below), not under the second-moment condition alone.
-`differentiableAt_shapeNorm_of_atom_lt_half`, in
+finite second moment of the minimum of the four weights at the origin. Then a norm `μ` with
+`IsShapeNorm P μ` exists (the shape theorem for these laws; by `isShapeNorm_unique` it is unique).
+`exists_isShapeNorm_of_atom_lt_half`, in
+[ExistsIsShapeNormOfAtomLtHalf.lean](../AhlbergHoffman/Statements/Main/ExistsIsShapeNormOfAtomLtHalf.lean):
+
+```lean
+theorem exists_isShapeNorm_of_atom_lt_half (P : Measure Config) [IsProbabilityMeasure P]
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hPF : IsIIDWeights P F)
+    (hAtom : F {Strict.weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (hMoment : ∫⁻ ω, ((min (min (ω (hEdge 0)) (ω (vEdge 0)))
+      (min (ω (hEdge (-1, 0))) (ω (vEdge (0, -1)))) : ℝ≥0) : ℝ≥0∞) ^ 2 ∂P < ∞) :
+    ∃ μ : PlaneNorm, IsShapeNorm P μ
+```
+
+This norm is differentiable at every nonzero vector, and its unit sphere is a regular $C^1$ curve:
+the range of a $C^1$, $2\pi$-periodic map with nowhere vanishing derivative, injective on one
+period. The two theorems below state this for every norm `μ` with `IsShapeNorm P μ`, which the
+theorem above provides. `differentiableAt_shapeNorm_of_atom_lt_half`, in
 [DifferentiableAtShapeNormOfAtomLtHalf.lean](../AhlbergHoffman/Statements/Main/DifferentiableAtShapeNormOfAtomLtHalf.lean),
 and `shapeNorm_sphere_regularC1Curve_of_atom_lt_half`, in
 [ShapeNormSphereC1OfAtomLtHalf.lean](../AhlbergHoffman/Statements/Main/ShapeNormSphereC1OfAtomLtHalf.lean):
@@ -609,7 +620,9 @@ independent AI audit, which Scott Armstrong later confirmed; he approved the sta
 `A2.no_bigeodesic_a2` on 21 November 2026, after its proof was complete. The hash files record
 each approval. One further A2 statement, `A2.retained_busemann_linear` (the retained-ray part of
 Theorem 11.1 of the coalescing-geodesics paper), was retired on 28 November 2026; it is proved in release v1.0. The three frozen definitions only it used, `A2.IsRetained`, `A2.IsLabel` and `A2.IsLabelSkeleton`, were
-retired with it; they are available in release v1.0.
+retired with it; they are available in release v1.0. The statement of one further A1 theorem,
+`exists_isShapeNorm_of_atom_lt_half` (the shape theorem for laws with an atom of mass less than
+$1/2$ at the essential infimum), was fixed after its proof was written.
 
 The statements are *frozen*: the files
 [`frozen-anchors.json`](../frozen-anchors.json) (A1),
@@ -617,10 +630,10 @@ The statements are *frozen*: the files
 [`frozen-anchors-bigeo.json`](../frozen-anchors-bigeo.json) (no bigeodesics under A1) and
 [`frozen-anchors-a2.json`](../frozen-anchors-a2.json) (A2) record the SHA-256 of every byte of each
 statement file outside the proof, of every definition the statement uses and of the files these
-depend on, and, for the strict-convexity, bigeodesic and A2 statements and the two A1 statements for
+depend on, and, for the strict-convexity, bigeodesic and A2 statements and the three A1 statements for
 laws with an atom, of the manuscript or paper in [`sources/`](../sources) that the statement
 formalizes, with the lines it formalizes. Each of the
-50 theorems is *sealed*: the proof in its statement file is one line, which applies a theorem
+51 theorems is *sealed*: the proof in its statement file is one line, which applies a theorem
 proved elsewhere in the library, and an AI agent checked each such proof before it was accepted.
 [`scripts/check_frozen_anchors.py`](../scripts/check_frozen_anchors.py) checks the hashes and the
 one-line proofs without a build:
@@ -696,9 +709,9 @@ The theorems of the challenges are not in [scripts/Axioms.lean](../scripts/Axiom
 challenges of one assumption share a namespace, so their solutions cannot be imported together.
 The comparator checks their axioms.
 
-**Coverage.** 29 of the 50 theorems whose statements were fixed in advance are restated in the
-challenges. The other 21 are further theorems (the A2 ray counts, the gap profiles, and the
-strict-convexity statements other than the two main ones), the two A1 statements for laws with an
+**Coverage.** 29 of the 51 theorems whose statements are fixed are restated in the
+challenges. The other 22 are further theorems (the A2 ray counts, the gap profiles, and the
+strict-convexity statements other than the two main ones), the three A1 statements for laws with an
 atom, the shape theorem and the uniqueness of
 geodesics under A1 (the existence and uniqueness of the shape norm are restated in another form by
 the supporting theorems; the almost-sure uniqueness of geodesics, `ae_pos_and_existsUnique_geodesic`,
@@ -736,7 +749,7 @@ form, named in the row.
 | | Cor 1.4, geodesics and lines | `A2.geodesic_chord_intersection`, `A2.geodesic_line_window_intersection`, `A2.geodesic_line_intersection_of_lowerBound`, `A2.geodesic_line_intersection_tendsto_probability` | Direct; (b) is two theorems |
 | Absence of bigeodesics | Thm 1.1, no bigeodesic under A1 | `Bigeo.no_bigeodesic` | Direct |
 | | Thm 1.2, no bigeodesic under A2 | `A2.no_bigeodesic_a2` | Direct |
-| Differentiability | Theorem A, the limit shape is differentiable | `differentiableAt_shapeNorm`, with `exists_isShapeNorm` and `isShapeNorm_unique`; with atoms, `differentiableAt_shapeNorm_of_atom_lt_half`, and the regular $C^1$ boundary, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` | Partial: with atoms, the norm of the limit shape is a hypothesis (its existence is proved for laws with a finite moment of order $p\gt1$, `Strict.exists_isShapeNorm`); the unique supporting line at every boundary point is not stated separately |
+| Differentiability | Theorem A, the limit shape is differentiable | `differentiableAt_shapeNorm`, with `exists_isShapeNorm` and `isShapeNorm_unique`; with atoms, `differentiableAt_shapeNorm_of_atom_lt_half`, and the regular $C^1$ boundary, `shapeNorm_sphere_regularC1Curve_of_atom_lt_half`, with `exists_isShapeNorm_of_atom_lt_half` and `isShapeNorm_unique` | Composition; the unique supporting line at every boundary point is not stated separately |
 | Strict convexity | Theorem A, the limit shape is strictly convex | `Strict.exists_isShapeNorm`, `Strict.strictConvex_shapeNorm` | Composition |
 | | Cor 8.2, classes of laws covered | `Strict.strictConvex_shapeNorm`, `Strict.strictConvex_shapeNorm_of_noAtoms` | Partial: the hypotheses of each class are not checked in Lean |
 | | Thm 8.1, the contraction theorem | `Strict.contraction_property` | Partial: stated for a larger class of roads than Definition 7.1 (the road conditions are asked only almost surely), so the Lean form does not imply the paper's |

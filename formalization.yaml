@@ -23,9 +23,9 @@ project:
     that almost surely there is no bigeodesic. For independent weights whose
     law has an atom of mass less than 1/2 at its essential infimum (other atoms
     allowed) and a finite second moment of the minimum of the four weights at
-    the origin, it proves that every limit shape norm is differentiable at
-    every nonzero vector and that its unit sphere is a regular C^1 curve; the
-    norm is a hypothesis there. Under assumption A2 of Ahlberg
+    the origin, it proves the shape theorem, that the limit shape norm is
+    differentiable at every nonzero vector and that its unit sphere is a
+    regular C^1 curve. Under assumption A2 of Ahlberg
     and Hoffman (invariance and ergodicity under the translations of Z^2, the
     symmetries of Z^2, a moment of order 2 + epsilon, a bounded limit shape, no
     ties between simple paths, upward and downward finite energy, and geodesics
@@ -157,7 +157,8 @@ sources:
       theorem differentiableAt_shapeNorm covers the laws without atoms (A1),
       and differentiableAt_shapeNorm_of_atom_lt_half and
       shapeNorm_sphere_regularC1Curve_of_atom_lt_half cover laws with atoms
-      for a given limit shape norm.
+      for a given limit shape norm, which exists by
+      exists_isShapeNorm_of_atom_lt_half.
       Written by AI agents and refereed by an AI agent, with a recheck of the
       later changes (papers/LimitShapeDifferentiability/referees/ in release v1.0).
     license: "CC-BY-4.0"
@@ -195,7 +196,10 @@ related_formalizations:
 status:
   scope: >-
     All planned theorems are proved: 50 theorems whose statements were fixed
-    before their proofs, recorded in the four hash files frozen-anchors.json (15 A1 theorems, with 27 definitions),
+    before their proofs, and one further A1 theorem (the shape theorem for
+    laws with an atom of mass less than 1/2 at the essential infimum) whose
+    statement was fixed after its proof, recorded in the four hash files
+    frozen-anchors.json (16 A1 theorems, with 27 definitions),
     frozen-anchors-strict.json (13 theorems on strict convexity and its
     percolation inputs, with 12 definitions), frozen-anchors-bigeo.json (no
     bigeodesic under A1) and frozen-anchors-a2.json (21 A2 theorems, with 19
@@ -209,8 +213,9 @@ status:
     challenges under AhlbergHoffmanAudit/ restate the main theorems with
     Mathlib alone. Differentiability of the limit shape is proved under A1,
     and for laws with an atom of mass less than 1/2 at the essential infimum
-    given a limit shape norm, whose existence the library proves, for laws
-    with atoms, only under a finite p-th moment for some p > 1.
+    and a finite second moment of the minimum of the four weights at the
+    origin, for which the library also proves that the limit shape norm
+    exists.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -271,6 +276,11 @@ status:
       literature_dependencies: []
     - declaration: "AhlbergHoffman.exists_isShapeNorm"
       file: "AhlbergHoffman/Statements/Main/ExistsIsShapeNorm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half"
+      file: "AhlbergHoffman/Statements/Main/ExistsIsShapeNormOfAtomLtHalf.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []

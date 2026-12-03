@@ -15,6 +15,7 @@ import AhlbergHoffman.Statements.Main.Ah22
 import AhlbergHoffman.Statements.Main.Ah24
 import AhlbergHoffman.Statements.Main.Ah26
 import AhlbergHoffman.Statements.Main.ExistsIsShapeNorm
+import AhlbergHoffman.Statements.Main.ExistsIsShapeNormOfAtomLtHalf
 import AhlbergHoffman.Statements.Main.DifferentiableAtShapeNorm
 import AhlbergHoffman.Statements.Main.DifferentiableAtShapeNormOfAtomLtHalf
 import AhlbergHoffman.Statements.Main.ShapeNormSphereC1OfAtomLtHalf
@@ -85,6 +86,7 @@ assumption share a namespace and cannot be imported together. Lean's comparator 
 #print axioms AhlbergHoffman.ah_2_4
 #print axioms AhlbergHoffman.ah_2_6
 #print axioms AhlbergHoffman.exists_isShapeNorm
+#print axioms AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half
 #print axioms AhlbergHoffman.differentiableAt_shapeNorm
 #print axioms AhlbergHoffman.differentiableAt_shapeNorm_of_atom_lt_half
 #print axioms AhlbergHoffman.shapeNorm_sphere_regularC1Curve_of_atom_lt_half

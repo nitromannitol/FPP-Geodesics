@@ -24,17 +24,6 @@ what.
 The Lean proves the main theorems of the paper. The statements below are formalized only in part,
 or not at all.
 
-- **Differentiability for laws with atoms.** Theorem C (stated in Section 1 of Part I, and proved
-  at the end of Section 6 there) assumes that the weights are i.i.d. with law $\nu$, that the
-  minimum $Y$ of four independent weights satisfies $\mathbb E\,Y^2\lt\infty$, and that the mass of
-  $\nu$ at its essential infimum $a_0$ is less than $1/2$. It proves that the time constant $\mu$ is
-  differentiable at every nonzero vector, so that the boundary of the limit shape is a regular
-  $C^1$ curve. Atoms of $\nu$ away from $a_0$ are allowed. The Lean theorems
-  `differentiableAt_shapeNorm_of_atom_lt_half` and
-  `shapeNorm_sphere_regularC1Curve_of_atom_lt_half` prove both conclusions for every norm $\mu$
-  with $T(0,z)=\mu(z)+o(\vert z\vert)$ almost surely, which they take as a hypothesis. Lean proves
-  that such a norm exists for laws without atoms (A1) and for laws with a finite moment of some
-  order $p\gt1$ (`Strict.exists_isShapeNorm`), but not under $\mathbb E\,Y^2\lt\infty$ alone.
 - **Strict convexity under a first moment.** Part V, Theorem 11.1, assumes i.i.d. weights whose law
   has mass less than $1/2$ at its essential infimum, and $\mathbb E\,Y\lt\infty$ for the minimum $Y$
   of four independent weights. It proves that
@@ -46,7 +35,8 @@ or not at all.
 - **Further assertions.**
   - Part I, Section 1 (*Additional assertions*): for the laws with atoms covered by Theorem C, the
     conclusions of Theorems 2.4 and 2.5 and the simultaneous realization in Theorem 2.6, for simple
-    minimizing rays. Given a norm $\mu$ as above, Lean proves the conclusions of 2.5 and of the
+    minimizing rays. For the norm $\mu$ of the limit shape of these laws
+    (`exists_isShapeNorm_of_atom_lt_half`), Lean proves the conclusions of 2.5 and of the
     realization in 2.6 for simple rays from every vertex
     (`Ordinary.ae_busemannLinearTo_of_injective_ray`,
     `Ordinary.ae_exists_injective_ray_busemannLinearTo`); 2.4 for these laws is not formalized.
